@@ -18,7 +18,7 @@ async function testConnection() {
     console.log('Verbindung erfolgreich!');
     console.log('PostgreSQL Version:', result[0].version);
     await client.end();
-  } catch (error) {
+  } catch (error: any) {
     console.error('Verbindungsfehler:', error.message);
     process.exit(1);
   }
