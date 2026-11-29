@@ -3,51 +3,102 @@ import { Webhook } from 'svix';
 import { db } from '@/db';
 import { users, tenants } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import { revolutApi } from '@/lib/revolut';
-import { inngest } from '@/lib/inngest';
+
+const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
 
 export async function POST(req: Request) {
-  try {
-    const payload = await req.json();
-    const headers = Object.fromEntries(req.headers);
-    
-    // Verify Clerk webhook signature
-    const wh = new Webhook(process.env.CLERK_WEBHOOK_SECRET!);
-    const evt = wh.verify(JSON.stringify(payload), headers as Record<string, string>);
-    const typedEvt = evt as unknown as { type: string; data: any };
+  if (!WEBHOOK_SECRET) {
+    return NextResponse.json({ error: 'Webhook secret not configured' }, { status: 500 });
+  }
 
-    switch (typedEvt.type) {
+  try {
+    // Get headers
+    const headersList = req.headers;
+    const svixId = headersList.get('svix-id');
+    const svixTimestamp = headersList.get('svix-timestamp');
+    const svixSignature = headersList.get('svix-signature');
+
+    if (!svixId || !svixTimestamp || !svixSignature) {
+      return NextResponse.json({ error: 'Missing Svix headers' }, { status: 400 });
+    }
+
+    // Get body
+    const payload = await req.text();
+
+    // Verify webhook signature
+    const wh = new Webhook(WEBHOOK_SECRET);
+    const evt = wh.verify(payload, {
+      'svix-id': svixId,
+      'svix-timestamp': svixTimestamp,
+      'svix-signature': svixSignature,
+    }) as unknown as { type: string; data: Record<string, any> };
+
+    console.log('Clerk webhook received:', evt.type);
+
+    switch (evt.type) {
       case 'user.created': {
-        // User signed up - we need to create tenant and link user
-        // This is typically handled by the frontend after sign-up
+        const { id, email_addresses, first_name, last_name } = evt.data;
+        const primaryEmail = email_addresses?.[0]?.email_address;
+        
+        if (!primaryEmail) {
+          console.error('No primary email for user:', id);
+          break;
+        }
+
+        // Check if user already exists (from onboarding flow)
+        const existingUser = await db.query.users.findFirst({
+          where: eq(users.clerkId, id),
+        });
+
+        if (!existingUser) {
+          // Create user without tenant - they need onboarding
+          await db.insert(users).values({
+            tenantId: 0,
+            clerkId: id,
+            email: primaryEmail,
+            name: `${first_name || ''} ${last_name || ''}`.trim() || primaryEmail.split('@')[0],
+            role: 'admin',
+          });
+          console.log('User created via webhook:', id);
+        }
         break;
       }
 
       case 'user.updated': {
+        const { id, email_addresses, first_name, last_name } = evt.data;
+        const primaryEmail = email_addresses?.[0]?.email_address;
+        
         await db.update(users).set({
-          email: typedEvt.data.email_addresses[0]?.email_address,
-          name: `${typedEvt.data.first_name || ''} ${typedEvt.data.last_name || ''}`.trim(),
-        }).where(eq(users.clerkId, typedEvt.data.id));
+          email: primaryEmail,
+          name: `${first_name || ''} ${last_name || ''}`.trim(),
+        }).where(eq(users.clerkId, id));
+        console.log('User updated via webhook:', id);
         break;
       }
 
       case 'user.deleted': {
-        await db.delete(users).where(eq(users.clerkId, typedEvt.data.id));
+        const { id } = evt.data;
+        await db.delete(users).where(eq(users.clerkId, id));
+        console.log('User deleted via webhook:', id);
         break;
       }
 
       case 'organization.created': {
-        // If using Clerk Organizations as tenants
-        const slug = typedEvt.data.slug || typedEvt.data.name.toLowerCase().replace(/\s+/g, '-');
+        const { id: orgId, name, slug } = evt.data;
+        const orgSlug = slug || name?.toLowerCase().replace(/\s+/g, '-') || `org-${orgId}`;
         
         await db.insert(tenants).values({
-          name: typedEvt.data.name,
-          slug,
+          name: name || 'New Organization',
+          slug: orgSlug,
           subscriptionStatus: 'trial',
           trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
         });
+        console.log('Organization created via webhook:', orgId);
         break;
       }
+
+      default:
+        console.log('Unhandled webhook event:', evt.type);
     }
 
     return NextResponse.json({ received: true });

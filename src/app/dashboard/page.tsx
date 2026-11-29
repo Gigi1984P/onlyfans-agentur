@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Users, CheckSquare, CalendarDays, MessageSquare, AlertCircle } from 'lucide-react';
 
@@ -27,6 +28,7 @@ interface PriorityTask {
 }
 
 export default function DashboardPage() {
+  const router = useRouter();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [upcomingPosts, setUpcomingPosts] = useState<UpcomingPost[]>([]);
   const [priorityTasks, setPriorityTasks] = useState<PriorityTask[]>([]);
@@ -35,7 +37,14 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Parallel fetch
+        // First check if user has a tenant
+        const tenantRes = await fetch('/api/tenant');
+        if (tenantRes.status === 404) {
+          router.push('/onboarding');
+          return;
+        }
+
+        // Parallel fetch all data
         const [creatorsRes, tasksRes, calendarRes, templatesRes] = await Promise.all([
           fetch('/api/creators'),
           fetch('/api/tasks?status=todo'),
@@ -84,7 +93,7 @@ export default function DashboardPage() {
     };
 
     fetchData();
-  }, []);
+  }, [router]);
 
   if (loading) {
     return (
