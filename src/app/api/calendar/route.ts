@@ -1,15 +1,9 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
-import { contentCalendar, users } from '@/db/schema';
+import { contentCalendar } from '@/db/schema';
 import { eq, and, gte, lte } from 'drizzle-orm';
-
-async function getTenantId(clerkId: string): Promise<number | null> {
-  const user = await db.query.users.findFirst({
-    where: eq(users.clerkId, clerkId),
-  });
-  return user?.tenantId ?? null;
-}
+import { getTenantId, getUserByClerkId } from '@/lib/tenant';
 
 export async function GET(req: Request) {
   try {
@@ -57,6 +51,7 @@ export async function POST(req: Request) {
     const tenantId = await getTenantId(userId);
     if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
 
+    const user = await getUserByClerkId(userId);
     const body = await req.json();
     const [event] = await db.insert(contentCalendar).values({
       tenantId,
@@ -67,12 +62,56 @@ export async function POST(req: Request) {
       platform: body.platform || 'onlyfans',
       status: body.status || 'planned',
       mediaUrls: body.mediaUrls || [],
-      createdBy: (await db.query.users.findFirst({ where: eq(users.clerkId, userId) }))?.id,
+      createdBy: user?.id,
     }).returning();
 
     return NextResponse.json({ event }, { status: 201 });
   } catch (error) {
     console.error('Error creating calendar event:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
+export async function PUT(req: Request) {
+  try {
+    const { userId } = await auth();
+    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const tenantId = await getTenantId(userId);
+    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+
+    const body = await req.json();
+    const { id, ...updates } = body;
+    if (updates.scheduledFor) updates.scheduledFor = new Date(updates.scheduledFor);
+
+    const [updated] = await db.update(contentCalendar)
+      .set(updates)
+      .where(eq(contentCalendar.id, id))
+      .returning();
+
+    return NextResponse.json({ event: updated });
+  } catch (error) {
+    console.error('Error updating calendar event:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: Request) {
+  try {
+    const { userId } = await auth();
+    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const tenantId = await getTenantId(userId);
+    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get('id');
+    if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
+
+    await db.delete(contentCalendar).where(eq(contentCalendar.id, Number(id)));
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error('Error deleting calendar event:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

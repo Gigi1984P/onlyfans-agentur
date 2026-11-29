@@ -1,38 +1,287 @@
-import { auth } from '@clerk/nextjs/server';
-import { redirect } from 'next/navigation';
+'use client';
 
-export const dynamic = 'force-dynamic';
+import { useState, useEffect, useCallback } from 'react';
+import { Modal, useModal } from '@/components/ui/modal';
+import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
+import { toast } from 'sonner';
+import { Pencil, Trash2, CheckSquare, CheckCircle2 } from 'lucide-react';
 
-export default async function TasksPage() {
-  const { userId } = await auth();
-  
-  if (!userId) {
-    redirect('/sign-in');
+interface Task {
+  id: number;
+  title: string;
+  description: string | null;
+  status: 'todo' | 'in_progress' | 'done' | 'cancelled';
+  priority: 'low' | 'medium' | 'high';
+  dueDate: string | null;
+  completedAt: string | null;
+  creator: { displayName: string } | null;
+  assignedUser: { name: string | null } | null;
+  createdAt: string;
+}
+
+export default function TasksPage() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const modal = useModal();
+  const confirmDialog = useConfirmDialog();
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+
+  const fetchTasks = useCallback(async () => {
+    try {
+      const res = await fetch('/api/tasks');
+      if (!res.ok) throw new Error('Failed to fetch');
+      const data = await res.json();
+      setTasks(data.tasks || []);
+    } catch (error) {
+      toast.error('Fehler beim Laden der Aufgaben');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchTasks();
+  }, [fetchTasks]);
+
+  const handleCreate = () => {
+    setEditingTask(null);
+    modal.open();
+  };
+
+  const handleEdit = (task: Task) => {
+    setEditingTask(task);
+    modal.open();
+  };
+
+  const handleDelete = (id: number) => {
+    setDeletingId(id);
+    confirmDialog.open();
+  };
+
+  const confirmDelete = async () => {
+    if (!deletingId) return;
+    try {
+      const res = await fetch(`/api/tasks?id=${deletingId}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Failed to delete');
+      toast.success('Aufgabe gelöscht');
+      fetchTasks();
+    } catch (error) {
+      toast.error('Fehler beim Löschen');
+    }
+  };
+
+  const toggleStatus = async (task: Task) => {
+    const newStatus = task.status === 'done' ? 'todo' : 'done';
+    try {
+      const res = await fetch('/api/tasks', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: task.id, status: newStatus, completedAt: newStatus === 'done' ? new Date() : null }),
+      });
+      if (!res.ok) throw new Error('Failed to update');
+      toast.success(newStatus === 'done' ? 'Aufgabe erledigt' : 'Aufgabe reaktiviert');
+      fetchTasks();
+    } catch (error) {
+      toast.error('Fehler beim Aktualisieren');
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      title: formData.get('title'),
+      description: formData.get('description'),
+      priority: formData.get('priority'),
+      dueDate: formData.get('dueDate') ? new Date(formData.get('dueDate') as string).toISOString() : null,
+    };
+
+    try {
+      const method = editingTask ? 'PUT' : 'POST';
+      const body = editingTask ? { id: editingTask.id, ...payload } : payload;
+
+      const res = await fetch('/api/tasks', {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      if (!res.ok) throw new Error('Failed to save');
+      toast.success(editingTask ? 'Aufgabe aktualisiert' : 'Aufgabe erstellt');
+      modal.close();
+      fetchTasks();
+    } catch (error) {
+      toast.error('Fehler beim Speichern');
+    }
+  };
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'high': return 'bg-red-500/10 text-red-500';
+      case 'medium': return 'bg-yellow-500/10 text-yellow-500';
+      case 'low': return 'bg-green-500/10 text-green-500';
+      default: return 'bg-gray-700 text-gray-400';
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-gray-400">Laden...</div>
+      </div>
+    );
   }
 
   return (
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Aufgaben</h1>
-        <button className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors">
+        <button
+          onClick={handleCreate}
+          className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+        >
+          <CheckSquare className="w-4 h-4" />
           Aufgabe erstellen
         </button>
       </div>
 
-      <div className="space-y-4">
-        <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
-          <div className="flex items-center gap-4">
-            <div className="w-4 h-4 rounded-full border-2 border-gray-600" />
-            <div className="flex-1">
-              <p className="font-medium">Content für Creator X planen</p>
-              <p className="text-sm text-gray-400">Fällig bis 15.12.2026</p>
-            </div>
-            <span className="px-3 py-1 bg-yellow-500/10 text-yellow-500 rounded-full text-sm">
-              Hoch
-            </span>
+      <div className="space-y-3">
+        {tasks.length === 0 ? (
+          <div className="bg-gray-900 rounded-xl border border-gray-800 p-8 text-center text-gray-400">
+            Noch keine Aufgaben vorhanden.
           </div>
-        </div>
+        ) : (
+          tasks.map((task) => (
+            <div
+              key={task.id}
+              className={`bg-gray-900 rounded-xl border border-gray-800 p-5 transition-all ${task.status === 'done' ? 'opacity-60' : ''}`}
+            >
+              <div className="flex items-start gap-4">
+                <button
+                  onClick={() => toggleStatus(task)}
+                  className={`mt-1 flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+                    task.status === 'done'
+                      ? 'bg-green-500 border-green-500'
+                      : 'border-gray-600 hover:border-pink-500'
+                  }`}
+                >
+                  {task.status === 'done' && <CheckCircle2 className="w-3 h-3 text-white" />}
+                </button>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-3 mb-1">
+                    <p className={`font-medium ${task.status === 'done' ? 'line-through text-gray-500' : ''}`}>
+                      {task.title}
+                    </p>
+                    <span className={`px-2 py-0.5 rounded-full text-xs ${getPriorityColor(task.priority)}`}>
+                      {task.priority === 'high' ? 'Hoch' : task.priority === 'medium' ? 'Mittel' : 'Niedrig'}
+                    </span>
+                  </div>
+                  {task.description && (
+                    <p className="text-sm text-gray-400 mb-1">{task.description}</p>
+                  )}
+                  <div className="flex items-center gap-4 text-xs text-gray-500">
+                    {task.creator && <span>Creator: {task.creator.displayName}</span>}
+                    {task.dueDate && (
+                      <span className={new Date(task.dueDate) < new Date() && task.status !== 'done' ? 'text-red-400' : ''}>
+                        Fällig: {new Date(task.dueDate).toLocaleDateString('de-DE')}
+                      </span>
+                    )}
+                    {task.assignedUser?.name && <span>Zugewiesen: {task.assignedUser.name}</span>}
+                  </div>
+                </div>
+                <div className="flex gap-1">
+                  <button
+                    onClick={() => handleEdit(task)}
+                    className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(task.id)}
+                    className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))
+        )}
       </div>
+
+      <Modal
+        isOpen={modal.isOpen}
+        onClose={modal.close}
+        title={editingTask ? 'Aufgabe bearbeiten' : 'Aufgabe erstellen'}
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Titel *</label>
+            <input
+              name="title"
+              defaultValue={editingTask?.title || ''}
+              required
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Beschreibung</label>
+            <textarea
+              name="description"
+              rows={3}
+              defaultValue={editingTask?.description || ''}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-400 mb-1">Priorität</label>
+              <select
+                name="priority"
+                defaultValue={editingTask?.priority || 'medium'}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              >
+                <option value="low">Niedrig</option>
+                <option value="medium">Mittel</option>
+                <option value="high">Hoch</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-400 mb-1">Fällig bis</label>
+              <input
+                name="dueDate"
+                type="date"
+                defaultValue={editingTask?.dueDate ? new Date(editingTask.dueDate).toISOString().split('T')[0] : ''}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              />
+            </div>
+          </div>
+          <div className="flex gap-3 pt-2">
+            <button
+              type="button"
+              onClick={modal.close}
+              className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
+            >
+              Abbrechen
+            </button>
+            <button
+              type="submit"
+              className="flex-1 px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-colors"
+            >
+              {editingTask ? 'Speichern' : 'Erstellen'}
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      <ConfirmDialog
+        isOpen={confirmDialog.isOpen}
+        onClose={confirmDialog.close}
+        onConfirm={confirmDelete}
+        title="Aufgabe löschen"
+        message="Bist du sicher, dass du diese Aufgabe löschen möchtest?"
+      />
     </div>
   );
 }

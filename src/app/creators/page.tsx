@@ -1,20 +1,121 @@
-import { auth } from '@clerk/nextjs/server';
-import { redirect } from 'next/navigation';
+'use client';
 
-export const dynamic = 'force-dynamic';
+import { useState, useEffect, useCallback } from 'react';
+import { Modal, useModal } from '@/components/ui/modal';
+import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
+import { toast } from 'sonner';
+import { Pencil, Trash2, Users } from 'lucide-react';
 
-export default async function CreatorsPage() {
-  const { userId } = await auth();
-  
-  if (!userId) {
-    redirect('/sign-in');
+interface Creator {
+  id: number;
+  displayName: string;
+  onlyfansUsername: string | null;
+  notes: string | null;
+  revenueShare: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export default function CreatorsPage() {
+  const [creators, setCreators] = useState<Creator[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [editingCreator, setEditingCreator] = useState<Creator | null>(null);
+  const modal = useModal();
+  const confirmDialog = useConfirmDialog();
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+
+  const fetchCreators = useCallback(async () => {
+    try {
+      const res = await fetch('/api/creators');
+      if (!res.ok) throw new Error('Failed to fetch');
+      const data = await res.json();
+      setCreators(data.creators || []);
+    } catch (error) {
+      toast.error('Fehler beim Laden der Creator');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchCreators();
+  }, [fetchCreators]);
+
+  const handleCreate = () => {
+    setEditingCreator(null);
+    modal.open();
+  };
+
+  const handleEdit = (creator: Creator) => {
+    setEditingCreator(creator);
+    modal.open();
+  };
+
+  const handleDelete = (id: number) => {
+    setDeletingId(id);
+    confirmDialog.open();
+  };
+
+  const confirmDelete = async () => {
+    if (!deletingId) return;
+    try {
+      const res = await fetch(`/api/creators?id=${deletingId}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Failed to delete');
+      toast.success('Creator gelöscht');
+      fetchCreators();
+    } catch (error) {
+      toast.error('Fehler beim Löschen');
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      displayName: formData.get('displayName'),
+      onlyfansUsername: formData.get('onlyfansUsername'),
+      notes: formData.get('notes'),
+      revenueShare: Number(formData.get('revenueShare')) || 50,
+      isActive: formData.get('isActive') === 'on',
+    };
+
+    try {
+      const url = '/api/creators';
+      const method = editingCreator ? 'PUT' : 'POST';
+      const body = editingCreator ? { id: editingCreator.id, ...payload } : payload;
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      if (!res.ok) throw new Error('Failed to save');
+      toast.success(editingCreator ? 'Creator aktualisiert' : 'Creator erstellt');
+      modal.close();
+      fetchCreators();
+    } catch (error) {
+      toast.error('Fehler beim Speichern');
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-gray-400">Laden...</div>
+      </div>
+    );
   }
 
   return (
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Creator</h1>
-        <button className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors">
+        <button
+          onClick={handleCreate}
+          className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+        >
+          <Users className="w-4 h-4" />
           Creator hinzufügen
         </button>
       </div>
@@ -31,14 +132,124 @@ export default async function CreatorsPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800">
-            <tr>
-              <td className="px-6 py-4 text-gray-400" colSpan={5}>
-                Noch keine Creator vorhanden.
-              </td>
-            </tr>
+            {creators.length === 0 ? (
+              <tr>
+                <td className="px-6 py-4 text-gray-400" colSpan={5}>
+                  Noch keine Creator vorhanden.
+                </td>
+              </tr>
+            ) : (
+              creators.map((creator) => (
+                <tr key={creator.id} className="hover:bg-gray-800/50 transition-colors">
+                  <td className="px-6 py-4 font-medium">{creator.displayName}</td>
+                  <td className="px-6 py-4 text-gray-400">{creator.onlyfansUsername || '-'}</td>
+                  <td className="px-6 py-4 text-gray-400">{creator.revenueShare}%</td>
+                  <td className="px-6 py-4">
+                    <span className={`px-2 py-1 rounded-full text-xs ${creator.isActive ? 'bg-green-500/10 text-green-500' : 'bg-gray-700 text-gray-400'}`}>
+                      {creator.isActive ? 'Aktiv' : 'Inaktiv'}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleEdit(creator)}
+                        className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(creator.id)}
+                        className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
+
+      <Modal
+        isOpen={modal.isOpen}
+        onClose={modal.close}
+        title={editingCreator ? 'Creator bearbeiten' : 'Creator hinzufügen'}
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Anzeigename *</label>
+            <input
+              name="displayName"
+              defaultValue={editingCreator?.displayName || ''}
+              required
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">OnlyFans Username</label>
+            <input
+              name="onlyfansUsername"
+              defaultValue={editingCreator?.onlyfansUsername || ''}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Revenue Share (%)</label>
+            <input
+              name="revenueShare"
+              type="number"
+              min={0}
+              max={100}
+              defaultValue={editingCreator?.revenueShare || 50}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Notizen</label>
+            <textarea
+              name="notes"
+              rows={3}
+              defaultValue={editingCreator?.notes || ''}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              name="isActive"
+              id="isActive"
+              defaultChecked={editingCreator?.isActive ?? true}
+              className="w-4 h-4 rounded border-gray-700 bg-gray-950 text-pink-500"
+            />
+            <label htmlFor="isActive" className="text-sm text-gray-300">Aktiv</label>
+          </div>
+          <div className="flex gap-3 pt-2">
+            <button
+              type="button"
+              onClick={modal.close}
+              className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
+            >
+              Abbrechen
+            </button>
+            <button
+              type="submit"
+              className="flex-1 px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-colors"
+            >
+              {editingCreator ? 'Speichern' : 'Erstellen'}
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      <ConfirmDialog
+        isOpen={confirmDialog.isOpen}
+        onClose={confirmDialog.close}
+        onConfirm={confirmDelete}
+        title="Creator löschen"
+        message="Bist du sicher, dass du diesen Creator löschen möchtest? Dies kann nicht rückgängig gemacht werden."
+      />
     </div>
   );
 }

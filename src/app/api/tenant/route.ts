@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
 import { tenants, users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
+import { getTenantId } from '@/lib/tenant';
 
 // POST /api/tenant - Create a new tenant (called after Clerk sign-up)
 export async function POST(req: Request) {
@@ -63,6 +64,30 @@ export async function GET() {
     return NextResponse.json({ tenant: user.tenant });
   } catch (error) {
     console.error('Error fetching tenant:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
+// PUT /api/tenant - Update current tenant
+export async function PUT(req: Request) {
+  try {
+    const { userId } = await auth();
+    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const tenantId = await getTenantId(userId);
+    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+
+    const body = await req.json();
+    const { name, slug } = body;
+
+    const [updated] = await db.update(tenants)
+      .set({ name, slug, updatedAt: new Date() })
+      .where(eq(tenants.id, tenantId))
+      .returning();
+
+    return NextResponse.json({ tenant: updated });
+  } catch (error) {
+    console.error('Error updating tenant:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

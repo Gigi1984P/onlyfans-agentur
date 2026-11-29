@@ -1,4 +1,5 @@
 import { pgTable, serial, varchar, text, timestamp, integer, boolean, jsonb, pgEnum } from 'drizzle-orm/pg-core';
+import { relations } from 'drizzle-orm';
 
 export const roleEnum = pgEnum('role', ['admin', 'manager', 'operator']);
 export const taskStatusEnum = pgEnum('task_status', ['todo', 'in_progress', 'done', 'cancelled']);
@@ -18,6 +19,15 @@ export const tenants = pgTable('tenants', {
   updatedAt: timestamp('updated_at').defaultNow(),
 });
 
+export const tenantsRelations = relations(tenants, ({ many }) => ({
+  users: many(users),
+  creators: many(creators),
+  tasks: many(tasks),
+  contentCalendar: many(contentCalendar),
+  chatTemplates: many(chatTemplates),
+  analytics: many(analytics),
+}));
+
 // Users = Mitglieder einer Agentur
 export const users = pgTable('users', {
   id: serial('id').primaryKey(),
@@ -30,6 +40,14 @@ export const users = pgTable('users', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+export const usersRelations = relations(users, ({ one, many }) => ({
+  tenant: one(tenants, { fields: [users.tenantId], references: [tenants.id] }),
+  assignedTasks: many(tasks, { relationName: 'assignedTasks' }),
+  createdTasks: many(tasks, { relationName: 'createdTasks' }),
+  createdCalendar: many(contentCalendar),
+  createdTemplates: many(chatTemplates),
+}));
+
 // Creators = OnlyFans-Creator, die die Agentur betreut
 export const creators = pgTable('creators', {
   id: serial('id').primaryKey(),
@@ -41,6 +59,14 @@ export const creators = pgTable('creators', {
   isActive: boolean('is_active').default(true),
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+export const creatorsRelations = relations(creators, ({ one, many }) => ({
+  tenant: one(tenants, { fields: [creators.tenantId], references: [tenants.id] }),
+  tasks: many(tasks),
+  contentCalendar: many(contentCalendar),
+  chatTemplates: many(chatTemplates),
+  analytics: many(analytics),
+}));
 
 // Content Calendar
 export const contentCalendar = pgTable('content_calendar', {
@@ -56,6 +82,12 @@ export const contentCalendar = pgTable('content_calendar', {
   createdBy: integer('created_by').references(() => users.id),
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+export const contentCalendarRelations = relations(contentCalendar, ({ one }) => ({
+  tenant: one(tenants, { fields: [contentCalendar.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [contentCalendar.creatorId], references: [creators.id] }),
+  createdByUser: one(users, { fields: [contentCalendar.createdBy], references: [users.id] }),
+}));
 
 // Tasks / To-Dos
 export const tasks = pgTable('tasks', {
@@ -73,6 +105,13 @@ export const tasks = pgTable('tasks', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+export const tasksRelations = relations(tasks, ({ one }) => ({
+  tenant: one(tenants, { fields: [tasks.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [tasks.creatorId], references: [creators.id] }),
+  assignedUser: one(users, { fields: [tasks.assignedTo], references: [users.id] }),
+  createdByUser: one(users, { fields: [tasks.createdBy], references: [users.id] }),
+}));
+
 // Chat Templates
 export const chatTemplates = pgTable('chat_templates', {
   id: serial('id').primaryKey(),
@@ -87,6 +126,12 @@ export const chatTemplates = pgTable('chat_templates', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+export const chatTemplatesRelations = relations(chatTemplates, ({ one }) => ({
+  tenant: one(tenants, { fields: [chatTemplates.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [chatTemplates.creatorId], references: [creators.id] }),
+  createdByUser: one(users, { fields: [chatTemplates.createdBy], references: [users.id] }),
+}));
+
 // Analytics (manuell eingepflegt)
 export const analytics = pgTable('analytics', {
   id: serial('id').primaryKey(),
@@ -99,3 +144,8 @@ export const analytics = pgTable('analytics', {
   newFans: integer('new_fans'),
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+export const analyticsRelations = relations(analytics, ({ one }) => ({
+  tenant: one(tenants, { fields: [analytics.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [analytics.creatorId], references: [creators.id] }),
+}));

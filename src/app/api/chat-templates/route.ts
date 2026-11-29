@@ -1,15 +1,9 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
-import { chatTemplates, users } from '@/db/schema';
+import { chatTemplates } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-
-async function getTenantId(clerkId: string): Promise<number | null> {
-  const user = await db.query.users.findFirst({
-    where: eq(users.clerkId, clerkId),
-  });
-  return user?.tenantId ?? null;
-}
+import { getTenantId, getUserByClerkId } from '@/lib/tenant';
 
 export async function GET() {
   try {
@@ -24,6 +18,7 @@ export async function GET() {
       with: {
         creator: true,
       },
+      orderBy: (chatTemplates, { desc }) => [desc(chatTemplates.createdAt)],
     });
 
     return NextResponse.json({ templates: data });
@@ -41,6 +36,7 @@ export async function POST(req: Request) {
     const tenantId = await getTenantId(userId);
     if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
 
+    const user = await getUserByClerkId(userId);
     const body = await req.json();
     const [template] = await db.insert(chatTemplates).values({
       tenantId,
@@ -48,12 +44,55 @@ export async function POST(req: Request) {
       name: body.name,
       content: body.content,
       category: body.category,
-      createdBy: (await db.query.users.findFirst({ where: eq(users.clerkId, userId) }))?.id,
+      createdBy: user?.id,
     }).returning();
 
     return NextResponse.json({ template }, { status: 201 });
   } catch (error) {
     console.error('Error creating template:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
+export async function PUT(req: Request) {
+  try {
+    const { userId } = await auth();
+    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const tenantId = await getTenantId(userId);
+    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+
+    const body = await req.json();
+    const { id, ...updates } = body;
+
+    const [updated] = await db.update(chatTemplates)
+      .set(updates)
+      .where(eq(chatTemplates.id, id))
+      .returning();
+
+    return NextResponse.json({ template: updated });
+  } catch (error) {
+    console.error('Error updating template:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: Request) {
+  try {
+    const { userId } = await auth();
+    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const tenantId = await getTenantId(userId);
+    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get('id');
+    if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
+
+    await db.delete(chatTemplates).where(eq(chatTemplates.id, Number(id)));
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error('Error deleting template:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
