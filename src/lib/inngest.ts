@@ -1,0 +1,19 @@
+import { Inngest } from 'inngest';
+
+export const inngest = new Inngest({
+  id: 'onlyfans-agentur',
+  eventKey: process.env.INNGEST_EVENT_KEY,
+});
+
+// Define event types
+export type Events = {
+  'tenant/created': {
+    data: { tenantId: number; clerkId: string; email: string };
+  };
+  'subscription/trial-ending': {
+    data: { tenantId: number; daysLeft: number };
+  };
+  'revolut/webhook': {
+    data: Record<string, unknown>;
+  };
+};
