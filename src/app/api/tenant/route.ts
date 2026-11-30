@@ -3,7 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
 import { tenants, users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import { getTenantId } from '@/lib/tenant';
+import { requireRole } from '@/lib/auth';
 
 // POST /api/tenant - Create a new tenant (called after Clerk sign-up)
 export async function POST(req: Request) {
@@ -25,13 +25,13 @@ export async function POST(req: Request) {
       trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days trial
     }).returning();
 
-    // Create user linked to tenant
+    // Create user linked to tenant as agency_admin
     await db.insert(users).values({
       tenantId: tenant.id,
       clerkId: userId,
       email,
       name: body.name || email.split('@')[0],
-      role: 'admin',
+      role: 'agency_admin',
     });
 
     return NextResponse.json({ tenant }, { status: 201 });
@@ -41,30 +41,13 @@ export async function POST(req: Request) {
   }
 }
 
-// GET /api/tenant - Get current tenant
+// GET /api/tenant - Get current tenant (any agency role)
 export async function GET() {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    
-    if (!userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const user = await db.query.users.findFirst({
-      where: eq(users.clerkId, userId),
-      with: {
-        tenant: {
-          with: {
-            plan: true,
-          },
-        },
-      },
-    });
-
-    if (!user) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
-    }
-
+    const { user } = result;
     return NextResponse.json({ tenant: user.tenant });
   } catch (error) {
     console.error('Error fetching tenant:', error);
@@ -72,14 +55,17 @@ export async function GET() {
   }
 }
 
-// PUT /api/tenant - Update current tenant
+// PUT /api/tenant - Update current tenant (only agency_admin or saas_admin)
 export async function PUT(req: Request) {
-  try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const result = await requireRole(['saas_admin', 'agency_admin']);
+  if (result.response) return result.response;
 
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+  try {
+    const { user } = result;
+    const tenantId = user.tenantId;
+    if (!tenantId) {
+      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+    }
 
     const body = await req.json();
     const { name, slug } = body;

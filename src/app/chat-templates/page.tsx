@@ -5,6 +5,7 @@ import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
 import { Pencil, Trash2, MessageSquare, Copy } from 'lucide-react';
+import { useAuthRole } from '@/hooks/use-auth-role';
 
 interface ChatTemplate {
   id: number;
@@ -24,6 +25,7 @@ export default function ChatTemplatesPage() {
   const modal = useModal();
   const confirmDialog = useConfirmDialog();
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const { canManage } = useAuthRole();
 
   const fetchTemplates = useCallback(async () => {
     try {
@@ -115,13 +117,15 @@ export default function ChatTemplatesPage() {
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Chat Templates</h1>
-        <button
-          onClick={handleCreate}
-          className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
-        >
-          <MessageSquare className="w-4 h-4" />
-          Template erstellen
-        </button>
+        {canManage && (
+          <button
+            onClick={handleCreate}
+            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+          >
+            <MessageSquare className="w-4 h-4" />
+            Template erstellen
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -145,20 +149,24 @@ export default function ChatTemplatesPage() {
                   >
                     <Copy className="w-4 h-4" />
                   </button>
-                  <button
-                    onClick={() => handleEdit(template)}
-                    className="p-1.5 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
-                    title="Bearbeiten"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(template.id)}
-                    className="p-1.5 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
-                    title="Löschen"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {canManage && (
+                    <>
+                      <button
+                        onClick={() => handleEdit(template)}
+                        className="p-1.5 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
+                        title="Bearbeiten"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(template.id)}
+                        className="p-1.5 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+                        title="Löschen"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
               <div className="bg-gray-950 rounded-lg p-4 text-sm text-gray-300 mb-3 line-clamp-4">

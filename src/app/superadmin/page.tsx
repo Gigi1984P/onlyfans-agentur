@@ -63,7 +63,7 @@ export default function SuperAdminPage() {
       const res = await fetch('/api/superadmin/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ clerkId, role: 'superadmin' }),
+        body: JSON.stringify({ clerkId, role: 'saas_admin' }),
       });
       if (!res.ok) throw new Error('Failed');
       toast.success('User ist jetzt Superadmin');
@@ -140,9 +140,9 @@ export default function SuperAdminPage() {
                   <td className="px-6 py-4 text-gray-400">{user.email}</td>
                   <td className="px-6 py-4">
                     <span className={`px-2 py-1 rounded-full text-xs ${
-                      user.role === 'superadmin' ? 'bg-purple-500/10 text-purple-500' :
-                      user.role === 'admin' ? 'bg-blue-500/10 text-blue-500' :
-                      user.role === 'manager' ? 'bg-yellow-500/10 text-yellow-500' :
+                      user.role === 'saas_admin' ? 'bg-purple-500/10 text-purple-500' :
+                      user.role === 'agency_admin' ? 'bg-blue-500/10 text-blue-500' :
+                      user.role === 'agency_manager' ? 'bg-yellow-500/10 text-yellow-500' :
                       'bg-gray-700 text-gray-400'
                     }`}>
                       {user.role}
@@ -150,7 +150,7 @@ export default function SuperAdminPage() {
                   </td>
                   <td className="px-6 py-4 text-gray-400">{user.tenant?.name || '-'}</td>
                   <td className="px-6 py-4">
-                    {user.role !== 'superadmin' && (
+                    {user.role !== 'saas_admin' && (
                       <button
                         onClick={() => makeSuperAdmin(user.clerkId)}
                         className="text-xs px-3 py-1 bg-purple-500/10 text-purple-500 rounded hover:bg-purple-500/20 transition-colors"

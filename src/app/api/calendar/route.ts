@@ -1,17 +1,17 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
 import { contentCalendar } from '@/db/schema';
 import { eq, and, gte, lte } from 'drizzle-orm';
-import { getTenantId, getUserByClerkId } from '@/lib/tenant';
+import { requireRole } from '@/lib/auth';
 
+// Alle Agentur-Rollen dürfen Calendar sehen
 export async function GET(req: Request) {
-  try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
+  if (result.response) return result.response;
 
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+  try {
+    const { user } = result;
+    const tenantId = user.tenantId!;
 
     const { searchParams } = new URL(req.url);
     const start = searchParams.get('start');
@@ -43,15 +43,15 @@ export async function GET(req: Request) {
   }
 }
 
+// Nur agency_admin und agency_manager dürfen Calendar-Einträge erstellen
 export async function POST(req: Request) {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const { user } = result;
+    const tenantId = user.tenantId!;
 
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
-
-    const user = await getUserByClerkId(userId);
     const body = await req.json();
     const [event] = await db.insert(contentCalendar).values({
       tenantId,
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
       platform: body.platform || 'onlyfans',
       status: body.status || 'planned',
       mediaUrls: body.mediaUrls || [],
-      createdBy: user?.id,
+      createdBy: user.id,
     }).returning();
 
     return NextResponse.json({ event }, { status: 201 });
@@ -72,14 +72,12 @@ export async function POST(req: Request) {
   }
 }
 
+// Nur agency_admin und agency_manager dürfen Calendar-Einträge aktualisieren
 export async function PUT(req: Request) {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
-
     const body = await req.json();
     const { id, ...updates } = body;
     if (updates.scheduledFor) updates.scheduledFor = new Date(updates.scheduledFor);
@@ -96,14 +94,12 @@ export async function PUT(req: Request) {
   }
 }
 
+// Nur agency_admin und agency_manager dürfen Calendar-Einträge löschen
 export async function DELETE(req: Request) {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
-
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });

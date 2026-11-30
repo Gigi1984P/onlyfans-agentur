@@ -1,17 +1,17 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
 import { chatTemplates } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import { getTenantId, getUserByClerkId } from '@/lib/tenant';
+import { requireRole } from '@/lib/auth';
 
+// Alle Agentur-Rollen dürfen Chat-Templates sehen
 export async function GET() {
-  try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
+  if (result.response) return result.response;
 
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+  try {
+    const { user } = result;
+    const tenantId = user.tenantId!;
 
     const data = await db.query.chatTemplates.findMany({
       where: eq(chatTemplates.tenantId, tenantId),
@@ -28,15 +28,15 @@ export async function GET() {
   }
 }
 
+// Nur agency_admin und agency_manager dürfen Templates erstellen
 export async function POST(req: Request) {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const { user } = result;
+    const tenantId = user.tenantId!;
 
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
-
-    const user = await getUserByClerkId(userId);
     const body = await req.json();
     const [template] = await db.insert(chatTemplates).values({
       tenantId,
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
       name: body.name,
       content: body.content,
       category: body.category,
-      createdBy: user?.id,
+      createdBy: user.id,
     }).returning();
 
     return NextResponse.json({ template }, { status: 201 });
@@ -54,14 +54,12 @@ export async function POST(req: Request) {
   }
 }
 
+// Nur agency_admin und agency_manager dürfen Templates aktualisieren
 export async function PUT(req: Request) {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
-
     const body = await req.json();
     const { id, ...updates } = body;
 
@@ -77,14 +75,12 @@ export async function PUT(req: Request) {
   }
 }
 
+// Nur agency_admin und agency_manager dürfen Templates löschen
 export async function DELETE(req: Request) {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const tenantId = await getTenantId(userId);
-    if (!tenantId) return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
-
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });

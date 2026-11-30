@@ -5,6 +5,7 @@ import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
 import { Pencil, Trash2, Users } from 'lucide-react';
+import { useAuthRole } from '@/hooks/use-auth-role';
 
 interface Creator {
   id: number;
@@ -23,6 +24,7 @@ export default function CreatorsPage() {
   const modal = useModal();
   const confirmDialog = useConfirmDialog();
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const { canManage } = useAuthRole();
 
   const fetchCreators = useCallback(async () => {
     try {
@@ -111,13 +113,15 @@ export default function CreatorsPage() {
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Creator</h1>
-        <button
-          onClick={handleCreate}
-          className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
-        >
-          <Users className="w-4 h-4" />
-          Creator hinzufügen
-        </button>
+        {canManage && (
+          <button
+            onClick={handleCreate}
+            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+          >
+            <Users className="w-4 h-4" />
+            Creator hinzufügen
+          </button>
+        )}
       </div>
 
       <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
@@ -151,18 +155,22 @@ export default function CreatorsPage() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex gap-2">
-                      <button
-                        onClick={() => handleEdit(creator)}
-                        className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => handleDelete(creator.id)}
-                        className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      {canManage && (
+                        <>
+                          <button
+                            onClick={() => handleEdit(creator)}
+                            className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => handleDelete(creator.id)}
+                            className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>

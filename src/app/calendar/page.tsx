@@ -5,6 +5,7 @@ import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
 import { Pencil, Trash2, CalendarDays } from 'lucide-react';
+import { useAuthRole } from '@/hooks/use-auth-role';
 
 interface CalendarEvent {
   id: number;
@@ -23,6 +24,7 @@ export default function CalendarPage() {
   const modal = useModal();
   const confirmDialog = useConfirmDialog();
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const { canManage } = useAuthRole();
 
   const [currentDate, setCurrentDate] = useState(new Date());
 
@@ -126,13 +128,15 @@ export default function CalendarPage() {
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Content Kalender</h1>
-        <button
-          onClick={handleCreate}
-          className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
-        >
-          <CalendarDays className="w-4 h-4" />
-          Post planen
-        </button>
+        {canManage && (
+          <button
+            onClick={handleCreate}
+            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+          >
+            <CalendarDays className="w-4 h-4" />
+            Post planen
+          </button>
+        )}
       </div>
 
       <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
@@ -176,8 +180,8 @@ export default function CalendarPage() {
                   {dayEvents.map(event => (
                     <div
                       key={event.id}
-                      onClick={() => handleEdit(event)}
-                      className="text-[10px] bg-pink-500/20 text-pink-300 rounded px-1 py-0.5 truncate cursor-pointer hover:bg-pink-500/30"
+                      onClick={canManage ? () => handleEdit(event) : undefined}
+                      className={`text-[10px] bg-pink-500/20 text-pink-300 rounded px-1 py-0.5 truncate ${canManage ? 'cursor-pointer hover:bg-pink-500/30' : ''}`}
                       title={event.title}
                     >
                       {event.title}

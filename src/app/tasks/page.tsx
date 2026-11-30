@@ -5,6 +5,7 @@ import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
 import { Pencil, Trash2, CheckSquare, CheckCircle2 } from 'lucide-react';
+import { useAuthRole } from '@/hooks/use-auth-role';
 
 interface Task {
   id: number;
@@ -26,6 +27,7 @@ export default function TasksPage() {
   const modal = useModal();
   const confirmDialog = useConfirmDialog();
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const { canManage } = useAuthRole();
 
   const fetchTasks = useCallback(async () => {
     try {
@@ -137,13 +139,15 @@ export default function TasksPage() {
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Aufgaben</h1>
-        <button
-          onClick={handleCreate}
-          className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
-        >
-          <CheckSquare className="w-4 h-4" />
-          Aufgabe erstellen
-        </button>
+        {canManage && (
+          <button
+            onClick={handleCreate}
+            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+          >
+            <CheckSquare className="w-4 h-4" />
+            Aufgabe erstellen
+          </button>
+        )}
       </div>
 
       <div className="space-y-3">
@@ -191,18 +195,22 @@ export default function TasksPage() {
                   </div>
                 </div>
                 <div className="flex gap-1">
-                  <button
-                    onClick={() => handleEdit(task)}
-                    className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(task.id)}
-                    className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {canManage && (
+                    <>
+                      <button
+                        onClick={() => handleEdit(task)}
+                        className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(task.id)}
+                        className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

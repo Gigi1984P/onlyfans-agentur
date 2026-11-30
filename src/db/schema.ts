@@ -1,7 +1,7 @@
 import { pgTable, serial, varchar, text, timestamp, integer, boolean, jsonb, pgEnum } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
-export const roleEnum = pgEnum('role', ['superadmin', 'admin', 'manager', 'operator']);
+export const roleEnum = pgEnum('role', ['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
 export const taskStatusEnum = pgEnum('task_status', ['todo', 'in_progress', 'done', 'cancelled']);
 export const taskPriorityEnum = pgEnum('task_priority', ['low', 'medium', 'high']);
 export const subscriptionStatusEnum = pgEnum('subscription_status', ['active', 'trial', 'past_due', 'cancelled']);
@@ -37,7 +37,7 @@ export const users = pgTable('users', {
   clerkId: varchar('clerk_id', { length: 255 }).notNull().unique(),
   email: varchar('email', { length: 255 }).notNull(),
   name: varchar('name', { length: 255 }),
-  role: roleEnum('role').default('operator').notNull(),
+  role: roleEnum('role').default('agency_operator').notNull(),
   isActive: boolean('is_active').default(true),
   createdAt: timestamp('created_at').defaultNow(),
 });

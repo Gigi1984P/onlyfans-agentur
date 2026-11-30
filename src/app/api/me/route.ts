@@ -1,0 +1,17 @@
+import { NextResponse } from 'next/server';
+import { requireRole } from '@/lib/auth';
+
+// GET /api/me - Return current user with role
+export async function GET() {
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
+  if (result.response) return result.response;
+
+  const { user } = result;
+  return NextResponse.json({
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    tenantId: user.tenantId,
+  });
+}

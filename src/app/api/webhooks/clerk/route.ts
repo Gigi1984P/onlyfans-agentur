@@ -57,7 +57,7 @@ export async function POST(req: Request) {
             clerkId: id,
             email: primaryEmail,
             name: `${first_name || ''} ${last_name || ''}`.trim() || primaryEmail.split('@')[0],
-            role: 'admin',
+            role: 'agency_admin',
           });
           console.log('User created via webhook:', id);
         }

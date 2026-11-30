@@ -1,21 +1,15 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
 import { users, tenants } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import { getUserByClerkId } from '@/lib/tenant';
+import { requireRole } from '@/lib/auth';
 
-// GET /api/superadmin/users - List all users (superadmin only)
+// GET /api/superadmin/users - List all users/tenants/stats (saas_admin only)
 export async function GET(req: Request) {
+  const result = await requireRole(['saas_admin']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const currentUser = await getUserByClerkId(userId);
-    if (!currentUser || currentUser.role !== 'superadmin') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
-
     const { searchParams } = new URL(req.url);
     const scope = searchParams.get('scope') || 'users';
 
@@ -46,28 +40,26 @@ export async function GET(req: Request) {
   }
 }
 
-// POST /api/superadmin/users - Make a user superadmin
+// POST /api/superadmin/users - Update user role (saas_admin only)
 export async function POST(req: Request) {
+  const result = await requireRole(['saas_admin']);
+  if (result.response) return result.response;
+
   try {
-    const { userId } = await auth();
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const currentUser = await getUserByClerkId(userId);
-    if (!currentUser || currentUser.role !== 'superadmin') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
-
     const body = await req.json();
     const { clerkId, role } = body;
 
-    // Update user role
+    if (!clerkId || !role) {
+      return NextResponse.json({ error: 'clerkId and role required' }, { status: 400 });
+    }
+
     await db.update(users)
-      .set({ role: role || 'superadmin' })
+      .set({ role })
       .where(eq(users.clerkId, clerkId));
 
-    return NextResponse.json({ success: true, message: `User ${clerkId} is now ${role || 'superadmin'}` });
+    return NextResponse.json({ success: true, message: `User ${clerkId} is now ${role}` });
   } catch (error) {
-    console.error('Superadmin API error:', error);
+    console.error('Error updating user role:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
