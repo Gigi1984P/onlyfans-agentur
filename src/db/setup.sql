@@ -5,7 +5,7 @@
 -- ENUM TYPES
 -- ============================================================
 DO $$ BEGIN
-    CREATE TYPE role AS ENUM ('admin', 'manager', 'operator');
+    CREATE TYPE role AS ENUM ('saas_admin', 'agency_admin', 'agency_manager', 'agency_operator');
 EXCEPTION WHEN duplicate_object THEN null;
 END $$;
 
@@ -28,11 +28,32 @@ END $$;
 -- TABLES
 -- ============================================================
 
+-- Plans / Tarife
+CREATE TABLE IF NOT EXISTS plans (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  description TEXT,
+  price_monthly INTEGER NOT NULL,
+  price_yearly INTEGER,
+  currency VARCHAR(3) DEFAULT 'EUR',
+  max_creators INTEGER DEFAULT 999,
+  max_users INTEGER DEFAULT 999,
+  max_storage INTEGER DEFAULT 100,
+  features JSONB DEFAULT '[]',
+  stripe_price_id VARCHAR(255),
+  revolut_plan_id VARCHAR(255),
+  is_active BOOLEAN DEFAULT true,
+  sort_order INTEGER DEFAULT 0,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
 -- Tenants = Agenturen
 CREATE TABLE IF NOT EXISTS tenants (
   id SERIAL PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
   slug VARCHAR(255) NOT NULL UNIQUE,
+  plan_id INTEGER REFERENCES plans(id) ON DELETE SET NULL,
   revolut_customer_id VARCHAR(255),
   revolut_subscription_id VARCHAR(255),
   subscription_status subscription_status DEFAULT 'trial',
@@ -48,7 +69,7 @@ CREATE TABLE IF NOT EXISTS users (
   clerk_id VARCHAR(255) NOT NULL UNIQUE,
   email VARCHAR(255) NOT NULL,
   name VARCHAR(255),
-  role role DEFAULT 'operator' NOT NULL,
+  role role DEFAULT 'agency_operator' NOT NULL,
   is_active BOOLEAN DEFAULT true,
   created_at TIMESTAMP DEFAULT NOW()
 );
@@ -202,3 +223,13 @@ CREATE POLICY analytics_tenant_isolation ON analytics
 CREATE POLICY tenants_self_access ON tenants
   FOR ALL
   USING (id = get_current_tenant_id());
+
+-- ============================================================
+-- SEED DATA
+-- ============================================================
+
+INSERT INTO plans (name, slug, description, price_monthly, price_yearly, max_creators, max_users, max_storage, features, sort_order) VALUES
+('Starter', 'starter', 'Für kleine Agenturen, die gerade anfangen', 2900, 29000, 3, 2, 10, '["Bis zu 3 Creator","2 Team-Mitglieder","10 GB Speicher","Content-Kalender","Task-Management","Chat Templates","E-Mail Support"]', 1),
+('Professional', 'professional', 'Für wachsende Agenturen mit mehreren Creator', 7900, 79000, 10, 5, 50, '["Bis zu 10 Creator","5 Team-Mitglieder","50 GB Speicher","Content-Kalender","Task-Management","Chat Templates","Analytics Dashboard","Priority Support"]', 2),
+('Enterprise', 'enterprise', 'Für große Agenturen ohne Limits', 19900, 199000, 999, 999, 500, '["Unbegrenzte Creator","Unbegrenzte Team-Mitglieder","500 GB Speicher","Content-Kalender","Task-Management","Chat Templates","Analytics Dashboard","API-Zugang","Dedicated Account Manager","SSO / SAML"]', 3)
+ON CONFLICT (slug) DO NOTHING;
