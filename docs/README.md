@@ -19,6 +19,7 @@ Multitenant-SaaS für OnlyFans-Agenturen. Agenturen können ihre Creator, Conten
 | [ROLES.md](ROLES.md) | Rollen-System, Berechtigungsmatrix |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Deployment-Guide für Vercel & Supabase |
 | [ENVIRONMENT.md](ENVIRONMENT.md) | Benötigte Umgebungsvariablen |
+| [TODO.md](TODO.md) | Offene Aufgaben, Bugs & Roadmap |
 
 ---
 
