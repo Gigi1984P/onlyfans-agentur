@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { toast } from 'sonner';
-import { Settings, CreditCard } from 'lucide-react';
+import { Settings, CreditCard, ArrowRight, Zap } from 'lucide-react';
 
 interface Tenant {
   id: number;
@@ -10,27 +11,51 @@ interface Tenant {
   slug: string;
   subscriptionStatus: string;
   trialEndsAt: string | null;
+  plan: { name: string; priceMonthly: number } | null;
+}
+
+interface Plan {
+  id: number;
+  name: string;
+  slug: string;
+  description: string;
+  priceMonthly: number;
+  features: string[];
 }
 
 export default function SettingsPage() {
   const [tenant, setTenant] = useState<Tenant | null>(null);
+  const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    const fetchTenant = async () => {
+    const fetchData = async () => {
       try {
-        const res = await fetch('/api/tenant');
-        if (!res.ok) throw new Error('Failed to fetch');
-        const data = await res.json();
-        setTenant(data.tenant);
+        const [tenantRes, plansRes] = await Promise.all([
+          fetch('/api/tenant'),
+          fetch('/api/plans'),
+        ]);
+
+        if (tenantRes.ok) {
+          const tenantData = await tenantRes.json();
+          setTenant(tenantData.tenant);
+        }
+
+        if (plansRes.ok) {
+          const plansData = await plansRes.json();
+          setPlans(plansData.plans.map((p: any) => ({
+            ...p,
+            features: typeof p.features === 'string' ? JSON.parse(p.features) : p.features,
+          })));
+        }
       } catch (error) {
         toast.error('Fehler beim Laden der Einstellungen');
       } finally {
         setLoading(false);
       }
     };
-    fetchTenant();
+    fetchData();
   }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -82,6 +107,8 @@ export default function SettingsPage() {
     }
   };
 
+  const currentPlan = tenant?.plan;
+
   return (
     <div>
       <h1 className="text-3xl font-bold mb-8">Einstellungen</h1>
@@ -124,11 +151,11 @@ export default function SettingsPage() {
         <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
           <div className="flex items-center gap-2 mb-4">
             <CreditCard className="w-5 h-5 text-pink-500" />
-            <h2 className="text-lg font-semibold">Abonnement</h2>
+            <h2 className="text-lg font-semibold">Aktueller Tarif</h2>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="font-medium">{tenant?.name || 'Deine Agentur'}</p>
+              <p className="font-medium">{currentPlan?.name || 'Trial'}</p>
               {tenant?.trialEndsAt && tenant.subscriptionStatus === 'trial' && (
                 <p className="text-sm text-gray-400">
                   Trial endet: {new Date(tenant.trialEndsAt).toLocaleDateString('de-DE')}
@@ -139,6 +166,35 @@ export default function SettingsPage() {
               {getStatusLabel(tenant?.subscriptionStatus || '')}
             </span>
           </div>
+
+          {tenant?.subscriptionStatus === 'trial' && (
+            <div className="mt-4 p-4 bg-gray-950 rounded-lg border border-gray-800">
+              <div className="flex items-center gap-2 mb-2">
+                <Zap className="w-4 h-4 text-pink-500" />
+                <p className="font-medium text-sm">Upgrade deinen Tarif</p>
+              </div>
+              <div className="space-y-2">
+                {plans.filter(p => p.slug !== 'trial').map((plan) => (
+                  <div key={plan.id} className="flex items-center justify-between p-2 bg-gray-900 rounded hover:bg-gray-800 transition-colors">
+                    <div>
+                      <p className="text-sm font-medium">{plan.name}</p>
+                      <p className="text-xs text-gray-400">{plan.description}</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm font-medium">{(plan.priceMonthly / 100).toFixed(0)}€/Mo</span>
+                      <button
+                        onClick={() => toast.info('Revolut Checkout wird implementiert...')}
+                        className="text-xs px-3 py-1 bg-pink-500/10 text-pink-500 rounded hover:bg-pink-500/20 transition-colors flex items-center gap-1"
+                      >
+                        Upgrade
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar, Users, MessageSquare, Shield } from 'lucide-react';
+import { PricingSection } from '@/components/pricing-section';
 
 export default function HomePage() {
   return (
@@ -60,6 +61,12 @@ export default function HomePage() {
           />
         </div>
       </div>
+
+      <PricingSection />
+
+      <footer className="border-t border-gray-800 py-8 text-center text-gray-500 text-sm">
+        <p>© 2026 OnlyFans Agentur SaaS. Alle Rechte vorbehalten.</p>
+      </footer>
     </div>
   );
 }

@@ -53,7 +53,11 @@ export async function GET() {
     const user = await db.query.users.findFirst({
       where: eq(users.clerkId, userId),
       with: {
-        tenant: true,
+        tenant: {
+          with: {
+            plan: true,
+          },
+        },
       },
     });
 

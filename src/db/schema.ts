@@ -11,6 +11,7 @@ export const tenants = pgTable('tenants', {
   id: serial('id').primaryKey(),
   name: varchar('name', { length: 255 }).notNull(),
   slug: varchar('slug', { length: 255 }).notNull().unique(),
+  planId: integer('plan_id').references(() => plans.id),
   revolutCustomerId: varchar('revolut_customer_id', { length: 255 }),
   revolutSubscriptionId: varchar('revolut_subscription_id', { length: 255 }),
   subscriptionStatus: subscriptionStatusEnum('subscription_status').default('trial'),
@@ -19,7 +20,8 @@ export const tenants = pgTable('tenants', {
   updatedAt: timestamp('updated_at').defaultNow(),
 });
 
-export const tenantsRelations = relations(tenants, ({ many }) => ({
+export const tenantsRelations = relations(tenants, ({ one, many }) => ({
+  plan: one(plans, { fields: [tenants.planId], references: [plans.id] }),
   users: many(users),
   creators: many(creators),
   tasks: many(tasks),
@@ -145,7 +147,26 @@ export const analytics = pgTable('analytics', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
-export const analyticsRelations = relations(analytics, ({ one }) => ({
-  tenant: one(tenants, { fields: [analytics.tenantId], references: [tenants.id] }),
-  creator: one(creators, { fields: [analytics.creatorId], references: [creators.id] }),
+// Plans / Tarife
+export const plans = pgTable('plans', {
+  id: serial('id').primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  slug: varchar('slug', { length: 255 }).notNull().unique(),
+  description: text('description'),
+  priceMonthly: integer('price_monthly').notNull(), // in Cent
+  priceYearly: integer('price_yearly'), // in Cent, optional
+  currency: varchar('currency', { length: 3 }).default('EUR'),
+  maxCreators: integer('max_creators').default(999),
+  maxUsers: integer('max_users').default(999),
+  maxStorage: integer('max_storage').default(100), // in GB
+  features: jsonb('features').default([]), // Array von Feature-Strings
+  stripePriceId: varchar('stripe_price_id', { length: 255 }),
+  revolutPlanId: varchar('revolut_plan_id', { length: 255 }),
+  isActive: boolean('is_active').default(true),
+  sortOrder: integer('sort_order').default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const plansRelations = relations(plans, ({ many }) => ({
+  tenants: many(tenants),
 }));
