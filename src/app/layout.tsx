@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -20,18 +21,21 @@ export const metadata: Metadata = {
   description: "Multitenant OnlyFans Management Software",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { userId } = await auth();
+  const isLoggedIn = !!userId;
+
   return (
     <ClerkProvider>
       <html lang="de">
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white`}>
           <div className="flex min-h-screen">
-            <Sidebar />
-            <main className="flex-1 ml-64 p-8">
+            {isLoggedIn && <Sidebar />}
+            <main className={`flex-1 p-8 ${isLoggedIn ? 'ml-64' : ''}`}>
               {children}
             </main>
           </div>
