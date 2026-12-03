@@ -7,6 +7,8 @@ import { toast } from 'sonner';
 import { Pencil, Trash2, Users } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
+import { Pagination } from '@/components/ui/pagination';
+
 interface Creator {
   id: number;
   displayName: string;
@@ -17,8 +19,22 @@ interface Creator {
   createdAt: string;
 }
 
+interface PaginatedCreators {
+  data: Creator[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNext: boolean;
+    hasPrev: boolean;
+  };
+}
+
 export default function CreatorsPage() {
   const [creators, setCreators] = useState<Creator[]>([]);
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState<PaginatedCreators['pagination'] | null>(null);
   const [loading, setLoading] = useState(true);
   const [editingCreator, setEditingCreator] = useState<Creator | null>(null);
   const modal = useModal();
@@ -26,12 +42,15 @@ export default function CreatorsPage() {
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const { canManage } = useAuthRole();
 
-  const fetchCreators = useCallback(async () => {
+  const fetchCreators = useCallback(async (pageNum = 1) => {
     try {
-      const res = await fetch('/api/creators');
+      setLoading(true);
+      const res = await fetch(`/api/creators?page=${pageNum}&limit=20`);
       if (!res.ok) throw new Error('Failed to fetch');
-      const data = await res.json();
-      setCreators(data.creators || []);
+      const data: PaginatedCreators = await res.json();
+      setCreators(data.data || []);
+      setPagination(data.pagination);
+      setPage(pageNum);
     } catch (error) {
       toast.error('Fehler beim Laden der Creator');
     } finally {
@@ -40,7 +59,7 @@ export default function CreatorsPage() {
   }, []);
 
   useEffect(() => {
-    fetchCreators();
+    fetchCreators(1);
   }, [fetchCreators]);
 
   const handleCreate = () => {
@@ -64,10 +83,14 @@ export default function CreatorsPage() {
       const res = await fetch(`/api/creators?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
       toast.success('Creator gelöscht');
-      fetchCreators();
+      fetchCreators(page);
     } catch (error) {
       toast.error('Fehler beim Löschen');
     }
+  };
+
+  const handlePageChange = (newPage: number) => {
+    fetchCreators(newPage);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -95,7 +118,7 @@ export default function CreatorsPage() {
       if (!res.ok) throw new Error('Failed to save');
       toast.success(editingCreator ? 'Creator aktualisiert' : 'Creator erstellt');
       modal.close();
-      fetchCreators();
+      fetchCreators(page);
     } catch (error) {
       toast.error('Fehler beim Speichern');
     }
@@ -179,6 +202,16 @@ export default function CreatorsPage() {
           </tbody>
         </table>
       </div>
+
+      {pagination && (
+        <Pagination
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          total={pagination.total}
+          limit={pagination.limit}
+          onPageChange={handlePageChange}
+        />
+      )}
 
       <Modal
         isOpen={modal.isOpen}

@@ -7,6 +7,8 @@ import { toast } from 'sonner';
 import { Pencil, Trash2, CalendarDays } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
+import { Pagination } from '@/components/ui/pagination';
+
 interface CalendarEvent {
   id: number;
   title: string;
@@ -17,8 +19,22 @@ interface CalendarEvent {
   creator: { displayName: string } | null;
 }
 
+interface PaginatedEvents {
+  data: CalendarEvent[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNext: boolean;
+    hasPrev: boolean;
+  };
+}
+
 export default function CalendarPage() {
   const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState<PaginatedEvents['pagination'] | null>(null);
   const [loading, setLoading] = useState(true);
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const modal = useModal();
@@ -28,14 +44,17 @@ export default function CalendarPage() {
 
   const [currentDate, setCurrentDate] = useState(new Date());
 
-  const fetchEvents = useCallback(async () => {
+  const fetchEvents = useCallback(async (pageNum = 1) => {
     try {
+      setLoading(true);
       const start = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
       const end = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
-      const res = await fetch(`/api/calendar?start=${start}&end=${end}`);
+      const res = await fetch(`/api/calendar?start=${start}&end=${end}&page=${pageNum}&limit=100`);
       if (!res.ok) throw new Error('Failed to fetch');
-      const data = await res.json();
-      setEvents(data.events || []);
+      const data: PaginatedEvents = await res.json();
+      setEvents(data.data || []);
+      setPagination(data.pagination);
+      setPage(pageNum);
     } catch (error) {
       toast.error('Fehler beim Laden des Kalenders');
     } finally {
@@ -44,8 +63,8 @@ export default function CalendarPage() {
   }, [currentDate]);
 
   useEffect(() => {
-    fetchEvents();
-  }, [fetchEvents]);
+    fetchEvents(1);
+  }, [fetchEvents, currentDate]);
 
   const handleCreate = () => {
     setEditingEvent(null);
@@ -68,10 +87,14 @@ export default function CalendarPage() {
       const res = await fetch(`/api/calendar?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
       toast.success('Event gelöscht');
-      fetchEvents();
+      fetchEvents(page);
     } catch (error) {
       toast.error('Fehler beim Löschen');
     }
+  };
+
+  const handlePageChange = (newPage: number) => {
+    fetchEvents(newPage);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -98,7 +121,7 @@ export default function CalendarPage() {
       if (!res.ok) throw new Error('Failed to save');
       toast.success(editingEvent ? 'Event aktualisiert' : 'Event erstellt');
       modal.close();
-      fetchEvents();
+      fetchEvents(page);
     } catch (error) {
       toast.error('Fehler beim Speichern');
     }
@@ -193,6 +216,16 @@ export default function CalendarPage() {
           })}
         </div>
       </div>
+
+      {pagination && (
+        <Pagination
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          total={pagination.total}
+          limit={pagination.limit}
+          onPageChange={handlePageChange}
+        />
+      )}
 
       <Modal
         isOpen={modal.isOpen}

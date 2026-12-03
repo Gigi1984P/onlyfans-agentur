@@ -7,6 +7,8 @@ import { toast } from 'sonner';
 import { Pencil, Trash2, MessageSquare, Copy } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
+import { Pagination } from '@/components/ui/pagination';
+
 interface ChatTemplate {
   id: number;
   name: string;
@@ -18,8 +20,22 @@ interface ChatTemplate {
   createdAt: string;
 }
 
+interface PaginatedTemplates {
+  data: ChatTemplate[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNext: boolean;
+    hasPrev: boolean;
+  };
+}
+
 export default function ChatTemplatesPage() {
   const [templates, setTemplates] = useState<ChatTemplate[]>([]);
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState<PaginatedTemplates['pagination'] | null>(null);
   const [loading, setLoading] = useState(true);
   const [editingTemplate, setEditingTemplate] = useState<ChatTemplate | null>(null);
   const modal = useModal();
@@ -27,12 +43,15 @@ export default function ChatTemplatesPage() {
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const { canManage } = useAuthRole();
 
-  const fetchTemplates = useCallback(async () => {
+  const fetchTemplates = useCallback(async (pageNum = 1) => {
     try {
-      const res = await fetch('/api/chat-templates');
+      setLoading(true);
+      const res = await fetch(`/api/chat-templates?page=${pageNum}&limit=20`);
       if (!res.ok) throw new Error('Failed to fetch');
-      const data = await res.json();
-      setTemplates(data.templates || []);
+      const data: PaginatedTemplates = await res.json();
+      setTemplates(data.data || []);
+      setPagination(data.pagination);
+      setPage(pageNum);
     } catch (error) {
       toast.error('Fehler beim Laden der Templates');
     } finally {
@@ -41,7 +60,7 @@ export default function ChatTemplatesPage() {
   }, []);
 
   useEffect(() => {
-    fetchTemplates();
+    fetchTemplates(1);
   }, [fetchTemplates]);
 
   const handleCreate = () => {
@@ -65,10 +84,14 @@ export default function ChatTemplatesPage() {
       const res = await fetch(`/api/chat-templates?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
       toast.success('Template gelöscht');
-      fetchTemplates();
+      fetchTemplates(page);
     } catch (error) {
       toast.error('Fehler beim Löschen');
     }
+  };
+
+  const handlePageChange = (newPage: number) => {
+    fetchTemplates(newPage);
   };
 
   const handleCopy = (content: string) => {
@@ -99,7 +122,7 @@ export default function ChatTemplatesPage() {
       if (!res.ok) throw new Error('Failed to save');
       toast.success(editingTemplate ? 'Template aktualisiert' : 'Template erstellt');
       modal.close();
-      fetchTemplates();
+      fetchTemplates(page);
     } catch (error) {
       toast.error('Fehler beim Speichern');
     }
@@ -182,6 +205,16 @@ export default function ChatTemplatesPage() {
           ))
         )}
       </div>
+
+      {pagination && (
+        <Pagination
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          total={pagination.total}
+          limit={pagination.limit}
+          onPageChange={handlePageChange}
+        />
+      )}
 
       <Modal
         isOpen={modal.isOpen}

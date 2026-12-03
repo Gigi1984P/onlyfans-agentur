@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { contentCalendar } from '@/db/schema';
-import { eq, and, gte, lte } from 'drizzle-orm';
+import { eq, and, gte, lte, count } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
+import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 
 // Alle Agentur-Rollen dürfen Calendar sehen
 export async function GET(req: Request) {
@@ -14,6 +15,9 @@ export async function GET(req: Request) {
     const tenantId = user.tenantId!;
 
     const { searchParams } = new URL(req.url);
+    const { page, limit } = getPaginationParams(searchParams);
+    const offset = (page - 1) * limit;
+
     const start = searchParams.get('start');
     const end = searchParams.get('end');
     const creatorId = searchParams.get('creatorId');
@@ -39,15 +43,20 @@ export async function GET(req: Request) {
       conditions = and(conditions, eq(contentCalendar.creatorId, numCreatorId))!;
     }
 
+    const [totalResult] = await db.select({ value: count() }).from(contentCalendar).where(conditions);
+    const total = totalResult.value;
+
     const data = await db.query.contentCalendar.findMany({
       where: conditions,
+      limit,
+      offset,
       with: {
         creator: true,
       },
       orderBy: (contentCalendar, { asc }) => [asc(contentCalendar.scheduledFor)],
     });
 
-    return NextResponse.json({ events: data });
+    return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
     console.error('Error fetching calendar:', error);
     return NextResponse.json({ error: 'Fehler beim Laden des Kalenders' }, { status: 500 });

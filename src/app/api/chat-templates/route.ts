@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { chatTemplates } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, count } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
+import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 
 // Alle Agentur-Rollen dürfen Chat-Templates sehen
-export async function GET() {
+export async function GET(req: Request) {
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
   if (result.response) return result.response;
 
@@ -13,15 +14,24 @@ export async function GET() {
     const { user } = result;
     const tenantId = user.tenantId!;
 
+    const { searchParams } = new URL(req.url);
+    const { page, limit } = getPaginationParams(searchParams);
+    const offset = (page - 1) * limit;
+
+    const [totalResult] = await db.select({ value: count() }).from(chatTemplates).where(eq(chatTemplates.tenantId, tenantId));
+    const total = totalResult.value;
+
     const data = await db.query.chatTemplates.findMany({
       where: eq(chatTemplates.tenantId, tenantId),
+      limit,
+      offset,
       with: {
         creator: true,
       },
       orderBy: (chatTemplates, { desc }) => [desc(chatTemplates.createdAt)],
     });
 
-    return NextResponse.json({ templates: data });
+    return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
     console.error('Error fetching templates:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Chat-Templates' }, { status: 500 });

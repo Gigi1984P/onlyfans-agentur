@@ -7,6 +7,8 @@ import { toast } from 'sonner';
 import { Pencil, Trash2, CheckSquare, CheckCircle2 } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
+import { Pagination } from '@/components/ui/pagination';
+
 interface Task {
   id: number;
   title: string;
@@ -20,8 +22,22 @@ interface Task {
   createdAt: string;
 }
 
+interface PaginatedTasks {
+  data: Task[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNext: boolean;
+    hasPrev: boolean;
+  };
+}
+
 export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState<PaginatedTasks['pagination'] | null>(null);
   const [loading, setLoading] = useState(true);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const modal = useModal();
@@ -29,12 +45,15 @@ export default function TasksPage() {
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const { canManage } = useAuthRole();
 
-  const fetchTasks = useCallback(async () => {
+  const fetchTasks = useCallback(async (pageNum = 1) => {
     try {
-      const res = await fetch('/api/tasks');
+      setLoading(true);
+      const res = await fetch(`/api/tasks?page=${pageNum}&limit=20`);
       if (!res.ok) throw new Error('Failed to fetch');
-      const data = await res.json();
-      setTasks(data.tasks || []);
+      const data: PaginatedTasks = await res.json();
+      setTasks(data.data || []);
+      setPagination(data.pagination);
+      setPage(pageNum);
     } catch (error) {
       toast.error('Fehler beim Laden der Aufgaben');
     } finally {
@@ -43,7 +62,7 @@ export default function TasksPage() {
   }, []);
 
   useEffect(() => {
-    fetchTasks();
+    fetchTasks(1);
   }, [fetchTasks]);
 
   const handleCreate = () => {
@@ -67,10 +86,14 @@ export default function TasksPage() {
       const res = await fetch(`/api/tasks?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
       toast.success('Aufgabe gelöscht');
-      fetchTasks();
+      fetchTasks(page);
     } catch (error) {
       toast.error('Fehler beim Löschen');
     }
+  };
+
+  const handlePageChange = (newPage: number) => {
+    fetchTasks(newPage);
   };
 
   const toggleStatus = async (task: Task) => {
@@ -83,7 +106,7 @@ export default function TasksPage() {
       });
       if (!res.ok) throw new Error('Failed to update');
       toast.success(newStatus === 'done' ? 'Aufgabe erledigt' : 'Aufgabe reaktiviert');
-      fetchTasks();
+      fetchTasks(page);
     } catch (error) {
       toast.error('Fehler beim Aktualisieren');
     }
@@ -112,7 +135,7 @@ export default function TasksPage() {
       if (!res.ok) throw new Error('Failed to save');
       toast.success(editingTask ? 'Aufgabe aktualisiert' : 'Aufgabe erstellt');
       modal.close();
-      fetchTasks();
+      fetchTasks(page);
     } catch (error) {
       toast.error('Fehler beim Speichern');
     }
@@ -217,6 +240,16 @@ export default function TasksPage() {
           ))
         )}
       </div>
+
+      {pagination && (
+        <Pagination
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          total={pagination.total}
+          limit={pagination.limit}
+          onPageChange={handlePageChange}
+        />
+      )}
 
       <Modal
         isOpen={modal.isOpen}

@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { creators } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, count } from 'drizzle-orm';
 import { requireRole, checkPlanLimit } from '@/lib/auth';
+import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 
 // Alle Agentur-Rollen dürfen Creator sehen
-export async function GET() {
+export async function GET(req: Request) {
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
   if (result.response) return result.response;
 
@@ -13,11 +14,21 @@ export async function GET() {
     const { user } = result;
     const tenantId = user.tenantId!;
 
+    const { searchParams } = new URL(req.url);
+    const { page, limit } = getPaginationParams(searchParams);
+    const offset = (page - 1) * limit;
+
+    const [totalResult] = await db.select({ value: count() }).from(creators).where(eq(creators.tenantId, tenantId));
+    const total = totalResult.value;
+
     const data = await db.query.creators.findMany({
       where: eq(creators.tenantId, tenantId),
+      limit,
+      offset,
+      orderBy: (creators, { desc }) => [desc(creators.createdAt)],
     });
 
-    return NextResponse.json({ creators: data });
+    return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
     console.error('Error fetching creators:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Creator' }, { status: 500 });

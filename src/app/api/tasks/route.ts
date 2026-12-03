@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { tasks } from '@/db/schema';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, count } from 'drizzle-orm';
 import { requireRole, getCurrentUser } from '@/lib/auth';
+import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 
 // Alle Agentur-Rollen dürfen Tasks sehen
 export async function GET(req: Request) {
@@ -14,6 +15,9 @@ export async function GET(req: Request) {
     const tenantId = user.tenantId!;
 
     const { searchParams } = new URL(req.url);
+    const { page, limit } = getPaginationParams(searchParams);
+    const offset = (page - 1) * limit;
+
     const status = searchParams.get('status') as 'todo' | 'in_progress' | 'done' | 'cancelled' | null;
     const creatorId = searchParams.get('creatorId');
 
@@ -27,8 +31,13 @@ export async function GET(req: Request) {
       conditions = and(conditions, eq(tasks.creatorId, numCreatorId))!;
     }
 
+    const [totalResult] = await db.select({ value: count() }).from(tasks).where(conditions);
+    const total = totalResult.value;
+
     const data = await db.query.tasks.findMany({
       where: conditions,
+      limit,
+      offset,
       with: {
         assignedUser: true,
         creator: true,
@@ -36,7 +45,7 @@ export async function GET(req: Request) {
       orderBy: (tasks, { desc }) => [desc(tasks.createdAt)],
     });
 
-    return NextResponse.json({ tasks: data });
+    return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
     console.error('Error fetching tasks:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Tasks' }, { status: 500 });
