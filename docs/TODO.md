@@ -33,7 +33,7 @@ Letzte Aktualisierung: 30. November 2026
 | 9 | **User-Verwaltung im Frontend** | Agency-Admin soll Team-Mitglieder einladen können (E-Mail-Einladung). Aktuell nur manuell über DB möglich. | ⏳ Offen |
 | 10 | **Creator-Analytics** | `analytics`-Tabelle existiert, aber Dashboard zeigt keine Charts. Integration von Chart.js oder Recharts. | ⏳ Offen |
 | 11 | **Datei-Uploads** | Bilder/Videos für Content-Kalender. Braucht S3/Cloudflare R2 oder Supabase Storage. | ⏳ Offen |
-| 12 | **Dark/Light Mode** | Aktuell nur Dark Mode. Tailwind-Config wäre ready für beides. | ⏳ Offen |
+|| 12 | **Dark/Light Mode** | Theme-Toggle implementiert. Umschaltung zwischen Dark und Light Mode via CSS-Overrides. | ✅ Erledigt |
 | 13 | **Mobile-Optimierung** | Sidebar und Tabellen sind auf Mobile noch nicht optimal. Burger-Menü fehlt. | ⏳ Offen |
 | 14 | **i18n (Mehrsprachigkeit)** | Alles ist auf Deutsch. Englische Übersetzung für internationale Kunden. | ⏳ Offen |
 || 15 | **API-Rate-Limiting** | Rate-Limits auf allen API-Routen via Upstash Redis. 100 req/min pro IP. | ✅ Erledigt |
