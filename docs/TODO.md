@@ -36,7 +36,7 @@ Letzte Aktualisierung: 30. November 2026
 | 12 | **Dark/Light Mode** | Aktuell nur Dark Mode. Tailwind-Config wäre ready für beides. | ⏳ Offen |
 | 13 | **Mobile-Optimierung** | Sidebar und Tabellen sind auf Mobile noch nicht optimal. Burger-Menü fehlt. | ⏳ Offen |
 | 14 | **i18n (Mehrsprachigkeit)** | Alles ist auf Deutsch. Englische Übersetzung für internationale Kunden. | ⏳ Offen |
-| 15 | **API-Rate-Limiting** | Keine Rate-Limits auf API-Routen. Schutz gegen Abuse fehlt. | ⏳ Offen |
+|| 15 | **API-Rate-Limiting** | Rate-Limits auf allen API-Routen via Upstash Redis. 100 req/min pro IP. | ✅ Erledigt |
 | 16 | **Daten-Export** | Agenturen sollten ihre Daten als CSV/JSON exportieren können. | ⏳ Offen |
 | 17 | **Automatische Backups** | Supabase macht Backups, aber kein automatischer Export zu externem Storage. | ⏳ Offen |
 | 18 | **Tests** | Keine Unit-Tests oder E2E-Tests vorhanden. Vitest + Playwright empfohlen. | ⏳ Offen |
