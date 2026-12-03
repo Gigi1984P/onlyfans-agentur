@@ -134,8 +134,8 @@ export default function CreatorsPage() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Creator</h1>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
+        <h1 className="text-2xl md:text-3xl font-bold">Creator</h1>
         {canManage && (
           <button
             onClick={handleCreate}
@@ -148,7 +148,8 @@ export default function CreatorsPage() {
       </div>
 
       <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
-        <table className="w-full">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[600px]">
           <thead className="bg-gray-800">
             <tr>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
@@ -201,6 +202,7 @@ export default function CreatorsPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       {pagination && (

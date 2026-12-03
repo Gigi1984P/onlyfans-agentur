@@ -111,7 +111,7 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">Einstellungen</h1>
+      <h1 className="text-2xl md:text-3xl font-bold mb-8">Einstellungen</h1>
 
       <div className="space-y-6 max-w-2xl">
         <form onSubmit={handleSubmit} className="bg-gray-900 rounded-xl border border-gray-800 p-6">

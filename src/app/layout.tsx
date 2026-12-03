@@ -35,7 +35,7 @@ export default async function RootLayout({
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white`}>
           <div className="flex min-h-screen">
             {isLoggedIn && <Sidebar />}
-            <main className={`flex-1 p-8 ${isLoggedIn ? 'ml-64' : ''}`}>
+            <main className={`flex-1 p-4 md:p-8 w-full ${isLoggedIn ? 'md:ml-64' : ''}`}>
               {children}
             </main>
           </div>

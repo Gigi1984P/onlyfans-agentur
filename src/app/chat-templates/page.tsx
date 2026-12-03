@@ -138,8 +138,8 @@ export default function ChatTemplatesPage() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Chat Templates</h1>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
+        <h1 className="text-2xl md:text-3xl font-bold">Chat Templates</h1>
         {canManage && (
           <button
             onClick={handleCreate}

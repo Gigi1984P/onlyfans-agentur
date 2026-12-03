@@ -86,7 +86,7 @@ export default function SuperAdminPage() {
       <div className="flex items-center gap-3 mb-8">
         <Shield className="w-8 h-8 text-pink-500" />
         <div>
-          <h1 className="text-3xl font-bold">Superadmin</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">Superadmin</h1>
           <p className="text-gray-400">Plattform-Übersicht</p>
         </div>
       </div>
@@ -123,7 +123,8 @@ export default function SuperAdminPage() {
 
       {activeTab === 'users' && (
         <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
-          <table className="w-full">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[600px]">
             <thead className="bg-gray-800">
               <tr>
                 <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
@@ -163,12 +164,14 @@ export default function SuperAdminPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
       {activeTab === 'tenants' && (
         <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
-          <table className="w-full">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[500px]">
             <thead className="bg-gray-800">
               <tr>
                 <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
@@ -196,6 +199,7 @@ export default function SuperAdminPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

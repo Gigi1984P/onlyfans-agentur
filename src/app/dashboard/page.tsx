@@ -52,35 +52,35 @@ export default function DashboardPage() {
           fetch('/api/chat-templates'),
         ]);
 
-        const creatorsData = creatorsRes.ok ? await creatorsRes.json() : { creators: [] };
-        const tasksData = tasksRes.ok ? await tasksRes.json() : { tasks: [] };
-        const calendarData = calendarRes.ok ? await calendarRes.json() : { events: [] };
-        const templatesData = templatesRes.ok ? await templatesRes.json() : { templates: [] };
+        const creatorsData = creatorsRes.ok ? await creatorsRes.json() : { data: [] };
+        const tasksData = tasksRes.ok ? await tasksRes.json() : { data: [] };
+        const calendarData = calendarRes.ok ? await calendarRes.json() : { data: [] };
+        const templatesData = templatesRes.ok ? await templatesRes.json() : { data: [] };
 
-        const activeCreators = creatorsData.creators?.filter((c: any) => c.isActive).length || 0;
-        const openTasks = tasksData.tasks?.length || 0;
+        const activeCreators = creatorsData.data?.filter((c: any) => c.isActive).length || 0;
+        const openTasks = tasksData.data?.length || 0;
 
         const now = new Date();
         const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 1);
         const weekEnd = new Date(weekStart.getTime() + 7 * 24 * 60 * 60 * 1000);
-        const postsThisWeek = calendarData.events?.filter((e: any) => {
+        const postsThisWeek = calendarData.data?.filter((e: any) => {
           const date = new Date(e.scheduledFor);
           return date >= weekStart && date < weekEnd;
         }).length || 0;
 
-        const totalTemplates = templatesData.templates?.length || 0;
+        const totalTemplates = templatesData.data?.length || 0;
 
         setStats({ activeCreators, openTasks, postsThisWeek, totalTemplates });
 
         // Upcoming posts (next 7 days)
-        const upcoming = calendarData.events
+        const upcoming = calendarData.data
           ?.filter((e: any) => new Date(e.scheduledFor) >= now && new Date(e.scheduledFor) <= new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000))
           ?.sort((a: any, b: any) => new Date(a.scheduledFor).getTime() - new Date(b.scheduledFor).getTime())
           ?.slice(0, 5) || [];
         setUpcomingPosts(upcoming);
 
         // Priority tasks (high priority, not done)
-        const highPriority = tasksData.tasks
+        const highPriority = tasksData.data
           ?.filter((t: any) => t.priority === 'high' && t.status !== 'done')
           ?.sort((a: any, b: any) => new Date(a.dueDate || 0).getTime() - new Date(b.dueDate || 0).getTime())
           ?.slice(0, 5) || [];
@@ -105,7 +105,7 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">Dashboard</h1>
+      <h1 className="text-2xl md:text-3xl font-bold mb-8">Dashboard</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <StatCard title="Aktive Creator" value={stats?.activeCreators ?? 0} icon="users" />
