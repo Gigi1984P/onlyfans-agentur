@@ -25,9 +25,10 @@ export async function GET(req: Request) {
     const start = searchParams.get('start');
     const end = searchParams.get('end');
     const creatorId = searchParams.get('creatorId');
+    const isDateRange = start && end;
 
     let conditions = eq(contentCalendar.tenantId, tenantId);
-    if (start && end) {
+    if (isDateRange) {
       const startDate = new Date(start);
       const endDate = new Date(end);
       if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
@@ -50,15 +51,18 @@ export async function GET(req: Request) {
     const [totalResult] = await db.select({ value: count() }).from(contentCalendar).where(conditions);
     const total = totalResult.value;
 
-    const data = await db.query.contentCalendar.findMany({
+    const query: any = {
       where: conditions,
-      limit,
-      offset,
-      with: {
-        creator: true,
-      },
-      orderBy: (contentCalendar, { asc }) => [asc(contentCalendar.scheduledFor)],
-    });
+      with: { creator: true },
+      orderBy: (contentCalendar: any, { asc }: any) => [asc(contentCalendar.scheduledFor)],
+    };
+
+    if (!isDateRange) {
+      query.limit = limit;
+      query.offset = offset;
+    }
+
+    const data = await db.query.contentCalendar.findMany(query);
 
     return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {

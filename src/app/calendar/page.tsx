@@ -1,13 +1,18 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/react/daygrid';
+import timeGridPlugin from '@fullcalendar/react/timegrid';
+import listPlugin from '@fullcalendar/react/list';
+import interactionPlugin from '@fullcalendar/react/interaction';
+import deLocale from '@fullcalendar/react/locales/de';
 import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
-import { Pencil, Trash2, CalendarDays } from 'lucide-react';
+import { CalendarDays, Pencil, Trash2 } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
-
-import { Pagination } from '@/components/ui/pagination';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface CalendarEvent {
   id: number;
@@ -16,63 +21,112 @@ interface CalendarEvent {
   scheduledFor: string;
   platform: string;
   status: string;
+  creatorId: number;
   creator: { displayName: string } | null;
 }
 
-interface PaginatedEvents {
-  data: CalendarEvent[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-    hasNext: boolean;
-    hasPrev: boolean;
-  };
+interface Creator {
+  id: number;
+  displayName: string;
 }
 
+const PLATFORM_COLORS: Record<string, string> = {
+  onlyfans: '#ec4899',
+  instagram: '#a855f7',
+  twitter: '#3b82f6',
+  tiktok: '#06b6d4',
+};
+
 export default function CalendarPage() {
+  const { t } = useI18n();
+  const { canManage } = useAuthRole();
+  const calendarRef = useRef<any>(null);
+
   const [events, setEvents] = useState<CalendarEvent[]>([]);
-  const [page, setPage] = useState(1);
-  const [pagination, setPagination] = useState<PaginatedEvents['pagination'] | null>(null);
+  const [creators, setCreators] = useState<Creator[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string>('');
   const modal = useModal();
   const confirmDialog = useConfirmDialog();
-  const [deletingId, setDeletingId] = useState<number | null>(null);
-  const { canManage } = useAuthRole();
 
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const fetchCreators = useCallback(async () => {
+    try {
+      const res = await fetch('/api/creators');
+      if (!res.ok) throw new Error('Failed');
+      const data = await res.json();
+      setCreators(data.data || []);
+    } catch {
+      // silently fail
+    }
+  }, []);
 
-  const fetchEvents = useCallback(async (pageNum = 1) => {
+  const fetchEvents = useCallback(async (startStr?: string, endStr?: string) => {
     try {
       setLoading(true);
-      const start = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
-      const end = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
-      const res = await fetch(`/api/calendar?start=${start}&end=${end}&page=${pageNum}&limit=100`);
+      const calendarApi = calendarRef.current?.getApi();
+      const viewStart = startStr || calendarApi?.view.currentStart.toISOString();
+      const viewEnd = endStr || calendarApi?.view.currentEnd.toISOString();
+
+      if (!viewStart || !viewEnd) {
+        setLoading(false);
+        return;
+      }
+
+      const res = await fetch(`/api/calendar?start=${viewStart}&end=${viewEnd}`);
       if (!res.ok) throw new Error('Failed to fetch');
-      const data: PaginatedEvents = await res.json();
+      const data = await res.json();
       setEvents(data.data || []);
-      setPagination(data.pagination);
-      setPage(pageNum);
-    } catch (error) {
+    } catch {
       toast.error('Fehler beim Laden des Kalenders');
     } finally {
       setLoading(false);
     }
-  }, [currentDate]);
+  }, []);
 
   useEffect(() => {
-    fetchEvents(1);
-  }, [fetchEvents, currentDate]);
+    fetchCreators();
+    // Initial load delayed slightly so calendar ref is ready
+    const timer = setTimeout(() => fetchEvents(), 100);
+    return () => clearTimeout(timer);
+  }, [fetchCreators, fetchEvents]);
 
-  const handleCreate = () => {
+  const calendarEvents: any[] = events.map((event) => ({
+    id: String(event.id),
+    title: event.title,
+    start: event.scheduledFor,
+    backgroundColor: PLATFORM_COLORS[event.platform] || '#6b7280',
+    borderColor: PLATFORM_COLORS[event.platform] || '#6b7280',
+    textColor: '#ffffff',
+    extendedProps: {
+      description: event.description,
+      platform: event.platform,
+      status: event.status,
+      creator: event.creator,
+      creatorId: event.creatorId,
+    },
+  }));
+
+  const handleEventClick = (info: any) => {
+    if (!canManage) return;
+    const evt = events.find((e) => String(e.id) === info.event.id);
+    if (evt) {
+      setEditingEvent(evt);
+      modal.open();
+    }
+  };
+
+  const handleSelect = (selectInfo: any) => {
+    if (!canManage) return;
     setEditingEvent(null);
+    setSelectedDate(selectInfo.startStr.slice(0, 16));
     modal.open();
   };
 
-  const handleEdit = (event: CalendarEvent) => {
-    setEditingEvent(event);
+  const handleCreate = () => {
+    setEditingEvent(null);
+    setSelectedDate('');
     modal.open();
   };
 
@@ -87,14 +141,10 @@ export default function CalendarPage() {
       const res = await fetch(`/api/calendar?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
       toast.success('Event gelöscht');
-      fetchEvents(page);
-    } catch (error) {
+      fetchEvents();
+    } catch {
       toast.error('Fehler beim Löschen');
     }
-  };
-
-  const handlePageChange = (newPage: number) => {
-    fetchEvents(newPage);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -106,6 +156,7 @@ export default function CalendarPage() {
       scheduledFor: formData.get('scheduledFor') ? new Date(formData.get('scheduledFor') as string).toISOString() : null,
       platform: formData.get('platform'),
       status: formData.get('status'),
+      creatorId: Number(formData.get('creatorId')),
     };
 
     try {
@@ -121,40 +172,20 @@ export default function CalendarPage() {
       if (!res.ok) throw new Error('Failed to save');
       toast.success(editingEvent ? 'Event aktualisiert' : 'Event erstellt');
       modal.close();
-      fetchEvents(page);
-    } catch (error) {
+      fetchEvents();
+    } catch {
       toast.error('Fehler beim Speichern');
     }
   };
 
-  const monthNames = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-  const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
-  const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay();
-  const firstDayOffset = firstDay === 0 ? 6 : firstDay - 1;
-
-  const getEventsForDay = (day: number) => {
-    return events.filter(event => {
-      const date = new Date(event.scheduledFor);
-      return date.getDate() === day && date.getMonth() === currentDate.getMonth() && date.getFullYear() === currentDate.getFullYear();
-    });
-  };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-gray-400">Laden...</div>
-      </div>
-    );
-  }
-
   return (
     <div>
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4">
         <h1 className="text-2xl md:text-3xl font-bold">Content Kalender</h1>
         {canManage && (
           <button
             onClick={handleCreate}
-            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-sm"
           >
             <CalendarDays className="w-4 h-4" />
             Post planen
@@ -162,70 +193,52 @@ export default function CalendarPage() {
         )}
       </div>
 
-      <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
-        <div className="flex justify-between items-center mb-6">
-          <button
-            onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))}
-            className="px-3 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
-          >
-            ←
-          </button>
-          <h2 className="text-lg font-semibold">{monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}</h2>
-          <button
-            onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))}
-            className="px-3 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
-          >
-            →
-          </button>
-        </div>
+      <div className="bg-gray-900 rounded-xl border border-gray-800 p-4">
+        {loading && events.length === 0 && (
+          <div className="flex items-center justify-center h-64">
+            <div className="text-gray-400">{t('common.loading')}</div>
+          </div>
+        )}
+        <FullCalendar
+          ref={calendarRef}
+          plugins={[dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin]}
+          initialView="dayGridMonth"
+          locale={deLocale}
+          headerToolbar={{
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
+          }}
 
-        <div className="grid grid-cols-7 gap-2 mb-2">
-          {['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((day) => (
-            <div key={day} className="text-center text-sm font-medium text-gray-400 py-2">
-              {day}
+          events={calendarEvents}
+          eventClick={handleEventClick}
+          selectable={canManage || false}
+          select={handleSelect}
+          selectMirror={true}
+          dayMaxEvents={true}
+          weekNumbers={true}
+          height="auto"
+          datesSet={(arg) => {
+            fetchEvents(arg.start.toISOString(), arg.end.toISOString());
+          }}
+          eventContent={(eventInfo) => (
+            <div className="text-xs truncate px-1 py-0.5">
+              <span className="font-medium">{eventInfo.event.title}</span>
+              {eventInfo.event.extendedProps.creator && (
+                <span className="block opacity-80 truncate">{eventInfo.event.extendedProps.creator.displayName}</span>
+              )}
             </div>
-          ))}
-        </div>
-        <div className="grid grid-cols-7 gap-2">
-          {Array.from({ length: firstDayOffset }, (_, i) => (
-            <div key={`empty-${i}`} className="aspect-square" />
-          ))}
-          {Array.from({ length: daysInMonth }, (_, i) => {
-            const day = i + 1;
-            const dayEvents = getEventsForDay(day);
-            return (
-              <div
-                key={day}
-                className="aspect-square border border-gray-800 rounded-lg p-1.5 hover:bg-gray-800 transition-colors cursor-pointer relative min-h-[80px]"
-              >
-                <span className="text-sm text-gray-500">{day}</span>
-                <div className="mt-1 space-y-0.5">
-                  {dayEvents.map(event => (
-                    <div
-                      key={event.id}
-                      onClick={canManage ? () => handleEdit(event) : undefined}
-                      className={`text-[10px] bg-pink-500/20 text-pink-300 rounded px-1 py-0.5 truncate ${canManage ? 'cursor-pointer hover:bg-pink-500/30' : ''}`}
-                      title={event.title}
-                    >
-                      {event.title}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+          )}
+        />
       </div>
 
-      {pagination && (
-        <Pagination
-          page={pagination.page}
-          totalPages={pagination.totalPages}
-          total={pagination.total}
-          limit={pagination.limit}
-          onPageChange={handlePageChange}
-        />
-      )}
+      {/* Legend */}
+      <div className="flex flex-wrap gap-4 mt-4 text-xs text-gray-400">
+        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.onlyfans }} /> OnlyFans</div>
+        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.instagram }} /> Instagram</div>
+        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.twitter }} /> Twitter/X</div>
+        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.tiktok }} /> TikTok</div>
+      </div>
 
       <Modal
         isOpen={modal.isOpen}
@@ -257,11 +270,31 @@ export default function CalendarPage() {
               <input
                 name="scheduledFor"
                 type="datetime-local"
-                defaultValue={editingEvent?.scheduledFor ? new Date(editingEvent.scheduledFor).toISOString().slice(0, 16) : ''}
+                defaultValue={
+                  editingEvent?.scheduledFor
+                    ? new Date(editingEvent.scheduledFor).toISOString().slice(0, 16)
+                    : selectedDate || ''
+                }
                 required
                 className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
               />
             </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-400 mb-1">Creator *</label>
+              <select
+                name="creatorId"
+                defaultValue={editingEvent?.creatorId || ''}
+                required
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              >
+                <option value="">Creator wählen...</option>
+                {creators.map((c) => (
+                  <option key={c.id} value={c.id}>{c.displayName}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-400 mb-1">Plattform</label>
               <select
@@ -275,21 +308,31 @@ export default function CalendarPage() {
                 <option value="tiktok">TikTok</option>
               </select>
             </div>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Status</label>
-            <select
-              name="status"
-              defaultValue={editingEvent?.status || 'planned'}
-              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
-            >
-              <option value="planned">Geplant</option>
-              <option value="in_progress">In Bearbeitung</option>
-              <option value="published">Veröffentlicht</option>
-              <option value="cancelled">Abgesagt</option>
-            </select>
+            <div>
+              <label className="block text-sm font-medium text-gray-400 mb-1">Status</label>
+              <select
+                name="status"
+                defaultValue={editingEvent?.status || 'planned'}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              >
+                <option value="planned">Geplant</option>
+                <option value="in_progress">In Bearbeitung</option>
+                <option value="published">Veröffentlicht</option>
+                <option value="cancelled">Abgesagt</option>
+              </select>
+            </div>
           </div>
           <div className="flex gap-3 pt-2">
+            {editingEvent && (
+              <button
+                type="button"
+                onClick={() => handleDelete(editingEvent.id)}
+                className="px-4 py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors flex items-center gap-2"
+              >
+                <Trash2 className="w-4 h-4" />
+                Löschen
+              </button>
+            )}
             <button
               type="button"
               onClick={modal.close}
