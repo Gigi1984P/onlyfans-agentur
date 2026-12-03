@@ -53,7 +53,7 @@ Letzte Aktualisierung: 30. November 2026
 || 2 | **drizzle-kit push Timeout** | Verbindung zu Supabase von lokaler Umgebung schlägt fehl (Network-Timeout). | `setup.sql` manuell in SQL Editor |
 | 3 | **Operator-Task-Update** | Operator kann `assignedTo` ändern, aber Frontend-Button ist ausgeblendet. API erlaubt es aber. | Funktioniert über API, UI inkonsistent |
 | 4 | **Keine Bilder im Content-Kalender** | `mediaUrls` (JSONB) existiert, aber Upload-Funktion fehlt komplett. | Nur Text-Posts möglich |
-| 5 | **Keine Pagination** | Alle Listen (Creator, Tasks, etc.) laden ALLE Datensätze. Bei vielen Einträgen langsam. | Aktuell kein Workaround |
+|| 5 | **Keine Pagination** | Pagination ist jetzt auf allen Listen (Creator, Tasks, Calendar, Chat-Templates) implementiert. | ✅ Erledigt |
 
 ---
 
