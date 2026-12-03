@@ -15,6 +15,7 @@ import {
   Menu,
   X,
 } from 'lucide-react';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 type Role = 'saas_admin' | 'agency_admin' | 'agency_manager' | 'agency_operator';
 
@@ -164,7 +165,7 @@ export function Sidebar() {
         </nav>
 
         <div className="p-4 border-t border-gray-800">
-          <div className="mb-2">
+          <div className="flex items-center justify-between mb-2">
             <span
               className={`text-xs px-2 py-1 rounded-full ${
                 role === 'saas_admin'
@@ -181,6 +182,7 @@ export function Sidebar() {
               {role === 'agency_manager' && 'Manager'}
               {role === 'agency_operator' && 'Operator'}
             </span>
+            <ThemeToggle />
           </div>
           <UserButton />
         </div>
@@ -215,7 +217,7 @@ export function Sidebar() {
         </nav>
 
         <div className="p-4 border-t border-gray-800">
-          <div className="mb-2">
+          <div className="flex items-center justify-between mb-2">
             <span
               className={`text-xs px-2 py-1 rounded-full ${
                 role === 'saas_admin'
@@ -232,6 +234,7 @@ export function Sidebar() {
               {role === 'agency_manager' && 'Manager'}
               {role === 'agency_operator' && 'Operator'}
             </span>
+            <ThemeToggle />
           </div>
           <UserButton />
         </div>
