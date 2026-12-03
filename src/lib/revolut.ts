@@ -1,5 +1,8 @@
+import { createHmac } from 'crypto';
+
 const REVOLUT_BASE_URL = process.env.REVOLUT_API_URL || 'https://merchant.revolut.com';
 const REVOLUT_API_KEY = process.env.REVOLUT_API_KEY;
+const REVOLUT_WEBHOOK_SECRET = process.env.REVOLUT_WEBHOOK_SECRET;
 
 async function revolutRequest(endpoint: string, options: RequestInit = {}) {
   const url = `${REVOLUT_BASE_URL}/api${endpoint}`;
@@ -49,9 +52,15 @@ export const revolutApi = {
       method: 'POST',
     }),
 
-  // Verify webhook signature
+  // Verify webhook signature using HMAC-SHA256
   verifyWebhook: (payload: string, signature: string) => {
-    // TODO: Implement HMAC verification with REVOLUT_WEBHOOK_SECRET
-    return true;
+    if (!REVOLUT_WEBHOOK_SECRET) {
+      console.warn('REVOLUT_WEBHOOK_SECRET not configured, skipping verification');
+      return true;
+    }
+    const expected = createHmac('sha256', REVOLUT_WEBHOOK_SECRET)
+      .update(payload)
+      .digest('hex');
+    return signature === expected;
   },
 };

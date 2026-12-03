@@ -1,7 +1,7 @@
 import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
-import { users } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { users, creators, tenants } from '@/db/schema';
+import { eq, count } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
 export type Role = 'saas_admin' | 'agency_admin' | 'agency_manager' | 'agency_operator';
@@ -112,4 +112,59 @@ export const ROLE_HIERARCHY: Record<Role, number> = {
 
 export function hasMinimumRole(userRole: Role, requiredRole: Role): boolean {
   return ROLE_HIERARCHY[userRole] >= ROLE_HIERARCHY[requiredRole];
+}
+
+// ============================================================
+// Plan-Limits prüfen
+// ============================================================
+
+export interface PlanLimits {
+  maxCreators: number;
+  maxUsers: number;
+}
+
+export async function getPlanLimits(tenantId: number): Promise<PlanLimits | null> {
+  const tenant = await db.query.tenants.findFirst({
+    where: eq(tenants.id, tenantId),
+    with: { plan: true },
+  });
+  if (!tenant?.plan) return null;
+  return {
+    maxCreators: tenant.plan.maxCreators ?? 999,
+    maxUsers: tenant.plan.maxUsers ?? 999,
+  };
+}
+
+export async function checkPlanLimit(
+  tenantId: number,
+  type: 'creators' | 'users'
+): Promise<{ ok: true } | { ok: false; message: string; current: number; limit: number }> {
+  const limits = await getPlanLimits(tenantId);
+  if (!limits) return { ok: true }; // Kein Plan = kein Limit
+
+  if (type === 'creators') {
+    const [{ value }] = await db.select({ value: count() }).from(creators).where(eq(creators.tenantId, tenantId));
+    if (value >= limits.maxCreators) {
+      return {
+        ok: false,
+        message: `Creator-Limit erreicht (${limits.maxCreators}). Upgrade deinen Plan für mehr Creator.`,
+        current: value,
+        limit: limits.maxCreators,
+      };
+    }
+  }
+
+  if (type === 'users') {
+    const [{ value }] = await db.select({ value: count() }).from(users).where(eq(users.tenantId, tenantId));
+    if (value >= limits.maxUsers) {
+      return {
+        ok: false,
+        message: `User-Limit erreicht (${limits.maxUsers}). Upgrade deinen Plan für mehr Team-Mitglieder.`,
+        current: value,
+        limit: limits.maxUsers,
+      };
+    }
+  }
+
+  return { ok: true };
 }

@@ -18,11 +18,11 @@ Letzte Aktualisierung: 30. November 2026
 
 | # | Aufgabe | Beschreibung | Status |
 |---|---------|-------------|--------|
-| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Aktuell nur UI (Settings → Upgrade Button), aber keine echte Zahlungsabwicklung. | ⏳ Offen |
-| 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, aber noch nicht in API enforced. Agency könnte mehr Creator anlegen als erlaubt. | ⏳ Offen |
-| 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen brauchen E-Mail-Service (z.B. Resend, SendGrid). Aktuell nur Inngest-Functions vorhanden, aber kein Versand. | ⏳ Offen |
-| 7 | **API-Schlüssel-Verwaltung** | Revolut API-Keys und andere Secrets sollten über 1Password oder Vercel Secrets verwaltet werden. | ⏳ Offen |
-| 8 | **Fehlerbehandlung verbessern** | API-Routen geben generische 500er zurück. Sollten spezifischere Fehlermeldungen liefern (z.B. "Maximale Creator-Anzahl erreicht"). | ⏳ Offen |
+|| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Aktuell nur UI (Settings → Upgrade Button), aber keine echte Zahlungsabwicklung. | ⏳ Offen |
+|| 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, API enforced jetzt. Creator-POST prüft Limits. | ✅ Erledigt |
+|| 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen via Resend angebunden. Inngest sendet jetzt echte E-Mails. | ✅ Erledigt |
+|| 7 | **API-Schlüssel-Verwaltung** | Revolut API-Keys und andere Secrets über Vercel Secrets / 1Password. | ⏳ Offen |
+|| 8 | **Fehlerbehandlung verbessern** | API-Routen geben jetzt spezifische Fehlermeldungen (z.B. "Maximale Creator-Anzahl erreicht", Validierung). | ✅ Erledigt |
 
 ---
 
@@ -49,8 +49,8 @@ Letzte Aktualisierung: 30. November 2026
 
 | # | Bug | Beschreibung | Workaround |
 |---|-----|-------------|------------|
-| 1 | **Trial-Reminder E-Mails** | Inngest-Function `trialReminder` existiert, aber sendet keine E-Mails (kein E-Mail-Service angebunden). | Manuell erinnern |
-| 2 | **drizzle-kit push Timeout** | Verbindung zu Supabase von lokaler Umgebung schlägt fehl (Network-Timeout). | `setup.sql` manuell in SQL Editor |
+|| 1 | **Trial-Reminder E-Mails** | Inngest-Function `trialReminder` sendet jetzt echte E-Mails via Resend. | Resend API-Key in GitHub Secrets hinterlegen |
+|| 2 | **drizzle-kit push Timeout** | Verbindung zu Supabase von lokaler Umgebung schlägt fehl (Network-Timeout). | `setup.sql` manuell in SQL Editor |
 | 3 | **Operator-Task-Update** | Operator kann `assignedTo` ändern, aber Frontend-Button ist ausgeblendet. API erlaubt es aber. | Funktioniert über API, UI inkonsistent |
 | 4 | **Keine Bilder im Content-Kalender** | `mediaUrls` (JSONB) existiert, aber Upload-Funktion fehlt komplett. | Nur Text-Posts möglich |
 | 5 | **Keine Pagination** | Alle Listen (Creator, Tasks, etc.) laden ALLE Datensätze. Bei vielen Einträgen langsam. | Aktuell kein Workaround |

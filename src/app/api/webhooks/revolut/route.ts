@@ -2,16 +2,20 @@ import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { tenants } from '@/db/schema';
 import { eq } from 'drizzle-orm';
+import { revolutApi } from '@/lib/revolut';
 
 export async function POST(req: Request) {
   try {
-    const payload = await req.json();
+    const payloadText = await req.text();
     const signature = req.headers.get('x-revolut-signature');
     
-    // TODO: Verify webhook signature with REVOLUT_WEBHOOK_SECRET
-    // const isValid = revolutApi.verifyWebhook(JSON.stringify(payload), signature || '');
-    // if (!isValid) return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
+    // Verify webhook signature
+    const isValid = revolutApi.verifyWebhook(payloadText, signature || '');
+    if (!isValid) {
+      return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
+    }
 
+    const payload = JSON.parse(payloadText);
     const { event, data } = payload;
 
     switch (event) {

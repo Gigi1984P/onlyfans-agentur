@@ -1,8 +1,18 @@
 import { serve } from 'inngest/next';
 import { inngest } from '@/lib/inngest';
 import { db } from '@/db';
-import { tenants } from '@/db/schema';
+import { tenants, users } from '@/db/schema';
 import { eq, and, lte, gte } from 'drizzle-orm';
+import { sendTrialReminderEmail, sendTrialExpiredEmail } from '@/lib/email';
+
+// Helper: find admin email for tenant
+async function getTenantAdminEmail(tenantId: number): Promise<string | null> {
+  const admin = await db.query.users.findFirst({
+    where: and(eq(users.tenantId, tenantId), eq(users.role, 'agency_admin')),
+    orderBy: (users, { asc }) => [asc(users.createdAt)],
+  });
+  return admin?.email || null;
+}
 
 // Function: Send trial ending reminders
 const sendTrialReminder = inngest.createFunction(
@@ -27,11 +37,14 @@ const sendTrialReminder = inngest.createFunction(
 
     for (const tenant of trials) {
       await step.run(`notify-tenant-${tenant.id}`, async () => {
-        console.log(`Trial ending soon for tenant ${tenant.id}:`, {
-          tenantName: tenant.name,
-          trialEndsAt: tenant.trialEndsAt,
-        });
-        return { notified: 1 };
+        const email = await getTenantAdminEmail(tenant.id);
+        if (email && tenant.trialEndsAt) {
+          const daysLeft = Math.ceil((tenant.trialEndsAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+          await sendTrialReminderEmail(email, tenant.name, daysLeft, tenant.trialEndsAt);
+        } else {
+          console.log(`No admin email for tenant ${tenant.id}`);
+        }
+        return { notified: email ? 1 : 0 };
       });
     }
 
@@ -63,8 +76,13 @@ const checkExpiredTrials = inngest.createFunction(
           .set({ subscriptionStatus: 'past_due' })
           .where(eq(tenants.id, tenant.id));
 
+        const email = await getTenantAdminEmail(tenant.id);
+        if (email) {
+          await sendTrialExpiredEmail(email, tenant.name);
+        }
+
         console.log(`Trial expired for tenant ${tenant.id}:`, tenant.name);
-        return { downgraded: true };
+        return { downgraded: true, emailed: !!email };
       });
     }
 
