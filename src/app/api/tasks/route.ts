@@ -4,9 +4,13 @@ import { tasks } from '@/db/schema';
 import { eq, and, count } from 'drizzle-orm';
 import { requireRole, getCurrentUser } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
+import { rateLimitMiddleware } from '@/lib/rate-limit';
 
 // Alle Agentur-Rollen dürfen Tasks sehen
 export async function GET(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
   if (result.response) return result.response;
 
@@ -54,6 +58,9 @@ export async function GET(req: Request) {
 
 // Nur agency_admin und agency_manager dürfen Tasks erstellen
 export async function POST(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
   if (result.response) return result.response;
 
@@ -163,6 +170,9 @@ export async function PUT(req: Request) {
 
 // Nur agency_admin und agency_manager dürfen Tasks löschen
 export async function DELETE(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
   if (result.response) return result.response;
 

@@ -3,9 +3,13 @@ import { db } from '@/db';
 import { users, tenants } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
+import { rateLimitMiddleware } from '@/lib/rate-limit';
 
 // GET /api/superadmin/users - List all users/tenants/stats (saas_admin only)
 export async function GET(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin']);
   if (result.response) return result.response;
 
@@ -42,6 +46,9 @@ export async function GET(req: Request) {
 
 // POST /api/superadmin/users - Update user role (saas_admin only)
 export async function POST(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin']);
   if (result.response) return result.response;
 

@@ -4,6 +4,7 @@ import { db } from '@/db';
 import { tenants, users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
+import { rateLimitMiddleware } from '@/lib/rate-limit';
 
 // POST /api/tenant - Create a new tenant (called after Clerk sign-up)
 export async function POST(req: Request) {
@@ -72,6 +73,9 @@ export async function GET() {
 
 // PUT /api/tenant - Update current tenant (only agency_admin or saas_admin)
 export async function PUT(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin']);
   if (result.response) return result.response;
 

@@ -4,9 +4,13 @@ import { chatTemplates } from '@/db/schema';
 import { eq, count } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
+import { rateLimitMiddleware } from '@/lib/rate-limit';
 
 // Alle Agentur-Rollen dürfen Chat-Templates sehen
 export async function GET(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
   if (result.response) return result.response;
 
@@ -40,6 +44,9 @@ export async function GET(req: Request) {
 
 // Nur agency_admin und agency_manager dürfen Templates erstellen
 export async function POST(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
   if (result.response) return result.response;
 
@@ -74,6 +81,9 @@ export async function POST(req: Request) {
 
 // Nur agency_admin und agency_manager dürfen Templates aktualisieren
 export async function PUT(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
   if (result.response) return result.response;
 
@@ -112,6 +122,9 @@ export async function PUT(req: Request) {
 
 // Nur agency_admin und agency_manager dürfen Templates löschen
 export async function DELETE(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
   if (result.response) return result.response;
 
