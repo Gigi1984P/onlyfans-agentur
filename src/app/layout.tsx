@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 import { Sidebar } from "@/components/layout/sidebar";
 import { ThemeProvider } from "@/components/theme-provider";
+import { I18nProvider } from "@/lib/i18n/provider";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -35,13 +36,15 @@ export default async function RootLayout({
       <html lang="de" className="dark" suppressHydrationWarning>
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white dark:bg-gray-950 dark:text-white`}>
           <ThemeProvider>
-            <div className="flex min-h-screen">
-              {isLoggedIn && <Sidebar />}
-              <main className={`flex-1 p-4 md:p-8 w-full ${isLoggedIn ? 'md:ml-64' : ''}`}>
-                {children}
-              </main>
-            </div>
-            <Toaster />
+            <I18nProvider>
+              <div className="flex min-h-screen">
+                {isLoggedIn && <Sidebar />}
+                <main className={`flex-1 p-4 md:p-8 w-full ${isLoggedIn ? 'md:ml-64' : ''}`}>
+                  {children}
+                </main>
+              </div>
+              <Toaster />
+            </I18nProvider>
           </ThemeProvider>
         </body>
       </html>
