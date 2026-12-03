@@ -19,7 +19,13 @@ export async function GET(req: Request) {
 
     let conditions = eq(tasks.tenantId, tenantId);
     if (status) conditions = and(conditions, eq(tasks.status, status))!;
-    if (creatorId) conditions = and(conditions, eq(tasks.creatorId, Number(creatorId)))!;
+    if (creatorId) {
+      const numCreatorId = Number(creatorId);
+      if (Number.isNaN(numCreatorId)) {
+        return NextResponse.json({ error: 'creatorId muss eine Zahl sein' }, { status: 400 });
+      }
+      conditions = and(conditions, eq(tasks.creatorId, numCreatorId))!;
+    }
 
     const data = await db.query.tasks.findMany({
       where: conditions,
@@ -33,7 +39,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ tasks: data });
   } catch (error) {
     console.error('Error fetching tasks:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Laden der Tasks' }, { status: 500 });
   }
 }
 
@@ -47,13 +53,23 @@ export async function POST(req: Request) {
     const tenantId = user.tenantId!;
 
     const body = await req.json();
+
+    if (!body.title || typeof body.title !== 'string' || body.title.trim().length === 0) {
+      return NextResponse.json({ error: 'Titel ist erforderlich' }, { status: 400 });
+    }
+
+    const validPriorities = ['low', 'medium', 'high'];
+    if (body.priority && !validPriorities.includes(body.priority)) {
+      return NextResponse.json({ error: 'Ungültige Priorität. Erlaubt: low, medium, high' }, { status: 400 });
+    }
+
     const [task] = await db.insert(tasks).values({
       tenantId,
-      creatorId: body.creatorId,
-      title: body.title,
-      description: body.description,
+      creatorId: body.creatorId ? Number(body.creatorId) : null,
+      title: body.title.trim(),
+      description: body.description?.trim() || null,
       priority: body.priority || 'medium',
-      assignedTo: body.assignedTo,
+      assignedTo: body.assignedTo ? Number(body.assignedTo) : null,
       dueDate: body.dueDate ? new Date(body.dueDate) : null,
       createdBy: user.id,
     }).returning();
@@ -61,7 +77,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ task }, { status: 201 });
   } catch (error) {
     console.error('Error creating task:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Erstellen des Tasks' }, { status: 500 });
   }
 }
 
@@ -71,29 +87,34 @@ export async function PUT(req: Request) {
   try {
     const userResult = await getCurrentUser();
     if (!userResult) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Nicht authentifiziert' }, { status: 401 });
     }
 
     const { role, tenantId, id: userId } = userResult;
     if (!tenantId) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Kein Tenant zugewiesen' }, { status: 403 });
     }
 
     const body = await req.json();
     const { id, ...updates } = body;
+
+    if (!id || typeof id !== 'number') {
+      return NextResponse.json({ error: 'ID ist erforderlich' }, { status: 400 });
+    }
+
+    const existingTask = await db.query.tasks.findFirst({
+      where: eq(tasks.id, id),
+    });
+
+    if (!existingTask || existingTask.tenantId !== tenantId) {
+      return NextResponse.json({ error: 'Task nicht gefunden oder kein Zugriff' }, { status: 404 });
+    }
+
     if (updates.dueDate) updates.dueDate = new Date(updates.dueDate);
 
     // Operator darf nur Status und assignedTo ändern
     if (role === 'agency_operator') {
-      const existingTask = await db.query.tasks.findFirst({
-        where: eq(tasks.id, id),
-      });
-
-      if (!existingTask || existingTask.tenantId !== tenantId) {
-        return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-      }
-
-      const allowedUpdates: any = {};
+      const allowedUpdates: Record<string, unknown> = {};
       if (updates.status !== undefined) allowedUpdates.status = updates.status;
       if (updates.assignedTo !== undefined) allowedUpdates.assignedTo = updates.assignedTo;
 
@@ -107,18 +128,27 @@ export async function PUT(req: Request) {
 
     // Admin/Manager können alles updaten
     if (role !== 'saas_admin' && role !== 'agency_admin' && role !== 'agency_manager') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      return NextResponse.json({ error: 'Keine Berechtigung' }, { status: 403 });
     }
 
+    // Sanitize inputs
+    const cleanUpdates: Record<string, unknown> = {};
+    if (updates.title !== undefined) cleanUpdates.title = String(updates.title).trim();
+    if (updates.description !== undefined) cleanUpdates.description = String(updates.description).trim() || null;
+    if (updates.status !== undefined) cleanUpdates.status = updates.status;
+    if (updates.priority !== undefined) cleanUpdates.priority = updates.priority;
+    if (updates.assignedTo !== undefined) cleanUpdates.assignedTo = updates.assignedTo;
+    if (updates.dueDate !== undefined) cleanUpdates.dueDate = updates.dueDate;
+
     const [updated] = await db.update(tasks)
-      .set(updates)
+      .set(cleanUpdates)
       .where(eq(tasks.id, id))
       .returning();
 
     return NextResponse.json({ task: updated });
   } catch (error) {
     console.error('Error updating task:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Aktualisieren des Tasks' }, { status: 500 });
   }
 }
 
@@ -130,12 +160,17 @@ export async function DELETE(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
-    if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
+    if (!id) return NextResponse.json({ error: 'ID ist erforderlich' }, { status: 400 });
 
-    await db.delete(tasks).where(eq(tasks.id, Number(id)));
+    const numericId = Number(id);
+    if (Number.isNaN(numericId)) {
+      return NextResponse.json({ error: 'ID muss eine Zahl sein' }, { status: 400 });
+    }
+
+    await db.delete(tasks).where(eq(tasks.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Error deleting task:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Löschen des Tasks' }, { status: 500 });
   }
 }

@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
 import { plans } from '@/db/schema';
 import { eq } from 'drizzle-orm';
@@ -14,6 +13,6 @@ export async function GET() {
     return NextResponse.json({ plans: data });
   } catch (error) {
     console.error('Error fetching plans:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Laden der Tarife' }, { status: 500 });
   }
 }

@@ -36,7 +36,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ users: allUsers });
   } catch (error) {
     console.error('Superadmin API error:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Laden der Superadmin-Daten' }, { status: 500 });
   }
 }
 
@@ -49,17 +49,27 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { clerkId, role } = body;
 
-    if (!clerkId || !role) {
-      return NextResponse.json({ error: 'clerkId and role required' }, { status: 400 });
+    if (!clerkId || typeof clerkId !== 'string' || clerkId.trim().length === 0) {
+      return NextResponse.json({ error: 'clerkId ist erforderlich' }, { status: 400 });
     }
 
-    await db.update(users)
-      .set({ role })
-      .where(eq(users.clerkId, clerkId));
+    const validRoles = ['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator'];
+    if (!role || !validRoles.includes(role)) {
+      return NextResponse.json({ error: `Ungültige Rolle. Erlaubt: ${validRoles.join(', ')}` }, { status: 400 });
+    }
 
-    return NextResponse.json({ success: true, message: `User ${clerkId} is now ${role}` });
+    const [updated] = await db.update(users)
+      .set({ role })
+      .where(eq(users.clerkId, clerkId.trim()))
+      .returning();
+
+    if (!updated) {
+      return NextResponse.json({ error: 'User nicht gefunden' }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, message: `User ${clerkId} ist jetzt ${role}` });
   } catch (error) {
     console.error('Error updating user role:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Aktualisieren der Rolle' }, { status: 500 });
   }
 }

@@ -8,7 +8,7 @@ const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
 
 export async function POST(req: Request) {
   if (!WEBHOOK_SECRET) {
-    return NextResponse.json({ error: 'Webhook secret not configured' }, { status: 500 });
+    return NextResponse.json({ error: 'Webhook Secret nicht konfiguriert' }, { status: 500 });
   }
 
   try {
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     const svixSignature = headersList.get('svix-signature');
 
     if (!svixId || !svixTimestamp || !svixSignature) {
-      return NextResponse.json({ error: 'Missing Svix headers' }, { status: 400 });
+      return NextResponse.json({ error: 'Fehlende Svix-Header' }, { status: 400 });
     }
 
     // Get body
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
         const primaryEmail = email_addresses?.[0]?.email_address;
         
         if (!primaryEmail) {
-          console.error('No primary email for user:', id);
+          console.error('Keine primäre E-Mail für User:', id);
           break;
         }
 
@@ -104,6 +104,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ received: true });
   } catch (error) {
     console.error('Clerk webhook error:', error);
-    return NextResponse.json({ error: 'Webhook processing failed' }, { status: 400 });
+    return NextResponse.json({ error: 'Webhook-Verarbeitung fehlgeschlagen' }, { status: 400 });
   }
 }

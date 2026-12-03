@@ -11,16 +11,31 @@ export async function POST(req: Request) {
     const { userId } = await auth();
     
     if (!userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Nicht authentifiziert' }, { status: 401 });
     }
 
     const body = await req.json();
     const { name, slug, email } = body;
 
+    if (!name || typeof name !== 'string' || name.trim().length === 0) {
+      return NextResponse.json({ error: 'Name ist erforderlich' }, { status: 400 });
+    }
+    if (!slug || typeof slug !== 'string' || slug.trim().length === 0) {
+      return NextResponse.json({ error: 'Slug ist erforderlich' }, { status: 400 });
+    }
+    if (!email || typeof email !== 'string' || !email.includes('@')) {
+      return NextResponse.json({ error: 'Gültige E-Mail ist erforderlich' }, { status: 400 });
+    }
+
+    const cleanSlug = slug.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    if (cleanSlug.length < 2) {
+      return NextResponse.json({ error: 'Slug muss mindestens 2 Zeichen haben' }, { status: 400 });
+    }
+
     // Create tenant
     const [tenant] = await db.insert(tenants).values({
-      name,
-      slug,
+      name: name.trim(),
+      slug: cleanSlug,
       subscriptionStatus: 'trial',
       trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days trial
     }).returning();
@@ -29,15 +44,15 @@ export async function POST(req: Request) {
     await db.insert(users).values({
       tenantId: tenant.id,
       clerkId: userId,
-      email,
-      name: body.name || email.split('@')[0],
+      email: email.trim().toLowerCase(),
+      name: body.name?.trim() || email.split('@')[0],
       role: 'agency_admin',
     });
 
     return NextResponse.json({ tenant }, { status: 201 });
   } catch (error) {
     console.error('Error creating tenant:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Erstellen des Tenants' }, { status: 500 });
   }
 }
 
@@ -51,7 +66,7 @@ export async function GET() {
     return NextResponse.json({ tenant: user.tenant });
   } catch (error) {
     console.error('Error fetching tenant:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Laden des Tenants' }, { status: 500 });
   }
 }
 
@@ -64,20 +79,39 @@ export async function PUT(req: Request) {
     const { user } = result;
     const tenantId = user.tenantId;
     if (!tenantId) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Kein Tenant zugewiesen' }, { status: 403 });
     }
 
     const body = await req.json();
     const { name, slug } = body;
 
+    const updates: Record<string, unknown> = { updatedAt: new Date() };
+    if (name !== undefined) {
+      if (typeof name !== 'string' || name.trim().length === 0) {
+        return NextResponse.json({ error: 'Name darf nicht leer sein' }, { status: 400 });
+      }
+      updates.name = name.trim();
+    }
+    if (slug !== undefined) {
+      const cleanSlug = slug.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+      if (cleanSlug.length < 2) {
+        return NextResponse.json({ error: 'Slug muss mindestens 2 Zeichen haben' }, { status: 400 });
+      }
+      updates.slug = cleanSlug;
+    }
+
     const [updated] = await db.update(tenants)
-      .set({ name, slug, updatedAt: new Date() })
+      .set(updates)
       .where(eq(tenants.id, tenantId))
       .returning();
+
+    if (!updated) {
+      return NextResponse.json({ error: 'Tenant nicht gefunden' }, { status: 404 });
+    }
 
     return NextResponse.json({ tenant: updated });
   } catch (error) {
     console.error('Error updating tenant:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Aktualisieren des Tenants' }, { status: 500 });
   }
 }

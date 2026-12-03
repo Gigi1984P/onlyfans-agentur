@@ -20,13 +20,24 @@ export async function GET(req: Request) {
 
     let conditions = eq(contentCalendar.tenantId, tenantId);
     if (start && end) {
+      const startDate = new Date(start);
+      const endDate = new Date(end);
+      if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
+        return NextResponse.json({ error: 'Ungültiges Datumsformat für start/end' }, { status: 400 });
+      }
       conditions = and(
         conditions,
-        gte(contentCalendar.scheduledFor, new Date(start)),
-        lte(contentCalendar.scheduledFor, new Date(end))
+        gte(contentCalendar.scheduledFor, startDate),
+        lte(contentCalendar.scheduledFor, endDate)
       )!;
     }
-    if (creatorId) conditions = and(conditions, eq(contentCalendar.creatorId, Number(creatorId)))!;
+    if (creatorId) {
+      const numCreatorId = Number(creatorId);
+      if (Number.isNaN(numCreatorId)) {
+        return NextResponse.json({ error: 'creatorId muss eine Zahl sein' }, { status: 400 });
+      }
+      conditions = and(conditions, eq(contentCalendar.creatorId, numCreatorId))!;
+    }
 
     const data = await db.query.contentCalendar.findMany({
       where: conditions,
@@ -39,7 +50,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ events: data });
   } catch (error) {
     console.error('Error fetching calendar:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Laden des Kalenders' }, { status: 500 });
   }
 }
 
@@ -53,14 +64,30 @@ export async function POST(req: Request) {
     const tenantId = user.tenantId!;
 
     const body = await req.json();
+
+    if (!body.title || typeof body.title !== 'string' || body.title.trim().length === 0) {
+      return NextResponse.json({ error: 'Titel ist erforderlich' }, { status: 400 });
+    }
+    if (!body.scheduledFor) {
+      return NextResponse.json({ error: 'scheduledFor (Datum) ist erforderlich' }, { status: 400 });
+    }
+    const scheduledDate = new Date(body.scheduledFor);
+    if (Number.isNaN(scheduledDate.getTime())) {
+      return NextResponse.json({ error: 'Ungültiges Datumsformat für scheduledFor' }, { status: 400 });
+    }
+
+    if (!body.creatorId || Number.isNaN(Number(body.creatorId))) {
+      return NextResponse.json({ error: 'creatorId ist erforderlich und muss eine Zahl sein' }, { status: 400 });
+    }
+
     const [event] = await db.insert(contentCalendar).values({
       tenantId,
-      creatorId: body.creatorId,
-      title: body.title,
-      description: body.description,
-      scheduledFor: new Date(body.scheduledFor),
-      platform: body.platform || 'onlyfans',
-      status: body.status || 'planned',
+      creatorId: Number(body.creatorId),
+      title: body.title.trim(),
+      description: body.description?.trim() || null,
+      scheduledFor: scheduledDate,
+      platform: body.platform?.trim() || 'onlyfans',
+      status: body.status?.trim() || 'planned',
       mediaUrls: body.mediaUrls || [],
       createdBy: user.id,
     }).returning();
@@ -68,7 +95,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ event }, { status: 201 });
   } catch (error) {
     console.error('Error creating calendar event:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Erstellen des Kalendereintrags' }, { status: 500 });
   }
 }
 
@@ -80,17 +107,47 @@ export async function PUT(req: Request) {
   try {
     const body = await req.json();
     const { id, ...updates } = body;
-    if (updates.scheduledFor) updates.scheduledFor = new Date(updates.scheduledFor);
+
+    if (!id || typeof id !== 'number') {
+      return NextResponse.json({ error: 'ID ist erforderlich' }, { status: 400 });
+    }
+
+    // Sanitize inputs
+    const cleanUpdates: Record<string, unknown> = {};
+    if (updates.title !== undefined) cleanUpdates.title = String(updates.title).trim();
+    if (updates.description !== undefined) cleanUpdates.description = String(updates.description).trim() || null;
+    if (updates.platform !== undefined) cleanUpdates.platform = String(updates.platform).trim() || null;
+    if (updates.status !== undefined) cleanUpdates.status = String(updates.status).trim();
+    if (updates.mediaUrls !== undefined) cleanUpdates.mediaUrls = Array.isArray(updates.mediaUrls) ? updates.mediaUrls : [];
+    if (updates.creatorId !== undefined) {
+      const numCreatorId = Number(updates.creatorId);
+      if (Number.isNaN(numCreatorId)) {
+        return NextResponse.json({ error: 'creatorId muss eine Zahl sein' }, { status: 400 });
+      }
+      cleanUpdates.creatorId = numCreatorId;
+    }
+
+    if (updates.scheduledFor !== undefined) {
+      const scheduledDate = new Date(updates.scheduledFor);
+      if (Number.isNaN(scheduledDate.getTime())) {
+        return NextResponse.json({ error: 'Ungültiges Datumsformat für scheduledFor' }, { status: 400 });
+      }
+      cleanUpdates.scheduledFor = scheduledDate;
+    }
 
     const [updated] = await db.update(contentCalendar)
-      .set(updates)
+      .set(cleanUpdates)
       .where(eq(contentCalendar.id, id))
       .returning();
+
+    if (!updated) {
+      return NextResponse.json({ error: 'Kalendereintrag nicht gefunden' }, { status: 404 });
+    }
 
     return NextResponse.json({ event: updated });
   } catch (error) {
     console.error('Error updating calendar event:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Aktualisieren des Kalendereintrags' }, { status: 500 });
   }
 }
 
@@ -102,12 +159,17 @@ export async function DELETE(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
-    if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
+    if (!id) return NextResponse.json({ error: 'ID ist erforderlich' }, { status: 400 });
 
-    await db.delete(contentCalendar).where(eq(contentCalendar.id, Number(id)));
+    const numericId = Number(id);
+    if (Number.isNaN(numericId)) {
+      return NextResponse.json({ error: 'ID muss eine Zahl sein' }, { status: 400 });
+    }
+
+    await db.delete(contentCalendar).where(eq(contentCalendar.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Error deleting calendar event:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Fehler beim Löschen des Kalendereintrags' }, { status: 500 });
   }
 }
