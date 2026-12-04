@@ -17,8 +17,10 @@ export interface PaginatedResponse<T> {
 }
 
 export function getPaginationParams(searchParams: URLSearchParams): PaginationParams {
-  const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '20', 10)));
+  const rawPage = parseInt(searchParams.get('page') || '1', 10);
+  const rawLimit = parseInt(searchParams.get('limit') || '20', 10);
+  const page = Number.isNaN(rawPage) ? 1 : Math.max(1, rawPage);
+  const limit = Number.isNaN(rawLimit) ? 20 : Math.min(100, Math.max(1, rawLimit));
   return { page, limit };
 }
 

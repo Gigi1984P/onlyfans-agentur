@@ -1,0 +1,707 @@
+openapi: 3.0.4
+info:
+  title: OnlyFans Agentur API
+  description: Multitenant OnlyFans Management SaaS API
+  version: 0.1.0
+  contact:
+    name: Gigi1984P
+servers:
+  - url: https://onlyfans-agentur.vercel.app/api
+    description: Production
+  - url: http://localhost:3000/api
+    description: Local Development
+
+security:
+  - ClerkSession: []
+
+paths:
+  /analytics:
+    get:
+      summary: Creator Analytics abrufen
+      description: Liefert Subscribers, Earnings, Messages und NewFans pro Tag für einen Creator.
+      tags:
+        - Analytics
+      parameters:
+        - name: creatorId
+          in: query
+          schema:
+            type: integer
+          description: Optional — Filter nach Creator
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 30
+          description: Zeitraum in Tagen
+      responses:
+        '200':
+          description: Analytics-Daten
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  analytics:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Analytics'
+        '500':
+          description: Serverfehler
+
+  /calendar:
+    get:
+      summary: Content-Kalender abrufen
+      description: Liefert alle geplanten Posts im Zeitraum.
+      tags:
+        - Calendar
+      parameters:
+        - name: start
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: end
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: creatorId
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paginierte Events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponse'
+        '400':
+          description: Ungültiges Datumsformat
+        '500':
+          description: Serverfehler
+    post:
+      summary: Kalendereintrag erstellen
+      tags:
+        - Calendar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalendarEventInput'
+      responses:
+        '201':
+          description: Erstellt
+        '400':
+          description: Validierungsfehler
+        '403':
+          description: Unzureichende Rechte
+    put:
+      summary: Kalendereintrag aktualisieren
+      tags:
+        - Calendar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalendarEventInput'
+      responses:
+        '200':
+          description: Aktualisiert
+        '404':
+          description: Nicht gefunden
+    delete:
+      summary: Kalendereintrag löschen
+      tags:
+        - Calendar
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Gelöscht
+        '400':
+          description: Ungültige ID
+
+  /chat-templates:
+    get:
+      summary: Chat-Templates abrufen
+      tags:
+        - Chat Templates
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: creatorId
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paginierte Templates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponse'
+    post:
+      summary: Chat-Template erstellen
+      tags:
+        - Chat Templates
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatTemplateInput'
+      responses:
+        '201':
+          description: Erstellt
+    put:
+      summary: Chat-Template aktualisieren
+      tags:
+        - Chat Templates
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatTemplateInput'
+      responses:
+        '200':
+          description: Aktualisiert
+    delete:
+      summary: Chat-Template löschen
+      tags:
+        - Chat Templates
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Gelöscht
+
+  /creators:
+    get:
+      summary: Creator abrufen
+      tags:
+        - Creators
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Paginierte Creators
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponse'
+    post:
+      summary: Creator erstellen
+      tags:
+        - Creators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatorInput'
+      responses:
+        '201':
+          description: Erstellt
+        '403':
+          description: Tarif-Limit erreicht
+    put:
+      summary: Creator aktualisieren
+      tags:
+        - Creators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatorInput'
+      responses:
+        '200':
+          description: Aktualisiert
+    delete:
+      summary: Creator löschen
+      tags:
+        - Creators
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Gelöscht
+
+  /me:
+    get:
+      summary: Aktueller User
+      tags:
+        - Auth
+      responses:
+        '200':
+          description: User-Informationen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /plans:
+    get:
+      summary: Tarife abrufen
+      tags:
+        - Plans
+      responses:
+        '200':
+          description: Alle verfügbaren Tarife
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Plan'
+
+  /tasks:
+    get:
+      summary: Aufgaben abrufen
+      tags:
+        - Tasks
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [todo, in_progress, done]
+      responses:
+        '200':
+          description: Paginierte Tasks
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponse'
+    post:
+      summary: Aufgabe erstellen
+      tags:
+        - Tasks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+      responses:
+        '201':
+          description: Erstellt
+    put:
+      summary: Aufgabe aktualisieren
+      tags:
+        - Tasks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+      responses:
+        '200':
+          description: Aktualisiert
+    delete:
+      summary: Aufgabe löschen
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Gelöscht
+
+  /tenant:
+    get:
+      summary: Aktueller Tenant
+      tags:
+        - Tenant
+      responses:
+        '200':
+          description: Tenant-Informationen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '404':
+          description: Kein Tenant vorhanden (Onboarding nötig)
+
+  /superadmin/users:
+    get:
+      summary: Alle Users (SaaS-Admin only)
+      tags:
+        - Superadmin
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Alle Users
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponse'
+        '403':
+          description: Keine Berechtigung
+
+  /webhooks/clerk:
+    post:
+      summary: Clerk Webhook
+      description: Empfängt User-Events von Clerk (user.created, user.updated)
+      tags:
+        - Webhooks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Verarbeitet
+        '401':
+          description: Ungültige Signatur
+
+  /webhooks/revolut:
+    post:
+      summary: Revolut Webhook
+      description: Empfängt Payment-Events von Revolut Merchant
+      tags:
+        - Webhooks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Verarbeitet
+        '401':
+          description: Ungültige Signatur
+
+components:
+  securitySchemes:
+    ClerkSession:
+      type: http
+      scheme: bearer
+      description: Clerk Session Cookie oder Bearer Token
+
+  schemas:
+    Analytics:
+      type: object
+      properties:
+        id:
+          type: integer
+        tenantId:
+          type: integer
+        creatorId:
+          type: integer
+        date:
+          type: string
+          format: date-time
+        subscribers:
+          type: integer
+        earnings:
+          type: integer
+          description: In Cent
+        messagesSent:
+          type: integer
+        newFans:
+          type: integer
+
+    CalendarEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        scheduledFor:
+          type: string
+          format: date-time
+        platform:
+          type: string
+          enum: [onlyfans, instagram, twitter, tiktok]
+        status:
+          type: string
+          enum: [planned, in_progress, published, cancelled]
+        creatorId:
+          type: integer
+
+    CalendarEventInput:
+      type: object
+      required: [title, scheduledFor, creatorId]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        scheduledFor:
+          type: string
+          format: date-time
+        platform:
+          type: string
+          enum: [onlyfans, instagram, twitter, tiktok]
+          default: onlyfans
+        status:
+          type: string
+          enum: [planned, in_progress, published, cancelled]
+          default: planned
+        creatorId:
+          type: integer
+
+    ChatTemplate:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        creatorId:
+          type: integer
+          nullable: true
+
+    ChatTemplateInput:
+      type: object
+      required: [title, content]
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        creatorId:
+          type: integer
+
+    Creator:
+      type: object
+      properties:
+        id:
+          type: integer
+        displayName:
+          type: string
+        bio:
+          type: string
+          nullable: true
+        platform:
+          type: string
+        handle:
+          type: string
+        isActive:
+          type: boolean
+        creatorId:
+          type: integer
+
+    CreatorInput:
+      type: object
+      required: [displayName, creatorId]
+      properties:
+        displayName:
+          type: string
+        bio:
+          type: string
+        platform:
+          type: string
+          default: onlyfans
+        handle:
+          type: string
+        creatorId:
+          type: integer
+
+    Plan:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        priceMonthly:
+          type: integer
+          description: In Cent
+        priceYearly:
+          type: integer
+          description: In Cent
+        currency:
+          type: string
+          default: EUR
+        maxCreators:
+          type: integer
+        maxUsers:
+          type: integer
+
+    Task:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [todo, in_progress, done]
+        priority:
+          type: string
+          enum: [low, medium, high]
+        dueDate:
+          type: string
+          format: date-time
+        assignedTo:
+          type: integer
+        creatorId:
+          type: integer
+
+    TaskInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [todo, in_progress, done]
+        priority:
+          type: string
+          enum: [low, medium, high]
+        dueDate:
+          type: string
+          format: date-time
+        assignedTo:
+          type: integer
+        creatorId:
+          type: integer
+
+    Tenant:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        planId:
+          type: integer
+        stripeCustomerId:
+          type: string
+        revolutCustomerId:
+          type: string
+        trialEndsAt:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        clerkId:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+        role:
+          type: string
+          enum: [saas_admin, agency_admin, agency_manager, agency_operator]
+        tenantId:
+          type: integer
+
+    PaginatedResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+        pagination:
+          type: object
+          properties:
+            page:
+              type: integer
+            limit:
+              type: integer
+            total:
+              type: integer
+            totalPages:
+              type: integer
+            hasNext:
+              type: boolean
+            hasPrev:
+              type: boolean
