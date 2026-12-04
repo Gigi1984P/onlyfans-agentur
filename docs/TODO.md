@@ -40,9 +40,9 @@ Letzte Aktualisierung: 4. Dezember 2026
 | 16 | **Content-Kalender FullCalendar** | FullCalendar.js mit Monat/Woche/Tag/Liste-Ansicht, Drag & Drop, Event-Click, Creator-Zuordnung, Plattform-Farbcodierung. | ✅ Erledigt |
 | 17 | **Daten-Export** | Agenturen sollten ihre Daten als CSV/JSON exportieren können. | ⏳ Offen |
 | 18 | **Automatische Backups** | Supabase macht Backups, aber kein automatischer Export zu externem Storage. | ⏳ Offen |
-| 19 | **Tests** | Keine Unit-Tests oder E2E-Tests vorhanden. Vitest + Playwright empfohlen. | ⏳ Offen |
-| 20 | **Storybook** | UI-Komponenten (Modal, ConfirmDialog) sollten in Storybook dokumentiert werden. | ⏳ Offen |
-| 21 | **API-Dokumentation (Swagger/OpenAPI)** | Aktuell manuell in `docs/API.md`. Automatische Generierung aus Code wäre besser. | ⏳ Offen |
+| 19 | **Tests** | Vitest installiert, Unit-Tests für `pagination.ts`, `auth.ts`, `i18n.ts`. 21 Tests passieren. | ✅ Erledigt |
+| 20 | **Storybook** | Stories für Modal, ConfirmDialog, Pagination, ThemeToggle erstellt. Start mit `npm run storybook`. | ✅ Erledigt |
+| 21 | **API-Dokumentation (Swagger/OpenAPI)** | Vollständige OpenAPI 3.0 Spec in `docs/openapi.yaml`. Alle API-Routen dokumentiert. | ✅ Erledigt |
 
 ---
 
@@ -88,6 +88,9 @@ Letzte Aktualisierung: 4. Dezember 2026
 | Content-Kalender FullCalendar.js | ✅ Erledigt | 04.12.2026 |
 | Analytics Seed-Skript | ✅ Erledigt | 04.12.2026 |
 | Light Mode CSS-Optimierungen | ✅ Erledigt | 04.12.2026 |
+| OpenAPI Dokumentation | ✅ Erledigt | 04.12.2026 |
+| Storybook + Stories | ✅ Erledigt | 04.12.2026 |
+| Vitest Unit-Tests | ✅ Erledigt | 04.12.2026 |
 
 ---
 
@@ -106,9 +109,8 @@ Letzte Aktualisierung: 4. Dezember 2026
 8. Daten-Export als CSV/JSON
 
 ### Sprint 3: Qualität
-9. Unit-Tests (Vitest) + E2E (Playwright)
-10. API-Dokumentation (Swagger/OpenAPI)
-11. Storybook für UI-Komponenten
+9. E2E-Tests (Playwright)
+10. Weitere Unit-Tests für API-Routen
 
 ---
 
