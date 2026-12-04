@@ -1,6 +1,6 @@
 # Offene Aufgaben & Roadmap
 
-Letzte Aktualisierung: 30. November 2026
+Letzte Aktualisierung: 4. Dezember 2026
 
 ---
 
@@ -18,11 +18,11 @@ Letzte Aktualisierung: 30. November 2026
 
 | # | Aufgabe | Beschreibung | Status |
 |---|---------|-------------|--------|
-|| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Aktuell nur UI (Settings → Upgrade Button), aber keine echte Zahlungsabwicklung. | ⏳ Offen |
-|| 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, API enforced jetzt. Creator-POST prüft Limits. | ✅ Erledigt |
-|| 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen via Resend angebunden. Inngest sendet jetzt echte E-Mails. | ✅ Erledigt |
-|| 7 | **API-Schlüssel-Verwaltung** | Revolut API-Keys und andere Secrets über Vercel Secrets / 1Password. | ⏳ Offen |
-|| 8 | **Fehlerbehandlung verbessern** | API-Routen geben jetzt spezifische Fehlermeldungen (z.B. "Maximale Creator-Anzahl erreicht", Validierung). | ✅ Erledigt |
+| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Aktuell nur UI (Settings → Upgrade Button), aber keine echte Zahlungsabwicklung. | ⏳ Offen |
+| 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, API enforced jetzt. Creator-POST prüft Limits. | ✅ Erledigt |
+| 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen via Resend angebunden. Inngest sendet jetzt echte E-Mails. | ✅ Erledigt |
+| 7 | **API-Schlüssel-Verwaltung** | Revolut API-Keys und andere Secrets über Vercel Secrets / 1Password. | ⏳ Offen |
+| 8 | **Fehlerbehandlung verbessern** | API-Routen geben jetzt spezifische Fehlermeldungen (z.B. "Maximale Creator-Anzahl erreicht", Validierung). | ✅ Erledigt |
 
 ---
 
@@ -31,17 +31,18 @@ Letzte Aktualisierung: 30. November 2026
 | # | Aufgabe | Beschreibung | Status |
 |---|---------|-------------|--------|
 | 9 | **User-Verwaltung im Frontend** | Agency-Admin soll Team-Mitglieder einladen können (E-Mail-Einladung). Aktuell nur manuell über DB möglich. | ⏳ Offen |
-| 10 | **Creator-Analytics** | `analytics`-Tabelle existiert, aber Dashboard zeigt keine Charts. Integration von Chart.js oder Recharts. | ⏳ Offen |
+| 10 | **Creator-Analytics** | Recharts-Charts für Subscribers, Earnings, Messages, New Fans. API-Route + Analytics-Seite implementiert. Seed-Skript für Demo-Daten in `scripts/seed-analytics.ts`. | ✅ Erledigt |
 | 11 | **Datei-Uploads** | Bilder/Videos für Content-Kalender. Braucht S3/Cloudflare R2 oder Supabase Storage. | ⏳ Offen |
-|| 12 | **Dark/Light Mode** | Theme-Toggle implementiert. Umschaltung zwischen Dark und Light Mode via CSS-Overrides. | ✅ Erledigt |
-| 13 | **Mobile-Optimierung** | Sidebar und Tabellen sind auf Mobile noch nicht optimal. Burger-Menü fehlt. | ⏳ Offen |
-| 14 | **i18n (Mehrsprachigkeit)** | Alles ist auf Deutsch. Englische Übersetzung für internationale Kunden. | ⏳ Offen |
-|| 15 | **API-Rate-Limiting** | Rate-Limits auf allen API-Routen via Upstash Redis. 100 req/min pro IP. | ✅ Erledigt |
-| 16 | **Daten-Export** | Agenturen sollten ihre Daten als CSV/JSON exportieren können. | ⏳ Offen |
-| 17 | **Automatische Backups** | Supabase macht Backups, aber kein automatischer Export zu externem Storage. | ⏳ Offen |
-| 18 | **Tests** | Keine Unit-Tests oder E2E-Tests vorhanden. Vitest + Playwright empfohlen. | ⏳ Offen |
-| 19 | **Storybook** | UI-Komponenten (Modal, ConfirmDialog) sollten in Storybook dokumentiert werden. | ⏳ Offen |
-| 20 | **API-Dokumentation (Swagger/OpenAPI)** | Aktuell manuell in `docs/API.md`. Automatische Generierung aus Code wäre besser. | ⏳ Offen |
+| 12 | **Dark/Light Mode** | Theme-Toggle implementiert. Umschaltung zwischen Dark und Light Mode via CSS-Overrides. | ✅ Erledigt |
+| 13 | **Mobile-Optimierung** | Sidebar als Burger-Menü/Drawer, responsive Tabellen, responsive Layout. | ✅ Erledigt |
+| 14 | **i18n (Mehrsprachigkeit)** | Dictionaries `de`/`en`, React Context Provider, Sidebar + Dashboard übersetzt. Weitere Seiten folgen. | ✅ Erledigt |
+| 15 | **API-Rate-Limiting** | Rate-Limits auf allen API-Routen via Upstash Redis. 100 req/min pro IP. | ✅ Erledigt |
+| 16 | **Content-Kalender FullCalendar** | FullCalendar.js mit Monat/Woche/Tag/Liste-Ansicht, Drag & Drop, Event-Click, Creator-Zuordnung, Plattform-Farbcodierung. | ✅ Erledigt |
+| 17 | **Daten-Export** | Agenturen sollten ihre Daten als CSV/JSON exportieren können. | ⏳ Offen |
+| 18 | **Automatische Backups** | Supabase macht Backups, aber kein automatischer Export zu externem Storage. | ⏳ Offen |
+| 19 | **Tests** | Keine Unit-Tests oder E2E-Tests vorhanden. Vitest + Playwright empfohlen. | ⏳ Offen |
+| 20 | **Storybook** | UI-Komponenten (Modal, ConfirmDialog) sollten in Storybook dokumentiert werden. | ⏳ Offen |
+| 21 | **API-Dokumentation (Swagger/OpenAPI)** | Aktuell manuell in `docs/API.md`. Automatische Generierung aus Code wäre besser. | ⏳ Offen |
 
 ---
 
@@ -49,11 +50,11 @@ Letzte Aktualisierung: 30. November 2026
 
 | # | Bug | Beschreibung | Workaround |
 |---|-----|-------------|------------|
-|| 1 | **Trial-Reminder E-Mails** | Inngest-Function `trialReminder` sendet jetzt echte E-Mails via Resend. | Resend API-Key in GitHub Secrets hinterlegen |
-|| 2 | **drizzle-kit push Timeout** | Verbindung zu Supabase von lokaler Umgebung schlägt fehl (Network-Timeout). | `setup.sql` manuell in SQL Editor |
+| 1 | **Trial-Reminder E-Mails** | Inngest-Function `trialReminder` sendet jetzt echte E-Mails via Resend. | Resend API-Key in GitHub Secrets hinterlegen |
+| 2 | **drizzle-kit push Timeout** | Verbindung zu Supabase von lokaler Umgebung schlägt fehl (Network-Timeout). | `setup.sql` manuell in SQL Editor |
 | 3 | **Operator-Task-Update** | Operator kann `assignedTo` ändern, aber Frontend-Button ist ausgeblendet. API erlaubt es aber. | Funktioniert über API, UI inkonsistent |
 | 4 | **Keine Bilder im Content-Kalender** | `mediaUrls` (JSONB) existiert, aber Upload-Funktion fehlt komplett. | Nur Text-Posts möglich |
-|| 5 | **Keine Pagination** | Pagination ist jetzt auf allen Listen (Creator, Tasks, Calendar, Chat-Templates) implementiert. | ✅ Erledigt |
+| 5 | **Keine Pagination** | Pagination ist jetzt auf allen Listen (Creator, Tasks, Calendar, Chat-Templates) implementiert. | ✅ Erledigt |
 
 ---
 
@@ -74,6 +75,19 @@ Letzte Aktualisierung: 30. November 2026
 | SaaS-Admin Dashboard | ✅ Erledigt | 30.11.2026 |
 | Pricing/Tarife-System | ✅ Erledigt | 30.11.2026 |
 | Projekt-Dokumentation | ✅ Erledigt | 30.11.2026 |
+| Tarif-Limits enforce | ✅ Erledigt | 03.12.2026 |
+| Revolut Webhook Signatur | ✅ Erledigt | 03.12.2026 |
+| Fehlerbehandlung verbessern | ✅ Erledigt | 03.12.2026 |
+| Resend E-Mail-Service | ✅ Erledigt | 03.12.2026 |
+| Pagination Backend + Frontend | ✅ Erledigt | 03.12.2026 |
+| Mobile-Optimierung | ✅ Erledigt | 03.12.2026 |
+| Rate-Limiting | ✅ Erledigt | 03.12.2026 |
+| Dark/Light Mode | ✅ Erledigt | 04.12.2026 |
+| i18n (Mehrsprachigkeit) | ✅ Erledigt | 04.12.2026 |
+| Creator-Analytics mit Charts | ✅ Erledigt | 04.12.2026 |
+| Content-Kalender FullCalendar.js | ✅ Erledigt | 04.12.2026 |
+| Analytics Seed-Skript | ✅ Erledigt | 04.12.2026 |
+| Light Mode CSS-Optimierungen | ✅ Erledigt | 04.12.2026 |
 
 ---
 
@@ -86,16 +100,15 @@ Letzte Aktualisierung: 30. November 2026
 4. Revolut Payment Integration
 5. E-Mail-Service (Resend/SendGrid) anbinden
 
-### Sprint 2: Limits & Sicherheit
-6. Tarif-Limits in API enforce (maxCreators, maxUsers)
-7. Rate-Limiting auf API-Routen
-8. Fehlerbehandlung verbessern
+### Sprint 2: UX & Wachstum
+6. User-Einladungen im Frontend
+7. Datei-Uploads für Content (S3/Supabase Storage)
+8. Daten-Export als CSV/JSON
 
-### Sprint 3: UX & Wachstum
-9. Mobile-Optimierung
-10. User-Einladungen im Frontend
-11. Creator-Analytics Dashboard
-12. Datei-Uploads für Content
+### Sprint 3: Qualität
+9. Unit-Tests (Vitest) + E2E (Playwright)
+10. API-Dokumentation (Swagger/OpenAPI)
+11. Storybook für UI-Komponenten
 
 ---
 
@@ -107,7 +120,7 @@ Letzte Aktualisierung: 30. November 2026
 - **Mobile App**: React Native oder PWA
 - **API für Drittanbieter**: Öffentliche API mit API-Keys
 - **Affiliate-System**: Provision für Werber
-- **Mehrsprachigkeit**: Englisch, Spanisch, Französisch
+- **Mehrsprachigkeit**: Spanisch, Französisch (i18n-Framework steht)
 
 ---
 
