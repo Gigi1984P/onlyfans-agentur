@@ -37,7 +37,7 @@ html:not(.dark) .bg-gray-800 {
   background-color: #f1f5f9 !important;
 }
 
-html:not(.dark) .bg-gray-800\\/50 {
+html:not(.dark) [class*="bg-gray-800/50"] {
   background-color: rgba(241, 245, 249, 0.8) !important;
 }
 
@@ -61,15 +61,16 @@ html:not(.dark) .border-gray-700 {
   border-color: #cbd5e1 !important;
 }
 
-html:not(.dark) .hover\\:bg-gray-800:hover {
+html:not(.dark) .hover\:bg-gray-800:hover {
   background-color: #e2e8f0 !important;
 }
 
-html:not(.dark) .hover\\:bg-gray-700\\/50:hover {
+/* Use attribute selector for fractional opacity variants */
+html:not(.dark) [class*="bg-gray-700/50"]:hover {
   background-color: rgba(226, 232, 240, 0.5) !important;
 }
 
-html:not(.dark) .bg-pink-500\\/10 {
+html:not(.dark) [class*="bg-pink-500/10"] {
   background-color: rgba(236, 72, 153, 0.08) !important;
 }
 
