@@ -43,6 +43,7 @@ Letzte Aktualisierung: 4. Dezember 2026
 | 19 | **Tests** | Vitest installiert, Unit-Tests für `pagination.ts`, `auth.ts`, `i18n.ts`. 21 Tests passieren. | ✅ Erledigt |
 | 20 | **Storybook** | Stories für Modal, ConfirmDialog, Pagination, ThemeToggle erstellt. Start mit `npm run storybook`. | ✅ Erledigt |
 | 21 | **API-Dokumentation (Swagger/OpenAPI)** | Vollständige OpenAPI 3.0 Spec in `docs/openapi.yaml`. Alle API-Routen dokumentiert. | ✅ Erledigt |
+| 22 | **Landingpage (wowendo-Style)** | Public Landingpage mit Header, Hero, Features, Testimonials, Pricing, CTA, Footer. Dark Mode, pink-Accent, responsive. | ✅ Erledigt |
 
 ---
 
@@ -91,6 +92,7 @@ Letzte Aktualisierung: 4. Dezember 2026
 | OpenAPI Dokumentation | ✅ Erledigt | 04.12.2026 |
 | Storybook + Stories | ✅ Erledigt | 04.12.2026 |
 | Vitest Unit-Tests | ✅ Erledigt | 04.12.2026 |
+| Landingpage (wowendo-Style) | ✅ Erledigt | 04.12.2026 |
 
 ---
 
