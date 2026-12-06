@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import { Settings, CreditCard, ArrowRight, Zap, Users, Mail, Trash2, UserPlus } from 'lucide-react';
+import { Settings, CreditCard, ArrowRight, Zap, Users, Mail, Trash2, UserPlus, Download, FileJson, FileSpreadsheet } from 'lucide-react';
 
 interface Tenant {
   id: number;
@@ -85,6 +85,38 @@ export default function SettingsPage() {
     };
     fetchData();
   }, []);
+
+  const handleExport = async (type: string, format: 'csv' | 'json') => {
+    try {
+      const res = await fetch(`/api/export?type=${type}&format=${format}`);
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || 'Export fehlgeschlagen');
+      }
+      if (format === 'csv') {
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${type}.csv`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+        toast.success(`${type}.csv heruntergeladen`);
+      } else {
+        const data = await res.json();
+        const blob = new Blob([JSON.stringify(data.data, null, 2)], { type: 'application/json' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${type}.json`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+        toast.success(`${type}.json heruntergeladen`);
+      }
+    } catch (error: any) {
+      toast.error(error.message || 'Fehler beim Export');
+    }
+  };
 
   const handleUpgrade = async (planId: number) => {
     setCheckoutLoading(planId);
@@ -365,6 +397,44 @@ export default function SettingsPage() {
                 </div>
               ))
             )}
+          </div>
+        </div>
+
+        {/* Daten-Export */}
+        <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Download className="w-5 h-5 text-pink-500" />
+            <h2 className="text-lg font-semibold">Daten-Export</h2>
+          </div>
+          <p className="text-sm text-gray-400 mb-4">Lade deine Agentur-Daten als CSV oder JSON herunter.</p>
+          <div className="space-y-2">
+            {[
+              { key: 'creators', label: 'Creator' },
+              { key: 'tasks', label: 'Tasks' },
+              { key: 'calendar', label: 'Content-Kalender' },
+              { key: 'templates', label: 'Chat-Templates' },
+              { key: 'analytics', label: 'Analytics' },
+            ].map((item) => (
+              <div key={item.key} className="flex items-center justify-between p-2 bg-gray-950 rounded-lg border border-gray-800">
+                <span className="text-sm">{item.label}</span>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleExport(item.key, 'csv')}
+                    className="text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded flex items-center gap-1 transition-colors"
+                  >
+                    <FileSpreadsheet className="w-3 h-3" />
+                    CSV
+                  </button>
+                  <button
+                    onClick={() => handleExport(item.key, 'json')}
+                    className="text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded flex items-center gap-1 transition-colors"
+                  >
+                    <FileJson className="w-3 h-3" />
+                    JSON
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
