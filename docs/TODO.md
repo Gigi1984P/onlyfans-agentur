@@ -8,7 +8,7 @@ Letzte Aktualisierung: 4. Dezember 2026
 
 | # | Aufgabe | Beschreibung | Status |
 |---|---------|-------------|--------|
-| 1 | **Supabase DB-Setup** | `src/db/setup.sql` muss in Supabase SQL Editor ausgeführt werden. Ohne das funktionieren alle Features nicht. | ⏳ Wartet auf User |
+| 1 | **~~Supabase DB-Setup~~** | ~~`src/db/setup.sql` muss in Supabase SQL Editor ausgeführt werden.~~ Direkte Postgres auf Hostinger VM aktiv. Schema via Drizzle eingespielt. | ✅ Erledigt |
 | 2 | **Clerk Webhook konfigurieren** | Webhook-Endpoint in Clerk Dashboard muss auf `https://onlyfans-agentur.vercel.app/api/webhooks/clerk` zeigen. | ⏳ Wartet auf User |
 | 3 | **SaaS-Admin Rolle setzen** | Erster User bekommt automatisch `agency_admin`. Muss manuell zu `saas_admin` geändert werden: `UPDATE users SET role = 'saas_admin' WHERE clerk_id = '...';` | ⏳ Wartet auf User |
 
