@@ -2,7 +2,7 @@
 
 ## Übersicht
 
-Das Projekt wird auf **Vercel** gehostet, die Datenbank läuft bei **Supabase**. Der Deployments-Prozess ist vollständig automatisiert über GitHub Actions.
+Das Projekt wird auf **Vercel** gehostet, die Datenbank läuft als **PostgreSQL** auf einer Hostinger VM. Der Deployments-Prozess ist vollständig automatisiert über GitHub Actions.
 
 ---
 
@@ -10,37 +10,46 @@ Das Projekt wird auf **Vercel** gehostet, die Datenbank läuft bei **Supabase**.
 
 1. GitHub-Repository mit Push-Zugriff
 2. Vercel-Account (vercel.com)
-3. Supabase-Projekt (supabase.com)
+3. Hostinger VM mit Docker (PostgreSQL)
 4. Clerk-Account (clerk.com)
 5. Revolut Merchant-Account (revolut.com/business)
 6. SSH-Deploy-Key für GitHub (optional, empfohlen)
 
 ---
 
-## Schritt 1: Supabase einrichten
+## Schritt 1: PostgreSQL auf Hostinger VM einrichten
 
-### 1.1 Neues Projekt erstellen
+### 1.1 Docker-Container starten
 
-1. supabase.com → New Project
-2. Name: `onlyfans-agentur`
-3. Region: Frankfurt (`eu-central-1`)
-4. Passwort: Starkes Passwort notieren!
+```bash
+# Auf der Hostinger VM ausführen:
+docker run -d --name onlyfans-postgres \
+  -e POSTGRES_USER=ReD5MUOOJBJ02BzE \
+  -e POSTGRES_PASSWORD=by437YxiJdzYrfAxoGdZX9xN0drOSMWD \
+  -e POSTGRES_DB=VpvTsMlwMRA9Wjxt \
+  -p 5432:5432 \
+  -v postgres_data:/var/lib/postgresql/data \
+  postgres:16-alpine
+```
 
-### 1.2 Datenbank-Tabellen erstellen
+### 1.2 Connection String
 
-1. Im Dashboard → SQL Editor → New Query
-2. Den gesamten Inhalt von `src/db/setup.sql` einfügen
-3. Run
+Format:
+```
+postgresql://ReD5MUOOJBJ02BzE:by437YxiJdzYrfAxoGdZX9xN0drOSMWD@[VM-IP]:5432/VpvTsMlwMRA9Wjxt
+```
 
-Das erstellt alle Tabellen, ENUMs, Indizes, RLS-Policies und Seed-Daten.
+**Aktueller Connection String** (aus `.env.local`):
+```
+postgresql://ReD5MUOOJBJ02BzE:by437YxiJdzYrfAxoGdZX9xN0drOSMWD@187.124.0.184:32782/VpvTsMlwMRA9Wjxt
+```
 
-### 1.3 Connection String holen
+### 1.3 Schema einspielen
 
-1. Settings → Database → Connection string → URI
-2. Format:
-   ```
-   postgresql://postgres:[PASSWORD]@db.[PROJECT-ID].supabase.co:5432/postgres
-   ```
+```bash
+# Lokal ausführen:
+npx drizzle-kit push --force
+```
 
 ---
 
@@ -83,19 +92,21 @@ In Project Settings → Environment Variables:
 
 | Variable | Wert | Umgebung |
 |----------|------|----------|
-| `DATABASE_URL` | Supabase Connection String | Production |
+| `DATABASE_URL` | Hostinger Postgres Connection String | Production |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk Publishable Key | Production |
 | `CLERK_SECRET_KEY` | Clerk Secret Key | Production |
 | `CLERK_WEBHOOK_SECRET` | Clerk Webhook Signing Secret | Production |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL | Production |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL (nur für Storage) | Production |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Anon Key | Production |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase Service Role Key | Production |
 | `REVOLUT_API_KEY` | Revolut API Key | Production |
 | `REVOLUT_WEBHOOK_SECRET` | Revolut Webhook Secret | Production |
-| `INNGEST_SIGNING_KEY` | Inngest Signing Key | Production |
-| `INNGEST_EVENT_KEY` | Inngest Event Key | Production |
+| `APP_URL` | `https://onlyfans-agentur.vercel.app` | Production |
 | `VERCEL_TOKEN` | Vercel Token (für CI/CD) | GitHub Secret |
 | `VERCEL_ORG_ID` | Vercel Organization ID | GitHub Secret |
 | `VERCEL_PROJECT_ID` | Vercel Project ID | GitHub Secret |
+
+**Hinweis:** Supabase wird nur noch für Storage (Datei-Uploads/Backups) verwendet, nicht mehr als Datenbank.
 
 ---
 
@@ -109,16 +120,16 @@ Folgende Secrets anlegen:
 
 | Secret | Beschreibung |
 |--------|-------------|
-| `DATABASE_URL` | Supabase PostgreSQL Connection String |
+| `DATABASE_URL` | Hostinger Postgres Connection String |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk Publishable Key |
 | `CLERK_SECRET_KEY` | Clerk Secret Key |
 | `CLERK_WEBHOOK_SECRET` | Clerk Webhook Secret |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase URL (für Storage) |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Anon Key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase Service Role Key |
 | `REVOLUT_API_KEY` | Revolut API Key |
 | `REVOLUT_WEBHOOK_SECRET` | Revolut Webhook Secret |
-| `INNGEST_SIGNING_KEY` | Inngest Signing Key |
-| `INNGEST_EVENT_KEY` | Inngest Event Key |
+| `APP_URL` | `https://onlyfans-agentur.vercel.app` |
 | `VERCEL_TOKEN` | Vercel Token (vercel.com/account/tokens) |
 | `VERCEL_ORG_ID` | Vercel Org ID (aus Project Settings) |
 | `VERCEL_PROJECT_ID` | Vercel Project ID (aus Project Settings) |
@@ -172,7 +183,7 @@ Ab jetzt wird bei jedem Push auf `master` automatisch deployt.
 1. App öffnen: https://onlyfans-agentur.vercel.app
 2. Mit Clerk anmelden (Sign-Up)
 3. Onboarding durchführen (Agentur erstellen)
-4. In Supabase SQL Editor:
+4. In der Datenbank (lokal via `psql` oder direkt auf Hostinger VM):
    ```sql
    SELECT clerk_id FROM users WHERE email = 'deine@email.de';
    ```
@@ -190,13 +201,16 @@ Ab jetzt wird bei jedem Push auf `master` automatisch deployt.
 
 Supabase führt automatisch tägliche Backups durch. Manuelles Backup:
 
-1. Supabase Dashboard → Database → Backups
-2. "Trigger Backup" klicken
+```bash
+npm run backup
+```
+
+Backups werden als ZIP zu Supabase Storage hochgeladen (Bucket: `backups/onlyfans-agentur`). Retention: 7 Tage.
 
 ### Logs
 
 - **Vercel**: dashboard.vercel.com → Project → Logs
-- **Supabase**: Supabase Dashboard → Logs
+- **PostgreSQL**: Auf der Hostinger VM: `docker logs onlyfans-postgres`
 - **Inngest**: inngest.com → Functions
 
 ### Updates
@@ -226,8 +240,9 @@ git push origin master
 
 ### Datenbank-Connection Timeout
 
-- Prüfen, ob `DATABASE_URL` korrekt ist
-- Supabase PgBouncer verwenden (Port 6543 statt 5432)
+- Prüfen, ob Hostinger VM läuft und Port erreichbar ist
+- `DATABASE_URL` in Vercel prüfen
+- Firewall-Regeln: Port muss für Vercel offen sein (oder Connection Pooler verwenden)
 
 ### Clerk Webhook 404
 
@@ -246,11 +261,11 @@ git push origin master
 | Service | Kosten/Monat |
 |---------|-------------|
 | Vercel (Pro) | ~$20 |
-| Supabase (Pro) | ~$25 |
+| Hostinger VM | ~$5-10 |
 | Clerk (Pro) | ~$25 |
 | Inngest (Free Tier) | $0 |
 | Revolut (Transaktionsgebühren) | ~1% |
-| **Gesamt** | **~$70/Monat** |
+| **Gesamt** | **~$55/Monat** |
 
 ---
 
@@ -258,5 +273,5 @@ git push origin master
 
 Bei Problemen:
 1. Vercel Logs prüfen
-2. Supabase Logs prüfen
+2. Hostinger VM Status prüfen (`docker ps`)
 3. GitHub Issues erstellen
