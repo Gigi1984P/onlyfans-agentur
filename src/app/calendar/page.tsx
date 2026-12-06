@@ -163,6 +163,26 @@ export default function CalendarPage() {
     modal.open();
   };
 
+  const handleEventDrop = async (dropInfo: any) => {
+    if (!canManage) return;
+    const eventId = Number(dropInfo.event.id);
+    const newDate = dropInfo.event.start.toISOString();
+
+    try {
+      const res = await fetch('/api/calendar', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: eventId, scheduledFor: newDate }),
+      });
+
+      if (!res.ok) throw new Error('Failed to move');
+      toast.success('Event verschoben');
+    } catch {
+      toast.error('Fehler beim Verschieben');
+      dropInfo.revert();
+    }
+  };
+
   const handleDelete = (id: number) => {
     setDeletingId(id);
     confirmDialog.open();
@@ -246,6 +266,8 @@ export default function CalendarPage() {
 
           events={calendarEvents}
           eventClick={handleEventClick}
+          editable={canManage || false}
+          eventDrop={handleEventDrop}
           selectable={canManage || false}
           select={handleSelect}
           selectMirror={true}
