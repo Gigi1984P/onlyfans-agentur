@@ -28,6 +28,17 @@ export default function SettingsPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState<number | null>(null);
+  const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const checkoutSuccess = searchParams?.get('checkout') === 'success';
+
+  useEffect(() => {
+    if (checkoutSuccess) {
+      toast.success('Zahlung erfolgreich! Dein Tarif wurde aktualisiert.');
+      // URL bereinigen
+      window.history.replaceState({}, '', '/settings');
+    }
+  }, [checkoutSuccess]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -58,6 +69,31 @@ export default function SettingsPage() {
     fetchData();
   }, []);
 
+  const handleUpgrade = async (planId: number) => {
+    setCheckoutLoading(planId);
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Checkout fehlgeschlagen');
+      }
+
+      if (data.checkoutUrl) {
+        window.location.href = data.checkoutUrl;
+      } else {
+        throw new Error('Keine Checkout-URL erhalten');
+      }
+    } catch (error: any) {
+      toast.error(error.message || 'Fehler beim Starten des Checkouts');
+    } finally {
+      setCheckoutLoading(null);
+    }
+  };
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSaving(true);
@@ -183,11 +219,16 @@ export default function SettingsPage() {
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-medium">{(plan.priceMonthly / 100).toFixed(0)}€/Mo</span>
                       <button
-                        onClick={() => toast.info('Revolut Checkout wird implementiert...')}
-                        className="text-xs px-3 py-1 bg-pink-500/10 text-pink-500 rounded hover:bg-pink-500/20 transition-colors flex items-center gap-1"
+                        onClick={() => handleUpgrade(plan.id)}
+                        disabled={checkoutLoading === plan.id}
+                        className="text-xs px-3 py-1 bg-pink-500/10 text-pink-500 rounded hover:bg-pink-500/20 transition-colors flex items-center gap-1 disabled:opacity-50"
                       >
-                        Upgrade
-                        <ArrowRight className="w-3 h-3" />
+                        {checkoutLoading === plan.id ? 'Laden...' : (
+                          <>
+                            Upgrade
+                            <ArrowRight className="w-3 h-3" />
+                          </>
+                        )}
                       </button>
                     </div>
                   </div>

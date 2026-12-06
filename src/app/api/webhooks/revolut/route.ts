@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
-import { tenants } from '@/db/schema';
+import { tenants, plans } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { revolutApi } from '@/lib/revolut';
 
@@ -20,9 +20,20 @@ export async function POST(req: Request) {
 
     switch (event) {
       case 'SUBSCRIPTION_INITIATED': {
+        // Find matching plan by revolutPlanId (stored as plan_variation_id)
+        const planVariationId = data.plan_variation_id;
+        let planId: number | null = null;
+        if (planVariationId) {
+          const plan = await db.query.plans.findFirst({
+            where: eq(plans.revolutPlanId, planVariationId),
+          });
+          if (plan) planId = plan.id;
+        }
+
         await db.update(tenants).set({
           subscriptionStatus: 'active',
           revolutSubscriptionId: data.subscription_id,
+          ...(planId && { planId }),
         }).where(eq(tenants.revolutCustomerId, data.customer_id));
         break;
       }

@@ -40,11 +40,29 @@ export const revolutApi = {
     }),
 
   // Create subscription for a customer
-  createSubscription: (data: { customerId: string; planVariationId: string }) =>
+  createSubscription: (data: {
+    customerId: string;
+    planVariationId: string;
+    setupOrderRedirectUrl?: string;
+    externalReference?: string;
+  }) =>
     revolutRequest('/subscriptions', {
       method: 'POST',
-      body: JSON.stringify(data),
+      body: JSON.stringify({
+        customer_id: data.customerId,
+        plan_variation_id: data.planVariationId,
+        ...(data.setupOrderRedirectUrl && { setup_order_redirect_url: data.setupOrderRedirectUrl }),
+        ...(data.externalReference && { external_reference: data.externalReference }),
+      }),
     }),
+
+  // Retrieve order (to get checkout_url for Hosted Payment Page)
+  getOrder: (orderId: string) =>
+    revolutRequest(`/orders/${orderId}`),
+
+  // Get subscription details
+  getSubscription: (subscriptionId: string) =>
+    revolutRequest(`/subscriptions/${subscriptionId}`),
 
   // Cancel subscription
   cancelSubscription: (subscriptionId: string) =>

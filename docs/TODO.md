@@ -18,7 +18,7 @@ Letzte Aktualisierung: 4. Dezember 2026
 
 | # | Aufgabe | Beschreibung | Status |
 |---|---------|-------------|--------|
-| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Aktuell nur UI (Settings → Upgrade Button), aber keine echte Zahlungsabwicklung. | ⏳ Offen |
+| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Backend `/api/checkout` erstellt Customer + Subscription + redirected zu Hosted Payment Page. Frontend zeigt Checkout-Erfolg an. Webhook aktualisiert Plan + Status. | ✅ Erledigt |
 | 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, API enforced jetzt. Creator-POST prüft Limits. | ✅ Erledigt |
 | 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen via Resend angebunden. Inngest sendet jetzt echte E-Mails. | ✅ Erledigt |
 | 7 | **API-Schlüssel-Verwaltung** | Revolut API-Keys und andere Secrets über Vercel Secrets / 1Password. | ⏳ Offen |
