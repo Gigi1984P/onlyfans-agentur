@@ -10,7 +10,7 @@ import deLocale from '@fullcalendar/react/locales/de';
 import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
-import { CalendarDays, Pencil, Trash2 } from 'lucide-react';
+import { CalendarDays, Pencil, Trash2, Upload, X, Image as ImageIcon, Video } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 import { useI18n } from '@/lib/i18n/provider';
 
@@ -23,6 +23,7 @@ interface CalendarEvent {
   status: string;
   creatorId: number;
   creator: { displayName: string } | null;
+  mediaUrls: string[] | null;
 }
 
 interface Creator {
@@ -48,6 +49,8 @@ export default function CalendarPage() {
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [selectedDate, setSelectedDate] = useState<string>('');
+  const [uploadedMedia, setUploadedMedia] = useState<{ url: string; type: string }[]>([]);
+  const [uploading, setUploading] = useState(false);
   const modal = useModal();
   const confirmDialog = useConfirmDialog();
 
@@ -113,6 +116,7 @@ export default function CalendarPage() {
     const evt = events.find((e) => String(e.id) === info.event.id);
     if (evt) {
       setEditingEvent(evt);
+      setUploadedMedia((evt.mediaUrls || []).map((url: string) => ({ url, type: getMediaType(url) })));
       modal.open();
     }
   };
@@ -124,9 +128,38 @@ export default function CalendarPage() {
     modal.open();
   };
 
+  const getMediaType = (url: string): string => {
+    if (url.match(/\.(mp4|webm|mov)$/i)) return 'video';
+    return 'image';
+  };
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/api/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Upload fehlgeschlagen');
+      setUploadedMedia(prev => [...prev, { url: data.url, type: data.type.startsWith('video') ? 'video' : 'image' }]);
+      toast.success('Datei hochgeladen');
+    } catch (err: any) {
+      toast.error(err.message || 'Fehler beim Upload');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
+  };
+
+  const removeMedia = (url: string) => {
+    setUploadedMedia(prev => prev.filter(m => m.url !== url));
+  };
   const handleCreate = () => {
     setEditingEvent(null);
     setSelectedDate('');
+    setUploadedMedia([]);
     modal.open();
   };
 
@@ -157,6 +190,7 @@ export default function CalendarPage() {
       platform: formData.get('platform'),
       status: formData.get('status'),
       creatorId: Number(formData.get('creatorId')),
+      mediaUrls: uploadedMedia.map(m => m.url),
     };
 
     try {
@@ -322,6 +356,53 @@ export default function CalendarPage() {
               </select>
             </div>
           </div>
+          {/* Upload-Bereich */}
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Medien</label>
+            <div className="border border-dashed border-gray-700 rounded-lg p-4 bg-gray-950/50">
+              {uploadedMedia.length > 0 && (
+                <div className="grid grid-cols-4 gap-2 mb-3">
+                  {uploadedMedia.map((media) => (
+                    <div key={media.url} className="relative group aspect-square bg-gray-900 rounded overflow-hidden">
+                      {media.type === 'video' ? (
+                        <video src={media.url} className="w-full h-full object-cover" />
+                      ) : (
+                        <img src={media.url} alt="" className="w-full h-full object-cover" />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => removeMedia(media.url)}
+                        className="absolute top-1 right-1 p-1 bg-black/60 rounded hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <label className="flex items-center justify-center gap-2 cursor-pointer text-sm text-gray-400 hover:text-white transition-colors">
+                <input
+                  type="file"
+                  accept="image/*,video/*"
+                  onChange={handleUpload}
+                  disabled={uploading}
+                  className="hidden"
+                />
+                {uploading ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-gray-600 border-t-pink-500 rounded-full animate-spin" />
+                    <span>Wird hochgeladen...</span>
+                  </>
+                ) : (
+                  <>
+                    <Upload className="w-4 h-4" />
+                    <span>Bild oder Video hochladen</span>
+                  </>
+                )}
+              </label>
+            </div>
+          </div>
+
           <div className="flex gap-3 pt-2">
             {editingEvent && (
               <button
