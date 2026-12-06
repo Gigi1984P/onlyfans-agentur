@@ -39,7 +39,7 @@ Letzte Aktualisierung: 4. Dezember 2026
 | 15 | **API-Rate-Limiting** | Rate-Limits auf allen API-Routen via Upstash Redis. 100 req/min pro IP. | ✅ Erledigt |
 | 16 | **Content-Kalender FullCalendar** | FullCalendar.js mit Monat/Woche/Tag/Liste-Ansicht, Drag & Drop, Event-Click, Creator-Zuordnung, Plattform-Farbcodierung. | ✅ Erledigt |
 | 17 | **Daten-Export** | Agenturen können ihre Daten als CSV/JSON exportieren. Unterstützt alle Entitäten (Creator, Tasks, Calendar, Templates, Analytics). | ✅ Erledigt |
-| 18 | **Automatische Backups** | Supabase macht Backups, aber kein automatischer Export zu externem Storage. | ⏳ Offen |
+| 18 | **Automatische Backups** | Tägliches Backup per Cronjob (3 Uhr nachts). Exportiert alle Tabellen als JSON-ZIP, lädt zu Supabase Storage hoch. Retention: 7 Tage. Manuelles Backup via `npm run backup`. | ✅ Erledigt |
 | 19 | **Tests** | Vitest installiert, Unit-Tests für `pagination.ts`, `auth.ts`, `i18n.ts`. 21 Tests passieren. | ✅ Erledigt |
 | 20 | **Storybook** | Stories für Modal, ConfirmDialog, Pagination, ThemeToggle erstellt. Start mit `npm run storybook`. | ✅ Erledigt |
 | 21 | **API-Dokumentation (Swagger/OpenAPI)** | Vollständige OpenAPI 3.0 Spec in `docs/openapi.yaml`. Alle API-Routen dokumentiert. | ✅ Erledigt |
