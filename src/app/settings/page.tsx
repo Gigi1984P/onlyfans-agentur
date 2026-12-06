@@ -1,9 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { toast } from 'sonner';
-import { Settings, CreditCard, ArrowRight, Zap } from 'lucide-react';
+import { Settings, CreditCard, ArrowRight, Zap, Users, Mail, Trash2, UserPlus } from 'lucide-react';
 
 interface Tenant {
   id: number;
@@ -23,12 +22,24 @@ interface Plan {
   features: string[];
 }
 
+interface Invite {
+  id: number;
+  email: string;
+  role: string;
+  expiresAt: string;
+  invitedByUser?: { name: string | null } | null;
+}
+
 export default function SettingsPage() {
   const [tenant, setTenant] = useState<Tenant | null>(null);
   const [plans, setPlans] = useState<Plan[]>([]);
+  const [invites, setInvites] = useState<Invite[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [checkoutLoading, setCheckoutLoading] = useState<number | null>(null);
+  const [inviteLoading, setInviteLoading] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteRole, setInviteRole] = useState('agency_operator');
   const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const checkoutSuccess = searchParams?.get('checkout') === 'success';
 
@@ -43,9 +54,10 @@ export default function SettingsPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [tenantRes, plansRes] = await Promise.all([
+        const [tenantRes, plansRes, invitesRes] = await Promise.all([
           fetch('/api/tenant'),
           fetch('/api/plans'),
+          fetch('/api/invites').catch(() => null),
         ]);
 
         if (tenantRes.ok) {
@@ -59,6 +71,11 @@ export default function SettingsPage() {
             ...p,
             features: typeof p.features === 'string' ? JSON.parse(p.features) : p.features,
           })));
+        }
+
+        if (invitesRes?.ok) {
+          const invitesData = await invitesRes.json();
+          setInvites(invitesData.invites);
         }
       } catch (error) {
         toast.error('Fehler beim Laden der Einstellungen');
@@ -112,6 +129,50 @@ export default function SettingsPage() {
       toast.error('Fehler beim Speichern');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleInvite = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inviteEmail.trim() || !inviteEmail.includes('@')) {
+      toast.error('Bitte eine gültige E-Mail eingeben');
+      return;
+    }
+    setInviteLoading(true);
+    try {
+      const res = await fetch('/api/invites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: inviteEmail.trim(), role: inviteRole }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Einladung fehlgeschlagen');
+      toast.success('Einladung gesendet');
+      setInviteEmail('');
+      setInvites(prev => [...prev, data.invite]);
+    } catch (error: any) {
+      toast.error(error.message || 'Fehler beim Senden der Einladung');
+    } finally {
+      setInviteLoading(false);
+    }
+  };
+
+  const handleDeleteInvite = async (id: number) => {
+    try {
+      const res = await fetch(`/api/invites?id=${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Löschen fehlgeschlagen');
+      toast.success('Einladung zurückgezogen');
+      setInvites(prev => prev.filter(i => i.id !== id));
+    } catch (error: any) {
+      toast.error(error.message || 'Fehler beim Löschen');
+    }
+  };
+
+  const getRoleLabel = (role: string) => {
+    switch (role) {
+      case 'agency_manager': return 'Manager';
+      case 'agency_operator': return 'Operator';
+      default: return role;
     }
   };
 
@@ -236,6 +297,75 @@ export default function SettingsPage() {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Team-Verwaltung */}
+        <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Users className="w-5 h-5 text-pink-500" />
+            <h2 className="text-lg font-semibold">Team-Einladungen</h2>
+          </div>
+
+          <form onSubmit={handleInvite} className="space-y-3 mb-4">
+            <div className="flex gap-2">
+              <div className="flex-1">
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                  <input
+                    type="email"
+                    placeholder="E-Mail-Adresse"
+                    value={inviteEmail}
+                    onChange={(e) => setInviteEmail(e.target.value)}
+                    required
+                    className="w-full bg-gray-950 border border-gray-800 rounded-lg pl-9 pr-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+              <select
+                value={inviteRole}
+                onChange={(e) => setInviteRole(e.target.value)}
+                className="bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none"
+              >
+                <option value="agency_manager">Manager</option>
+                <option value="agency_operator">Operator</option>
+              </select>
+              <button
+                type="submit"
+                disabled={inviteLoading}
+                className="px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-colors disabled:opacity-50 flex items-center gap-1"
+              >
+                <UserPlus className="w-4 h-4" />
+                {inviteLoading ? '...' : 'Einladen'}
+              </button>
+            </div>
+          </form>
+
+          <div className="space-y-2">
+            {invites.length === 0 ? (
+              <p className="text-sm text-gray-500">Keine ausstehenden Einladungen.</p>
+            ) : (
+              invites.map((invite) => (
+                <div key={invite.id} className="flex items-center justify-between p-2 bg-gray-950 rounded-lg border border-gray-800">
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-4 h-4 text-gray-500" />
+                    <div>
+                      <p className="text-sm font-medium">{invite.email}</p>
+                      <p className="text-xs text-gray-400">
+                        {getRoleLabel(invite.role)} – gültig bis {new Date(invite.expiresAt).toLocaleDateString('de-DE')}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleDeleteInvite(invite.id)}
+                    className="p-1.5 text-gray-500 hover:text-red-400 transition-colors"
+                    title="Einladung zurückziehen"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -30,7 +30,7 @@ Letzte Aktualisierung: 4. Dezember 2026
 
 | # | Aufgabe | Beschreibung | Status |
 |---|---------|-------------|--------|
-| 9 | **User-Verwaltung im Frontend** | Agency-Admin soll Team-Mitglieder einladen können (E-Mail-Einladung). Aktuell nur manuell über DB möglich. | ⏳ Offen |
+| 9 | **User-Verwaltung im Frontend** | Agency-Admin kann Team-Mitglieder per E-Mail einladen (Manager/Operator). Clerk Webhook verknüpft eingeladenen User automatisch mit Tenant. Einladung 48h gültig. | ✅ Erledigt |
 | 10 | **Creator-Analytics** | Recharts-Charts für Subscribers, Earnings, Messages, New Fans. API-Route + Analytics-Seite implementiert. Seed-Skript für Demo-Daten in `scripts/seed-analytics.ts`. | ✅ Erledigt |
 | 11 | **Datei-Uploads** | Bilder/Videos für Content-Kalender. Braucht S3/Cloudflare R2 oder Supabase Storage. | ⏳ Offen |
 | 12 | **Dark/Light Mode** | Theme-Toggle implementiert. Umschaltung zwischen Dark und Light Mode via CSS-Overrides. | ✅ Erledigt |

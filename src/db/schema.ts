@@ -170,3 +170,21 @@ export const plans = pgTable('plans', {
 export const plansRelations = relations(plans, ({ many }) => ({
   tenants: many(tenants),
 }));
+
+// Invites / Einladungen für Team-Mitglieder
+export const invites = pgTable('invites', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  role: roleEnum('role').default('agency_operator').notNull(),
+  token: varchar('token', { length: 255 }).notNull().unique(),
+  invitedBy: integer('invited_by').references(() => users.id),
+  expiresAt: timestamp('expires_at').notNull(),
+  usedAt: timestamp('used_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const invitesRelations = relations(invites, ({ one }) => ({
+  tenant: one(tenants, { fields: [invites.tenantId], references: [tenants.id] }),
+  invitedByUser: one(users, { fields: [invites.invitedBy], references: [users.id] }),
+}));

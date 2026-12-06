@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { Webhook } from 'svix';
 import { db } from '@/db';
-import { users, tenants } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { users, tenants, invites } from '@/db/schema';
+import { eq, and, isNull, gt } from 'drizzle-orm';
 
 const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
 
@@ -45,21 +45,48 @@ export async function POST(req: Request) {
           break;
         }
 
-        // Check if user already exists (from onboarding flow)
-        const existingUser = await db.query.users.findFirst({
-          where: eq(users.clerkId, id),
+        // Check for pending invite by email
+        const invite = await db.query.invites.findFirst({
+          where: and(
+            eq(invites.email, primaryEmail.toLowerCase()),
+            isNull(invites.usedAt),
+            gt(invites.expiresAt, new Date())
+          ),
         });
 
-        if (!existingUser) {
-          // Create user without tenant - they need onboarding
+        if (invite) {
+          // User wurde eingeladen – direkt zum Tenant zuordnen
           await db.insert(users).values({
-            tenantId: 0,
+            tenantId: invite.tenantId,
             clerkId: id,
-            email: primaryEmail,
+            email: primaryEmail.toLowerCase(),
             name: `${first_name || ''} ${last_name || ''}`.trim() || primaryEmail.split('@')[0],
-            role: 'agency_admin',
+            role: invite.role,
           });
-          console.log('User created via webhook:', id);
+
+          // Einladung als verwendet markieren
+          await db.update(invites)
+            .set({ usedAt: new Date() })
+            .where(eq(invites.id, invite.id));
+
+          console.log('User created via invite:', id, 'tenant:', invite.tenantId);
+        } else {
+          // Check if user already exists (from onboarding flow)
+          const existingUser = await db.query.users.findFirst({
+            where: eq(users.clerkId, id),
+          });
+
+          if (!existingUser) {
+            // Create user without tenant - they need onboarding
+            await db.insert(users).values({
+              tenantId: 0,
+              clerkId: id,
+              email: primaryEmail,
+              name: `${first_name || ''} ${last_name || ''}`.trim() || primaryEmail.split('@')[0],
+              role: 'agency_admin',
+            });
+            console.log('User created via webhook (no invite):', id);
+          }
         }
         break;
       }
