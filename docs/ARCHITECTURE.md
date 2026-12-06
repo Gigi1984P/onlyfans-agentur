@@ -20,9 +20,9 @@
         ┌──────────────┼──────────────┐
         │              │              │
 ┌───────▼──────┐ ┌─────▼──────┐ ┌────▼─────────┐
-│  Supabase    │ │  Inngest   │ │   Revolut    │
-│  PostgreSQL  │ │  Cron Jobs │ │   Merchant   │
-│  (Drizzle)   │ │            │ │   API        │
+│   Hostinger  │ │  Supabase  │ │   Revolut    │
+│   PostgreSQL │ │   Storage  │ │   Merchant   │
+│   (Docker)   │ │            │ │   API        │
 └──────────────┘ └────────────┘ └──────────────┘
 ```
 
@@ -37,10 +37,12 @@ User → Clerk Sign-Up → Clerk Webhook (/api/webhooks/clerk)
                                            ↓
                                     user.created Event
                                            ↓
-                                    User in DB erstellen
-                                    role = 'agency_admin'
+                                    Prüfen: Gibt es Pending Invite?
                                            ↓
-                                    Weiterleitung → /onboarding
+                                    JA  → User Tenant zuweisen, Invite markieren
+                                    NEIN → User als agency_admin erstellen
+                                           ↓
+                                    Weiterleitung → /onboarding (oder Dashboard)
 ```
 
 ### 2. Onboarding
@@ -97,12 +99,12 @@ SaaS-Admins (`saas_admin`) haben eine Ausnahme: Sie können **alle** Tenants seh
 
 ### Next.js App Router
 - Server Components für schnelles erstes Rendering
-- Client Components für interaktive Elemente (Modals, Formulare)
+- Client Components für interaktive Elemente (Modals, Formulare, Drag & Drop)
 - API Routes für CRUD-Operationen
 
 ### Clerk
 - Authentifizierung über OAuth (Google, etc.)
-- Webhook für automatische User-Erstellung
+- Webhook für automatische User-Erstellung und Invite-Zuordnung
 - `auth()` Helper für Server-Side Auth
 
 ### Drizzle ORM
@@ -110,19 +112,19 @@ SaaS-Admins (`saas_admin`) haben eine Ausnahme: Sie können **alle** Tenants seh
 - Relations für Joins (z.B. Task → Creator, Task → AssignedUser)
 - Kein Query-Builder-Lernaufwand
 
-### Supabase
-- PostgreSQL als Hauptdatenbank
-- Connection Pooling über PgBouncer
+### PostgreSQL (Hostinger VM)
+- PostgreSQL 16 in Docker-Container auf Hostinger VM
+- Port 32782, exposed für Vercel Edge
 - RLS-Policies als zweite Sicherheitsschicht
+- Drizzle ORM für Schema-Management
 
-### Inngest
-- Cron-Jobs für:
-  - Trial-Reminder (täglich)
-  - Trial-Expiry-Check (täglich)
-- Serverless Functions, keine eigene Infrastruktur
+### Supabase Storage
+- Datei-Uploads für Content-Calendar (Bilder/Videos)
+- Backup-Speicher für automatische JSON-ZIP Backups
+- Keine Datenbank mehr (nur noch Storage)
 
 ### Revolut Merchant API
-- Subscription-Management
+- Subscription-Management über Hosted Payment Page
 - Webhook für Zahlungsstatus-Updates
 - Plan-Upgrade/Downgrade
 
@@ -144,15 +146,16 @@ SaaS-Admins (`saas_admin`) haben eine Ausnahme: Sie können **alle** Tenants seh
 ## Performance
 
 - **Edge-Network**: Vercel CDN für statische Assets
-- **DB-Connection-Pooling**: Supabase PgBouncer
-- **Cron-Jobs**: Inngest (kein eigener Server nötig)
+- **DB-Connection-Pooling**: Direkte Postgres-Verbindung (kein PgBouncer nötig)
 - **Bilder**: Next.js Image Optimization
+- **Uploads**: Direkter Supabase Storage Upload via Service Role Key
 
 ---
 
 ## Skalierbarkeit
 
 - **Horizontal**: Vercel auto-scaling
-- **Datenbank**: Supabase kann hochskaliert werden
-- **Datei-Uploads**: Noch nicht implementiert (später S3/Cloudflare R2)
+- **Datenbank**: Hostinger VM kann bei Bedarf hochskaliert werden
+- **Datei-Uploads**: Supabase Storage (auto-scaling)
 - **Caching**: Upstash Redis vorbereitet, noch nicht aktiv
+- **Backups**: Automatisierte JSON-ZIP Backups zu Supabase Storage mit 7-Tage-Retention

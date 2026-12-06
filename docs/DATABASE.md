@@ -2,7 +2,7 @@
 
 ## Übersicht
 
-Das Schema ist in PostgreSQL (Supabase) implementiert. Drizzle ORM verwendet `camelCase` in TypeScript, die DB-Spalten sind `snake_case`.
+Das Schema ist in PostgreSQL (Hostinger VM) implementiert. Drizzle ORM verwendet `camelCase` in TypeScript, die DB-Spalten sind `snake_case`.
 
 ---
 
@@ -35,7 +35,7 @@ Das Schema ist in PostgreSQL (Supabase) implementiert. Drizzle ORM verwendet `ca
 | `max_storage` | INTEGER | Speicherlimit in GB |
 | `features` | JSONB | Array von Feature-Strings |
 | `stripe_price_id` | VARCHAR(255) | Stripe Price ID (optional) |
-| `revolut_plan_id` | VARCHAR(255) | Revolut Plan ID (optional) |
+| `revolut_plan_id` | VARCHAR(255) | Revolut Plan Variation ID (optional) |
 | `is_active` | BOOLEAN | Ist der Tarif aktiv? |
 | `sort_order` | INTEGER | Sortierung in der UI |
 | `created_at` | TIMESTAMP | Erstellungszeit |
@@ -107,8 +107,8 @@ Das Schema ist in PostgreSQL (Supabase) implementiert. Drizzle ORM verwendet `ca
 | `description` | TEXT | Beschreibung |
 | `scheduled_for` | TIMESTAMP | Geplante Veröffentlichung |
 | `platform` | VARCHAR(50) | Plattform (default: onlyfans) |
-| `status` | VARCHAR(50) | `planned`, `published`, `draft` |
-| `media_urls` | JSONB | Array von Bild-URLs |
+| `status` | VARCHAR(50) | `planned`, `published`, `in_progress`, `cancelled` |
+| `media_urls` | JSONB | Array von Bild-/Video-URLs |
 | `created_by` | INTEGER FK → users | Ersteller |
 | `created_at` | TIMESTAMP | Erstellungszeit |
 
@@ -150,18 +150,34 @@ Das Schema ist in PostgreSQL (Supabase) implementiert. Drizzle ORM verwendet `ca
 
 ---
 
-### `analytics` – Creator-Statistiken (vorbereitet)
+### `analytics` – Creator-Statistiken
 
 | Spalte | Typ | Beschreibung |
 |--------|-----|-------------|
 | `id` | SERIAL PK | Interne ID |
 | `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
 | `creator_id` | INTEGER FK → creators | Für welchen Creator |
-| `date` | DATE | Statistik-Datum |
-| `revenue` | DECIMAL | Umsatz |
+| `date` | TIMESTAMP | Statistik-Datum |
 | `subscribers` | INTEGER | Abonnenten-Zahl |
-| `new_subs` | INTEGER | Neue Abonnenten |
+| `earnings` | INTEGER | Umsatz in Cent |
 | `messages_sent` | INTEGER | Gesendete Nachrichten |
+| `new_fans` | INTEGER | Neue Fans |
+| `created_at` | TIMESTAMP | Erstellungszeit |
+
+---
+
+### `invites` – Team-Einladungen
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
+| `email` | VARCHAR(255) | E-Mail des Eingeladenen |
+| `role` | role ENUM | Rolle bei Annahme |
+| `token` | VARCHAR(255) UNIQUE | Einladungs-Token |
+| `invited_by` | INTEGER FK → users | Einladender |
+| `expires_at` | TIMESTAMP | Ablaufdatum |
+| `used_at` | TIMESTAMP | Wann akzeptiert |
 | `created_at` | TIMESTAMP | Erstellungszeit |
 
 ---
@@ -176,14 +192,16 @@ tenants
 ├── tasks (1:n)
 ├── content_calendar (1:n)
 ├── chat_templates (1:n)
-└── analytics (1:n)
+├── analytics (1:n)
+└── invites (1:n)
 
 users
 ├── tenant (tenants)
 ├── assignedTasks (tasks)
 ├── createdTasks (tasks)
 ├── createdCalendar (content_calendar)
-└── createdTemplates (chat_templates)
+├── createdTemplates (chat_templates)
+└── sentInvites (invites)
 
 creators
 ├── tenant (tenants)
@@ -191,25 +209,6 @@ creators
 ├── contentCalendar (1:n)
 ├── chatTemplates (1:n)
 └── analytics (1:n)
-```
-
----
-
-## Indizes
-
-Die folgenden Indizes sind empfohlen:
-
-```sql
-CREATE INDEX idx_users_tenant_id ON users(tenant_id);
-CREATE INDEX idx_users_clerk_id ON users(clerk_id);
-CREATE INDEX idx_creators_tenant_id ON creators(tenant_id);
-CREATE INDEX idx_tasks_tenant_id ON tasks(tenant_id);
-CREATE INDEX idx_tasks_status ON tasks(status);
-CREATE INDEX idx_tasks_assigned_to ON tasks(assigned_to);
-CREATE INDEX idx_calendar_tenant_id ON content_calendar(tenant_id);
-CREATE INDEX idx_calendar_scheduled_for ON content_calendar(scheduled_for);
-CREATE INDEX idx_templates_tenant_id ON chat_templates(tenant_id);
-CREATE INDEX idx_analytics_creator_date ON analytics(creator_id, date);
 ```
 
 ---

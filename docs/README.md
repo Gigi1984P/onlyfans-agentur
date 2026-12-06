@@ -17,7 +17,7 @@ Multitenant-SaaS für OnlyFans-Agenturen. Agenturen können ihre Creator, Conten
 | [DATABASE.md](DATABASE.md) | Datenbank-Schema, Tabellen, Relationen |
 | [API.md](API.md) | API-Endpunkte, Request/Response-Beispiele |
 | [ROLES.md](ROLES.md) | Rollen-System, Berechtigungsmatrix |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Deployment-Guide für Vercel & Supabase |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Deployment-Guide für Vercel & Hostinger |
 | [ENVIRONMENT.md](ENVIRONMENT.md) | Benötigte Umgebungsvariablen |
 | [TODO.md](TODO.md) | Offene Aufgaben, Bugs & Roadmap |
 
@@ -30,11 +30,11 @@ Multitenant-SaaS für OnlyFans-Agenturen. Agenturen können ihre Creator, Conten
 | Framework | Next.js | 16.4.6 (App Router) |
 | Sprache | TypeScript | 5.x |
 | Styling | Tailwind CSS | 3.4.17 |
-| Datenbank | Supabase (PostgreSQL) | 15.x |
+| Datenbank | PostgreSQL | 16 (Hostinger VM) |
 | ORM | Drizzle ORM | 0.45.4 |
 | Authentifizierung | Clerk | 7.10.10 |
 | Payments | Revolut Merchant API | – |
-| Background Jobs | Inngest | 4.27.0 |
+| Storage | Supabase Storage | – |
 | Hosting | Vercel | – |
 
 ---
@@ -55,15 +55,17 @@ npm install
 cp .env.local.example .env.local
 # → Werte aus ENVIRONMENT.md eintragen
 
-# 4. Dev-Server starten
+# 4. Datenbank einrichten (Schema via Drizzle)
+npx drizzle-kit push --force
+
+# 5. Dev-Server starten
 npm run dev
 ```
 
-### Datenbank einrichten
+### Manuelles Backup
 
 ```bash
-# In Supabase SQL Editor ausführen:
-cat src/db/setup.sql
+npm run backup
 ```
 
 ---
@@ -82,10 +84,12 @@ cat src/db/setup.sql
 - Notizen pro Creator
 
 ### Content-Kalender
-- Monatsansicht mit Events
+- Monats-/Wochen-/Tagesansicht mit FullCalendar.js
+- Drag & Drop zum Verschieben von Events
 - Zuordnung zu Creator
-- Plattform-Auswahl (OnlyFans, etc.)
-- Status: Geplant, Veröffentlicht, Geplant
+- Plattform-Auswahl (OnlyFans, Instagram, Twitter/X, TikTok)
+- Bilder/Videos hochladen (Supabase Storage)
+- Status: Geplant, In Bearbeitung, Veröffentlicht, Abgesagt
 
 ### Task-Management
 - Aufgaben mit Titel, Beschreibung, Priorität
@@ -99,11 +103,25 @@ cat src/db/setup.sql
 - 1-Klick Kopieren
 - Nutzungszähler
 
+### Team-Einladungen
+- Agency-Admin kann Manager/Operator per E-Mail einladen
+- 48h gültige Einladungs-Links
+- Automatische Tenant-Zuordnung via Clerk Webhook
+
 ### SaaS-Billing
 - 14-Tage-Testzeitraum
-- Trial-Reminder per E-Mail (Inngest Cron)
-- Automatische Prüfung abgelaufener Trials
+- Revolut Hosted Payment Page für Upgrades
 - Tarife: Starter (29€), Professional (79€), Enterprise (199€)
+- Webhook-Integration für Zahlungsstatus
+
+### Daten-Export
+- CSV/JSON Export für alle Entitäten
+- Verfügbar auf der Settings-Page
+
+### Automatische Backups
+- Täglich per Cronjob (3 Uhr)
+- JSON-ZIP zu Supabase Storage
+- 7-Tage Retention
 
 ---
 
@@ -120,16 +138,20 @@ cat src/db/setup.sql
 │   │   │   ├── calendar/       # Content Calendar CRUD
 │   │   │   ├── tasks/          # Task CRUD
 │   │   │   ├── chat-templates/ # Template CRUD
+│   │   │   ├── invites/        # Team-Einladungen
+│   │   │   ├── upload/         # Datei-Uploads
+│   │   │   ├── export/         # Daten-Export
+│   │   │   ├── checkout/       # Revolut Payment
 │   │   │   ├── superadmin/     # SaaS-Admin Endpunkte
 │   │   │   ├── webhooks/       # Clerk & Revolut Webhooks
 │   │   │   └── inngest/        # Background Jobs
 │   │   ├── dashboard/          # Dashboard mit Stats
 │   │   ├── creators/           # Creator UI
-│   │   ├── calendar/           # Monatskalender
+│   │   ├── calendar/           # FullCalendar mit Drag & Drop
 │   │   ├── tasks/              # Aufgaben-UI
 │   │   ├── chat-templates/     # Templates-UI
+│   │   ├── settings/           # Agentur-Profil, Tarif, Team, Export
 │   │   ├── onboarding/          # Tenant-Erstellung
-│   │   ├── settings/           # Agentur-Profil & Tarif
 │   │   ├── superadmin/         # SaaS-Admin Dashboard
 │   │   ├── sign-in/            # Clerk Sign-In
 │   │   ├── sign-up/            # Clerk Sign-Up
@@ -149,10 +171,13 @@ cat src/db/setup.sql
 │   │   ├── seed-plans.ts       # Tarif-Seed-Daten
 │   │   ├── revolut.ts          # Revolut Integration
 │   │   ├── inngest.ts          # Inngest Client
-│   │   └── supabase.ts         # Supabase Client
+│   │   └── supabase.ts         # Supabase Storage Client
 │   └── hooks/
 │       └── use-auth-role.ts    # Frontend Role-Checker
 ├── docs/                       # Diese Dokumentation
+├── scripts/
+│   ├── run-backup.sh           # Backup-Skript für Cronjob
+│   └── backup.ts               # Backup-Logik
 ├── tailwind.config.ts
 ├── postcss.config.mjs
 └── .github/workflows/deploy.yml # CI/CD Pipeline

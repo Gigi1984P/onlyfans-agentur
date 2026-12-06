@@ -308,7 +308,7 @@ Content-Type: application/json
 
 **Berechtigung:** Nur `agency_admin` und `agency_manager`
 
-### Event aktualisieren
+### Event aktualisieren (auch Drag & Drop)
 
 ```http
 PUT /api/calendar
@@ -317,7 +317,8 @@ Content-Type: application/json
 {
   "id": 1,
   "title": "Aktualisierter Titel",
-  "status": "published"
+  "status": "published",
+  "scheduledFor": "2026-12-11T10:00:00Z"
 }
 ```
 
@@ -400,6 +401,125 @@ DELETE /api/chat-templates?id=1
 
 ---
 
+## Team-Einladungen
+
+### Einladungen auflisten
+
+```http
+GET /api/invites
+```
+
+**Berechtigung:** `agency_admin`
+
+### Einladung erstellen
+
+```http
+POST /api/invites
+Content-Type: application/json
+
+{
+  "email": "neu@agentur.de",
+  "role": "agency_manager"
+}
+```
+
+**Berechtigung:** `agency_admin`
+
+### Einladung löschen
+
+```http
+DELETE /api/invites?id=1
+```
+
+**Berechtigung:** `agency_admin`
+
+### Einladung verifizieren (für Clerk Webhook)
+
+```http
+GET /api/invites/verify?token=abc123
+```
+
+**Response:**
+```json
+{
+  "valid": true,
+  "tenantId": 1,
+  "role": "agency_manager"
+}
+```
+
+---
+
+## Checkout (Revolut Payment)
+
+### Checkout-Session erstellen
+
+```http
+POST /api/checkout
+Content-Type: application/json
+
+{
+  "planId": 1
+}
+```
+
+**Berechtigung:** `agency_admin`
+
+**Response:**
+```json
+{
+  "checkoutUrl": "https://checkout.revolut.com/..."
+}
+```
+
+---
+
+## Datei-Uploads
+
+### Datei hochladen
+
+```http
+POST /api/upload
+Content-Type: multipart/form-data
+
+file: [binary]
+```
+
+**Berechtigung:** Alle Agentur-Rollen
+
+**Response:**
+```json
+{
+  "url": "https://xxx.supabase.co/storage/v1/object/public/.../image.jpg"
+}
+```
+
+---
+
+## Daten-Export
+
+### Export erstellen
+
+```http
+GET /api/export?type=csv&entity=creators
+```
+
+Unterstützte Entitäten: `creators`, `tasks`, `calendar`, `templates`, `analytics`
+
+Unterstützte Formate: `csv`, `json`
+
+**Berechtigung:** `agency_admin`
+
+**Response:**
+```json
+{
+  "data": "id,name,email\n1,Max,max@test.de\n...",
+  "filename": "creators_2026-01-01.csv"
+}
+```
+
+---
+
 ## SaaS-Admin
 
 ### Alle Users abrufen
@@ -457,7 +577,7 @@ POST /api/webhooks/clerk
 ```
 
 Erwartet Svix-signierte Events von Clerk:
-- `user.created` → Erstellt User in DB mit `role = agency_admin`
+- `user.created` → Erstellt User in DB mit `role = agency_admin` ODER weist Tenant bei Einladung zu
 - `user.updated` → Aktualisiert E-Mail/Name
 - `user.deleted` → Löscht User aus DB
 
@@ -467,19 +587,9 @@ Erwartet Svix-signierte Events von Clerk:
 POST /api/webhooks/revolut
 ```
 
-Verarbeitet Zahlungsstatus-Updates von Revolut.
-
----
-
-## Inngest
-
-```http
-GET /api/inngest
-```
-
-Inngest-Serve-Endpunkt für Background-Jobs:
-- `trialReminder` → Täglich: E-Mail an User mit bald ablaufendem Trial
-- `expiredTrialCheck` → Täglich: Setzt abgelaufene Trials auf `cancelled`
+Verarbeitet Zahlungsstatus-Updates von Revolut:
+- `SUBSCRIPTION_INITIATED` → Tenant-Plan aktualisieren
+- `SUBSCRIPTION_CANCELLED` → Subscription auf `cancelled`
 
 ---
 
