@@ -1,59 +1,130 @@
 'use client';
 
 import Link from 'next/link';
+import { useState, useEffect, useRef } from 'react';
 import {
-  Zap,
-  Users,
-  CalendarDays,
-  MessageSquare,
-  BarChart3,
-  Shield,
-  Sparkles,
-  ArrowRight,
-  Play,
-  Star,
-  Check,
+  Zap, Users, CalendarDays, MessageSquare, BarChart3,
+  Shield, Sparkles, ArrowRight, Play, Star, Check,
+  ChevronDown, TrendingUp, Lock, Globe, Clock, Heart,
 } from 'lucide-react';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
+function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: number; suffix?: string; duration?: number }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setVisible(true);
+    }, { threshold: 0.5 });
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    let start = 0;
+    const end = target;
+    const increment = end / (duration / 16);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= end) {
+        setCount(end);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [visible, target, duration]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {count.toLocaleString('de-DE')}{suffix}
+    </span>
+  );
+}
+
+function FAQItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border border-gray-800 rounded-xl overflow-hidden">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-900/50 transition-colors"
+      >
+        <span className="font-medium text-white">{q}</span>
+        <ChevronDown className={`h-5 w-5 text-gray-500 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="px-5 pb-5 text-gray-400 text-sm leading-relaxed">
+          {a}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function LandingPage() {
   const features = [
-    { icon: CalendarDays, title: 'Content Kalender', description: 'Plane Posts für alle Creator mit Drag \u0026 Drop. Monats-, Wochen- und Listenansicht mit Plattform-Farbcodierung.', stat: '30h', statLabel: 'Zeitersparnis/Woche' },
-    { icon: Users, title: 'Team-Management', description: 'Weise Aufgaben an Chat-Operator zu. Rollenbasierte Berechtigungen für Admin, Manager und Operator.', stat: '4 Rollen', statLabel: 'Berechtigungsstufen' },
-    { icon: MessageSquare, title: 'Chat Templates', description: 'Wiederverwendbare Nachrichten-Vorlagen für schnellere Antworten. Personalisiert pro Creator.', stat: '3x', statLabel: 'schnellerer Chat' },
-    { icon: BarChart3, title: 'Creator Analytics', description: 'Echtzeit-Charts für Subscribers, Earnings, Messages und New Fans. Filterbar pro Creator.', stat: '±3%', statLabel: 'Forecast-Genauigkeit' },
-    { icon: Shield, title: 'Multitenancy', description: 'Jede Agentur sieht nur ihre Daten. Sichere Tenant-Isolation auf Datenbank-Ebene.', stat: '100%', statLabel: 'DSGVO-konform' },
-    { icon: Zap, title: 'Schneller Workflow', description: 'Von der Content-Idee bis zur Veröffentlichung in Minuten statt Stunden.', stat: '80%', statLabel: 'weniger Overhead' },
+    { icon: CalendarDays, title: 'Content Kalender', description: 'Plane Posts für alle Creator mit Drag \u0026 Drop. Monats-, Wochen- und Listenansicht.', stat: '30h', statLabel: 'Zeitersparnis/Woche', color: 'text-pink-400', bg: 'bg-pink-500/10' },
+    { icon: Users, title: 'Team-Management', description: 'Weise Aufgaben an Chat-Operator zu. Rollenbasierte Berechtigungen für alle Rollen.', stat: '4', statLabel: 'Berechtigungsstufen', color: 'text-blue-400', bg: 'bg-blue-500/10' },
+    { icon: MessageSquare, title: 'Chat Templates', description: 'Wiederverwendbare Nachrichten-Vorlagen für schnellere Antworten. Personalisiert pro Creator.', stat: '3x', statLabel: 'schnellerer Chat', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+    { icon: BarChart3, title: 'Creator Analytics', description: 'Echtzeit-Charts für Subscribers, Earnings, Messages und New Fans.', stat: '±3%', statLabel: 'Forecast-Genauigkeit', color: 'text-amber-400', bg: 'bg-amber-500/10' },
+    { icon: Shield, title: 'Multitenancy', description: 'Jede Agentur sieht nur ihre Daten. Sichere Tenant-Isolation auf Datenbank-Ebene.', stat: '100%', statLabel: 'DSGVO-konform', color: 'text-violet-400', bg: 'bg-violet-500/10' },
+    { icon: Zap, title: 'Schneller Workflow', description: 'Von der Content-Idee bis zur Veröffentlichung in Minuten statt Stunden.', stat: '80%', statLabel: 'weniger Overhead', color: 'text-rose-400', bg: 'bg-rose-500/10' },
   ];
 
   const testimonials = [
-    { quote: 'Durch die Software konnten wir von 3 auf 12 Creator skalieren – ohne zusätzliches Personal.', author: 'Lisa M.', role: 'Agency Owner, Berlin', metric: '4x', metricLabel: 'Skalierung' },
-    { quote: 'Der Content-Kalender hat unseren Workflow komplett verändert. Nichts geht mehr verloren.', author: 'Mark S.', role: 'Agency Manager, Hamburg', metric: '30h', metricLabel: 'Zeitersparnis/Woche' },
-    { quote: 'Die Analytics geben uns endlich den Überblick, den wir brauchen. Datengetriebene Entscheidungen.', author: 'Sophie K.', role: 'Operations Lead, München', metric: '25%', metricLabel: 'Umsatzsteigerung' },
+    { quote: 'Durch die Software konnten wir von 3 auf 12 Creator skalieren – ohne zusätzliches Personal.', author: 'Lisa M.', role: 'Agency Owner, Berlin', metric: '4x', metricLabel: 'Skalierung', initials: 'LM' },
+    { quote: 'Der Content-Kalender hat unseren Workflow komplett verändert. Nichts geht mehr verloren.', author: 'Mark S.', role: 'Agency Manager, Hamburg', metric: '30h', metricLabel: 'Zeitersparnis/Woche', initials: 'MS' },
+    { quote: 'Die Analytics geben uns endlich den Überblick, den wir brauchen. Datengetriebene Entscheidungen.', author: 'Sophie K.', role: 'Operations Lead, München', metric: '25%', metricLabel: 'Umsatzsteigerung', initials: 'SK' },
   ];
 
   const pricingPlans = [
-    { name: 'Starter', price: '€99', period: '/ Monat', description: 'Perfekt für kleine Agenturen mit bis zu 3 Creatorn.', features: ['3 Creator', '2 Team-Mitglieder', 'Content Kalender', 'Chat Templates', 'E-Mail Support'], cta: 'Kostenlos testen', highlighted: false },
-    { name: 'Growth', price: '€299', period: '/ Monat', description: 'Für wachsende Agenturen, die skalieren wollen.', features: ['15 Creator', '10 Team-Mitglieder', 'Content Kalender', 'Chat Templates', 'Creator Analytics', 'Priority Support'], cta: '14 Tage gratis', highlighted: true },
-    { name: 'Enterprise', price: 'Custom', period: '', description: 'Maßgeschneiderte Lösungen für große Agenturen.', features: ['Unlimited Creator', 'Unlimited Team', 'API-Zugang', 'White-Label Option', 'Dedicated Account Manager'], cta: 'Demo buchen', highlighted: false },
+    { name: 'Starter', price: '29', period: '€/Monat', description: 'Für kleine Agenturen, die gerade anfangen.', features: ['3 Creator', '2 Team-Mitglieder', '10 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'E-Mail Support'], cta: 'Kostenlos testen', highlighted: false },
+    { name: 'Professional', price: '79', period: '€/Monat', description: 'Für wachsende Agenturen mit mehreren Creator.', features: ['10 Creator', '5 Team-Mitglieder', '50 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'Priority Support'], cta: '14 Tage gratis', highlighted: true },
+    { name: 'Enterprise', price: '199', period: '€/Monat', description: 'Für große Agenturen ohne Limits.', features: ['Unbegrenzte Creator', 'Unbegrenzte Team-Mitglieder', '500 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'White-Label', 'Dedicated Account Manager'], cta: 'Demo buchen', highlighted: false },
   ];
 
-  const trustLogos = ['ModelAgency', 'CreatorHub', 'FanFlow', 'OnlyPro', 'NextLevel', 'ContentKing'];
+  const stats = [
+    { value: 50, suffix: '+', label: 'Agenturen vertrauen uns' },
+    { value: 1200, suffix: '+', label: 'Creator verwaltet' },
+    { value: 99.9, suffix: '%', label: 'Uptime Garantie' },
+    { value: 14, suffix: ' Tage', label: 'Kostenlose Testphase' },
+  ];
+
+  const steps = [
+    { step: '01', title: 'Agentur erstellen', desc: 'In 2 Minuten deine Agentur anlegen und Team einladen.', icon: Globe },
+    { step: '02', title: 'Creator hinzufügen', desc: 'Alle Creator importieren und Revenue-Share festlegen.', icon: Users },
+    { step: '03', title: 'Content planen', desc: 'Im Kalender Posts planen und Team-Mitglieder zuweisen.', icon: CalendarDays },
+    { step: '04', title: 'Wachsen', desc: 'Mit Analytics Performance tracken und skalieren.', icon: TrendingUp },
+  ];
+
+  const faqs = [
+    { q: 'Wie funktioniert die 14-tägige Testphase?', a: 'Du kannst alle Features der Professional-Version 14 Tage lang kostenlos nutzen. Keine Kreditkarte erforderlich. Nach der Testphase entscheidest du, ob du upgraden möchtest.' },
+    { q: 'Kann ich jederzeit upgraden oder downgraden?', a: 'Ja, du kannst jederzeit zwischen den Tarifen wechseln. Änderungen werden zum nächsten Abrechnungszyklus wirksam.' },
+    { q: 'Wie sicher sind meine Daten?', a: 'Wir nutzen PostgreSQL mit Row Level Security (RLS). Jede Agentur sieht nur ihre eigenen Daten. Alle Verbindungen sind SSL-verschlüsselt.' },
+    { q: 'Gibt es eine API?', a: 'Ja, die Enterprise-Version enthält einen vollständigen API-Zugang. Dokumentation findest du unter docs/API.md.' },
+    { q: 'Wie kann ich mein Team einladen?', a: 'Als Agency-Admin kannst du per E-Mail Manager und Operator einladen. Sie erhalten einen sicheren Einladungslink.' },
+    { q: 'Was passiert, wenn ich kündige?', a: 'Du kannst jederzeit kündigen. Deine Daten bleiben 30 Tage lang gespeichert, damit du sie exportieren kannst.' },
+  ];
 
   return (
     <div className="min-h-screen bg-gray-950 text-white">
       <PublicHeader />
 
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden pt-32 pb-20 lg:pt-44 lg:pb-28">
+      <section className="relative overflow-hidden pt-32 pb-16 lg:pt-44 lg:pb-24">
         <div className="absolute inset-0 bg-gradient-to-br from-pink-500/5 via-gray-950 to-purple-500/5" />
         <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-pink-500/8 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/8 rounded-full blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-8 animate-pulse">
               <Sparkles className="h-4 w-4" />
               Die komplette SaaS-Lösung für OnlyFans-Agenturen
             </div>
@@ -69,10 +140,10 @@ export default function LandingPage() {
               Von Agenturen für Agenturen entwickelt.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-4 mb-12">
+            <div className="flex flex-wrap justify-center gap-4 mb-16">
               <Link
                 href="/sign-up"
-                className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25"
+                className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40"
               >
                 <Play className="h-5 w-5" />
                 14 Tage kostenlos testen
@@ -86,12 +157,122 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            {/* Trust Logos */}
-            <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 opacity-50">
-              {trustLogos.map((logo) => (
-                <span key={logo} className="text-sm font-semibold text-gray-500">{logo}</span>
-              ))}
+            {/* Dashboard Preview Mockup */}
+            <div className="relative mx-auto max-w-5xl">
+              <div className="rounded-xl border border-gray-800 bg-gray-900/80 backdrop-blur-sm shadow-2xl shadow-pink-500/10 overflow-hidden">
+                {/* Mockup Header */}
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-800 bg-gray-900">
+                  <div className="flex gap-1.5">
+                    <div className="h-3 w-3 rounded-full bg-red-500/80" />
+                    <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
+                    <div className="h-3 w-3 rounded-full bg-green-500/80" />
+                  </div>
+                  <div className="flex-1 text-center">
+                    <div className="inline-flex items-center gap-2 rounded-md bg-gray-800 px-3 py-1 text-xs text-gray-400">
+                      <Lock className="h-3 w-3" />
+                      onlyfans-agentur.vercel.app
+                    </div>
+                  </div>
+                </div>
+                {/* Mockup Content */}
+                <div className="p-6 grid grid-cols-4 gap-4">
+                  {/* Sidebar */}
+                  <div className="col-span-1 space-y-3">
+                    <div className="h-8 w-32 rounded-md bg-pink-500/20 mb-4" />
+                    {['Dashboard', 'Creator', 'Kalender', 'Tasks', 'Templates'].map((_, i) => (
+                      <div key={i} className={`h-8 rounded-md ${i === 0 ? 'bg-pink-500/20' : 'bg-gray-800'}`} />
+                    ))}
+                  </div>
+                  {/* Main */}
+                  <div className="col-span-3 space-y-4">
+                    {/* Stats Row */}
+                    <div className="grid grid-cols-3 gap-3">
+                      {['12 Creator', '€45.2k', '98.5%'].map((label, i) => (
+                        <div key={i} className="rounded-lg border border-gray-800 bg-gray-900 p-4">
+                          <div className="text-xs text-gray-500 mb-1">{['Aktive Creator', 'Monatsumsatz', 'Fan-Retention'][i]}</div>
+                          <div className="text-xl font-bold text-white">{label}</div>
+                        </div>
+                      ))}
+                    </div>
+                    {/* Chart */}
+                    <div className="rounded-lg border border-gray-800 bg-gray-900 p-4">
+                      <div className="flex items-end justify-between gap-1 h-24">
+                        {[40, 65, 45, 80, 55, 90, 70, 85, 60, 75, 95, 80].map((h, i) => (
+                          <div key={i} className="flex-1 rounded-t-sm bg-gradient-to-t from-pink-500/60 to-pink-400/80" style={{ height: `${h}%` }} />
+                        ))}
+                      </div>
+                    </div>
+                    {/* Calendar preview */}
+                    <div className="rounded-lg border border-gray-800 bg-gray-900 p-4">
+                      <div className="grid grid-cols-7 gap-1 text-center text-xs">
+                        {['Mo','Di','Mi','Do','Fr','Sa','So'].map(d => <div key={d} className="text-gray-500 py-1">{d}</div>)}
+                        {Array.from({length: 28}, (_, i) => (
+                          <div key={i} className={`aspect-square rounded flex items-center justify-center ${[3,7,12,15,18,22,25].includes(i) ? 'bg-pink-500/20 text-pink-400' : 'text-gray-600'}`}>
+                            {i + 1}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* Glow effect */}
+              <div className="absolute -inset-4 -z-10 bg-gradient-to-r from-pink-500/10 via-transparent to-purple-500/10 blur-2xl" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SOCIAL PROOF STATS ── */}
+      <section className="border-y border-gray-800/60 bg-gray-900/30">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <div className="text-3xl lg:text-4xl font-bold text-white mb-2">
+                  <AnimatedCounter target={s.value} suffix={s.suffix} />
+                </div>
+                <div className="text-sm text-gray-400">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS ── */}
+      <section className="py-24 border-t border-gray-800/60">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
+              <Clock className="h-4 w-4" />
+              In 4 Schritten zur skalierten Agency
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">So funktioniert's</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+              Von der Anmeldung bis zum ersten Post – in weniger als 10 Minuten.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-8">
+            {steps.map((s, i) => (
+              <div key={s.step} className="relative">
+                {i < steps.length - 1 && (
+                  <div className="hidden md:block absolute top-8 left-[60%] w-full h-px bg-gradient-to-r from-gray-700 to-transparent" />
+                )}
+                <div className="flex flex-col items-center text-center">
+                  <div className="relative mb-6">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-900 border border-gray-800 text-pink-400 shadow-lg shadow-pink-500/5">
+                      <s.icon className="h-7 w-7" />
+                    </div>
+                    <div className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-pink-500 text-xs font-bold text-white">
+                      {s.step}
+                    </div>
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{s.title}</h3>
+                  <p className="text-sm text-gray-400 leading-relaxed">{s.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -110,14 +291,14 @@ export default function LandingPage() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="group rounded-xl border border-gray-800 bg-gray-900/50 p-6 transition-all hover:border-pink-500/30 hover:bg-gray-900"
+                className="group rounded-xl border border-gray-800 bg-gray-900/50 p-6 transition-all hover:border-pink-500/30 hover:bg-gray-900 hover:shadow-lg hover:shadow-pink-500/5"
               >
                 <div className="flex items-start justify-between mb-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-pink-500/10 text-pink-400">
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${feature.bg} ${feature.color}`}>
                     <feature.icon className="h-5 w-5" />
                   </div>
                   <div className="text-right">
-                    <div className="text-xl font-bold text-pink-400">{feature.stat}</div>
+                    <div className={`text-xl font-bold ${feature.color}`}>{feature.stat}</div>
                     <div className="text-xs text-gray-500">{feature.statLabel}</div>
                   </div>
                 </div>
@@ -134,7 +315,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
-              <Star className="h-4 w-4" />
+              <Heart className="h-4 w-4" />
               Erfolgsgeschichten
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">Agenturen vertrauen uns</h2>
@@ -145,7 +326,7 @@ export default function LandingPage() {
 
           <div className="grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
-              <div key={t.author} className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+              <div key={t.author} className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-pink-500/20 transition-all">
                 <div className="flex items-center gap-2 mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-pink-500 text-pink-500" />
@@ -153,9 +334,14 @@ export default function LandingPage() {
                 </div>
                 <blockquote className="mb-6 text-gray-300 leading-relaxed">"{t.quote}"</blockquote>
                 <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-semibold">{t.author}</div>
-                    <div className="text-sm text-gray-500">{t.role}</div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-pink-500/20 text-pink-400 text-sm font-bold">
+                      {t.initials}
+                    </div>
+                    <div>
+                      <div className="font-semibold text-sm">{t.author}</div>
+                      <div className="text-xs text-gray-500">{t.role}</div>
+                    </div>
                   </div>
                   <div className="text-right">
                     <div className="text-xl font-bold text-pink-400">{t.metric}</div>
@@ -178,18 +364,18 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3 items-start">
             {pricingPlans.map((plan) => (
               <div
                 key={plan.name}
-                className={`rounded-xl border p-6 transition-all ${
+                className={`rounded-xl border p-6 transition-all relative ${
                   plan.highlighted
-                    ? 'border-pink-500/30 bg-pink-500/5 relative'
+                    ? 'border-pink-500/30 bg-gradient-to-b from-pink-500/5 to-gray-900/50 shadow-lg shadow-pink-500/10 scale-[1.02]'
                     : 'border-gray-800 bg-gray-900/50 hover:border-gray-700'
                 }`}
               >
                 {plan.highlighted && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-pink-500/25">
                     Beliebt
                   </div>
                 )}
@@ -202,7 +388,7 @@ export default function LandingPage() {
                 <ul className="mb-6 space-y-3">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-2 text-sm">
-                      <Check className="h-4 w-4 text-pink-400 flex-shrink-0" />
+                      <Check className={`h-4 w-4 flex-shrink-0 ${plan.highlighted ? 'text-pink-400' : 'text-gray-500'}`} />
                       {f}
                     </li>
                   ))}
@@ -211,7 +397,7 @@ export default function LandingPage() {
                   href="/sign-up"
                   className={`block w-full rounded-lg px-4 py-3 text-center font-medium transition-colors ${
                     plan.highlighted
-                      ? 'bg-pink-500 hover:bg-pink-600 text-white'
+                      ? 'bg-pink-500 hover:bg-pink-600 text-white shadow-lg shadow-pink-500/20'
                       : 'border border-gray-700 hover:bg-gray-800 text-gray-300'
                   }`}
                 >
@@ -223,9 +409,29 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* ── FAQ ── */}
       <section className="py-24 border-t border-gray-800/60">
-        <div className="mx-auto max-w-4xl px-6 text-center">
+        <div className="mx-auto max-w-3xl px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Häufig gestellte Fragen</h2>
+            <p className="text-gray-400">
+              Alles, was du wissen musst, bevor du loslegst.
+            </p>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <FAQItem key={faq.q} q={faq.q} a={faq.a} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section className="py-24 border-t border-gray-800/60 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-pink-500/5 via-gray-950 to-purple-500/5" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-pink-500/5 rounded-full blur-3xl" />
+
+        <div className="relative mx-auto max-w-4xl px-6 text-center">
           <h2 className="text-4xl lg:text-5xl font-bold mb-6">
             Bereit, deine Agency zu skalieren?
           </h2>
