@@ -84,9 +84,10 @@ export default function LandingPage() {
   ];
 
   const pricingPlans = [
-    { name: 'Starter', price: '29', period: '€/Monat', description: 'Für kleine Agenturen, die gerade anfangen.', features: ['3 Creator', '2 Team-Mitglieder', '10 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'E-Mail Support'], cta: 'Kostenlos testen', highlighted: false },
-    { name: 'Professional', price: '79', period: '€/Monat', description: 'Für wachsende Agenturen mit mehreren Creator.', features: ['10 Creator', '5 Team-Mitglieder', '50 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'Priority Support'], cta: '14 Tage gratis', highlighted: true },
-    { name: 'Enterprise', price: '199', period: '€/Monat', description: 'Für große Agenturen ohne Limits.', features: ['Unbegrenzte Creator', 'Unbegrenzte Team-Mitglieder', '500 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'White-Label', 'Dedicated Account Manager'], cta: 'Demo buchen', highlighted: false },
+    { name: 'Solo', price: '0', period: '€/Monat', description: 'Für Einzel-Creator, die gerade anfangen.', features: ['1 Creator', '1 User', '5 GB Speicher', 'Content-Kalender', 'Task-Management', 'Basis Analytics'], cta: 'Kostenlos starten', highlighted: false },
+    { name: 'Growth', price: '49', period: '€/Monat', description: 'Für kleine Agenturen mit mehreren Creator.', features: ['5 Creator', '3 Team-Mitglieder', '25 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Daten-Export', 'E-Mail Support'], cta: '14 Tage gratis', highlighted: true },
+    { name: 'Agency', price: '99', period: '€/Monat', description: 'Für wachsende Agenturen mit bis zu 15 Creator.', features: ['15 Creator', '10 Team-Mitglieder', '100 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'API-Zugang', 'Priority Support'], cta: 'Kostenlos testen', highlighted: false },
+    { name: 'Enterprise', price: '299', period: '€/Monat', description: 'Für große Agenturen ohne Limits.', features: ['Unbegrenzte Creator', 'Unbegrenzte Team-Mitglieder', '500 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'White-Label', 'Dedicated Account Manager', 'SSO / SAML'], cta: 'Demo buchen', highlighted: false },
   ];
 
   const stats = [
