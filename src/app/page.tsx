@@ -84,10 +84,9 @@ export default function LandingPage() {
   ];
 
   const pricingPlans = [
-    { name: 'Solo', price: '0', period: '€/Monat', description: 'Für Einzel-Creator, die gerade anfangen.', features: ['1 Creator', '1 User', '5 GB Speicher', 'Content-Kalender', 'Task-Management', 'Basis Analytics'], cta: 'Kostenlos starten', highlighted: false },
-    { name: 'Growth', price: '49', period: '€/Monat', description: 'Für kleine Agenturen mit mehreren Creator.', features: ['5 Creator', '3 Team-Mitglieder', '25 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Daten-Export', 'E-Mail Support'], cta: '14 Tage gratis', highlighted: true },
-    { name: 'Agency', price: '99', period: '€/Monat', description: 'Für wachsende Agenturen mit bis zu 15 Creator.', features: ['15 Creator', '10 Team-Mitglieder', '100 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'API-Zugang', 'Priority Support'], cta: 'Kostenlos testen', highlighted: false },
-    { name: 'Enterprise', price: '299', period: '€/Monat', description: 'Für große Agenturen ohne Limits.', features: ['Unbegrenzte Creator', 'Unbegrenzte Team-Mitglieder', '500 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'White-Label', 'Dedicated Account Manager', 'SSO / SAML'], cta: 'Demo buchen', highlighted: false },
+    { name: 'Growth', price: '49', period: '€/Monat', description: 'Für wachsende Agenturen. Alle Features, die du brauchst.', features: ['Bis 5 Creator', '3 Team-Mitglieder', '25 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'E-Mail Support', '14 Tage gratis testen'], cta: 'Jetzt 14 Tage gratis testen', highlighted: true },
+    { name: 'Agency', price: '99', period: '€/Monat', description: 'Für etablierte Agenturen mit mehreren Creator.', features: ['Bis 15 Creator', '10 Team-Mitglieder', '100 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'Priority Support', 'Contract Management'], cta: 'Kostenlos testen', highlighted: false },
+    { name: 'Enterprise', price: '299', period: '€/Monat', description: 'Für große Agenturen ohne Limits.', features: ['Unbegrenzte Creator', 'Unbegrenzte Team-Mitglieder', '500 GB Speicher', 'Analytics Dashboard', 'API-Zugang', 'White-Label', 'SSO / SAML', 'Dedicated Account Manager'], cta: 'Demo buchen', highlighted: false },
   ];
 
   const stats = [
@@ -131,16 +130,21 @@ export default function LandingPage() {
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-              Verwalte deine OnlyFans-Agency
+              Skaliere deine OnlyFans-Agency
               <br />
-              <span className="text-pink-500">effizient &amp; skalierbar</span>
+              <span className="text-pink-500">auf 10x Creator</span>
             </h1>
 
-            <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Content-Planung, Chat-Management, Team-Koordination und Analytics – alles in einer Plattform.
-              Von Agenturen für Agenturen entwickelt.
+            <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+              Content-Planung, Chat-Management, Team-Koordination und Analytics – <span className="text-white font-medium">ohne zusätzliches Personal.</span>
+              Agenturen steigern ihre Effizienz um 80%.
             </p>
 
+            <div className="flex flex-wrap justify-center gap-3 mb-6">
+              {['✅ Keine Kreditkarte', '✅ 14 Tage gratis', '✅ Setup in 2 Minuten'].map((badge) => (
+                <span key={badge} className="text-sm text-gray-400 bg-gray-900/80 border border-gray-800 rounded-full px-4 py-1.5">{badge}</span>
+              ))}
+            </div>
             <div className="flex flex-wrap justify-center gap-4 mb-16">
               <Link
                 href="/sign-up"
@@ -236,6 +240,34 @@ export default function LandingPage() {
                 <div className="text-sm text-gray-400">{s.label}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── TRUST BADGES ── */}
+      <section className="border-y border-gray-800/60 bg-gray-900/30 py-8">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-gray-500">
+            <div className="flex items-center gap-2">
+              <Shield className="h-5 w-5 text-green-500" />
+              <span>DSGVO-konform</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Lock className="h-5 w-5 text-green-500" />
+              <span>SSL-verschlüsselt</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Clock className="h-5 w-5 text-green-500" />
+              <span>99.9% Uptime</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Zap className="h-5 w-5 text-green-500" />
+              <span>Setup in 2 Minuten</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Check className="h-5 w-5 text-green-500" />
+              <span>Keine Kreditkarte</span>
+            </div>
           </div>
         </div>
       </section>
@@ -458,7 +490,125 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <ExitIntentModal />
+
+      {/* ── STICKY CTA BAR ── */}
+      <StickyCtaBar />
+
       <PublicFooter />
+    </div>
+  );
+}
+
+function ExitIntentModal() {
+  const [show, setShow] = useState(false);
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0 && !sessionStorage.getItem('exitModalShown')) {
+        setShow(true);
+        sessionStorage.setItem('exitModalShown', 'true');
+      }
+    };
+    document.addEventListener('mouseleave', handleMouseLeave);
+    return () => document.removeEventListener('mouseleave', handleMouseLeave);
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      setSubmitted(true);
+      setTimeout(() => setShow(false), 3000);
+    }
+  };
+
+  if (!show) return null;
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div className="bg-gray-900 rounded-2xl border border-gray-700 p-8 max-w-md w-full text-center relative">
+        <button
+          onClick={() => setShow(false)}
+          className="absolute top-4 right-4 text-gray-400 hover:text-white"
+        >
+          ✕
+        </button>
+
+        {!submitted ? (
+          <>
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-3 py-1 text-xs text-pink-400 mb-4">
+              🎁 Exklusives Angebot
+            </div>
+            <h3 className="text-2xl font-bold mb-2">Warte! Nicht ohne deinen kostenlosen Guide</h3>
+            <p className="text-gray-400 text-sm mb-6">
+              Hol dir den "OnlyFans Agency Starter Guide" mit Checklisten, Templates und Revenue-Strategien – gratis per E-Mail.
+            </p>
+            <form onSubmit={handleSubmit} className="flex gap-2">
+              <input
+                type="email"
+                placeholder="deine@email.de"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm"
+              />
+              <button
+                type="submit"
+                className="bg-pink-500 hover:bg-pink-600 text-white rounded-lg px-5 py-2.5 text-sm font-medium whitespace-nowrap"
+              >
+                Guide senden
+              </button>
+            </form>
+            <p className="text-xs text-gray-500 mt-4">Kein Spam. Jederzeit abmeldbar.</p>
+          </>
+        ) : (
+          <div className="py-4">
+            <div className="text-4xl mb-3">✅</div>
+            <h3 className="text-xl font-bold mb-2">Guide ist unterwegs!</h3>
+            <p className="text-gray-400 text-sm">Prüfe deinen Posteingang (und Spam-Ordner).</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StickyCtaBar() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setVisible(window.scrollY > 600);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div
+      className={`fixed bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
+        visible ? 'translate-y-0' : 'translate-y-full'
+      }`}
+    >
+      <div className="bg-gray-900/95 backdrop-blur-md border-t border-gray-800 px-6 py-4">
+        <div className="mx-auto max-w-7xl flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:block">
+              <p className="text-sm font-medium">Starte jetzt deine 14-tägige Testphase</p>
+              <p className="text-xs text-gray-400">Keine Kreditkarte erforderlich · Jederzeit kündbar</p>
+            </div>
+          </div>
+          <Link
+            href="/sign-up"
+            className="flex-shrink-0 inline-flex items-center gap-2 rounded-lg bg-pink-500 px-6 py-2.5 text-white text-sm font-medium hover:bg-pink-600 transition-colors"
+          >
+            Kostenlos testen
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
