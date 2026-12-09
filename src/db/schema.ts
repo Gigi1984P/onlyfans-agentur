@@ -303,3 +303,132 @@ export const fanScoresRelations = relations(fanScores, ({ one }) => ({
   tenant: one(tenants, { fields: [fanScores.tenantId], references: [tenants.id] }),
   creator: one(creators, { fields: [fanScores.creatorId], references: [creators.id] }),
 }));
+
+// ============================================================
+// FEATURE BATCH 5: Fan CRM, DM Sequences, Livestreams, Compliance
+// ============================================================
+
+// 13. Fan CRM — Profil pro Fan pro Creator
+export const fanProfiles = pgTable('fan_profiles', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  fanIdentifier: varchar('fan_identifier', { length: 255 }).notNull(), // z.B. OF Username
+  displayName: varchar('display_name', { length: 255 }),
+  avatarUrl: varchar('avatar_url', { length: 500 }),
+  notes: text('notes'), // Freitext-Notizen
+  tags: jsonb('tags').default([]), // ['vip', 'complainer', 'tipper', 'custom_request']
+  totalSpent: integer('total_spent').default(0), // in Cent
+  totalTips: integer('total_tips').default(0),
+  messagesCount: integer('messages_count').default(0),
+  lastMessageAt: timestamp('last_message_at'),
+  lastPurchaseAt: timestamp('last_purchase_at'),
+  lifetimeValue: integer('lifetime_value').default(0), // LTV in Cent
+  preferences: jsonb('preferences').default({}), // { topics: ['cosplay'], responseTime: 'fast' }
+  isBlocked: boolean('is_blocked').default(false),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+// 17. DM Automation Sequences
+export const sequenceStatusEnum = pgEnum('sequence_status', ['draft', 'active', 'paused', 'archived']);
+
+export const dmSequences = pgTable('dm_sequences', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id),
+  name: varchar('name', { length: 255 }).notNull(),
+  triggerType: varchar('trigger_type', { length: 50 }).notNull(), // 'new_subscriber', 'first_message', 'inactivity', 'custom'
+  triggerConfig: jsonb('trigger_config').default({}),
+  status: sequenceStatusEnum('status').default('draft'),
+  totalSent: integer('total_sent').default(0),
+  totalConverted: integer('total_converted').default(0),
+  conversionRate: integer('conversion_rate').default(0), // in Prozent * 100
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+export const dmSequenceSteps = pgTable('dm_sequence_steps', {
+  id: serial('id').primaryKey(),
+  sequenceId: integer('sequence_id').references(() => dmSequences.id).notNull(),
+  stepOrder: integer('step_order').notNull(),
+  delayHours: integer('delay_hours').default(0), // Verzögerung nach Trigger
+  condition: varchar('condition', { length: 255 }), // 'opened', 'replied', 'tip_received', 'purchased'
+  messageTemplate: text('message_template').notNull(),
+  mediaUrl: varchar('media_url', { length: 500 }), // Optional Bild/Video
+  isAiGenerated: boolean('is_ai_generated').default(false),
+  conversionGoal: varchar('conversion_goal', { length: 100 }), // 'tip', 'purchase', 'retention'
+  sentCount: integer('sent_count').default(0),
+  openCount: integer('open_count').default(0),
+  replyCount: integer('reply_count').default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+// 20. Livestream Planung
+export const streamStatusEnum = pgEnum('stream_status', ['scheduled', 'live', 'ended', 'cancelled']);
+
+export const livestreams = pgTable('livestreams', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description'),
+  platform: varchar('platform', { length: 50 }).notNull(), // 'onlyfans', 'instagram', 'tiktok', 'youtube', 'twitch'
+  scheduledAt: timestamp('scheduled_at').notNull(),
+  durationMinutes: integer('duration_minutes'),
+  status: streamStatusEnum('status').default('scheduled'),
+  reminderSentAt: timestamp('reminder_sent_at'),
+  actualStartAt: timestamp('actual_start_at'),
+  actualEndAt: timestamp('actual_end_at'),
+  viewersPeak: integer('viewers_peak'),
+  revenueGenerated: integer('revenue_generated').default(0), // in Cent
+  notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+// 21. Compliance Checker
+export const complianceStatusEnum = pgEnum('compliance_status', ['pending', 'passed', 'flagged', 'blocked']);
+
+export const complianceChecks = pgTable('compliance_checks', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id),
+  contentType: varchar('content_type', { length: 50 }).notNull(), // 'post', 'message', 'bio', 'media'
+  contentUrl: varchar('content_url', { length: 500 }),
+  contentText: text('content_text'),
+  aiAnalysis: jsonb('ai_analysis').default({}), // { risk_score, categories, explanation }
+  status: complianceStatusEnum('status').default('pending'),
+  flaggedReasons: jsonb('flagged_reasons').default([]), // ['copyright', 'underage_hint', 'violence']
+  manualReviewedBy: integer('manual_reviewed_by').references(() => users.id),
+  manualReviewedAt: timestamp('manual_reviewed_at'),
+  manualDecision: varchar('manual_decision', { length: 50 }), // 'approved', 'rejected'
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+// Relations
+export const fanProfilesRelations = relations(fanProfiles, ({ one }) => ({
+  tenant: one(tenants, { fields: [fanProfiles.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [fanProfiles.creatorId], references: [creators.id] }),
+}));
+
+export const dmSequencesRelations = relations(dmSequences, ({ one, many }) => ({
+  tenant: one(tenants, { fields: [dmSequences.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [dmSequences.creatorId], references: [creators.id] }),
+  steps: many(dmSequenceSteps),
+}));
+
+export const dmSequenceStepsRelations = relations(dmSequenceSteps, ({ one }) => ({
+  sequence: one(dmSequences, { fields: [dmSequenceSteps.sequenceId], references: [dmSequences.id] }),
+}));
+
+export const livestreamsRelations = relations(livestreams, ({ one }) => ({
+  tenant: one(tenants, { fields: [livestreams.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [livestreams.creatorId], references: [creators.id] }),
+}));
+
+export const complianceChecksRelations = relations(complianceChecks, ({ one }) => ({
+  tenant: one(tenants, { fields: [complianceChecks.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [complianceChecks.creatorId], references: [creators.id] }),
+  reviewer: one(users, { fields: [complianceChecks.manualReviewedBy], references: [users.id] }),
+}));
