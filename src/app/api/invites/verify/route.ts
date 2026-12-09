@@ -3,6 +3,8 @@ import { db } from '@/db';
 import { invites, tenants } from '@/db/schema';
 import { eq, and, isNull, gt } from 'drizzle-orm';
 
+
+export const dynamic = 'force-dynamic';
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);

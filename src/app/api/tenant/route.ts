@@ -6,6 +6,8 @@ import { eq } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 
+
+export const dynamic = 'force-dynamic';
 // POST /api/tenant - Create a new tenant (called after Clerk sign-up)
 export async function POST(req: Request) {
   try {

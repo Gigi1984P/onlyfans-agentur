@@ -4,6 +4,8 @@ import { db } from '@/db';
 import { users, tenants, invites } from '@/db/schema';
 import { eq, and, isNull, gt } from 'drizzle-orm';
 
+
+export const dynamic = 'force-dynamic';
 const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
 
 export async function POST(req: Request) {

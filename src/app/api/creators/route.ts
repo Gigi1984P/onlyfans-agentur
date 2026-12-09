@@ -6,6 +6,8 @@ import { requireRole, checkPlanLimit } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 
+
+export const dynamic = 'force-dynamic';
 // Alle Agentur-Rollen dürfen Creator sehen
 export async function GET(req: Request) {
   const rl = await rateLimitMiddleware(req);

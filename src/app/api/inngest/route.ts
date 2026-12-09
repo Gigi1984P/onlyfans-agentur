@@ -5,6 +5,8 @@ import { tenants, users } from '@/db/schema';
 import { eq, and, lte, gte } from 'drizzle-orm';
 import { sendTrialReminderEmail, sendTrialExpiredEmail } from '@/lib/email';
 
+
+export const dynamic = 'force-dynamic';
 // Helper: find admin email for tenant
 async function getTenantAdminEmail(tenantId: number): Promise<string | null> {
   const admin = await db.query.users.findFirst({

@@ -6,6 +6,8 @@ import { requireRole } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 
+export const dynamic = 'force-dynamic';
+
 // Alle Agentur-Rollen dürfen Calendar sehen
 export async function GET(req: Request) {
   const rl = await rateLimitMiddleware(req);

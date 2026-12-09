@@ -5,6 +5,8 @@ import { eq, and, gte, lte } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 
+
+export const dynamic = 'force-dynamic';
 function toCSV(rows: Record<string, any>[], headers: string[]): string {
   const escape = (val: any) => {
     const str = val === null || val === undefined ? '' : String(val);

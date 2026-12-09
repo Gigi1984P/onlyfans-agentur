@@ -4,6 +4,8 @@ import { tenants, plans } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { revolutApi } from '@/lib/revolut';
 
+
+export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   try {
     const payloadText = await req.text();

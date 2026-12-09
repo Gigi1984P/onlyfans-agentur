@@ -7,6 +7,8 @@ import { rateLimitMiddleware } from '@/lib/rate-limit';
 import { sendEmail } from '@/lib/email';
 import { randomUUID } from 'crypto';
 
+
+export const dynamic = 'force-dynamic';
 const INVITE_EXPIRY_HOURS = 48;
 
 // GET /api/invites - List invites for current tenant

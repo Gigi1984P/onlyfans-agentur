@@ -5,6 +5,8 @@ import { eq } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 
+
+export const dynamic = 'force-dynamic';
 // GET /api/superadmin/users - List all users/tenants/stats (saas_admin only)
 export async function GET(req: Request) {
   const rl = await rateLimitMiddleware(req);

@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { requireRole } from '@/lib/auth';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 
+export const dynamic = 'force-dynamic';
+
 interface GenerateRequest {
   type: 'chat-template' | 'content-idea' | 'analytics-insight';
   creatorName?: string;
