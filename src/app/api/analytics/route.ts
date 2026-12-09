@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { analytics } from '@/db/schema';
-import { eq, and, gte, lte } from 'drizzle-orm';
+import { eq, and, gte, lte, asc } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
   const rl = await rateLimitMiddleware(req);
@@ -24,49 +26,45 @@ export async function GET(req: Request) {
     const startDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
     const previousStartDate = new Date(Date.now() - 2 * days * 24 * 60 * 60 * 1000);
 
-    let currentConditions = and(
+    const baseCurrent = [
       eq(analytics.tenantId, tenantId),
       gte(analytics.date, startDate),
-      lte(analytics.date, endDate)
-    )!;
+      lte(analytics.date, endDate),
+    ];
 
-    let previousConditions = and(
+    const basePrevious = [
       eq(analytics.tenantId, tenantId),
       gte(analytics.date, previousStartDate),
-      lte(analytics.date, startDate)
-    )!;
+      lte(analytics.date, startDate),
+    ];
 
     if (creatorId) {
-      currentConditions = and(currentConditions, eq(analytics.creatorId, Number(creatorId)))!;
-      previousConditions = and(previousConditions, eq(analytics.creatorId, Number(creatorId)))!;
+      baseCurrent.push(eq(analytics.creatorId, Number(creatorId)));
+      basePrevious.push(eq(analytics.creatorId, Number(creatorId)));
     }
 
+    const currentConditions = and(...baseCurrent);
+    const previousConditions = and(...basePrevious);
+
     const [currentData, previousData, allCreatorsData] = await Promise.all([
-      db.query.analytics.findMany({
-        where: currentConditions,
-        orderBy: (analytics, { asc }) => [asc(analytics.date)],
-      }),
-      db.query.analytics.findMany({
-        where: previousConditions,
-        orderBy: (analytics, { asc }) => [asc(analytics.date)],
-      }),
+      db.select().from(analytics).where(currentConditions).orderBy(asc(analytics.date)),
+      db.select().from(analytics).where(previousConditions).orderBy(asc(analytics.date)),
       creatorId
-        ? db.query.analytics.findMany({
-            where: and(
+        ? Promise.resolve([])
+        : db.select().from(analytics).where(
+            and(
               eq(analytics.tenantId, tenantId),
               gte(analytics.date, startDate)
-            )!,
-            orderBy: (analytics, { asc }) => [asc(analytics.date)],
-          })
-        : Promise.resolve([]),
+            )
+          ).orderBy(asc(analytics.date)),
     ]);
 
     const previousTotals = previousData.reduce(
       (acc, item) => ({
-        subscribers: acc.subscribers + (item.subscribers || 0),
-        earnings: acc.earnings + (item.earnings || 0),
-        messagesSent: acc.messagesSent + (item.messagesSent || 0),
-        newFans: acc.newFans + (item.newFans || 0),
+        subscribers: acc.subscribers + (item.subscribers ?? 0),
+        earnings: acc.earnings + (item.earnings ?? 0),
+        messagesSent: acc.messagesSent + (item.messagesSent ?? 0),
+        newFans: acc.newFans + (item.newFans ?? 0),
       }),
       { subscribers: 0, earnings: 0, messagesSent: 0, newFans: 0 }
     );
@@ -82,22 +80,22 @@ export async function GET(req: Request) {
   }
 }
 
-function aggregateByCreator(data: typeof analytics.$inferSelect[]) {
-  const byCreator = new Map<number, { displayName?: string; subscribers: number; earnings: number; messagesSent: number; newFans: number }>();
+function aggregateByCreator(data: Array<typeof analytics.$inferSelect>) {
+  const byCreator = new Map<number, { subscribers: number; earnings: number; messagesSent: number; newFans: number }>();
 
   for (const item of data) {
     const existing = byCreator.get(item.creatorId);
     if (existing) {
-      existing.subscribers += item.subscribers || 0;
-      existing.earnings += item.earnings || 0;
-      existing.messagesSent += item.messagesSent || 0;
-      existing.newFans += item.newFans || 0;
+      existing.subscribers += item.subscribers ?? 0;
+      existing.earnings += item.earnings ?? 0;
+      existing.messagesSent += item.messagesSent ?? 0;
+      existing.newFans += item.newFans ?? 0;
     } else {
       byCreator.set(item.creatorId, {
-        subscribers: item.subscribers || 0,
-        earnings: item.earnings || 0,
-        messagesSent: item.messagesSent || 0,
-        newFans: item.newFans || 0,
+        subscribers: item.subscribers ?? 0,
+        earnings: item.earnings ?? 0,
+        messagesSent: item.messagesSent ?? 0,
+        newFans: item.newFans ?? 0,
       });
     }
   }
