@@ -92,13 +92,20 @@ export async function POST(req: Request) {
     }
 
     const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+    const baseUrl = process.env.OPENAI_BASE_URL || 'https://api.openai.com';
+    const httpReferer = process.env.OPENAI_HTTP_REFERER || '';
 
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    };
+    if (httpReferer) {
+      headers['HTTP-Referer'] = httpReferer;
+    }
+
+    const response = await fetch(`${baseUrl}/v1/chat/completions`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers,
       body: JSON.stringify({
         model,
         messages: [
