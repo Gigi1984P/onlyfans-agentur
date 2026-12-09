@@ -21,7 +21,10 @@ export async function GET(req: Request) {
 
     let conditions = eq(fanProfiles.tenantId, tenantId);
     if (creatorId) conditions = and(conditions, eq(fanProfiles.creatorId, Number(creatorId)))!;
-    if (search) conditions = and(conditions, like(fanProfiles.fanIdentifier, `%${search}%`))!;
+    if (search) {
+      const escapedSearch = search.replace(/[%_\\]/g, '\\$&');
+      conditions = and(conditions, like(fanProfiles.fanIdentifier, `%${escapedSearch}%`))!;
+    }
     if (tag) conditions = and(conditions, sql`${fanProfiles.tags} @> ${JSON.stringify([tag])}::jsonb`)!;
 
     const profiles = await db.select().from(fanProfiles).where(conditions);

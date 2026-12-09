@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import { FileText, TrendingUp, MessageSquare, DollarSign, Users } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
 interface Report {
   id: number;

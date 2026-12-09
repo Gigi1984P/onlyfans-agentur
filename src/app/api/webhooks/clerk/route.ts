@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       'svix-signature': svixSignature,
     }) as unknown as { type: string; data: Record<string, any> };
 
-    console.log('Clerk webhook received:', evt.type);
+    // Clerk webhook received: evt.type
 
     switch (evt.type) {
       case 'user.created': {
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
         const primaryEmail = email_addresses?.[0]?.email_address;
         
         if (!primaryEmail) {
-          console.error('Keine primäre E-Mail für User:', id);
+          // Keine primäre E-Mail für User
           break;
         }
 
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
             .set({ usedAt: new Date() })
             .where(eq(invites.id, invite.id));
 
-          console.log('User created via invite:', id, 'tenant:', invite.tenantId);
+          // User created via invite
         } else {
           // Check if user already exists (from onboarding flow)
           const existingUser = await db.query.users.findFirst({
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
               name: `${first_name || ''} ${last_name || ''}`.trim() || primaryEmail.split('@')[0],
               role: 'agency_admin',
             });
-            console.log('User created via webhook (no invite):', id);
+            // User created via webhook (no invite)
           }
         }
         break;
@@ -101,14 +101,14 @@ export async function POST(req: Request) {
           email: primaryEmail,
           name: `${first_name || ''} ${last_name || ''}`.trim(),
         }).where(eq(users.clerkId, id));
-        console.log('User updated via webhook:', id);
+        // User updated via webhook
         break;
       }
 
       case 'user.deleted': {
         const { id } = evt.data;
         await db.delete(users).where(eq(users.clerkId, id));
-        console.log('User deleted via webhook:', id);
+        // User deleted via webhook
         break;
       }
 
@@ -122,7 +122,7 @@ export async function POST(req: Request) {
           subscriptionStatus: 'trial',
           trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
         });
-        console.log('Organization created via webhook:', orgId);
+        // Organization created via webhook
         break;
       }
 

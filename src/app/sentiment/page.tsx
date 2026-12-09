@@ -76,7 +76,7 @@ export default function SentimentPage() {
           </thead>
           <tbody className="divide-y divide-gray-800">
             {scores.map((s, i) => (
-              <tr key={`${s.fanIdentifier}-${i}`} className="hover:bg-gray-800/30">
+              <tr key={`${s.fanIdentifier}-${s.creatorId}-${i}`} className="hover:bg-gray-800/30">
                 <td className="px-4 py-3 font-medium">{s.fanIdentifier}</td>
                 <td className="px-4 py-3 text-right">{s.spendScore}/100</td>
                 <td className="px-4 py-3 text-right">{s.engagementScore}/100</td>

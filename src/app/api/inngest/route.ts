@@ -43,7 +43,7 @@ const sendTrialReminder = inngest.createFunction(
           const daysLeft = Math.ceil((tenant.trialEndsAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
           await sendTrialReminderEmail(email, tenant.name, daysLeft, tenant.trialEndsAt);
         } else {
-          console.log(`No admin email for tenant ${tenant.id}`);
+          // No admin email for tenant
         }
         return { notified: email ? 1 : 0 };
       });
@@ -82,7 +82,7 @@ const checkExpiredTrials = inngest.createFunction(
           await sendTrialExpiredEmail(email, tenant.name);
         }
 
-        console.log(`Trial expired for tenant ${tenant.id}:`, tenant.name);
+        // Trial expired for tenant
         return { downgraded: true, emailed: !!email };
       });
     }
