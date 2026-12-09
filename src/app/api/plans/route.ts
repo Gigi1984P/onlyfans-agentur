@@ -6,7 +6,10 @@ import { rateLimitMiddleware } from '@/lib/rate-limit';
 
 
 export const dynamic = 'force-dynamic';
-export async function GET() {
+export async function GET(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   try {
     const data = await db.query.plans.findMany({
       where: eq(plans.isActive, true),
