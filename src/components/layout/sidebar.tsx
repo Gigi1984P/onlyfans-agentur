@@ -21,6 +21,7 @@ import {
   FileText,
   Video,
   ShieldAlert,
+  Rocket,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useI18n } from '@/lib/i18n/provider';
@@ -66,6 +67,8 @@ export function Sidebar() {
     { href: '/dm-sequences', labelKey: 'nav.dmSequences', icon: MessageSquare, minRole: 'agency_manager' },
     { href: '/livestreams', labelKey: 'nav.livestreams', icon: Video, minRole: 'agency_operator' },
     { href: '/compliance', labelKey: 'nav.compliance', icon: ShieldAlert, minRole: 'agency_manager' },
+    { href: '/creator-onboarding', labelKey: 'nav.creatorOnboarding', icon: Rocket, minRole: 'agency_manager' },
+    { href: '/contracts', labelKey: 'nav.contracts', icon: FileText, minRole: 'agency_manager' },
     { href: '/reports', labelKey: 'nav.reports', icon: FileText, minRole: 'agency_manager' },
     { href: '/tasks', labelKey: 'nav.tasks', icon: CheckSquare, minRole: 'agency_operator' },
     { href: '/chat-templates', labelKey: 'nav.chatTemplates', icon: MessageSquare, minRole: 'agency_operator' },

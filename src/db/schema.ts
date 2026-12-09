@@ -432,3 +432,60 @@ export const complianceChecksRelations = relations(complianceChecks, ({ one }) =
   creator: one(creators, { fields: [complianceChecks.creatorId], references: [creators.id] }),
   reviewer: one(users, { fields: [complianceChecks.manualReviewedBy], references: [users.id] }),
 }));
+
+// ============================================================
+// FEATURE BATCH 6: Creator Onboarding + Contract Management
+// ============================================================
+
+// 27. Creator Onboarding Flow
+export const onboardingStatusEnum = pgEnum('onboarding_status', ['pending', 'in_progress', 'completed', 'cancelled']);
+
+export const creatorOnboarding = pgTable('creator_onboarding', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  status: onboardingStatusEnum('status').default('pending'),
+  currentStep: integer('current_step').default(1),
+  stepsCompleted: jsonb('steps_completed').default({}), // { "1": true, "2": false, ... }
+  stepData: jsonb('step_data').default({}), // { "vertrag": { signedAt: "..." }, "fotos": { count: 5 }, ... }
+  startedAt: timestamp('started_at').defaultNow(),
+  completedAt: timestamp('completed_at'),
+  notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+// 30. Contract Management
+export const contractStatusEnum = pgEnum('contract_status', ['draft', 'signed', 'active', 'expired', 'terminated']);
+export const contractTypeEnum = pgEnum('contract_type', ['creator_agency', 'management', 'exclusive', 'non_exclusive', 'trial']);
+
+export const contracts = pgTable('contracts', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  title: varchar('title', { length: 255 }).notNull(),
+  type: contractTypeEnum('type').default('creator_agency'),
+  fileUrl: varchar('file_url', { length: 500 }),
+  status: contractStatusEnum('status').default('draft'),
+  startDate: timestamp('start_date'),
+  endDate: timestamp('end_date'),
+  terminationNoticeDays: integer('termination_notice_days').default(30),
+  revenueSharePercent: integer('revenue_share_percent').default(20), // z.B. 20 = 20%
+  monthlyGuarantee: integer('monthly_guarantee').default(0), // in Cent
+  signedAt: timestamp('signed_at'),
+  signedByCreator: boolean('signed_by_creator').default(false),
+  signedByAgency: boolean('signed_by_agency').default(false),
+  renewalReminderSentAt: timestamp('renewal_reminder_sent_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+export const creatorOnboardingRelations = relations(creatorOnboarding, ({ one }) => ({
+  tenant: one(tenants, { fields: [creatorOnboarding.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [creatorOnboarding.creatorId], references: [creators.id] }),
+}));
+
+export const contractsRelations = relations(contracts, ({ one }) => ({
+  tenant: one(tenants, { fields: [contracts.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [contracts.creatorId], references: [creators.id] }),
+}));
