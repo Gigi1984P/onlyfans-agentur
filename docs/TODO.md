@@ -8,7 +8,8 @@ Letzte Aktualisierung: 4. Dezember 2026
 
 | # | Aufgabe | Beschreibung | Status |
 |---|---------|-------------|--------|
-| 1 | **~~Supabase DB-Setup~~** | ~~`src/db/setup.sql` muss in Supabase SQL Editor ausgeführt werden.~~ Direkte Postgres auf Hostinger VM aktiv. Schema via Drizzle eingespielt. | ✅ Erledigt |
+| 1 | **Analytics-Dashboard mit Charts** | Recharts-Charts für Subscribers, Earnings, Messages, New Fans. API-Route + Analytics-Seite implementiert. **Erweitert mit Trend-Indikatoren, CSV-Export, Creator-Breakdown.** | ✅ Erledigt |
+| 5 | **KI-gestützte Content-Vorschläge** | KI-Assistent unter `/ai-assistant`. OpenAI-Integration für Chat-Templates, Content-Ideen und Analytics-Insights. | ✅ Erledigt |
 | 2 | **Clerk Webhook konfigurieren** | Webhook-Endpoint in Clerk Dashboard muss auf `https://onlyfans-agentur.vercel.app/api/webhooks/clerk` zeigen. | ⏳ Wartet auf User |
 | 3 | **SaaS-Admin Rolle setzen** | Erster User bekommt automatisch `agency_admin`. Muss manuell zu `saas_admin` geändert werden: `UPDATE users SET role = 'saas_admin' WHERE clerk_id = '...';` | ⏳ Wartet auf User |
 

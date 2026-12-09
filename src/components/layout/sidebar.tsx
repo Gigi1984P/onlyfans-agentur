@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   TrendingUp,
+  Sparkles,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useI18n } from '@/lib/i18n/provider';
@@ -50,6 +51,7 @@ export function Sidebar() {
     { href: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, minRole: 'agency_operator' },
     { href: '/creators', labelKey: 'nav.creators', icon: Users, minRole: 'agency_operator' },
     { href: '/analytics', labelKey: 'nav.analytics', icon: TrendingUp, minRole: 'agency_operator' },
+    { href: '/ai-assistant', labelKey: 'nav.aiAssistant', icon: Sparkles, minRole: 'agency_operator' },
     { href: '/calendar', labelKey: 'nav.calendar', icon: Calendar, minRole: 'agency_operator' },
     { href: '/tasks', labelKey: 'nav.tasks', icon: CheckSquare, minRole: 'agency_operator' },
     { href: '/chat-templates', labelKey: 'nav.chatTemplates', icon: MessageSquare, minRole: 'agency_operator' },

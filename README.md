@@ -126,9 +126,9 @@ Siehe `docs/ENVIRONMENT.md` für die vollständige Liste.
 
 ## Roadmap
 
-- [ ] Analytics-Dashboard mit Charts
+- [x] Analytics-Dashboard mit Charts (Trends, Export, Creator-Breakdown)
+- [x] KI-gestützte Content-Vorschläge (Chat-Templates, Content-Ideen, Insights)
 - [ ] Massen-Upload für Content
 - [ ] Integration mit OnlyFans (sofern API verfügbar)
 - [ ] Mobile App
-- [ ] KI-gestützte Content-Vorschläge
 - [ ] Automatische Posting-Integration
