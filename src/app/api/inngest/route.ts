@@ -1,10 +1,9 @@
 import { serve } from 'inngest/next';
 import { inngest } from '@/lib/inngest';
 import { db } from '@/db';
-import { tenants, users } from '@/db/schema';
+import { tenants, users, emailLogs } from '@/db/schema';
 import { eq, and, lte, gte } from 'drizzle-orm';
 import { sendTrialReminderEmail, sendTrialExpiredEmail } from '@/lib/email';
-
 
 export const dynamic = 'force-dynamic';
 // Helper: find admin email for tenant
@@ -92,7 +91,79 @@ const checkExpiredTrials = inngest.createFunction(
   }
 );
 
+// Weekly Report Generation
+const weeklyReport = inngest.createFunction(
+  {
+    id: 'weekly-report',
+    triggers: [{ cron: '0 8 * * 1' }],
+  },
+  async ({ step }: any) => {
+    const activeTenants = await step.run('fetch-active-tenants', async () => {
+      return db.query.tenants.findMany({
+        where: eq(tenants.subscriptionStatus, 'active'),
+      });
+    });
+
+    for (const tenant of activeTenants) {
+      await step.run(`generate-report-${tenant.id}`, async () => {
+        try {
+          await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/reports`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'weekly' }),
+          });
+        } catch (e) {
+          console.error(`Report generation failed for tenant ${tenant.id}:`, e);
+        }
+      });
+    }
+
+    return { reportsGenerated: activeTenants.length };
+  }
+);
+
+// Welcome Email for new tenants
+const welcomeEmail = inngest.createFunction(
+  {
+    id: 'welcome-email',
+    triggers: [{ event: 'tenant/created' }],
+  },
+  async ({ event, step }: any) => {
+    const { tenantId, email } = event.data;
+
+    await step.run('send-welcome', async () => {
+      try {
+        const res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          },
+          body: JSON.stringify({
+            from: process.env.FROM_EMAIL || 'noreply@onlyfans-agentur.de',
+            to: email,
+            subject: 'Willkommen bei OnlyFans Agentur SaaS!',
+            text: `Hallo!\n\nwillkommen in deiner neuen OnlyFans Agentur Management Software.\n\nErste Schritte:\n1. Creator hinzufügen\n2. Content planen\n3. Team einladen\n\nViel Erfolg!`,
+          }),
+        });
+
+        await db.insert(emailLogs).values({
+          tenantId,
+          type: 'welcome',
+          subject: 'Willkommen bei OnlyFans Agentur SaaS!',
+          status: res.ok ? 'sent' : 'failed',
+          sentAt: new Date(),
+        });
+      } catch (err) {
+        console.error('Welcome email failed:', err);
+      }
+    });
+
+    return { sent: true };
+  }
+);
+
 export const { GET, POST, PUT } = serve({
   client: inngest,
-  functions: [sendTrialReminder, checkExpiredTrials],
+  functions: [sendTrialReminder, checkExpiredTrials, weeklyReport, welcomeEmail],
 });
