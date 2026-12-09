@@ -3,10 +3,14 @@ import { db } from '@/db';
 import { creatorOnboarding, creators } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
+import { rateLimitMiddleware } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
   if (result.response) return result.response;
   const { user } = result;
@@ -30,6 +34,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
   if (result.response) return result.response;
   const { user } = result;
@@ -68,6 +75,9 @@ export async function POST(req: Request) {
 }
 
 export async function PUT(req: Request) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
   if (result.response) return result.response;
 

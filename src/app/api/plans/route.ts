@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { plans } from '@/db/schema';
 import { eq } from 'drizzle-orm';
+import { rateLimitMiddleware } from '@/lib/rate-limit';
 
 
 export const dynamic = 'force-dynamic';

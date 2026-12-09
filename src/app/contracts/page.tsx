@@ -126,7 +126,7 @@ export default function ContractsPage() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 ml-4">
-                  {c.fileUrl && <a href={c.fileUrl} target="_blank" className="text-gray-400 hover:text-white flex items-center gap-1 text-xs"><Download className="w-4 h-4" /> PDF</a>}
+                  {c.fileUrl && <a href={c.fileUrl} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white flex items-center gap-1 text-xs"><Download className="w-4 h-4" /> PDF</a>}
                   <div className="flex gap-2">
                     {!c.signedByCreator && <button onClick={() => signContract(c.id, 'creator')} className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded">Creator sign</button>}
                     {!c.signedByAgency && <button onClick={() => signContract(c.id, 'agency')} className="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 rounded">Agency sign</button>}
