@@ -88,6 +88,7 @@ export default function LandingPage() {
   ];
 
   const pricingPlans = [
+    { name: 'Creator', price: '19', period: '€/Monat', description: 'Für Einzel-Creator, die professionell starten wollen.', features: ['1 Creator', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Basis Analytics', '5 GB Speicher', 'E-Mail Support'], cta: 'Jetzt starten', highlighted: false },
     { name: 'Growth', price: '49', period: '€/Monat', description: 'Für wachsende Agenturen. Alle Features, die du brauchst.', features: ['Bis 5 Creator', '3 Team-Mitglieder', '25 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'E-Mail Support', '14 Tage gratis testen'], cta: 'Jetzt 14 Tage gratis testen', highlighted: true },
     { name: 'Agency', price: '99', period: '€/Monat', description: 'Für etablierte Agenturen mit mehreren Creator.', features: ['Bis 15 Creator', '10 Team-Mitglieder', '100 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'Priority Support', 'Contract Management'], cta: 'Kostenlos testen', highlighted: false },
     { name: 'Enterprise', price: '299', period: '€/Monat', description: 'Für große Agenturen ohne Limits.', features: ['Unbegrenzte Creator', 'Unbegrenzte Team-Mitglieder', '500 GB Speicher', 'Analytics Dashboard', 'API-Zugang', 'White-Label', 'SSO / SAML', 'Dedicated Account Manager'], cta: 'Demo buchen', highlighted: false },
@@ -552,7 +553,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3 items-start">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 items-start">
             {pricingPlans.map((plan) => (
               <div
                 key={plan.name}
