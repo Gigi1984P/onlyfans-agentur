@@ -6,6 +6,7 @@ import {
   Zap, Users, CalendarDays, MessageSquare, BarChart3,
   Shield, Sparkles, ArrowRight, Play, Star, Check,
   ChevronDown, TrendingUp, Lock, Globe, Clock, Heart,
+  User,
 } from 'lucide-react';
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
@@ -158,6 +159,13 @@ export default function LandingPage() {
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-8 animate-pulse">
               <Sparkles className="h-4 w-4" />
               Die komplette SaaS-Lösung für OnlyFans-Agenturen
+            </div>
+
+            <div className="mb-6">
+              <Link href="/for-creators" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-pink-400 transition-colors bg-gray-900/60 border border-gray-800 hover:border-pink-500/30 rounded-full px-4 py-1.5">
+                <User className="h-3.5 w-3.5" />
+                Einzelner Creator? Hier entlang →
+              </Link>
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
