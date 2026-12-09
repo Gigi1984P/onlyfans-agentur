@@ -213,3 +213,93 @@ export const chatSessionsRelations = relations(chatSessions, ({ one }) => ({
   creator: one(creators, { fields: [chatSessions.creatorId], references: [creators.id] }),
   operator: one(users, { fields: [chatSessions.operatorId], references: [users.id] }),
 }));
+
+// API Keys (für Drittanbieter-Integration)
+export const apiKeys = pgTable('api_keys', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  name: varchar('name', { length: 255 }).notNull(),
+  key: varchar('key', { length: 255 }).notNull().unique(),
+  permissions: jsonb('permissions').default([]), // ['creators:read', 'analytics:read', etc.]
+  lastUsedAt: timestamp('last_used_at'),
+  expiresAt: timestamp('expires_at'),
+  isActive: boolean('is_active').default(true),
+  createdBy: integer('created_by').references(() => users.id),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+// Affiliate Tracking
+export const affiliates = pgTable('affiliates', {
+  id: serial('id').primaryKey(),
+  referrerTenantId: integer('referrer_tenant_id').references(() => tenants.id), // Wer wirbt
+  referredTenantId: integer('referred_tenant_id').references(() => tenants.id).unique(), // Geworbene Agentur
+  code: varchar('code', { length: 50 }).notNull().unique(),
+  commissionPercent: integer('commission_percent').default(10), // z.B. 10%
+  earnings: integer('earnings').default(0), // in Cent
+  status: varchar('status', { length: 50 }).default('pending'), // pending, active, paid, cancelled
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+// Reports Log
+export const reports = pgTable('reports', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  type: varchar('type', { length: 50 }).notNull(), // weekly, monthly
+  status: varchar('status', { length: 50 }).default('pending'), // pending, generated, sent, failed
+  data: jsonb('data'), // Report-Daten
+  pdfUrl: varchar('pdf_url', { length: 500 }),
+  sentAt: timestamp('sent_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+// Email Log (für Automatisierung)
+export const emailLogs = pgTable('email_logs', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  userId: integer('user_id').references(() => users.id),
+  type: varchar('type', { length: 100 }).notNull(), // trial_reminder, payout, welcome, etc.
+  subject: varchar('subject', { length: 255 }),
+  status: varchar('status', { length: 50 }).default('pending'), // pending, sent, failed, bounced
+  error: text('error'),
+  sentAt: timestamp('sent_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+// Fan Sentiment Scores
+export const fanScores = pgTable('fan_scores', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  fanIdentifier: varchar('fan_identifier', { length: 255 }).notNull(),
+  sentimentScore: integer('sentiment_score'), // -100 bis +100
+  spendScore: integer('spend_score'), // 0-100
+  engagementScore: integer('engagement_score'), // 0-100
+  riskLevel: varchar('risk_level', { length: 50 }), // high_value, medium, low, at_risk
+  tags: jsonb('tags').default([]), // ['big_spender', 'regular', 'new']
+  lastAnalyzedAt: timestamp('last_analyzed_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const apiKeysRelations = relations(apiKeys, ({ one }) => ({
+  tenant: one(tenants, { fields: [apiKeys.tenantId], references: [tenants.id] }),
+  createdByUser: one(users, { fields: [apiKeys.createdBy], references: [users.id] }),
+}));
+
+export const affiliatesRelations = relations(affiliates, ({ one }) => ({
+  referrerTenant: one(tenants, { fields: [affiliates.referrerTenantId], references: [tenants.id] }),
+  referredTenant: one(tenants, { fields: [affiliates.referredTenantId], references: [tenants.id] }),
+}));
+
+export const reportsRelations = relations(reports, ({ one }) => ({
+  tenant: one(tenants, { fields: [reports.tenantId], references: [tenants.id] }),
+}));
+
+export const emailLogsRelations = relations(emailLogs, ({ one }) => ({
+  tenant: one(tenants, { fields: [emailLogs.tenantId], references: [tenants.id] }),
+  user: one(users, { fields: [emailLogs.userId], references: [users.id] }),
+}));
+
+export const fanScoresRelations = relations(fanScores, ({ one }) => ({
+  tenant: one(tenants, { fields: [fanScores.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [fanScores.creatorId], references: [creators.id] }),
+}));

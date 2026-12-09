@@ -26,6 +26,7 @@ export async function GET(req: Request) {
 
     const status = searchParams.get('status') as 'todo' | 'in_progress' | 'done' | 'cancelled' | null;
     const creatorId = searchParams.get('creatorId');
+    const assignedToMe = searchParams.get('assignedToMe') === 'true';
 
     let conditions = eq(tasks.tenantId, tenantId);
     if (status) conditions = and(conditions, eq(tasks.status, status))!;
@@ -36,6 +37,7 @@ export async function GET(req: Request) {
       }
       conditions = and(conditions, eq(tasks.creatorId, numCreatorId))!;
     }
+    if (assignedToMe) conditions = and(conditions, eq(tasks.assignedTo, user.id))!;
 
     const [totalResult] = await db.select({ value: count() }).from(tasks).where(conditions);
     const total = totalResult.value;
