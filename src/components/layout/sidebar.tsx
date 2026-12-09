@@ -51,6 +51,7 @@ export function Sidebar() {
     { href: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, minRole: 'agency_operator' },
     { href: '/creators', labelKey: 'nav.creators', icon: Users, minRole: 'agency_operator' },
     { href: '/analytics', labelKey: 'nav.analytics', icon: TrendingUp, minRole: 'agency_operator' },
+    { href: '/operators', labelKey: 'nav.operators', icon: Users, minRole: 'agency_manager' },
     { href: '/ai-assistant', labelKey: 'nav.aiAssistant', icon: Sparkles, minRole: 'agency_operator' },
     { href: '/calendar', labelKey: 'nav.calendar', icon: Calendar, minRole: 'agency_operator' },
     { href: '/tasks', labelKey: 'nav.tasks', icon: CheckSquare, minRole: 'agency_operator' },

@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { requireRole } from '@/lib/auth';
 
+
+export const dynamic = 'force-dynamic';
 // GET /api/me - Return current user with role
 export async function GET() {
   const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);

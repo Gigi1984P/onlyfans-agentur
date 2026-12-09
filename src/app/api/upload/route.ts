@@ -3,6 +3,8 @@ import { supabaseAdmin } from '@/lib/supabase';
 import { requireRole } from '@/lib/auth';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 
+
+export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;

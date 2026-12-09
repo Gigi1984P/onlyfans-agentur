@@ -48,6 +48,7 @@ export const usersRelations = relations(users, ({ one, many }) => ({
   createdTasks: many(tasks, { relationName: 'createdTasks' }),
   createdCalendar: many(contentCalendar),
   createdTemplates: many(chatTemplates),
+  chatSessions: many(chatSessions),
 }));
 
 // Creators = OnlyFans-Creator, die die Agentur betreut
@@ -68,6 +69,7 @@ export const creatorsRelations = relations(creators, ({ one, many }) => ({
   contentCalendar: many(contentCalendar),
   chatTemplates: many(chatTemplates),
   analytics: many(analytics),
+  chatSessions: many(chatSessions),
 }));
 
 // Content Calendar
@@ -187,4 +189,27 @@ export const invites = pgTable('invites', {
 export const invitesRelations = relations(invites, ({ one }) => ({
   tenant: one(tenants, { fields: [invites.tenantId], references: [tenants.id] }),
   invitedByUser: one(users, { fields: [invites.invitedBy], references: [users.id] }),
+}));
+
+// Chat Sessions (für Operator Performance Tracking)
+export const chatSessions = pgTable('chat_sessions', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  operatorId: integer('operator_id').references(() => users.id).notNull(),
+  fanIdentifier: varchar('fan_identifier', { length: 255 }).notNull(), // z.B. Fan-Username oder ID
+  status: varchar('status', { length: 50 }).default('active').notNull(), // active, closed, converted
+  messagesCount: integer('messages_count').default(0),
+  revenueGenerated: integer('revenue_generated').default(0), // in Cent
+  firstResponseTime: integer('first_response_time'), // Sekunden bis zur ersten Antwort
+  avgResponseTime: integer('avg_response_time'), // Durchschnittliche Response-Zeit in Sekunden
+  startedAt: timestamp('started_at').defaultNow(),
+  endedAt: timestamp('ended_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const chatSessionsRelations = relations(chatSessions, ({ one }) => ({
+  tenant: one(tenants, { fields: [chatSessions.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [chatSessions.creatorId], references: [creators.id] }),
+  operator: one(users, { fields: [chatSessions.operatorId], references: [users.id] }),
 }));
