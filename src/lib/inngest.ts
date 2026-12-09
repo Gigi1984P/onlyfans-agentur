@@ -10,6 +10,12 @@ export type Events = {
   'tenant/created': {
     data: { tenantId: number; clerkId: string; email: string };
   };
+  'weekly-report/run': {
+    data: { tenantId: number };
+  };
+  'contract/expire-warning': {
+    data: { contractId: number; daysLeft: number };
+  };
   'subscription/trial-ending': {
     data: { tenantId: number; daysLeft: number };
   };
