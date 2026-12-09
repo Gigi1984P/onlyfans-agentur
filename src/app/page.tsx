@@ -7,6 +7,10 @@ import {
   Shield, Sparkles, ArrowRight, Play, Star, Check,
   ChevronDown, TrendingUp, Lock, Globe, Clock, Heart,
 } from 'lucide-react';
+import {
+  AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
+} from 'recharts';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
@@ -103,6 +107,32 @@ export default function LandingPage() {
     { step: '04', title: 'Wachsen', desc: 'Mit Analytics Performance tracken und skalieren.', icon: TrendingUp },
   ];
 
+  const revenueData = [
+    { month: 'Jan', revenue: 12000 },
+    { month: 'Feb', revenue: 18500 },
+    { month: 'Mär', revenue: 24000 },
+    { month: 'Apr', revenue: 32000 },
+    { month: 'Mai', revenue: 41000 },
+    { month: 'Jun', revenue: 48000 },
+    { month: 'Jul', revenue: 52000 },
+    { month: 'Aug', revenue: 61000 },
+    { month: 'Sep', revenue: 58000 },
+    { month: 'Okt', revenue: 72000 },
+    { month: 'Nov', revenue: 85000 },
+    { month: 'Dez', revenue: 98000 },
+  ];
+
+  const creatorComparison = [
+    { name: 'Ohne Software', management: 85, content: 60, chat: 45, analytics: 30 },
+    { name: 'Mit unserer Software', management: 95, content: 92, chat: 88, analytics: 90 },
+  ];
+
+  const pipelineData = [
+    { name: 'Idee', value: 45, color: '#ec4899' },
+    { name: 'Aufnahme', value: 32, color: '#8b5cf6' },
+    { name: 'Bearbeitung', value: 18, color: '#3b82f6' },
+    { name: 'Veröffentlicht', value: 28, color: '#10b981' },
+  ];
   const faqs = [
     { q: 'Wie funktioniert die 14-tägige Testphase?', a: 'Du kannst alle Features der Professional-Version 14 Tage lang kostenlos nutzen. Keine Kreditkarte erforderlich. Nach der Testphase entscheidest du, ob du upgraden möchtest.' },
     { q: 'Kann ich jederzeit upgraden oder downgraden?', a: 'Ja, du kannst jederzeit zwischen den Tarifen wechseln. Änderungen werden zum nächsten Abrechnungszyklus wirksam.' },
@@ -339,6 +369,131 @@ export default function LandingPage() {
                 <p className="text-sm text-gray-400 leading-relaxed">{feature.description}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── LIVE CHARTS DEMO ── */}
+      <section className="py-24 border-t border-gray-800/60">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
+              <BarChart3 className="h-4 w-4" />
+              Live-Dashboard Preview
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Deine Zahlen, auf einen Blick</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+              Echtzeit-Analytics die dir helfen, datenbasierte Entscheidungen zu treffen.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-6">
+            {/* Revenue Chart */}
+            <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <p className="text-sm text-gray-400">Jährlicher Revenue</p>
+                  <p className="text-2xl font-bold">€{revenueData[revenueData.length - 1].revenue.toLocaleString('de-DE')}</p>
+                  <p className="text-xs text-green-400 flex items-center gap-1">
+                    <TrendingUp className="h-3 w-3" /> +715% im letzten Jahr
+                  </p>
+                </div>
+                <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Live</span>
+              </div>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={revenueData}>
+                    <defs>
+                      <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#ec4899" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#ec4899" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+                    <XAxis dataKey="month" stroke="#6b7280" fontSize={12} />
+                    <YAxis stroke="#6b7280" fontSize={12} tickFormatter={(v) => `€${v / 1000}k`} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
+                      formatter={(value: any) => [`€${Number(value).toLocaleString('de-DE')}`, 'Revenue']}
+                    />
+                    <Area type="monotone" dataKey="revenue" stroke="#ec4899" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            {/* Comparison Bar Chart */}
+            <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+              <div className="mb-6">
+                <p className="text-sm text-gray-400">Effizienz-Vergleich</p>
+                <p className="text-lg font-bold">Mit vs. Ohne Software</p>
+              </div>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={creatorComparison} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+                    <XAxis type="number" domain={[0, 100]} stroke="#6b7280" fontSize={12} />
+                    <YAxis dataKey="name" type="category" stroke="#6b7280" fontSize={11} width={100} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
+                    />
+                    <Legend />
+                    <Bar dataKey="management" name="Management" fill="#ec4899" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="content" name="Content" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="chat" name="Chat" fill="#3b82f6" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="analytics" name="Analytics" fill="#10b981" radius={[0, 4, 4, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            {/* Pipeline Donut */}
+            <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 lg:col-span-2">
+              <div className="grid md:grid-cols-2 gap-6 items-center">
+                <div>
+                  <p className="text-sm text-gray-400 mb-2">Content Pipeline</p>
+                  <p className="text-lg font-bold mb-4">123 Posts in Produktion</p>
+                  <div className="space-y-3">
+                    {pipelineData.map((item) => (
+                      <div key={item.name} className="flex items-center gap-3">
+                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">{item.name}</span>
+                            <span className="text-sm font-medium">{item.value}</span>
+                          </div>
+                          <div className="h-1.5 bg-gray-800 rounded-full mt-1">
+                            <div className="h-full rounded-full transition-all" style={{ width: `${(item.value / 45) * 100}%`, backgroundColor: item.color }} />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="h-64 flex items-center justify-center">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={pipelineData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={60}
+                        outerRadius={100}
+                        paddingAngle={4}
+                        dataKey="value"
+                      >
+                        {pipelineData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
