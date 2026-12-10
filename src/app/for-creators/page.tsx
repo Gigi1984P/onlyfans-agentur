@@ -399,20 +399,7 @@ export default function CreatorLandingPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-24 border-t border-gray-800/60 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-pink-500/5 via-gray-950 to-purple-500/5" />
-        <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6">Bereit durchzustarten?</h2>
-          <p className="text-xl text-gray-400 mb-10">
-            Starte jetzt mit der 14-tägigen Testphase. Keine Kreditkarte erforderlich.
-          </p>
-          <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25">
-            <Play className="h-5 w-5" />
-            Kostenlos testen
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-      </section>
+      {/* Small footer CTA removed - using PublicFooter only */}
 
       <PublicFooter />
       <CookieBanner />

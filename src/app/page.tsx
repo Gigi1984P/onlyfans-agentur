@@ -625,35 +625,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-24 border-t border-gray-800/60 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-pink-500/5 via-gray-950 to-purple-500/5" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-pink-500/5 rounded-full blur-3xl" />
-
-        <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-            Bereit, deine Agency zu skalieren?
-          </h2>
-          <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-            Starte jetzt mit der 14-tägigen kostenlosen Testphase. Keine Kreditkarte erforderlich.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/sign-up"
-              className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25"
-            >
-              <Play className="h-5 w-5" />
-              Kostenlos starten
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              href="/sign-in"
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 transition-colors"
-            >
-              Anmelden
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Small footer CTA removed - using PublicFooter only */}
 
       <ExitIntentModal />
 
