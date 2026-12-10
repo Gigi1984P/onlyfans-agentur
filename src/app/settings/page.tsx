@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import { Settings, CreditCard, ArrowRight, Zap, Users, Mail, Trash2, UserPlus, Download, FileJson, FileSpreadsheet } from 'lucide-react';
+import { Settings, CreditCard, ArrowRight, Zap, Users, Mail, Trash2, UserPlus, Download, FileJson, FileSpreadsheet, Shield } from 'lucide-react';
 
 interface Tenant {
   id: number;
@@ -399,6 +399,23 @@ export default function SettingsPage() {
             )}
           </div>
         </div>
+
+        {/* 2FA Security */}
+        <a
+          href="/settings/2fa"
+          className="bg-gray-900 rounded-xl border border-gray-800 p-6 block hover:border-pink-500/50 transition-colors"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Shield className="w-5 h-5 text-pink-500" />
+              <div>
+                <h2 className="text-lg font-semibold">Sicherheit</h2>
+                <p className="text-sm text-gray-400">Zwei-Faktor-Authentifizierung verwalten</p>
+              </div>
+            </div>
+            <ArrowRight className="w-5 h-5 text-gray-500" />
+          </div>
+        </a>
 
         {/* Daten-Export */}
         <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">

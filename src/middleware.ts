@@ -12,6 +12,10 @@ const isPublicRoute = createRouteMatcher([
   '/impressum',
   '/datenschutz',
   '/agb',
+  '/verify-2fa',
+  '/api/2fa/send',
+  '/api/2fa/verify',
+  '/api/2fa/status',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
@@ -23,6 +27,12 @@ export default clerkMiddleware(async (auth, req) => {
 
   if (!userId) {
     return NextResponse.redirect(new URL('/sign-in', req.url));
+  }
+
+  // Check 2FA verification
+  const twoFactorVerified = req.cookies.get('2fa-verified')?.value;
+  if (!twoFactorVerified) {
+    return NextResponse.redirect(new URL('/verify-2fa', req.url));
   }
 
   return NextResponse.next();

@@ -50,6 +50,9 @@ export const users = pgTable('users', {
   name: varchar('name', { length: 255 }),
   role: roleEnum('role').default('agency_operator').notNull(),
   isActive: boolean('is_active').default(true),
+  twoFactorEnabled: boolean('two_factor_enabled').default(false),
+  twoFactorCode: varchar('two_factor_code', { length: 6 }),
+  twoFactorCodeExpiresAt: timestamp('two_factor_code_expires_at'),
   createdAt: timestamp('created_at').defaultNow(),
 });
 

@@ -1,0 +1,138 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useAuth } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
+import { Loader2, Shield } from 'lucide-react';
+
+export default function Verify2FAPage() {
+  const { isLoaded, isSignedIn } = useAuth();
+  const router = useRouter();
+  const [code, setCode] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [checked, setChecked] = useState(false);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (!isSignedIn) {
+      router.push('/sign-in');
+      return;
+    }
+
+    fetch('/api/2fa/status')
+      .then(r => r.json())
+      .then(data => {
+        if (!data.enabled) {
+          document.cookie = '2fa-verified=true; path=/; max-age=86400';
+          router.push('/dashboard');
+        } else {
+          setChecked(true);
+        }
+      })
+      .catch(() => {
+        toast.error('Fehler beim Prüfen des 2FA-Status');
+      });
+  }, [isLoaded, isSignedIn, router]);
+
+  const sendCode = async () => {
+    setSending(true);
+    try {
+      const res = await fetch('/api/2fa/send', { method: 'POST' });
+      if (res.ok) {
+        toast.success('Code wurde per E-Mail gesendet');
+      } else {
+        toast.error('Fehler beim Senden des Codes');
+      }
+    } catch {
+      toast.error('Fehler beim Senden des Codes');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const verifyCode = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (code.length !== 6) {
+      toast.error('Bitte 6-stelligen Code eingeben');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch('/api/2fa/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+
+      if (res.ok) {
+        document.cookie = '2fa-verified=true; path=/; max-age=86400';
+        toast.success('2FA bestätigt');
+        router.push('/dashboard');
+      } else {
+        const data = await res.json();
+        toast.error(data.error || 'Ungültiger Code');
+      }
+    } catch {
+      toast.error('Fehler bei der Verifizierung');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!isLoaded || !checked) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-950">
+        <Loader2 className="h-8 w-8 animate-spin text-pink-500" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gray-950 p-4">
+      <div className="w-full max-w-md rounded-xl border border-gray-800 bg-gray-900 p-8 shadow-xl">
+        <div className="text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-pink-500/10">
+            <Shield className="h-6 w-6 text-pink-500" />
+          </div>
+          <h1 className="text-2xl font-bold text-white mb-2">Zwei-Faktor-Authentifizierung</h1>
+          <p className="text-gray-400 mb-6">
+            Gib den 6-stelligen Code ein, der an deine E-Mail gesendet wurde.
+          </p>
+        </div>
+
+        <form onSubmit={verifyCode} className="space-y-4">
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+            placeholder="123456"
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+            className="w-full rounded-lg border border-gray-700 bg-gray-950 px-4 py-3 text-center text-2xl tracking-[0.5em] text-white placeholder:text-gray-600 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            autoFocus
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-lg bg-pink-600 px-4 py-3 font-medium text-white hover:bg-pink-500 disabled:opacity-50 transition-colors"
+          >
+            {loading ? 'Wird geprüft...' : 'Verifizieren'}
+          </button>
+        </form>
+
+        <div className="mt-4 text-center">
+          <button
+            onClick={sendCode}
+            disabled={sending}
+            className="text-sm text-gray-400 hover:text-white transition-colors"
+          >
+            {sending ? 'Wird gesendet...' : 'Code erneut senden'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
