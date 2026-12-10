@@ -506,10 +506,42 @@ export const customerNotes = pgTable('customer_notes', {
   id: serial('id').primaryKey(),
   tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
   content: text('content').notNull(),
-  createdBy: varchar('created_by', { length: 255 }), // clerkId of superadmin
+  createdBy: varchar('created_by', { length: 255 }),
   createdAt: timestamp('created_at').defaultNow(),
 });
 
 export const customerNotesRelations = relations(customerNotes, ({ one }) => ({
   tenant: one(tenants, { fields: [customerNotes.tenantId], references: [tenants.id] }),
+}));
+
+// 32. Customer Activities (Timeline / Audit Trail)
+export const customerActivities = pgTable('customer_activities', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  type: varchar('type', { length: 50 }).notNull(), // 'status_change', 'note_added', 'mrr_updated', 'task_completed', 'email_sent', 'call_made'
+  description: text('description').notNull(),
+  metadata: jsonb('metadata').default({}),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const customerActivitiesRelations = relations(customerActivities, ({ one }) => ({
+  tenant: one(tenants, { fields: [customerActivities.tenantId], references: [tenants.id] }),
+}));
+
+// 33. Customer Tasks (Erinnerungen / Follow-ups)
+export const customerTasks = pgTable('customer_tasks', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description'),
+  dueDate: timestamp('due_date'),
+  status: varchar('status', { length: 50 }).default('open'), // 'open', 'completed', 'cancelled'
+  priority: varchar('priority', { length: 50 }).default('medium'), // 'low', 'medium', 'high'
+  createdBy: varchar('created_by', { length: 255 }),
+  createdAt: timestamp('created_at').defaultNow(),
+  completedAt: timestamp('completed_at'),
+});
+
+export const customerTasksRelations = relations(customerTasks, ({ one }) => ({
+  tenant: one(tenants, { fields: [customerTasks.tenantId], references: [tenants.id] }),
 }));
