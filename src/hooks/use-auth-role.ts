@@ -24,7 +24,7 @@ export function useAuthRole() {
           setRole(data.role);
         }
       } catch (error) {
-        console.error('Error fetching role:', error);
+        // Silently ignore
       } finally {
         setLoading(false);
       }

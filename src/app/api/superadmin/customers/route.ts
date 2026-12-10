@@ -6,7 +6,12 @@ import { db } from '@/db';
 import { tenants, plans, customerNotes, customerActivities, customerTasks } from '@/db/schema';
 import { eq, desc, asc, sql as drizzleSql, count } from 'drizzle-orm';
 
+import { rateLimitMiddleware } from '@/lib/rate-limit';
+
 export async function GET(req: NextRequest) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin']);
   if (result.response) return result.response;
 
@@ -84,6 +89,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin']);
   if (result.response) return result.response;
 
@@ -129,6 +137,9 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin']);
   if (result.response) return result.response;
 
@@ -192,6 +203,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const rl = await rateLimitMiddleware(req);
+  if (!rl.allowed) return rl.response;
+
   const result = await requireRole(['saas_admin']);
   if (result.response) return result.response;
 

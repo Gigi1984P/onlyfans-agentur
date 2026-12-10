@@ -22,8 +22,9 @@ export async function GET(req: NextRequest) {
       query = query.where(eq(tenants.crmStatus, status)) as any;
     }
     if (search) {
+      const escaped = search.replace(/[%_\\]/g, '\\$&');
       query = query.where(
-        drizzleSql`(${tenants.name} ILIKE ${`%${search}%`} OR ${tenants.contactEmail} ILIKE ${`%${search}%`})`
+        drizzleSql`(${tenants.name} ILIKE ${`%${escaped}%`} OR ${tenants.contactEmail} ILIKE ${`%${escaped}%`})`
       ) as any;
     }
 
