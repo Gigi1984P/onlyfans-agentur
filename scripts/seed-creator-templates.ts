@@ -40,9 +40,6 @@ Liebe Grüße
         </div>
         <p style="color:#9ca3af;font-size:14px;">Bei Fragen melde dich einfach.</p>
       </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
-      </td></tr>
     </table>
   </td></tr></table>
 </body></html>`,
@@ -80,9 +77,6 @@ Liebe Grüße`,
         </div>
         <p style="color:#9ca3af;font-size:14px;">Dein persönlicher Ansprechpartner: {{fromName}}</p>
       </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
-      </td></tr>
     </table>
   </td></tr></table>
 </body></html>`,
@@ -117,9 +111,6 @@ Liebe Grüße
           <a href="{{calendarUrl}}" style="display:inline-block;background:#ec4899;color:#fff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Content-Kalender öffnen</a>
         </div>
         <p style="color:#9ca3af;font-size:14px;">Falls du Unterstützung brauchst, melde dich bei mir.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -159,9 +150,6 @@ Liebe Grüße
           <tr><td style="padding:16px;"><strong>Auszahlung bis:</strong> {{payoutDate}}</td></tr>
         </table>
         <p style="color:#9ca3af;font-size:14px;">Bei Fragen melde dich bei mir.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -204,9 +192,6 @@ Liebe Grüße
           <a href="{{callUrl}}" style="display:inline-block;background:#3b82f6;color:#fff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Call buchen</a>
         </div>
         <p style="color:#9ca3af;font-size:14px;">Antworte einfach auf diese E-Mail.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>

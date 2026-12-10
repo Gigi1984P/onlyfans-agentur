@@ -51,11 +51,6 @@ Liebe Grüße
               <p style="color:#9ca3af;font-size:14px;">Bei Fragen antworte einfach auf diese E-Mail.</p>
             </td>
           </tr>
-          <tr>
-            <td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-              <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
-            </td>
-          </tr>
         </table>
       </td>
     </tr>
@@ -93,9 +88,6 @@ Liebe Grüße
           <a href="{{billingUrl}}" style="display:inline-block;background:#ec4899;color:#fff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Abonnement aktivieren</a>
         </div>
         <p style="color:#9ca3af;font-size:14px;">Bei Fragen antworte einfach auf diese E-Mail.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -136,9 +128,6 @@ Liebe Grüße
           <tr><td style="padding:16px;"><strong>Plan:</strong> {{planName}}</td></tr>
         </table>
         <p style="color:#9ca3af;font-size:14px;">Bei Fragen antworte einfach auf diese E-Mail.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -182,9 +171,6 @@ Liebe Grüße
         </div>
         <p style="color:#9ca3af;font-size:14px;">Bei Fragen antworte einfach auf diese E-Mail.</p>
       </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
-      </td></tr>
     </table>
   </td></tr></table>
 </body></html>`,
@@ -220,9 +206,6 @@ Liebe Grüße
           <a href="{{reactivationUrl}}" style="display:inline-block;background:#ec4899;color:#fff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Account reaktivieren</a>
         </div>
         <p style="color:#9ca3af;font-size:14px;">Wir bedauern deinen Weggang. Bei Fragen antworte einfach auf diese E-Mail.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -271,9 +254,6 @@ Liebe Grüße
         </div>
         <p style="color:#9ca3af;font-size:14px;">Bei Fragen antworte einfach auf diese E-Mail.</p>
       </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
-      </td></tr>
     </table>
   </td></tr></table>
 </body></html>`,
@@ -316,9 +296,6 @@ Liebe Grüße
         </div>
         <p style="color:#9ca3af;font-size:14px;">Feedback ist immer willkommen.</p>
       </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
-      </td></tr>
     </table>
   </td></tr></table>
 </body></html>`,
@@ -352,9 +329,6 @@ Liebe Grüße
           <p style="margin:0;">{{responseText}}</p>
         </div>
         <p style="color:#9ca3af;font-size:14px;">Falls du noch weitere Fragen hast, antworte einfach auf diese E-Mail.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -392,9 +366,6 @@ Liebe Grüße
           <a href="{{resetUrl}}" style="display:inline-block;background:#f59e0b;color:#fff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Passwort zurücksetzen</a>
         </div>
         <p style="color:#9ca3af;font-size:14px;">Der Link ist 24 Stunden gültig. Falls du das nicht warst, ignoriere diese E-Mail.</p>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -436,9 +407,6 @@ Liebe Grüße
         <div style="text-align:center;margin:32px 0;">
           <a href="{{analyticsUrl}}" style="display:inline-block;background:#ec4899;color:#fff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Detaillierte Analytics</a>
         </div>
-      </td></tr>
-      <tr><td style="padding:20px 32px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid #374151;">
-        <p style="margin:0;">Gianluigi Plantone · Rauhe Hardt 1c · 58642 Iserlohn</p>
       </td></tr>
     </table>
   </td></tr></table>
