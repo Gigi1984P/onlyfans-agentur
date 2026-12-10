@@ -8,6 +8,7 @@ import {
   ChevronDown, TrendingUp, Lock, Globe, Clock, Heart,
   User,
 } from 'lucide-react';
+import { CookieBanner } from '@/components/landing/cookie-banner';
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
@@ -773,6 +774,7 @@ function StickyCtaBar() {
           </Link>
         </div>
       </div>
+      <CookieBanner />
     </div>
   );
 }

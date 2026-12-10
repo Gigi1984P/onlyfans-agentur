@@ -18,10 +18,10 @@ export function PublicFooter() {
       { label: 'Support', href: '#' },
     ],
     Rechtliches: [
-      { label: 'Datenschutz', href: '#' },
-      { label: 'Impressum', href: '#' },
-      { label: 'AGB', href: '#' },
-      { label: 'Cookies', href: '#' },
+      { label: 'Datenschutz', href: '/datenschutz' },
+      { label: 'Impressum', href: '/impressum' },
+      { label: 'AGB', href: '/agb' },
+      { label: 'Cookies', href: '/datenschutz#cookies' },
     ],
   };
 
@@ -71,13 +71,13 @@ export function PublicFooter() {
             © {new Date().getFullYear()} OnlyFans Agentur SaaS. Alle Rechte vorbehalten.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="#" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
+            <Link href="/datenschutz" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
               Datenschutz
             </Link>
-            <Link href="#" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
+            <Link href="/impressum" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
               Impressum
             </Link>
-            <Link href="#" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
+            <Link href="/agb" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
               AGB
             </Link>
           </div>

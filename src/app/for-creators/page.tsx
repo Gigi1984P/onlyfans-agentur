@@ -14,6 +14,7 @@ import {
 } from 'recharts';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
+import { CookieBanner } from '@/components/landing/cookie-banner';
 
 function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -414,6 +415,7 @@ export default function CreatorLandingPage() {
       </section>
 
       <PublicFooter />
+      <CookieBanner />
     </div>
   );
 }
