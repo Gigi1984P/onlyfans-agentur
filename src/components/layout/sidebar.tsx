@@ -22,6 +22,7 @@ import {
   Video,
   ShieldAlert,
   Rocket,
+  Mail,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useI18n } from '@/lib/i18n/provider';
@@ -72,6 +73,7 @@ export function Sidebar() {
     { href: '/reports', labelKey: 'nav.reports', icon: FileText, minRole: 'agency_manager' },
     { href: '/tasks', labelKey: 'nav.tasks', icon: CheckSquare, minRole: 'agency_operator' },
     { href: '/chat-templates', labelKey: 'nav.chatTemplates', icon: MessageSquare, minRole: 'agency_operator' },
+    { href: '/email', labelKey: 'nav.email', icon: Mail, minRole: 'agency_operator' },
     { href: '/settings', labelKey: 'nav.settings', icon: Settings, minRole: 'agency_admin' },
     { href: '/superadmin', labelKey: 'nav.superadmin', icon: Shield, minRole: 'saas_admin' },
     { href: '/superadmin/crm', labelKey: 'nav.crm', icon: Users, minRole: 'saas_admin' },

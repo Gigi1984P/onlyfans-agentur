@@ -545,3 +545,114 @@ export const customerTasks = pgTable('customer_tasks', {
 export const customerTasksRelations = relations(customerTasks, ({ one }) => ({
   tenant: one(tenants, { fields: [customerTasks.tenantId], references: [tenants.id] }),
 }));
+
+// 34. Email Accounts (SMTP/IMAP pro Tenant)
+export const emailAccounts = pgTable('email_accounts', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  name: varchar('name', { length: 255 }).notNull(), // z.B. "Support Gmail"
+  fromName: varchar('from_name', { length: 255 }),
+  fromEmail: varchar('from_email', { length: 255 }).notNull(),
+  smtpHost: varchar('smtp_host', { length: 255 }),
+  smtpPort: integer('smtp_port').default(587),
+  smtpUser: varchar('smtp_user', { length: 255 }),
+  smtpPassword: text('smtp_password'), // verschlüsselt in Produktion!
+  smtpSecure: boolean('smtp_secure').default(false), // true für 465, false für 587/starttls
+  isDefault: boolean('is_default').default(false),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+export const emailAccountsRelations = relations(emailAccounts, ({ one, many }) => ({
+  tenant: one(tenants, { fields: [emailAccounts.tenantId], references: [tenants.id] }),
+  emails: many(emails),
+}));
+
+// 35. Emails (Inbox / Sent / Drafts)
+export const emails = pgTable('emails', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  accountId: integer('account_id').references(() => emailAccounts.id),
+  threadId: varchar('thread_id', { length: 255 }), // für Konversationen
+  direction: varchar('direction', { length: 10 }).notNull(), // 'inbound', 'outbound'
+  status: varchar('status', { length: 50 }).default('sent'), // 'sent', 'delivered', 'failed', 'draft', 'received', 'read'
+  fromAddress: varchar('from_address', { length: 255 }).notNull(),
+  fromName: varchar('from_name', { length: 255 }),
+  toAddresses: jsonb('to_addresses').default([]).notNull(),
+  ccAddresses: jsonb('cc_addresses').default([]),
+  bccAddresses: jsonb('bcc_addresses').default([]),
+  subject: varchar('subject', { length: 500 }),
+  bodyText: text('body_text'),
+  bodyHtml: text('body_html'),
+  labels: jsonb('labels').default([]), // z.B. ['inbox', 'important']
+  attachments: jsonb('attachments').default([]), // [{name, size, url}]
+  sentAt: timestamp('sent_at'),
+  receivedAt: timestamp('received_at'),
+  readAt: timestamp('read_at'),
+  replyTo: varchar('reply_to', { length: 255 }),
+  messageId: varchar('message_id', { length: 255 }), // Externe Message-ID
+  inReplyTo: varchar('in_reply_to', { length: 255 }), // Für Threads
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const emailsRelations = relations(emails, ({ one }) => ({
+  tenant: one(tenants, { fields: [emails.tenantId], references: [tenants.id] }),
+  account: one(emailAccounts, { fields: [emails.accountId], references: [emailAccounts.id] }),
+}));
+
+// 36. Email Templates
+export const emailTemplates = pgTable('email_templates', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  name: varchar('name', { length: 255 }).notNull(),
+  subject: varchar('subject', { length: 500 }).notNull(),
+  bodyText: text('body_text'),
+  bodyHtml: text('body_html'),
+  category: varchar('category', { length: 100 }).default('general'), // 'onboarding', 'sales', 'support'
+  variables: jsonb('variables').default([]), // ['firstName', 'companyName']
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+export const emailTemplatesRelations = relations(emailTemplates, ({ one }) => ({
+  tenant: one(tenants, { fields: [emailTemplates.tenantId], references: [tenants.id] }),
+}));
+
+// 37. Email Sequences (Follow-up Automation)
+export const emailSequences = pgTable('email_sequences', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  name: varchar('name', { length: 255 }).notNull(),
+  description: text('description'),
+  trigger: varchar('trigger', { length: 100 }).default('manual'), // 'manual', 'onboarding', 'trial_ending', 'no_reply'
+  status: varchar('status', { length: 50 }).default('draft'), // 'draft', 'active', 'paused'
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});
+
+export const emailSequencesRelations = relations(emailSequences, ({ one, many }) => ({
+  tenant: one(tenants, { fields: [emailSequences.tenantId], references: [tenants.id] }),
+  steps: many(emailSequenceSteps),
+}));
+
+// 38. Email Sequence Steps
+export const emailSequenceSteps = pgTable('email_sequence_steps', {
+  id: serial('id').primaryKey(),
+  sequenceId: integer('sequence_id').references(() => emailSequences.id).notNull(),
+  stepNumber: integer('step_number').notNull(),
+  delayHours: integer('delay_hours').default(24), // z.B. 24 = 1 Tag nach vorheriger Mail
+  subject: varchar('subject', { length: 500 }).notNull(),
+  bodyText: text('body_text'),
+  bodyHtml: text('body_html'),
+  templateId: integer('template_id').references(() => emailTemplates.id),
+  condition: varchar('condition', { length: 255 }), // 'if_no_reply', 'if_not_opened', 'always'
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const emailSequenceStepsRelations = relations(emailSequenceSteps, ({ one }) => ({
+  sequence: one(emailSequences, { fields: [emailSequenceSteps.sequenceId], references: [emailSequences.id] }),
+  template: one(emailTemplates, { fields: [emailSequenceSteps.templateId], references: [emailTemplates.id] }),
+}));
