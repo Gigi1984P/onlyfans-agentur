@@ -31,4 +31,12 @@ export type Events = {
       metadata?: Record<string, unknown>;
     };
   };
+  'creator/onboarding': {
+    data: {
+      creatorId: number;
+      tenantId: number;
+      email: string;
+      displayName: string;
+    };
+  };
 };

@@ -10,6 +10,7 @@ import {
   sequenceRecipients,
   emails,
   emailAccounts,
+  emailTemplates,
 } from '@/db/schema';
 import { eq, and, lte, gte } from 'drizzle-orm';
 import { sendTrialReminderEmail, sendTrialExpiredEmail } from '@/lib/email';
@@ -356,6 +357,75 @@ const triggerSequence = inngest.createFunction(
   }
 );
 
+// Function: Send creator onboarding email
+const creatorOnboardingEmail = inngest.createFunction(
+  {
+    id: 'creator-onboarding-email',
+    triggers: [{ event: 'creator/onboarding' }],
+  },
+  async ({ event }: any) => {
+    const { creatorId, tenantId, email, displayName } = event.data;
+
+    // Find onboarding template
+    const tmplRows = await db.select().from(emailTemplates)
+      .where(
+        and(
+          eq(emailTemplates.tenantId, tenantId),
+          eq(emailTemplates.category, 'creators'),
+          eq(emailTemplates.isActive, true)
+        )
+      )
+      .limit(1);
+
+    const template = tmplRows[0];
+    if (!template) return { sent: false, reason: 'No creator template found' };
+
+    // Get account
+    const account = await getTenantDefaultEmailAccount(tenantId);
+    if (!account) return { sent: false, reason: 'No email account configured' };
+
+    // Replace variables
+    const subject = template.subject.replace(/\{\{creatorName\}\}/g, displayName);
+    const bodyText = (template.bodyText || '').replace(/\{\{creatorName\}\}/g, displayName).replace(/\{\{fromName\}\}/g, account.fromName || 'Team');
+
+    // Send via nodemailer
+    if (account.smtpHost && account.smtpUser && account.smtpPassword) {
+      const transporter = nodemailer.createTransport({
+        host: account.smtpHost,
+        port: account.smtpPort || 587,
+        secure: account.smtpSecure ?? false,
+        auth: { user: account.smtpUser, pass: account.smtpPassword },
+      });
+
+      await transporter.sendMail({
+        from: `"${account.fromName || account.fromEmail}" <${account.fromEmail}>`,
+        to: email,
+        subject,
+        text: bodyText,
+        html: template.bodyHtml?.replace(/\{\{creatorName\}\}/g, displayName).replace(/\{\{fromName\}\}/g, account.fromName || 'Team') || undefined,
+      });
+    }
+
+    // Save to DB
+    await db.insert(emails).values({
+      tenantId,
+      accountId: account.id,
+      direction: 'outbound',
+      status: 'sent',
+      fromAddress: account.fromEmail,
+      fromName: account.fromName || null,
+      toAddresses: [email],
+      subject,
+      bodyText: bodyText || null,
+      bodyHtml: template.bodyHtml || null,
+      sentAt: new Date(),
+      labels: ['creator-onboarding'],
+    });
+
+    return { sent: true };
+  }
+);
+
 export const { GET, POST, PUT } = serve({
   client: inngest,
   functions: [
@@ -365,5 +435,6 @@ export const { GET, POST, PUT } = serve({
     welcomeEmail,
     emailSequenceProcessor,
     triggerSequence,
+    creatorOnboardingEmail,
   ],
 });

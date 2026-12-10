@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   Mail, Send, Inbox, FileText, LayoutTemplate, GitBranch, Settings, Plus,
   X, ChevronLeft, ChevronRight, Trash2, Edit3, Eye, Paperclip, RefreshCw,
@@ -58,6 +59,11 @@ function formatDate(dateStr: string | null) {
 }
 
 export default function EmailClientPage() {
+  const searchParams = useSearchParams();
+  const urlTo = searchParams.get('to') || '';
+  const urlSubject = searchParams.get('subject') || '';
+  const urlTemplate = searchParams.get('template') || '';
+
   const [activeTab, setActiveTab] = useState('inbox');
   const [loading, setLoading] = useState(true);
   const [emails, setEmails] = useState<Email[]>([]);
@@ -67,8 +73,8 @@ export default function EmailClientPage() {
   const [templates, setTemplates] = useState<Template[]>([]);
   const [sequences, setSequences] = useState<Sequence[]>([]);
 
-  const [showComposer, setShowComposer] = useState(false);
-  const [composerData, setComposerData] = useState({ to: '', cc: '', bcc: '', subject: '', body: '', accountId: '', attachments: [] as Attachment[] });
+  const [showComposer, setShowComposer] = useState(urlTo ? true : false);
+  const [composerData, setComposerData] = useState({ to: urlTo, cc: '', bcc: '', subject: urlSubject, body: '', accountId: '', attachments: [] as Attachment[] });
   const [sending, setSending] = useState(false);
   const [uploading, setUploading] = useState(false);
 

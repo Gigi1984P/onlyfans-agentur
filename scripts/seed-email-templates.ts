@@ -468,7 +468,7 @@ async function seed() {
         continue;
       }
 
-      const variables = [];
+      const variables: string[] = [];
       // Extract {{variable}} placeholders
       const matches = [...tmpl.bodyText.matchAll(/\{\{(\w+)\}\}/g)];
       matches.forEach((m) => { if (!variables.includes(m[1])) variables.push(m[1]); });

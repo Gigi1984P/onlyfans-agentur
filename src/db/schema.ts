@@ -68,6 +68,7 @@ export const creators = pgTable('creators', {
   tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
   displayName: varchar('display_name', { length: 255 }).notNull(),
   onlyfansUsername: varchar('onlyfans_username', { length: 255 }),
+  email: varchar('email', { length: 255 }),
   notes: text('notes'),
   revenueShare: integer('revenue_share').default(50), // Prozent
   isActive: boolean('is_active').default(true),

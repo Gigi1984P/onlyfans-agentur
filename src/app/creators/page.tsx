@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
-import { Pencil, Trash2, Users } from 'lucide-react';
+import { Pencil, Trash2, Users, Mail } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
 import { Pagination } from '@/components/ui/pagination';
@@ -13,6 +13,7 @@ interface Creator {
   id: number;
   displayName: string;
   onlyfansUsername: string | null;
+  email: string | null;
   notes: string | null;
   revenueShare: number;
   isActive: boolean;
@@ -99,6 +100,7 @@ export default function CreatorsPage() {
     const payload = {
       displayName: formData.get('displayName'),
       onlyfansUsername: formData.get('onlyfansUsername'),
+      email: formData.get('email'),
       notes: formData.get('notes'),
       revenueShare: Number(formData.get('revenueShare')) || 50,
       isActive: formData.get('isActive') === 'on',
@@ -153,7 +155,8 @@ export default function CreatorsPage() {
           <thead className="bg-gray-800">
             <tr>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">OnlyFans Username</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">OnlyFans</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">E-Mail</th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Revenue Share</th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Status</th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Aktionen</th>
@@ -162,7 +165,7 @@ export default function CreatorsPage() {
           <tbody className="divide-y divide-gray-800">
             {creators.length === 0 ? (
               <tr>
-                <td className="px-6 py-4 text-gray-400" colSpan={5}>
+                <td className="px-6 py-4 text-gray-400" colSpan={6}>
                   Noch keine Creator vorhanden.
                 </td>
               </tr>
@@ -171,6 +174,7 @@ export default function CreatorsPage() {
                 <tr key={creator.id} className="hover:bg-gray-800/50 transition-colors">
                   <td className="px-6 py-4 font-medium">{creator.displayName}</td>
                   <td className="px-6 py-4 text-gray-400">{creator.onlyfansUsername || '-'}</td>
+                  <td className="px-6 py-4 text-gray-400">{creator.email || '-'}</td>
                   <td className="px-6 py-4 text-gray-400">{creator.revenueShare}%</td>
                   <td className="px-6 py-4">
                     <span className={`px-2 py-1 rounded-full text-xs ${creator.isActive ? 'bg-green-500/10 text-green-500' : 'bg-gray-700 text-gray-400'}`}>
@@ -179,6 +183,15 @@ export default function CreatorsPage() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex gap-2">
+                      {creator.email && (
+                        <a
+                          href={`/email?to=${encodeURIComponent(creator.email)}&subject=Betreff&template=support`}
+                          className="p-2 hover:bg-blue-500/10 rounded-lg text-gray-400 hover:text-blue-400 transition-colors"
+                          title="E-Mail senden"
+                        >
+                          <Mail className="w-4 h-4" />
+                        </a>
+                      )}
                       {canManage && (
                         <>
                           <button
@@ -227,6 +240,15 @@ export default function CreatorsPage() {
               name="displayName"
               defaultValue={editingCreator?.displayName || ''}
               required
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">E-Mail</label>
+            <input
+              name="email"
+              type="email"
+              defaultValue={editingCreator?.email || ''}
               className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
             />
           </div>

@@ -5,6 +5,7 @@ import { eq, count } from 'drizzle-orm';
 import { requireRole, checkPlanLimit } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
+import { inngest } from '@/lib/inngest';
 
 
 export const dynamic = 'force-dynamic';
@@ -71,9 +72,23 @@ export async function POST(req: Request) {
       tenantId,
       displayName: body.displayName.trim(),
       onlyfansUsername: body.onlyfansUsername?.trim() || null,
+      email: body.email?.trim() || null,
       notes: body.notes?.trim() || null,
       revenueShare: typeof body.revenueShare === 'number' ? body.revenueShare : 50,
     }).returning();
+
+    // Trigger onboarding email sequence if creator has email
+    if (creator.email) {
+      await inngest.send({
+        name: 'creator/onboarding',
+        data: {
+          creatorId: creator.id,
+          tenantId,
+          email: creator.email,
+          displayName: creator.displayName,
+        },
+      });
+    }
 
     return NextResponse.json({ creator }, { status: 201 });
   } catch (error) {
@@ -101,6 +116,7 @@ export async function PUT(req: Request) {
     const cleanUpdates: Record<string, unknown> = {};
     if (updates.displayName !== undefined) cleanUpdates.displayName = String(updates.displayName).trim();
     if (updates.onlyfansUsername !== undefined) cleanUpdates.onlyfansUsername = String(updates.onlyfansUsername).trim() || null;
+    if (updates.email !== undefined) cleanUpdates.email = String(updates.email).trim() || null;
     if (updates.notes !== undefined) cleanUpdates.notes = String(updates.notes).trim() || null;
     if (typeof updates.revenueShare === 'number') cleanUpdates.revenueShare = updates.revenueShare;
     if (typeof updates.isActive === 'boolean') cleanUpdates.isActive = updates.isActive;
