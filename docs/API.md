@@ -593,6 +593,170 @@ Verarbeitet Zahlungsstatus-Updates von Revolut:
 
 ---
 
+## E-Mail API (NEU)
+
+### `GET /api/email/accounts`
+E-Mail-Konten abrufen.
+
+**Response:**
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "Support Gmail",
+      "fromEmail": "support@example.com",
+      "smtpHost": "smtp.gmail.com",
+      "smtpPort": 587,
+      "smtpSecure": false,
+      "isDefault": true,
+      "isActive": true
+    }
+  ]
+}
+```
+
+### `POST /api/email/accounts`
+Neues E-Mail-Konto erstellen.
+
+**Body:**
+```json
+{
+  "name": "Support Gmail",
+  "fromName": "Support Team",
+  "fromEmail": "support@example.com",
+  "smtpHost": "smtp.gmail.com",
+  "smtpPort": 587,
+  "smtpUser": "user@gmail.com",
+  "smtpPassword": "app-password",
+  "smtpSecure": false,
+  "isDefault": true
+}
+```
+
+### `GET /api/email/inbox?label={inbox|sent|drafts}&page=1`
+E-Mails abrufen.
+
+**Query:**
+- `label`: `inbox`, `sent`, `drafts`
+- `page`: Seitennummer
+
+**Response:**
+```json
+{
+  "emails": [...],
+  "total": 100,
+  "page": 1,
+  "totalPages": 4
+}
+```
+
+### `POST /api/email/send`
+E-Mail versenden.
+
+**Body:**
+```json
+{
+  "accountId": 1,
+  "to": ["recipient@example.com"],
+  "cc": [],
+  "bcc": [],
+  "subject": "Betreff",
+  "bodyText": "Text...",
+  "bodyHtml": "<html>...",
+  "attachments": [
+    { "url": "https://...", "name": "file.pdf", "contentType": "application/pdf" }
+  ],
+  "threadId": "optional-thread-id"
+}
+```
+
+### `GET /api/email/templates`
+E-Mail-Vorlagen abrufen.
+
+### `POST /api/email/templates`
+Neue Vorlage erstellen.
+
+**Body:**
+```json
+{
+  "name": "Willkommen",
+  "subject": "Willkommen bei {{companyName}}",
+  "bodyText": "Hallo {{firstName}}...",
+  "bodyHtml": "<html>...",
+  "category": "onboarding",
+  "variables": ["firstName", "companyName"]
+}
+```
+
+### `GET /api/email/sequences`
+Follow-up-Sequenzen abrufen.
+
+### `POST /api/email/sequences`
+Neue Sequenz erstellen.
+
+**Body:**
+```json
+{
+  "name": "Onboarding Sequence",
+  "description": "Willkommens-E-Mails",
+  "trigger": "onboarding"
+}
+```
+
+### `POST /api/email/sequences/steps`
+Step zu Sequenz hinzufügen.
+
+**Body:**
+```json
+{
+  "sequenceId": 1,
+  "stepNumber": 1,
+  "delayHours": 24,
+  "subject": "Follow-up",
+  "bodyText": "...",
+  "condition": "if_no_reply"
+}
+```
+
+### `POST /api/email/imap/sync`
+IMAP-Sync durchführen.
+
+**Body:**
+```json
+{
+  "accountId": 1
+}
+```
+
+**Response:**
+```json
+{
+  "synced": 5
+}
+```
+
+### `POST /api/email/upload`
+Anhang hochladen (multipart/form-data).
+
+**Response:**
+```json
+{
+  "url": "https://supabase.../file.pdf",
+  "name": "file.pdf",
+  "size": 12345,
+  "contentType": "application/pdf"
+}
+```
+
+### `GET /api/email/track/pixel?id={emailId}`
+Tracking Pixel (1x1 GIF). Triggert "open" Event.
+
+### `GET /api/email/track/click?id={emailId}&url={encodedUrl}`
+Click Tracking. Triggert "click" Event und leitet weiter.
+
+---
+
 ## Fehlercodes
 
 | Status | Bedeutung |

@@ -177,8 +177,155 @@ Das Schema ist in PostgreSQL (Hostinger VM) implementiert. Drizzle ORM verwendet
 | `token` | VARCHAR(255) UNIQUE | Einladungs-Token |
 | `invited_by` | INTEGER FK → users | Einladender |
 | `expires_at` | TIMESTAMP | Ablaufdatum |
-| `used_at` | TIMESTAMP | Wann akzeptiert |
+|| `used_at` | TIMESTAMP | Wann akzeptiert |
+|| `created_at` | TIMESTAMP | Erstellungszeit |
+
+---
+
+### `email_accounts` – SMTP/IMAP Konten ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
+| `name` | VARCHAR(255) | Anzeigename (z.B. "Support Gmail") |
+| `from_name` | VARCHAR(255) | Absender-Name |
+| `from_email` | VARCHAR(255) | Absender-E-Mail |
+| `smtp_host` | VARCHAR(255) | SMTP-Server |
+| `smtp_port` | INTEGER | SMTP-Port (default: 587) |
+| `smtp_user` | VARCHAR(255) | SMTP-Benutzer |
+| `smtp_password` | TEXT | SMTP-Passwort |
+| `smtp_secure` | BOOLEAN | SSL/TLS (default: false) |
+| `imap_host` | VARCHAR(255) | IMAP-Server |
+| `imap_port` | INTEGER | IMAP-Port (default: 993) |
+| `imap_user` | VARCHAR(255) | IMAP-Benutzer |
+| `imap_password` | TEXT | IMAP-Passwort |
+| `imap_secure` | BOOLEAN | IMAP-SSL (default: true) |
+| `is_default` | BOOLEAN | Standard-Konto |
+| `is_active` | BOOLEAN | Aktiv/Inactive |
 | `created_at` | TIMESTAMP | Erstellungszeit |
+| `updated_at` | TIMESTAMP | Letzte Änderung |
+
+---
+
+### `emails` – E-Mail Nachrichten ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
+| `account_id` | INTEGER FK → email_accounts | Versand-Konto |
+| `thread_id` | VARCHAR(255) | Konversations-ID |
+| `direction` | VARCHAR(10) | `inbound` oder `outbound` |
+| `status` | VARCHAR(50) | `sent`, `delivered`, `failed`, `draft`, `received`, `read` |
+| `from_address` | VARCHAR(255) | Absender-E-Mail |
+| `from_name` | VARCHAR(255) | Absender-Name |
+| `to_addresses` | JSONB | Empfänger-Liste |
+| `cc_addresses` | JSONB | CC-Liste |
+| `bcc_addresses` | JSONB | BCC-Liste |
+| `subject` | VARCHAR(500) | Betreff |
+| `body_text` | TEXT | Plaintext-Inhalt |
+| `body_html` | TEXT | HTML-Inhalt |
+| `labels` | JSONB | Tags (z.B. `inbox`, `sent`) |
+| `attachments` | JSONB | Anhänge-Metadaten |
+| `sent_at` | TIMESTAMP | Versandzeit |
+| `received_at` | TIMESTAMP | Empfangszeit |
+| `read_at` | TIMESTAMP | Lesezeit |
+| `created_at` | TIMESTAMP | Erstellungszeit |
+
+---
+
+### `email_templates` – E-Mail Vorlagen ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
+| `name` | VARCHAR(255) | Template-Name |
+| `subject` | VARCHAR(500) | Betreff-Vorlage |
+| `body_text` | TEXT | Text-Version |
+| `body_html` | TEXT | HTML-Version |
+| `category` | VARCHAR(100) | `general`, `onboarding`, `sales`, `support`, `creators` |
+| `variables` | JSONB | Platzhalter-Liste |
+| `is_active` | BOOLEAN | Aktiv/Inactive |
+
+---
+
+### `email_sequences` – Follow-up Sequenzen ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
+| `name` | VARCHAR(255) | Sequenz-Name |
+| `description` | TEXT | Beschreibung |
+| `trigger` | VARCHAR(100) | `manual`, `onboarding`, `trial_ending`, `no_reply` |
+| `status` | VARCHAR(50) | `draft`, `active`, `paused` |
+| `is_active` | BOOLEAN | Aktiv/Inactive |
+
+---
+
+### `email_sequence_steps` – Sequenz Steps ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `sequence_id` | INTEGER FK → email_sequences | Zugehörige Sequenz |
+| `step_number` | INTEGER | Reihenfolge |
+| `delay_hours` | INTEGER | Wartezeit nach vorherigem Step |
+| `subject` | VARCHAR(500) | Betreff |
+| `body_text` | TEXT | Text-Version |
+| `body_html` | TEXT | HTML-Version |
+| `template_id` | INTEGER FK → email_templates | Verknüpftes Template |
+| `condition` | VARCHAR(255) | `always`, `if_no_reply`, `if_not_opened` |
+
+---
+
+### `sequence_recipients` – Sequenz Empfänger ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `sequence_id` | INTEGER FK → email_sequences | Zugehörige Sequenz |
+| `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
+| `email` | VARCHAR(255) | Empfänger-E-Mail |
+| `name` | VARCHAR(255) | Empfänger-Name |
+| `status` | VARCHAR(50) | `pending`, `active`, `completed`, `replied`, `bounced` |
+| `current_step` | INTEGER | Aktueller Step |
+| `started_at` | TIMESTAMP | Startzeit |
+| `completed_at` | TIMESTAMP | Abschlusszeit |
+| `last_email_sent_at` | TIMESTAMP | Letzter Versand |
+| `next_email_due_at` | TIMESTAMP | Nächster Versand geplant |
+| `replied_at` | TIMESTAMP | Antwort-Zeit |
+| `metadata` | JSONB | Zusätzliche Daten |
+
+---
+
+### `email_tracking` – Open/Click Tracking ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `email_id` | INTEGER FK → emails | Zugehörige E-Mail |
+| `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
+| `event` | VARCHAR(20) | `open` oder `click` |
+| `ip` | VARCHAR(50) | IP-Adresse |
+| `user_agent` | TEXT | User Agent |
+| `clicked_link` | TEXT | Bei Click: geklickte URL |
+| `created_at` | TIMESTAMP | Event-Zeit |
+
+---
+
+### `email_attachments` – E-Mail Anhänge ⭐ NEU
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `email_id` | INTEGER FK → emails | Zugehörige E-Mail |
+| `name` | VARCHAR(255) | Dateiname |
+| `size` | INTEGER | Größe in Bytes |
+| `url` | TEXT | Supabase Storage URL |
+| `content_type` | VARCHAR(255) | MIME-Type |
 
 ---
 
@@ -209,6 +356,36 @@ creators
 ├── contentCalendar (1:n)
 ├── chatTemplates (1:n)
 └── analytics (1:n)
+```
+
+### E-Mail Tabellen (NEU)
+
+```
+email_accounts ── tenant (tenants)
+├── emails (1:n)
+└── tenant (tenants)
+
+emails
+├── tenant (tenants)
+├── account (email_accounts)
+└── tracking (1:n, email_tracking)
+
+email_templates ── tenant (tenants)
+
+email_sequences ── tenant (tenants)
+└── steps (1:n, email_sequence_steps)
+
+email_sequence_steps
+├── sequence (email_sequences)
+└── template (email_templates)
+
+sequence_recipients
+├── sequence (email_sequences)
+└── tenant (tenants)
+
+email_tracking ── email (emails)
+
+email_attachments ── email (emails)
 ```
 
 ---
