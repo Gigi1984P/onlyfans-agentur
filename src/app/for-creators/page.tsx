@@ -4,13 +4,16 @@ import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import {
   CalendarDays, TrendingUp, MessageSquare, BarChart3, Sparkles,
-  ArrowRight, Play, Star, Check, Clock, Heart, Zap, Shield,
+  ArrowRight, Play, Star, Check, Clock, Heart, Zap, ChevronDown,
+  Shield, Users, Lock,
 } from 'lucide-react';
 import {
-  AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid,
+  AreaChart, Area, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, RadarChart, Radar, PolarGrid,
   PolarAngleAxis, PolarRadiusAxis, Legend,
 } from 'recharts';
+import { PublicHeader } from '@/components/landing/public-header';
+import { PublicFooter } from '@/components/landing/public-footer';
 
 function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -39,6 +42,19 @@ function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: num
   }, [visible, target, duration]);
 
   return <span ref={ref} className="tabular-nums">{count.toLocaleString('de-DE')}{suffix}</span>;
+}
+
+function FAQItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border border-gray-800 rounded-xl overflow-hidden">
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-900/50 transition-colors">
+        <span className="font-medium text-white">{q}</span>
+        <ChevronDown className={`h-5 w-5 text-gray-500 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && <div className="px-5 pb-5 text-gray-400 text-sm leading-relaxed">{a}</div>}
+    </div>
+  );
 }
 
 export default function CreatorLandingPage() {
@@ -75,74 +91,68 @@ export default function CreatorLandingPage() {
     { icon: Zap, title: 'Schneller Workflow', desc: 'Von der Idee bis zum Post in 5 Minuten. Alles an einem Ort.', stat: '80%', statLabel: 'weniger Overhead', color: 'text-rose-400', bg: 'bg-rose-500/10' },
   ];
 
+  const faqs = [
+    { q: 'Wie funktioniert die 14-tägige Testphase?', a: 'Du kannst alle Features 14 Tage lang kostenlos nutzen. Keine Kreditkarte erforderlich. Nach der Testphase entscheidest du, ob du upgraden möchtest.' },
+    { q: 'Ist das wirklich nur für einen Creator gedacht?', a: 'Ja! Der Creator-Tarif ist speziell für Solo-Creator entwickelt. Du bekommst alle Tools, die du brauchst – ohne unnötige Team-Features.' },
+    { q: 'Kann ich später zu einer Agentur upgraden?', a: 'Natürlich! Wenn du wächst und mehrere Creator verwalten willst, kannst du jederzeit auf den Growth- oder Agency-Tarif upgraden.' },
+    { q: 'Wie sicher sind meine Daten?', a: 'Wir nutzen PostgreSQL mit Row Level Security (RLS). Deine Daten sind SSL-verschlüsselt und gehören nur dir.' },
+    { q: 'Gibt es eine Kündigungsfrist?', a: 'Nein, du kannst monatlich kündigen. Keine Verpflichtungen, keine versteckten Kosten.' },
+    { q: 'Was passiert nach der Testphase?', a: 'Du entscheidest: Entweder du wählst den Creator-Tarif für €19/Monat oder du kündigst kostenlos.' },
+  ];
+
   return (
     <div className="min-h-screen bg-gray-950 text-white">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-gray-950/80 backdrop-blur-md border-b border-gray-800">
-        <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-pink-500 flex items-center justify-center">
-              <Sparkles className="h-4 w-4 text-white" />
-            </div>
-            <span className="font-bold text-lg">OnlyFans Creator Suite</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link href="/" className="text-sm text-gray-400 hover:text-white hidden sm:inline">Für Agenturen →</Link>
-            <Link href="/sign-up" className="text-sm bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg font-medium">14 Tage gratis</Link>
-          </div>
-        </div>
-      </header>
+      <PublicHeader />
 
-      {/* Hero */}
+      {/* ── HERO ── */}
       <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
         <div className="absolute inset-0 bg-gradient-to-br from-pink-500/5 via-gray-950 to-purple-500/5" />
         <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-pink-500/8 rounded-full blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-6">
-                <Heart className="h-4 w-4" />
-                Speziell für Solo-Creator entwickelt
-              </div>
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-6">
+              <Heart className="h-4 w-4" />
+              Speziell für Solo-Creator entwickelt
+            </div>
 
-              <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                Wachse als Creator
-                <br />
-                <span className="text-pink-500">mit weniger Aufwand</span>
-              </h1>
+            <div className="mb-6">
+              <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-pink-400 transition-colors bg-gray-900/60 border border-gray-800 hover:border-pink-500/30 rounded-full px-4 py-1.5">
+                <Users className="h-3.5 w-3.5" />
+                Du leitest eine Agentur? Hier entlang →
+              </Link>
+            </div>
 
-              <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-                Content-Planung, Chat-Management und Analytics – <span className="text-white font-medium">alles für dich allein.</span>
-                Steigere deine Earnings um bis zu 240%.
-              </p>
+            <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+              Wachse als Creator
+              <br />
+              <span className="text-pink-500">mit weniger Aufwand</span>
+            </h1>
 
-              <div className="flex flex-wrap gap-3 mb-8">
-                {['✅ Keine Kreditkarte', '✅ 14 Tage gratis', '✅ Setup in 2 Minuten'].map((badge) => (
-                  <span key={badge} className="text-sm text-gray-400 bg-gray-900/80 border border-gray-800 rounded-full px-4 py-1.5">{badge}</span>
-                ))}
-              </div>
+            <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+              Content-Planung, Chat-Management und Analytics – <span className="text-white font-medium">alles für dich allein.</span>
+              Steigere deine Earnings um bis zu 240%.
+            </p>
 
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/sign-up"
-                  className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25"
-                >
-                  <Play className="h-5 w-5" />
-                  Jetzt 14 Tage kostenlos testen
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  href="#features"
-                  className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 transition-colors"
-                >
-                  Features entdecken
-                </Link>
-              </div>
+            <div className="flex flex-wrap justify-center gap-3 mb-8">
+              {['✅ Keine Kreditkarte', '✅ 14 Tage gratis', '✅ Setup in 2 Minuten'].map((badge) => (
+                <span key={badge} className="text-sm text-gray-400 bg-gray-900/80 border border-gray-800 rounded-full px-4 py-1.5">{badge}</span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-4 mb-16">
+              <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25">
+                <Play className="h-5 w-5" />
+                Jetzt 14 Tage kostenlos testen
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link href="#features" className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 transition-colors">
+                Features entdecken
+              </Link>
             </div>
 
             {/* Revenue Comparison Chart */}
-            <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+            <div className="relative mx-auto max-w-3xl rounded-xl border border-gray-800 bg-gray-900/50 p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="text-sm text-gray-400">Deine Earnings</p>
@@ -153,7 +163,7 @@ export default function CreatorLandingPage() {
                 </div>
                 <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Live</span>
               </div>
-              <div className="h-64">
+              <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={revenueData}>
                     <defs>
@@ -186,7 +196,7 @@ export default function CreatorLandingPage() {
         </div>
       </section>
 
-      {/* Social Proof */}
+      {/* ── SOCIAL PROOF ── */}
       <section className="border-y border-gray-800/60 bg-gray-900/30 py-12">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -207,8 +217,8 @@ export default function CreatorLandingPage() {
         </div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="py-24">
+      {/* ── FEATURES ── */}
+      <section id="features" className="py-24 border-t border-gray-800/60">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
@@ -241,14 +251,12 @@ export default function CreatorLandingPage() {
         </div>
       </section>
 
-      {/* Radar Chart */}
+      {/* ── RADAR CHART ── */}
       <section className="py-24 border-t border-gray-800/60">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-                Alles auf einem Blick
-              </h2>
+              <h2 className="text-3xl lg:text-4xl font-bold mb-6">Alles auf einem Blick</h2>
               <p className="text-gray-400 text-lg mb-8">
                 Unsere Software deckt alle Bereiche ab, die du als Creator brauchst – 
                 von Content über Chat bis zur Analyse. Keine Lücken mehr.
@@ -288,7 +296,7 @@ export default function CreatorLandingPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* ── TESTIMONIALS ── */}
       <section className="py-24 border-t border-gray-800/60">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
@@ -329,20 +337,75 @@ export default function CreatorLandingPage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ── PRICING ── */}
+      <section id="pricing" className="py-24 border-t border-gray-800/60">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
+              <Lock className="h-4 w-4" />
+              Transparente Preise
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Starte für €19/Monat</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+              Keine versteckten Kosten. Keine Bindung. Jederzeit kündbar.
+            </p>
+          </div>
+
+          <div className="max-w-md mx-auto">
+            <div className="rounded-xl border border-pink-500/30 bg-gradient-to-b from-pink-500/5 to-gray-900/50 p-8 text-center shadow-lg shadow-pink-500/10">
+              <div className="inline-flex items-center gap-2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white mb-6">
+                Empfohlen
+              </div>
+              <h3 className="text-2xl font-semibold mb-2">Creator</h3>
+              <div className="mb-4">
+                <span className="text-5xl font-bold">19</span>
+                <span className="text-gray-400">€/Monat</span>
+              </div>
+              <p className="text-sm text-gray-400 mb-6">Für Solo-Creator, die professionell starten wollen.</p>
+              <ul className="text-left space-y-3 mb-8">
+                {['1 Creator', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Basis Analytics', '5 GB Speicher', 'E-Mail Support'].map((f) => (
+                  <li key={f} className="flex items-center gap-2 text-sm">
+                    <Check className="h-4 w-4 text-pink-400 flex-shrink-0" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/sign-up" className="block w-full rounded-lg bg-pink-500 hover:bg-pink-600 text-white py-3 font-medium transition-colors">
+                Jetzt 14 Tage gratis testen
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section className="py-24 border-t border-gray-800/60">
+        <div className="mx-auto max-w-3xl px-6">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
+              <Clock className="h-4 w-4" />
+              Häufig gestellte Fragen
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Noch Fragen?</h2>
+            <p className="text-gray-400">Alles, was du wissen musst, bevor du loslegst.</p>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <FAQItem key={faq.q} q={faq.q} a={faq.a} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
       <section className="py-24 border-t border-gray-800/60 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-pink-500/5 via-gray-950 to-purple-500/5" />
         <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-            Bereit durchzustarten?
-          </h2>
+          <h2 className="text-4xl lg:text-5xl font-bold mb-6">Bereit durchzustarten?</h2>
           <p className="text-xl text-gray-400 mb-10">
             Starte jetzt mit der 14-tägigen Testphase. Keine Kreditkarte erforderlich.
           </p>
-          <Link
-            href="/sign-up"
-            className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25"
-          >
+          <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25">
             <Play className="h-5 w-5" />
             Kostenlos testen
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -350,21 +413,7 @@ export default function CreatorLandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-gray-800/60 py-8">
-        <div className="mx-auto max-w-7xl px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded bg-pink-500 flex items-center justify-center">
-              <Sparkles className="h-3 w-3 text-white" />
-            </div>
-            <span className="font-bold text-sm">OnlyFans Creator Suite</span>
-          </div>
-          <div className="flex items-center gap-6 text-sm text-gray-400">
-            <Link href="/" className="hover:text-white">Für Agenturen →</Link>
-            <Link href="/sign-in" className="hover:text-white">Anmelden</Link>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }
