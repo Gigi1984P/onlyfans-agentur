@@ -2,8 +2,8 @@ export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/db';
-import { emails, emailAccounts, users } from '@/db/schema';
-import { eq, and, desc, sql } from 'drizzle-orm';
+import { emails, emailAccounts, users, emailTracking } from '@/db/schema';
+import { eq, and, desc, sql, inArray } from 'drizzle-orm';
 import { auth } from '@clerk/nextjs/server';
 
 export async function GET(req: NextRequest) {
@@ -40,7 +40,36 @@ export async function GET(req: NextRequest) {
     const countResult = await db.select({ count: sql<number>`count(*)` }).from(emails).where(whereClause);
     const total = countResult[0]?.count || 0;
 
-    return NextResponse.json({ emails: emailRows, total, page, totalPages: Math.ceil(total / limit) });
+    // Aggregate tracking counts
+    const trackingMap: Record<number, { openCount: number; clickCount: number }> = {};
+    if (emailRows.length) {
+      const emailIds = emailRows.map(e => e.id);
+      const trackingRows = await db.select({
+        emailId: emailTracking.emailId,
+        event: emailTracking.event,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(emailTracking)
+      .where(and(
+        inArray(emailTracking.emailId, emailIds),
+        inArray(emailTracking.event, ['open', 'click'])
+      ))
+      .groupBy(emailTracking.emailId, emailTracking.event);
+
+      for (const row of trackingRows) {
+        if (!trackingMap[row.emailId]) trackingMap[row.emailId] = { openCount: 0, clickCount: 0 };
+        if (row.event === 'open') trackingMap[row.emailId].openCount = row.count;
+        if (row.event === 'click') trackingMap[row.emailId].clickCount = row.count;
+      }
+    }
+
+    const emailsWithTracking = emailRows.map(e => ({
+      ...e,
+      openCount: trackingMap[e.id]?.openCount || 0,
+      clickCount: trackingMap[e.id]?.clickCount || 0,
+    }));
+
+    return NextResponse.json({ emails: emailsWithTracking, total, page, totalPages: Math.ceil(total / limit) });
   } catch {
     return NextResponse.json({ error: 'Failed to fetch emails' }, { status: 500 });
   }

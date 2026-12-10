@@ -13,12 +13,18 @@ interface EmailAccount {
   smtpHost: string | null; smtpPort: number | null; smtpUser: string | null;
   smtpSecure: boolean | null; isDefault: boolean | null; isActive: boolean | null;
 }
+interface Attachment {
+  url: string; name: string; size: number; contentType: string;
+}
 interface Email {
   id: number; threadId: string | null; direction: string; status: string;
   fromAddress: string; fromName: string | null; toAddresses: string[];
   subject: string | null; bodyText: string | null; bodyHtml: string | null;
   sentAt: string | null; receivedAt: string | null; readAt: string | null;
   labels: string[]; createdAt: string;
+  attachments: { name: string; size: number | null; url: string }[] | null;
+  openCount?: number;
+  clickCount?: number;
 }
 interface Template {
   id: number; name: string; subject: string; bodyText: string | null;
@@ -62,8 +68,9 @@ export default function EmailClientPage() {
   const [sequences, setSequences] = useState<Sequence[]>([]);
 
   const [showComposer, setShowComposer] = useState(false);
-  const [composerData, setComposerData] = useState({ to: '', cc: '', bcc: '', subject: '', body: '', accountId: '' });
+  const [composerData, setComposerData] = useState({ to: '', cc: '', bcc: '', subject: '', body: '', accountId: '', attachments: [] as Attachment[] });
   const [sending, setSending] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const [showAccountForm, setShowAccountForm] = useState(false);
   const [accountForm, setAccountForm] = useState({ name: '', fromName: '', fromEmail: '', smtpHost: '', smtpPort: '587', smtpUser: '', smtpPassword: '', smtpSecure: false });
@@ -120,15 +127,47 @@ export default function EmailClientPage() {
           subject: composerData.subject,
           bodyText: composerData.body,
           accountId: composerData.accountId ? Number(composerData.accountId) : undefined,
+          attachments: composerData.attachments.map(a => ({ url: a.url, name: a.name, size: a.size, contentType: a.contentType })),
         }),
       });
       if (res.ok) {
         setShowComposer(false);
-        setComposerData({ to: '', cc: '', bcc: '', subject: '', body: '', accountId: '' });
+        setComposerData({ to: '', cc: '', bcc: '', subject: '', body: '', accountId: '', attachments: [] });
         if (activeTab === 'sent') fetchEmails();
       }
     } catch { }
     setSending(false);
+  }
+
+  async function handleFileUpload(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    try {
+      const uploaded: Attachment[] = [];
+      for (const file of Array.from(files)) {
+        const formData = new FormData();
+        formData.append('file', file);
+        const res = await fetch('/api/email/upload', {
+          method: 'POST',
+          body: formData,
+        });
+        if (res.ok) {
+          const data = await res.json();
+          uploaded.push(data);
+        }
+      }
+      if (uploaded.length > 0) {
+        setComposerData(prev => ({ ...prev, attachments: [...prev.attachments, ...uploaded] }));
+      }
+    } catch { }
+    setUploading(false);
+  }
+
+  function removeAttachment(index: number) {
+    setComposerData(prev => ({
+      ...prev,
+      attachments: prev.attachments.filter((_, i) => i !== index),
+    }));
   }
 
   async function saveAccount() {
@@ -313,14 +352,22 @@ export default function EmailClientPage() {
                           </td>
                           <td className="px-4 py-3 text-gray-500">{formatDate(email.sentAt || email.receivedAt)}</td>
                           <td className="px-4 py-3">
-                            <span className={`text-xs rounded-full px-2 py-0.5 ${
-                              email.status === 'sent' ? 'bg-green-500/10 text-green-400' :
-                              email.status === 'draft' ? 'bg-gray-700 text-gray-400' :
-                              email.status === 'failed' ? 'bg-red-500/10 text-red-400' :
-                              'bg-blue-500/10 text-blue-400'
-                            }`}>
-                              {email.status === 'sent' ? 'Gesendet' : email.status === 'draft' ? 'Entwurf' : email.status === 'failed' ? 'Fehler' : 'Empfangen'}
-                            </span>
+                            <div className="flex items-center gap-2">
+                              {email.direction === 'outbound' && (
+                                <span
+                                  className={`h-2 w-2 rounded-full ${email.openCount ? 'bg-green-500' : 'bg-gray-600'}`}
+                                  title={email.openCount ? 'Geöffnet' : 'Nicht geöffnet'}
+                                />
+                              )}
+                              <span className={`text-xs rounded-full px-2 py-0.5 ${
+                                email.status === 'sent' ? 'bg-green-500/10 text-green-400' :
+                                email.status === 'draft' ? 'bg-gray-700 text-gray-400' :
+                                email.status === 'failed' ? 'bg-red-500/10 text-red-400' :
+                                'bg-blue-500/10 text-blue-400'
+                              }`}>
+                                {email.status === 'sent' ? 'Gesendet' : email.status === 'draft' ? 'Entwurf' : email.status === 'failed' ? 'Fehler' : 'Empfangen'}
+                              </span>
+                            </div>
                           </td>
                         </tr>
                       ))
@@ -357,6 +404,42 @@ export default function EmailClientPage() {
                 <div><span className="text-gray-600">An:</span> {selectedEmail.toAddresses?.join(', ')}</div>
                 <div><span className="text-gray-600">Datum:</span> {new Date(selectedEmail.sentAt || selectedEmail.createdAt).toLocaleString('de-DE')}</div>
               </div>
+              {selectedEmail.direction === 'outbound' && (
+                <div className="flex flex-wrap items-center gap-4 text-sm border-b border-gray-800 pb-4">
+                  <div className="flex items-center gap-2 text-gray-300">
+                    <Eye className="h-4 w-4 text-gray-400" />
+                    <span>{selectedEmail.openCount || 0} Öffnungen</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-300">
+                    <ExternalLink className="h-4 w-4 text-gray-400" />
+                    <span>{selectedEmail.clickCount || 0} Klicks</span>
+                  </div>
+                  {(selectedEmail.openCount || 0) > 0 && (
+                    <span className="flex items-center gap-1 text-xs text-green-400">
+                      <span className="h-2 w-2 rounded-full bg-green-500" /> Geöffnet
+                    </span>
+                  )}
+                </div>
+              )}
+              {selectedEmail.attachments && selectedEmail.attachments.length > 0 && (
+                <div className="border-b border-gray-800 pb-4">
+                  <div className="text-sm text-gray-400 mb-2">Anhänge:</div>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedEmail.attachments.map((att, idx) => (
+                      <a
+                        key={idx}
+                        href={att.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-pink-400 hover:bg-gray-800"
+                      >
+                        <Paperclip className="h-4 w-4" />
+                        {att.name}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="prose prose-invert max-w-none text-sm leading-relaxed whitespace-pre-wrap">
                 {selectedEmail.bodyText || selectedEmail.bodyHtml || 'Kein Inhalt.'}
               </div>
@@ -369,6 +452,7 @@ export default function EmailClientPage() {
                       subject: `Re: ${selectedEmail.subject || ''}`,
                       body: '',
                       accountId: '',
+                      attachments: [],
                     });
                     setShowComposer(true);
                   }}
@@ -422,7 +506,7 @@ export default function EmailClientPage() {
                   <div className="text-xs text-gray-600 line-clamp-3">{tmpl.bodyText || tmpl.bodyHtml || 'Kein Inhalt'}</div>
                   <button
                     onClick={() => {
-                      setComposerData({ to: '', cc: '', bcc: '', subject: tmpl.subject, body: tmpl.bodyText || '', accountId: '' });
+                      setComposerData({ to: '', cc: '', bcc: '', subject: tmpl.subject, body: tmpl.bodyText || '', accountId: '', attachments: [] });
                       setShowComposer(true);
                     }}
                     className="text-xs text-pink-400 hover:text-pink-300 flex items-center gap-1"
@@ -599,6 +683,40 @@ export default function EmailClientPage() {
                   placeholder="Nachricht..."
                   className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-3 text-sm text-white placeholder-gray-500 min-h-[200px]"
                 />
+                {/* File Upload Area */}
+                <div className="space-y-2">
+                  <label
+                    className="flex items-center justify-center gap-2 w-full rounded-lg border border-dashed border-gray-700 bg-gray-900/50 px-4 py-3 text-sm text-gray-400 hover:border-pink-500 hover:text-pink-400 cursor-pointer transition-colors"
+                    onDragOver={(e) => { e.preventDefault(); }}
+                    onDrop={(e) => { e.preventDefault(); handleFileUpload(e.dataTransfer.files); }}
+                  >
+                    <input
+                      type="file"
+                      className="hidden"
+                      onChange={(e) => handleFileUpload(e.target.files)}
+                      multiple
+                    />
+                    <Paperclip className="h-4 w-4" />
+                    {uploading ? 'Uploading...' : 'Dateien hierher ziehen oder klicken'}
+                  </label>
+                  {composerData.attachments.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {composerData.attachments.map((att, idx) => (
+                        <div key={idx} className="flex items-center gap-2 rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-sm text-gray-300">
+                          <Paperclip className="h-3.5 w-3.5 text-gray-500" />
+                          <span className="max-w-[200px] truncate">{att.name}</span>
+                          <button
+                            onClick={() => removeAttachment(idx)}
+                            className="ml-1 p-0.5 rounded hover:bg-red-500/10 text-gray-500 hover:text-red-400"
+                            title="Entfernen"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
               <div className="flex justify-end gap-2">
                 <button onClick={() => setShowComposer(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">
@@ -606,7 +724,7 @@ export default function EmailClientPage() {
                 </button>
                 <button
                   onClick={sendEmail}
-                  disabled={sending || !composerData.to || !composerData.subject}
+                  disabled={sending || !composerData.to || !composerData.subject || uploading}
                   className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600 disabled:opacity-50 flex items-center gap-2"
                 >
                   {sending && <Loader2 className="h-4 w-4 animate-spin" />}

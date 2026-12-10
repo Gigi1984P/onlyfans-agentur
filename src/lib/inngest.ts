@@ -22,4 +22,13 @@ export type Events = {
   'revolut/webhook': {
     data: Record<string, unknown>;
   };
+  'email.sequence.trigger': {
+    data: {
+      sequenceId: number;
+      tenantId: number;
+      email: string;
+      name?: string;
+      metadata?: Record<string, unknown>;
+    };
+  };
 };

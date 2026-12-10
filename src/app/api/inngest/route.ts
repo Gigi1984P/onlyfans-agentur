@@ -1,11 +1,22 @@
 import { serve } from 'inngest/next';
 import { inngest } from '@/lib/inngest';
 import { db } from '@/db';
-import { tenants, users, emailLogs } from '@/db/schema';
+import {
+  tenants,
+  users,
+  emailLogs,
+  emailSequences,
+  emailSequenceSteps,
+  sequenceRecipients,
+  emails,
+  emailAccounts,
+} from '@/db/schema';
 import { eq, and, lte, gte } from 'drizzle-orm';
 import { sendTrialReminderEmail, sendTrialExpiredEmail } from '@/lib/email';
+import nodemailer from 'nodemailer';
 
 export const dynamic = 'force-dynamic';
+
 // Helper: find admin email for tenant
 async function getTenantAdminEmail(tenantId: number): Promise<string | null> {
   const admin = await db.query.users.findFirst({
@@ -15,6 +26,33 @@ async function getTenantAdminEmail(tenantId: number): Promise<string | null> {
   return admin?.email || null;
 }
 
+// Helper: find tenant's default email account
+async function getTenantDefaultEmailAccount(tenantId: number) {
+  const accounts = await db.select().from(emailAccounts)
+    .where(
+      and(
+        eq(emailAccounts.tenantId, tenantId),
+        eq(emailAccounts.isDefault, true),
+        eq(emailAccounts.isActive, true)
+      )
+    )
+    .limit(1);
+
+  if (accounts.length) return accounts[0];
+
+  // Fallback to first active account
+  const fallback = await db.select().from(emailAccounts)
+    .where(
+      and(
+        eq(emailAccounts.tenantId, tenantId),
+        eq(emailAccounts.isActive, true)
+      )
+    )
+    .limit(1);
+
+  return fallback[0] || null;
+}
+
 // Function: Send trial ending reminders
 const sendTrialReminder = inngest.createFunction(
   {
@@ -22,10 +60,9 @@ const sendTrialReminder = inngest.createFunction(
     triggers: [{ cron: '0 9 * * *' }],
   },
   async ({ step }: any) => {
-    // Find tenants with trial ending in 3 days
     const threeDaysFromNow = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
     const now = new Date();
-    
+
     const trials = await step.run('fetch-trials-ending', async () => {
       return db.query.tenants.findMany({
         where: (t, { and, eq, lte, gte }) => and(
@@ -42,8 +79,6 @@ const sendTrialReminder = inngest.createFunction(
         if (email && tenant.trialEndsAt) {
           const daysLeft = Math.ceil((tenant.trialEndsAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
           await sendTrialReminderEmail(email, tenant.name, daysLeft, tenant.trialEndsAt);
-        } else {
-          // No admin email for tenant
         }
         return { notified: email ? 1 : 0 };
       });
@@ -61,7 +96,7 @@ const checkExpiredTrials = inngest.createFunction(
   },
   async ({ step }: any) => {
     const now = new Date();
-    
+
     const expiredTrials = await step.run('fetch-expired-trials', async () => {
       return db.query.tenants.findMany({
         where: (t, { and, eq, lte }) => and(
@@ -82,7 +117,6 @@ const checkExpiredTrials = inngest.createFunction(
           await sendTrialExpiredEmail(email, tenant.name);
         }
 
-        // Trial expired for tenant
         return { downgraded: true, emailed: !!email };
       });
     }
@@ -112,7 +146,8 @@ const weeklyReport = inngest.createFunction(
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ type: 'weekly' }),
           });
-        } catch (e) {
+        } catch {
+          // Report generation failed for tenant
         }
       });
     }
@@ -153,7 +188,8 @@ const welcomeEmail = inngest.createFunction(
           status: res.ok ? 'sent' : 'failed',
           sentAt: new Date(),
         });
-      } catch (err) {
+      } catch {
+        // Welcome email failed
       }
     });
 
@@ -161,7 +197,173 @@ const welcomeEmail = inngest.createFunction(
   }
 );
 
+// Function: Email Sequence Processor
+const emailSequenceProcessor = inngest.createFunction(
+  {
+    id: 'email-sequence-processor',
+    triggers: [{ cron: '0 * * * *' }],
+  },
+  async ({ step }: any) => {
+    const now = new Date();
+
+    const activeRecipients = await step.run('fetch-active-recipients', async () => {
+      return db.select().from(sequenceRecipients)
+        .where(
+          and(
+            eq(sequenceRecipients.status, 'active'),
+            lte(sequenceRecipients.nextEmailDueAt, now)
+          )
+        );
+    });
+
+    let processedCount = 0;
+    let sentCount = 0;
+    let skippedCount = 0;
+    let completedCount = 0;
+
+    for (const recipient of activeRecipients) {
+      const result = await step.run(`process-recipient-${recipient.id}`, async () => {
+        const nextStepNumber = (recipient.currentStep || 0) + 1;
+
+        // Find next step
+        const steps = await db.select().from(emailSequenceSteps)
+          .where(
+            and(
+              eq(emailSequenceSteps.sequenceId, recipient.sequenceId),
+              eq(emailSequenceSteps.stepNumber, nextStepNumber)
+            )
+          )
+          .limit(1);
+
+        const nextStep = steps[0];
+
+        if (!nextStep) {
+          // No more steps, mark as completed
+          await db.update(sequenceRecipients)
+            .set({ status: 'completed', completedAt: new Date() })
+            .where(eq(sequenceRecipients.id, recipient.id));
+          return { completed: true, sent: false, skipped: false };
+        }
+
+        // Check condition
+        const shouldSkip = nextStep.condition === 'if_no_reply' && !!recipient.repliedAt;
+
+        if (!shouldSkip) {
+          const account = await getTenantDefaultEmailAccount(recipient.tenantId);
+
+          if (!account || !account.smtpHost || !account.smtpUser || !account.smtpPassword) {
+            return { completed: false, sent: false, skipped: true, reason: 'no_account' };
+          }
+
+          // Send via nodemailer
+          const transporter = nodemailer.createTransport({
+            host: account.smtpHost,
+            port: account.smtpPort || 587,
+            secure: account.smtpSecure ?? false,
+            auth: {
+              user: account.smtpUser,
+              pass: account.smtpPassword,
+            },
+          });
+
+          await transporter.sendMail({
+            from: `"${account.fromName || account.fromEmail}" <${account.fromEmail}>`,
+            to: recipient.email,
+            subject: nextStep.subject,
+            text: nextStep.bodyText || '',
+            html: nextStep.bodyHtml || undefined,
+          });
+
+          // Save to emails table
+          await db.insert(emails).values({
+            tenantId: recipient.tenantId,
+            accountId: account.id,
+            direction: 'outbound',
+            status: 'sent',
+            fromAddress: account.fromEmail,
+            fromName: account.fromName || null,
+            toAddresses: [recipient.email],
+            subject: nextStep.subject,
+            bodyText: nextStep.bodyText || null,
+            bodyHtml: nextStep.bodyHtml || null,
+            sentAt: new Date(),
+            labels: ['sequence'],
+          });
+        }
+
+        // Update recipient
+        const nextDueAt = new Date(Date.now() + (nextStep.delayHours || 24) * 60 * 60 * 1000);
+        await db.update(sequenceRecipients)
+          .set({
+            currentStep: nextStepNumber,
+            lastEmailSentAt: shouldSkip ? recipient.lastEmailSentAt : new Date(),
+            nextEmailDueAt: nextDueAt,
+          })
+          .where(eq(sequenceRecipients.id, recipient.id));
+
+        return { completed: false, sent: !shouldSkip, skipped: shouldSkip };
+      });
+
+      processedCount++;
+      if (result.sent) sentCount++;
+      if (result.skipped) skippedCount++;
+      if (result.completed) completedCount++;
+    }
+
+    return { processedCount, sentCount, skippedCount, completedCount };
+  }
+);
+
+// Function: Trigger Sequence
+const triggerSequence = inngest.createFunction(
+  {
+    id: 'trigger-sequence',
+    triggers: [{ event: 'email.sequence.trigger' }],
+  },
+  async ({ event, step }: any) => {
+    const { sequenceId, tenantId, email, name, metadata } = event.data;
+
+    await step.run('create-recipient', async () => {
+      // Validate sequence exists
+      const sequences = await db.select().from(emailSequences)
+        .where(
+          and(
+            eq(emailSequences.id, sequenceId),
+            eq(emailSequences.tenantId, tenantId)
+          )
+        )
+        .limit(1);
+
+      if (!sequences.length) {
+        throw new Error(`Sequence ${sequenceId} not found for tenant ${tenantId}`);
+      }
+
+      // Create recipient
+      await db.insert(sequenceRecipients).values({
+        sequenceId,
+        tenantId,
+        email,
+        name: name || null,
+        status: 'active',
+        currentStep: 0,
+        startedAt: new Date(),
+        nextEmailDueAt: new Date(),
+        metadata: metadata || {},
+      });
+    });
+
+    return { triggered: true };
+  }
+);
+
 export const { GET, POST, PUT } = serve({
   client: inngest,
-  functions: [sendTrialReminder, checkExpiredTrials, weeklyReport, welcomeEmail],
+  functions: [
+    sendTrialReminder,
+    checkExpiredTrials,
+    weeklyReport,
+    welcomeEmail,
+    emailSequenceProcessor,
+    triggerSequence,
+  ],
 });

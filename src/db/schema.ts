@@ -558,6 +558,13 @@ export const emailAccounts = pgTable('email_accounts', {
   smtpUser: varchar('smtp_user', { length: 255 }),
   smtpPassword: text('smtp_password'), // verschlüsselt in Produktion!
   smtpSecure: boolean('smtp_secure').default(false), // true für 465, false für 587/starttls
+  // IMAP fields for receiving emails
+  imapHost: varchar('imap_host', { length: 255 }),
+  imapPort: integer('imap_port').default(993),
+  imapUser: varchar('imap_user', { length: 255 }),
+  imapPassword: text('imap_password'),
+  imapSecure: boolean('imap_secure').default(true),
+  lastImapSync: timestamp('last_imap_sync'),
   isDefault: boolean('is_default').default(false),
   isActive: boolean('is_active').default(true),
   createdAt: timestamp('created_at').defaultNow(),
@@ -655,4 +662,59 @@ export const emailSequenceSteps = pgTable('email_sequence_steps', {
 export const emailSequenceStepsRelations = relations(emailSequenceSteps, ({ one }) => ({
   sequence: one(emailSequences, { fields: [emailSequenceSteps.sequenceId], references: [emailSequences.id] }),
   template: one(emailTemplates, { fields: [emailSequenceSteps.templateId], references: [emailTemplates.id] }),
+}));
+
+// 39. Sequence Recipients (Follow-up automation targets)
+export const sequenceRecipients = pgTable('sequence_recipients', {
+  id: serial('id').primaryKey(),
+  sequenceId: integer('sequence_id').references(() => emailSequences.id).notNull(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  name: varchar('name', { length: 255 }),
+  status: varchar('status', { length: 50 }).default('pending'), // 'pending', 'active', 'completed', 'replied', 'bounced', 'unsubscribed'
+  currentStep: integer('current_step').default(0),
+  startedAt: timestamp('started_at'),
+  completedAt: timestamp('completed_at'),
+  lastEmailSentAt: timestamp('last_email_sent_at'),
+  nextEmailDueAt: timestamp('next_email_due_at'),
+  repliedAt: timestamp('replied_at'),
+  metadata: jsonb('metadata').default({}),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const sequenceRecipientsRelations = relations(sequenceRecipients, ({ one }) => ({
+  sequence: one(emailSequences, { fields: [sequenceRecipients.sequenceId], references: [emailSequences.id] }),
+  tenant: one(tenants, { fields: [sequenceRecipients.tenantId], references: [tenants.id] }),
+}));
+
+// 40. Email Tracking (opens & clicks)
+export const emailTracking = pgTable('email_tracking', {
+  id: serial('id').primaryKey(),
+  emailId: integer('email_id').references(() => emails.id).notNull(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  event: varchar('event', { length: 20 }).notNull(), // 'open', 'click'
+  ip: varchar('ip', { length: 50 }),
+  userAgent: text('user_agent'),
+  clickedLink: text('clicked_link'), // URL for click events
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const emailTrackingRelations = relations(emailTracking, ({ one }) => ({
+  email: one(emails, { fields: [emailTracking.emailId], references: [emails.id] }),
+  tenant: one(tenants, { fields: [emailTracking.tenantId], references: [tenants.id] }),
+}));
+
+// 41. Email Attachments
+export const emailAttachments = pgTable('email_attachments', {
+  id: serial('id').primaryKey(),
+  emailId: integer('email_id').references(() => emails.id).notNull(),
+  name: varchar('name', { length: 255 }).notNull(),
+  size: integer('size'), // bytes
+  url: text('url').notNull(),
+  contentType: varchar('content_type', { length: 255 }),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const emailAttachmentsRelations = relations(emailAttachments, ({ one }) => ({
+  email: one(emails, { fields: [emailAttachments.emailId], references: [emails.id] }),
 }));
