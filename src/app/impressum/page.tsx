@@ -9,10 +9,10 @@ export default function ImpressumPage() {
         <section className="mb-8">
           <h2 className="text-xl font-semibold mb-3">Angaben gemäß § 5 TMG</h2>
           <p className="text-gray-400 leading-relaxed">
-            [Firmenname / Name des Betreibers]<br />
-            [Straße und Hausnummer]<br />
-            [PLZ, Ort]<br />
-            [Land]
+            Gianluigi Plantone<br />
+            Rauhe Hardt 1c<br />
+            58642 Iserlohn<br />
+            Germany
           </p>
         </section>
 
@@ -20,23 +20,23 @@ export default function ImpressumPage() {
           <h2 className="text-xl font-semibold mb-3">Kontakt</h2>
           <p className="text-gray-400 leading-relaxed">
             Telefon: [Telefonnummer]<br />
-            E-Mail: [E-Mail-Adresse]
+            E-Mail: info@gianluigi-plantone.de
           </p>
         </section>
 
         <section className="mb-8">
           <h2 className="text-xl font-semibold mb-3">Umsatzsteuer-ID</h2>
           <p className="text-gray-400 leading-relaxed">
-            Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: [USt-IdNr.]
+            Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: Wird nachgereicht.
           </p>
         </section>
 
         <section className="mb-8">
           <h2 className="text-xl font-semibold mb-3">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
           <p className="text-gray-400 leading-relaxed">
-            [Name des Verantwortlichen]<br />
-            [Straße und Hausnummer]<br />
-            [PLZ, Ort]
+            Gianluigi Plantone<br />
+            Rauhe Hardt 1c<br />
+            58642 Iserlohn
           </p>
         </section>
 

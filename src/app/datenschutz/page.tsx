@@ -10,11 +10,11 @@ export default function DatenschutzPage() {
           <h2 className="text-xl font-semibold mb-3">1. Verantwortlicher</h2>
           <p className="text-gray-400 leading-relaxed">
             Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br />
-            [Firmenname / Name]<br />
-            [Straße und Hausnummer]<br />
-            [PLZ, Ort]<br />
-            [Land]<br />
-            E-Mail: [E-Mail-Adresse]
+            Gianluigi Plantone<br />
+            Rauhe Hardt 1c<br />
+            58642 Iserlohn<br />
+            Germany<br />
+            E-Mail: info@gianluigi-plantone.de
           </p>
         </section>
 
