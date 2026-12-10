@@ -14,11 +14,17 @@ Multitenant-SaaS für OnlyFans-Agenturen. Agenturen können ihre Creator, Conten
 | Dokument | Beschreibung |
 |----------|-------------|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Systemarchitektur, Tech-Stack, Datenfluss |
+| [FEATURES.md](FEATURES.md) | Gesamtübersicht aller Features |
 | [DATABASE.md](DATABASE.md) | Datenbank-Schema, Tabellen, Relationen |
 | [API.md](API.md) | API-Endpunkte, Request/Response-Beispiele |
+| [SECURITY.md](SECURITY.md) | Firewall, 2FA, Sicherheitsrichtlinien |
 | [ROLES.md](ROLES.md) | Rollen-System, Berechtigungsmatrix |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Deployment-Guide für Vercel & Hostinger |
 | [ENVIRONMENT.md](ENVIRONMENT.md) | Benötigte Umgebungsvariablen |
+| [EMAIL.md](EMAIL.md) | E-Mail Client Dokumentation |
+| [CRM.md](CRM.md) | SaaS Customer CRM Dokumentation |
+| [LANDINGPAGE.md](LANDINGPAGE.md) | Landingpages Dokumentation |
+| [ONBOARDING.md](ONBOARDING.md) | Creator Onboarding Dokumentation |
 | [TODO.md](TODO.md) | Offene Aufgaben, Bugs & Roadmap |
 
 ---

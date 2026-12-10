@@ -22,7 +22,36 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 2. Creator Management
+## 3. Security 🔒
+
+### Vercel Firewall
+- **Geo-Blocking**: Automatischer Block aller Länder außer DACH+IT
+  - Erlaubt: DE (Deutschland), AT (Österreich), CH (Schweiz), IT (Italien)
+  - Blockiert: Alle anderen Länder via `geo_country` Regel
+  - Action: `deny` (sofortige Verbindungsverweigerung)
+  - Layer: Edge (Vercel CDN), keine Kosten für blockierte Requests
+
+### 2FA per E-Mail
+- 6-stelliger numerischer Code wird per E-Mail versendet
+- Gültigkeit: 10 Minuten
+- Tenant-isoliert (Code wird in `users` Tabelle gespeichert)
+- **Default für neue User**: automatisch aktiviert
+- Bestehende User können es unter `/settings/2fa` aktivieren
+- Flow:
+  1. Clerk Auth → Login erfolgreich
+  2. Wenn `two_factor_enabled = true` → Redirect zu `/verify-2fa`
+  3. Code per E-Mail anfordern (`/api/2fa/send`)
+  4. Code eingeben und verifizieren (`/api/2fa/verify`)
+  5. Cookie `2fa-verified` gesetzt (24h)
+- Benötigt konfiguriertes E-Mail-Konto für Versand
+
+### Rate Limiting
+- Alle API-Routen haben IP-basiertes Rate-Limiting
+- Schutz vor Brute-Force auf Login und 2FA
+
+---
+
+## 4. Creator Management
 
 ### Creator-Verwaltung (`/creators`)
 - CRUD für Creator
@@ -46,7 +75,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 3. Content Management
+## 4. Content Management
 
 ### Content Pipeline (`/pipeline`)
 - Kanban-Board mit 6 Status-Spalten:
@@ -62,7 +91,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 4. Chat & Kommunikation
+## 5. Chat & Kommunikation
 
 ### Chat Templates (`/chat-templates`)
 - Wiederverwendbare Chat-Vorlagen
@@ -87,7 +116,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 5. Analytics & Reporting
+## 6. Analytics & Reporting
 
 ### Analytics Dashboard (`/analytics`)
 - Recharts-basierte Charts
@@ -113,7 +142,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 6. Fan Management
+## 7. Fan Management
 
 ### Fan CRM (`/fans`)
 - Fan-Profile mit Notizen
@@ -133,7 +162,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 7. E-Mail Client (`/email`) ⭐ NEU
+## 8. E-Mail Client (`/email`) ⭐ NEU
 
 ### Posteingang
 - IMAP-Empfang (manueller Sync via `/api/email/imap/sync`)
@@ -163,7 +192,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 8. SaaS Admin Features
+## 9. SaaS Admin Features
 
 ### Superadmin Dashboard (`/superadmin`)
 - Tenant-Übersicht
@@ -184,7 +213,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 9. Landingpages
+## 10. Landingpages
 
 ### Agency Landingpage (`/`)
 - Conversion-optimiert
@@ -208,7 +237,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 10. Settings & Konfiguration
+## 11. Settings & Konfiguration
 
 ### API Keys (`/settings/api-keys`)
 - API-Key Management
@@ -224,7 +253,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 11. Automation (Inngest)
+## 12. Automation (Inngest)
 
 ### Cron-Jobs
 - `weeklyReport` – Jeden Montag 8 Uhr
@@ -240,7 +269,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 12. Tech Stack
+## 13. Tech Stack
 
 | Layer | Technologie |
 |-------|-------------|
@@ -260,7 +289,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 13. Datenbank-Tabellen (41 Tabellen)
+## 14. Datenbank-Tabellen (41 Tabellen)
 
 ### Core
 - `tenants`, `users`, `creators`, `plans`
@@ -288,7 +317,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ---
 
-## 14. API-Routen (40+ Endpoints)
+## 16. API-Routen (43+ Endpoints)
 
 | Route | Beschreibung |
 |-------|-------------|
@@ -333,10 +362,14 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 | `/api/webhooks/revolut` | Revolut Webhooks |
 | **Inngest** | |
 | `/api/inngest` | Inngest Handler |
+| **2FA (NEU)** | |
+| `/api/2fa/send` | 2FA Code per E-Mail senden |
+| `/api/2fa/verify` | 2FA Code verifizieren |
+| `/api/2fa/status` | 2FA Status abfragen/aktualisieren |
 
 ---
 
-## 15. Deployment
+## 16. Deployment
 
 - **Production URL**: https://onlyfans-agentur.vercel.app
 - **GitHub**: Gigi1984P/onlyfans-agentur

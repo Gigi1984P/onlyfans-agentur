@@ -8,13 +8,16 @@
 │  (Agentur-Admin, Manager, Chat-Operator, SaaS-Admin)        │
 └──────────────────────┬────────────────────────────────────────┘
                        │ HTTPS
-┌──────────────────────▼────────────────────────────────────────┐
+┌──────────────────────┬────────────────────────────────────────┐
 │                     Vercel Edge                               │
 │              Next.js 16 (App Router)                        │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐          │
 │  │   Clerk     │  │  API Routes │  │   Pages     │          │
 │  │   Auth      │  │  (Server)   │  │  (Client)   │          │
 │  └─────────────┘  └─────────────┘  └─────────────┘          │
+│  ┌─────────────────────────────────────────────────┐          │
+│  │  Vercel Firewall (Geo-Block: nur DACH+IT)      │          │
+│  └─────────────────────────────────────────────────┘          │
 └──────────────────────┬────────────────────────────────────────┘
                        │
         ┌──────────────┼──────────────┐
@@ -67,6 +70,12 @@ User Request → Clerk Middleware → auth() → userId
                                    DB: users.clerk_id = userId
                                    ↓
                                    Tenant-ID + Rolle ermitteln
+                                   ↓
+                                   2FA aktiviert?
+                                   ├─ JA → Cookie 2fa-verified?
+                                   │       ├─ NEIN → Redirect /verify-2fa
+                                   │       └─ JA  → Weiter
+                                   └─ NEIN → Weiter
                                    ↓
                                    API-Handler ausführen
                                    (mit Tenant-Filter)
@@ -134,8 +143,11 @@ SaaS-Admins (`saas_admin`) haben eine Ausnahme: Sie können **alle** Tenants seh
 
 | Schicht | Maßnahme |
 |---------|----------|
+| Edge | Vercel Firewall Geo-Blocking (nur DACH+IT) |
 | Auth | Clerk JWT-Validierung |
+| Auth | 2FA per E-Mail (6-stelliger Code, 10 Min. gültig) |
 | API | Role-Based Access Control (RBAC) |
+| API | IP-basiertes Rate-Limiting |
 | DB | Application-layer Tenant-Filter |
 | DB | PostgreSQL RLS-Policies |
 | Webhooks | Svix-Signatur-Verifikation |

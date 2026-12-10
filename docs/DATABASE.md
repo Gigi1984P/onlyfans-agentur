@@ -75,6 +75,9 @@ Das Schema ist in PostgreSQL (Hostinger VM) implementiert. Drizzle ORM verwendet
 | `name` | VARCHAR(255) | Anzeigename |
 | `role` | role ENUM | Rolle im System |
 | `is_active` | BOOLEAN | Ist der User aktiv? |
+| `two_factor_enabled` | BOOLEAN | 2FA per E-Mail aktiviert? (Default: true) |
+| `two_factor_code` | VARCHAR(6) | Aktueller 6-stelliger Code (temporär) |
+| `two_factor_code_expires_at` | TIMESTAMP | Ablaufzeit des 2FA-Codes |
 | `created_at` | TIMESTAMP | Erstellungszeit |
 
 **Wichtig:** Ein User gehört immer zu genau einem Tenant. SaaS-Admins haben keinen Tenant (`tenant_id` ist null).

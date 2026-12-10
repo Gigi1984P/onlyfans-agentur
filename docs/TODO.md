@@ -1,6 +1,6 @@
 # Offene Aufgaben & Roadmap
 
-Letzte Aktualisierung: 4. Dezember 2026
+Letzte Aktualisierung: 10. Dezember 2026
 
 ---
 
@@ -94,26 +94,33 @@ Letzte Aktualisierung: 4. Dezember 2026
 | Storybook + Stories | ✅ Erledigt | 04.12.2026 |
 | Vitest Unit-Tests | ✅ Erledigt | 04.12.2026 |
 | Landingpage (wowendo-Style) | ✅ Erledigt | 04.12.2026 |
+| E-Mail Client mit Templates | ✅ Erledigt | 09.12.2026 |
+| CRM v3 mit Churn-Score & MRR | ✅ Erledigt | 09.12.2026 |
+| DM Automation | ✅ Erledigt | 09.12.2026 |
+| Livestreams & Compliance | ✅ Erledigt | 09.12.2026 |
+| Creator Onboarding + Contracts | ✅ Erledigt | 09.12.2026 |
+| Vercel Firewall (Geo-Block) | ✅ Erledigt | 10.12.2026 |
+| 2FA per E-Mail | ✅ Erledigt | 10.12.2026 |
 
 ---
 
 ## 🎯 Nächste Prioritäten (Empfehlung)
 
-### Sprint 1: Kernfunktionen vervollständigen
-1. Supabase DB-Setup ausführen
-2. Clerk Webhook konfigurieren
-3. SaaS-Admin Rolle setzen
-4. Revolut Payment Integration
-5. E-Mail-Service (Resend/SendGrid) anbinden
+### Sprint 1: Sicherheit & Stabilität
+1. Clerk Production-Keys einrichten (statt Development)
+2. SMTP-Passwörter in DB verschlüsseln (nicht Plaintext)
+3. Backup-Codes für 2FA implementieren
+4. E2E-Tests (Playwright)
 
-### Sprint 2: UX & Wachstum
-6. User-Einladungen im Frontend
-7. Datei-Uploads für Content (S3/Supabase Storage)
-8. Daten-Export als CSV/JSON
+### Sprint 2: Wachstum & UX
+5. White-Label Custom Domains
+6. Mobile App (PWA)
+7. API für Drittanbieter
 
-### Sprint 3: Qualität
-9. E2E-Tests (Playwright)
-10. Weitere Unit-Tests für API-Routen
+### Sprint 3: Skalierung
+8. Redis-Caching aktivieren
+9. PostgreSQL Connection Pooling (PgBouncer)
+10. Load Testing
 
 ---
 

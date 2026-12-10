@@ -757,6 +757,108 @@ Click Tracking. Triggert "click" Event und leitet weiter.
 
 ---
 
+## 2FA API (NEU)
+
+### `POST /api/2fa/send`
+Generiert einen 6-stelligen Code und sendet ihn per E-Mail an den eingeloggten User.
+
+**Auth:** Clerk Cookie erforderlich
+
+**Response (Success):**
+```json
+{
+  "success": true
+}
+```
+
+**Response (Error – 2FA nicht aktiviert):**
+```json
+{
+  "error": "2FA not enabled"
+}
+```
+
+**Response (Error – kein E-Mail-Konto):**
+```json
+{
+  "error": "Failed to send 2FA code"
+}
+```
+
+---
+
+### `POST /api/2fa/verify`
+Verifiziert den eingegebenen 6-stelligen Code.
+
+**Auth:** Clerk Cookie erforderlich
+
+**Body:**
+```json
+{
+  "code": "123456"
+}
+```
+
+**Response (Success):**
+```json
+{
+  "success": true
+}
+```
+→ Setzt Cookie `2fa-verified=true` (Max-Age: 86400s)
+
+**Response (Error – falscher Code):**
+```json
+{
+  "error": "Invalid code"
+}
+```
+
+**Response (Error – abgelaufen):**
+```json
+{
+  "error": "Code expired"
+}
+```
+
+---
+
+### `GET /api/2fa/status`
+Gibt den aktuellen 2FA-Status des eingeloggten Users zurück.
+
+**Auth:** Clerk Cookie erforderlich
+
+**Response:**
+```json
+{
+  "enabled": true
+}
+```
+
+---
+
+### `PATCH /api/2fa/status`
+Aktiviert oder deaktiviert 2FA für den eingeloggten User.
+
+**Auth:** Clerk Cookie erforderlich
+
+**Body:**
+```json
+{
+  "enabled": true
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "enabled": true
+}
+```
+
+---
+
 ## Fehlercodes
 
 | Status | Bedeutung |
