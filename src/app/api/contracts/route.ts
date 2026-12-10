@@ -31,7 +31,6 @@ export async function GET(req: Request) {
     const contractList = await db.select().from(contracts).where(conditions);
     return NextResponse.json({ contracts: contractList });
   } catch (error) {
-    console.error('Error fetching contracts:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -68,7 +67,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ contract });
   } catch (error) {
-    console.error('Error creating contract:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -103,7 +101,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ contract });
   } catch (error) {
-    console.error('Error updating contract:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

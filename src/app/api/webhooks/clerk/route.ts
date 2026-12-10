@@ -127,12 +127,10 @@ export async function POST(req: Request) {
       }
 
       default:
-        console.log('Unhandled webhook event:', evt.type);
     }
 
     return NextResponse.json({ received: true });
   } catch (error) {
-    console.error('Clerk webhook error:', error);
     return NextResponse.json({ error: 'Webhook-Verarbeitung fehlgeschlagen' }, { status: 400 });
   }
 }

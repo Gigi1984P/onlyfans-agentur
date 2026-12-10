@@ -86,7 +86,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ analyzed: scores.length, scores });
   } catch (error) {
-    console.error('Error analyzing sentiment:', error);
     return NextResponse.json({ error: 'Fehler bei der Analyse' }, { status: 500 });
   }
 }
@@ -117,7 +116,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ score });
   } catch (error) {
-    console.error('Error saving sentiment:', error);
     return NextResponse.json({ error: 'Fehler beim Speichern' }, { status: 500 });
   }
 }

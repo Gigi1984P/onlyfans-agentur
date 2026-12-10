@@ -28,7 +28,6 @@ export async function GET(req: Request) {
       totalEarnings: Number(totalEarnings) || 0,
     });
   } catch (error) {
-    console.error('Error fetching affiliates:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Affiliates' }, { status: 500 });
   }
 }
@@ -56,7 +55,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ affiliate: created, referralUrl: `${process.env.NEXT_PUBLIC_APP_URL}/sign-up?ref=${code}` }, { status: 201 });
   } catch (error) {
-    console.error('Error creating affiliate:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen' }, { status: 500 });
   }
 }
@@ -82,7 +80,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error tracking affiliate:', error);
     return NextResponse.json({ error: 'Fehler beim Tracking' }, { status: 500 });
   }
 }

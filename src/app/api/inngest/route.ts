@@ -113,7 +113,6 @@ const weeklyReport = inngest.createFunction(
             body: JSON.stringify({ type: 'weekly' }),
           });
         } catch (e) {
-          console.error(`Report generation failed for tenant ${tenant.id}:`, e);
         }
       });
     }
@@ -155,7 +154,6 @@ const welcomeEmail = inngest.createFunction(
           sentAt: new Date(),
         });
       } catch (err) {
-        console.error('Welcome email failed:', err);
       }
     });
 

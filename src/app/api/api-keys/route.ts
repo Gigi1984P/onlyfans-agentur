@@ -28,7 +28,6 @@ export async function GET(req: Request) {
       })),
     });
   } catch (error) {
-    console.error('Error fetching API keys:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der API Keys' }, { status: 500 });
   }
 }
@@ -62,7 +61,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ apiKey: { ...created, key } }, { status: 201 });
   } catch (error) {
-    console.error('Error creating API key:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen des API Keys' }, { status: 500 });
   }
 }
@@ -83,7 +81,6 @@ export async function PUT(req: Request) {
     const [updated] = await db.update(apiKeys).set({ isActive }).where(eq(apiKeys.id, id)).returning();
     return NextResponse.json({ apiKey: updated });
   } catch (error) {
-    console.error('Error updating API key:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren' }, { status: 500 });
   }
 }
@@ -103,7 +100,6 @@ export async function DELETE(req: Request) {
     await db.delete(apiKeys).where(eq(apiKeys.id, Number(id)));
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting API key:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen' }, { status: 500 });
   }
 }

@@ -73,7 +73,6 @@ export const revolutApi = {
   // Verify webhook signature using HMAC-SHA256
   verifyWebhook: (payload: string, signature: string) => {
     if (!REVOLUT_WEBHOOK_SECRET) {
-      console.warn('REVOLUT_WEBHOOK_SECRET not configured, skipping verification');
       return true;
     }
     const expected = createHmac('sha256', REVOLUT_WEBHOOK_SECRET)

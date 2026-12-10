@@ -55,7 +55,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
-    console.error('Error fetching tasks:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Tasks' }, { status: 500 });
   }
 }
@@ -96,7 +95,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ task }, { status: 201 });
   } catch (error) {
-    console.error('Error creating task:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen des Tasks' }, { status: 500 });
   }
 }
@@ -167,7 +165,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ task: updated });
   } catch (error) {
-    console.error('Error updating task:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Tasks' }, { status: 500 });
   }
 }
@@ -193,7 +190,6 @@ export async function DELETE(req: Request) {
     await db.delete(tasks).where(eq(tasks.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting task:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen des Tasks' }, { status: 500 });
   }
 }

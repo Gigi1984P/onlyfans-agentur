@@ -110,7 +110,6 @@ export async function GET(req: Request) {
       })),
     });
   } catch (error) {
-    console.error('Error fetching operator stats:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Operator-Stats' }, { status: 500 });
   }
 }
@@ -148,7 +147,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ session }, { status: 201 });
   } catch (error) {
-    console.error('Error creating chat session:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen der Chat-Session' }, { status: 500 });
   }
 }
@@ -188,7 +186,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ session: updated });
   } catch (error) {
-    console.error('Error updating chat session:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren der Chat-Session' }, { status: 500 });
   }
 }
@@ -214,7 +211,6 @@ export async function DELETE(req: Request) {
     await db.delete(chatSessions).where(eq(chatSessions.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting chat session:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen der Chat-Session' }, { status: 500 });
   }
 }

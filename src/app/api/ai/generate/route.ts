@@ -121,7 +121,6 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      console.error('OpenAI API error:', errorData);
       return NextResponse.json(
         { error: 'Fehler bei der KI-Anfrage' },
         { status: 502 }
@@ -149,7 +148,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ result: parsed });
   } catch (error) {
-    console.error('Error in AI generate:', error);
     return NextResponse.json({ error: 'Server-Fehler bei KI-Generierung' }, { status: 500 });
   }
 }

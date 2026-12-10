@@ -172,7 +172,6 @@ export async function GET(req: Request) {
     // JSON
     return NextResponse.json({ data, count: data.length });
   } catch (error: any) {
-    console.error('Export error:', error);
     return NextResponse.json({ error: error.message || 'Export fehlgeschlagen' }, { status: 500 });
   }
 }

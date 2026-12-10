@@ -41,7 +41,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ users: allUsers });
   } catch (error) {
-    console.error('Superadmin API error:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Superadmin-Daten' }, { status: 500 });
   }
 }
@@ -78,7 +77,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ success: true, message: `User ${clerkId} ist jetzt ${role}` });
   } catch (error) {
-    console.error('Error updating user role:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren der Rolle' }, { status: 500 });
   }
 }

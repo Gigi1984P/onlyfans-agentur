@@ -35,7 +35,6 @@ export async function GET() {
 
     return NextResponse.json({ invites: data });
   } catch (error) {
-    console.error('Error fetching invites:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Einladungen' }, { status: 500 });
   }
 }
@@ -140,12 +139,10 @@ export async function POST(req: Request) {
     });
 
     if (!emailResult.success) {
-      console.warn('E-Mail konnte nicht gesendet werden:', emailResult.error);
     }
 
     return NextResponse.json({ invite }, { status: 201 });
   } catch (error) {
-    console.error('Error creating invite:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen der Einladung' }, { status: 500 });
   }
 }
@@ -185,7 +182,6 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting invite:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen der Einladung' }, { status: 500 });
   }
 }

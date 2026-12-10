@@ -34,7 +34,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ sequences: sequencesWithSteps });
   } catch (error) {
-    console.error('Error fetching DM sequences:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -81,7 +80,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ sequence });
   } catch (error) {
-    console.error('Error creating DM sequence:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -104,7 +102,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ sequence });
   } catch (error) {
-    console.error('Error updating DM sequence:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

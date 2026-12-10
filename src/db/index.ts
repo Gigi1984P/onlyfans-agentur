@@ -3,7 +3,6 @@ import postgres from 'postgres';
 import * as schema from './schema';
 
 const connectionString = process.env.DATABASE_URL!;
-console.log('Connecting to:', connectionString.replace(/:([^@]+)@/, ':****@'));
 
 // For queries
 const client = postgres(connectionString, { prepare: false });

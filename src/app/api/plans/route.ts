@@ -18,7 +18,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ plans: data });
   } catch (error) {
-    console.error('Error fetching plans:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Tarife' }, { status: 500 });
   }
 }

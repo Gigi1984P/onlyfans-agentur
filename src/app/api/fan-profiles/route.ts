@@ -42,7 +42,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ profiles: sorted });
   } catch (error) {
-    console.error('Error fetching fan profiles:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -88,7 +87,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ profile, action: 'created' });
   } catch (error) {
-    console.error('Error creating fan profile:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -111,7 +109,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ profile });
   } catch (error) {
-    console.error('Error updating fan profile:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

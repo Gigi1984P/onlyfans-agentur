@@ -21,7 +21,6 @@ export async function GET(req: Request) {
     const data = await db.select().from(reports).where(eq(reports.tenantId, tenantId)).orderBy(reports.createdAt);
     return NextResponse.json({ reports: data });
   } catch (error) {
-    console.error('Error fetching reports:', error);
     return NextResponse.json({ error: 'Fehler beim Laden' }, { status: 500 });
   }
 }
@@ -62,7 +61,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ report });
   } catch (error) {
-    console.error('Error generating report:', error);
     return NextResponse.json({ error: 'Fehler beim Generieren' }, { status: 500 });
   }
 }

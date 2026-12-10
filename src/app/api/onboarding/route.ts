@@ -28,7 +28,6 @@ export async function GET(req: Request) {
     const onboardings = await db.select().from(creatorOnboarding).where(conditions);
     return NextResponse.json({ onboardings });
   } catch (error) {
-    console.error('Error fetching onboarding:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -69,7 +68,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ onboarding });
   } catch (error) {
-    console.error('Error creating onboarding:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -100,7 +98,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ onboarding });
   } catch (error) {
-    console.error('Error updating onboarding:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

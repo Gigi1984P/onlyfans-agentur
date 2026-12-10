@@ -94,5 +94,4 @@ export async function seedPlans() {
     },
   ]);
 
-  console.log('Plans re-seeded with new pricing structure');
 }

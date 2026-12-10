@@ -74,7 +74,6 @@ Format: JSON Array [{"text": "...", "tone": "...", "conversionProbability": "hig
 
     return NextResponse.json({ suggestions });
   } catch (error) {
-    console.error('Error in AI chat suggestions:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

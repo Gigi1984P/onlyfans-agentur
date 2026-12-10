@@ -80,6 +80,9 @@ export function PublicFooter() {
             <Link href="/agb" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
               AGB
             </Link>
+            <button onClick={() => { localStorage.removeItem('cookie-consent'); window.location.reload(); }} className="text-xs text-gray-600 transition-colors hover:text-gray-400">
+              Cookie-Einstellungen
+            </button>
           </div>
         </div>
       </div>

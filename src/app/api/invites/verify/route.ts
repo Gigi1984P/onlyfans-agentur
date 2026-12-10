@@ -34,7 +34,6 @@ export async function GET(req: Request) {
       expiresAt: invite.expiresAt,
     });
   } catch (error) {
-    console.error('Error fetching invite:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Einladung' }, { status: 500 });
   }
 }

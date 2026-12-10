@@ -18,7 +18,6 @@ export async function GET() {
       tenantId: user.tenantId,
     });
   } catch (error) {
-    console.error('Error in /api/me:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

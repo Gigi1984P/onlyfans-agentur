@@ -60,7 +60,6 @@ export async function POST(req: Request) {
       });
 
     if (error) {
-      console.error('Supabase upload error:', error);
       return NextResponse.json({ error: `Upload fehlgeschlagen: ${error.message}` }, { status: 500 });
     }
 
@@ -75,7 +74,6 @@ export async function POST(req: Request) {
       size: file.size,
     });
   } catch (error: any) {
-    console.error('Upload error:', error);
     return NextResponse.json(
       { error: error.message || 'Fehler beim Upload' },
       { status: 500 }

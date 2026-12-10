@@ -31,7 +31,6 @@ export async function GET(req: Request) {
     const checks = await db.select().from(complianceChecks).where(conditions).orderBy(desc(complianceChecks.createdAt));
     return NextResponse.json({ checks });
   } catch (error) {
-    console.error('Error fetching compliance checks:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -75,7 +74,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ check });
   } catch (error) {
-    console.error('Error creating compliance check:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -104,7 +102,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ check });
   } catch (error) {
-    console.error('Error updating compliance check:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

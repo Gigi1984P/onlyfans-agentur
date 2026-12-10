@@ -75,7 +75,6 @@ export async function GET(req: Request) {
       creatorBreakdown: creatorId ? undefined : aggregateByCreator(allCreatorsData),
     });
   } catch (error) {
-    console.error('Error fetching analytics:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Analytics' }, { status: 500 });
   }
 }

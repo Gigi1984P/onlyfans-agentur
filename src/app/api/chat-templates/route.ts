@@ -39,7 +39,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
-    console.error('Error fetching templates:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Chat-Templates' }, { status: 500 });
   }
 }
@@ -76,7 +75,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ template }, { status: 201 });
   } catch (error) {
-    console.error('Error creating template:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen des Templates' }, { status: 500 });
   }
 }
@@ -117,7 +115,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ template: updated });
   } catch (error) {
-    console.error('Error updating template:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Templates' }, { status: 500 });
   }
 }
@@ -143,7 +140,6 @@ export async function DELETE(req: Request) {
     await db.delete(chatTemplates).where(eq(chatTemplates.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting template:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen des Templates' }, { status: 500 });
   }
 }

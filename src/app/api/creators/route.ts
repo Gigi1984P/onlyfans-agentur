@@ -36,7 +36,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
-    console.error('Error fetching creators:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Creator' }, { status: 500 });
   }
 }
@@ -78,7 +77,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ creator }, { status: 201 });
   } catch (error) {
-    console.error('Error creating creator:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen des Creators' }, { status: 500 });
   }
 }
@@ -118,7 +116,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ creator: updated });
   } catch (error) {
-    console.error('Error updating creator:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Creators' }, { status: 500 });
   }
 }
@@ -144,7 +141,6 @@ export async function DELETE(req: Request) {
     await db.delete(creators).where(eq(creators.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting creator:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen des Creators' }, { status: 500 });
   }
 }

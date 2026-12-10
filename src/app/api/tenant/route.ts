@@ -54,7 +54,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ tenant }, { status: 201 });
   } catch (error) {
-    console.error('Error creating tenant:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen des Tenants' }, { status: 500 });
   }
 }
@@ -68,7 +67,6 @@ export async function GET() {
     const { user } = result;
     return NextResponse.json({ tenant: user.tenant });
   } catch (error) {
-    console.error('Error fetching tenant:', error);
     return NextResponse.json({ error: 'Fehler beim Laden des Tenants' }, { status: 500 });
   }
 }
@@ -117,7 +115,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ tenant: updated });
   } catch (error) {
-    console.error('Error updating tenant:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Tenants' }, { status: 500 });
   }
 }

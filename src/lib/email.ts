@@ -13,7 +13,6 @@ export interface EmailPayload {
 
 export async function sendEmail(payload: EmailPayload): Promise<{ success: boolean; error?: string }> {
   if (!resend) {
-    console.warn('RESEND_API_KEY not configured. Email not sent:', payload.subject);
     return { success: false, error: 'RESEND_API_KEY not configured' };
   }
 
@@ -27,14 +26,11 @@ export async function sendEmail(payload: EmailPayload): Promise<{ success: boole
     });
 
     if (error) {
-      console.error('Resend error:', error);
       return { success: false, error: error.message };
     }
 
-    console.log('Email sent:', data?.id);
     return { success: true };
   } catch (err) {
-    console.error('Email send failed:', err);
     return { success: false, error: err instanceof Error ? err.message : 'Unknown error' };
   }
 }

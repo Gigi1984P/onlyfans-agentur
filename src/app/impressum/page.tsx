@@ -17,6 +17,13 @@ export default function ImpressumPage() {
         </section>
 
         <section className="mb-8">
+          <h2 className="text-xl font-semibold mb-3">Hinweis nach § 19 UStG</h2>
+          <p className="text-gray-400 leading-relaxed">
+            Als Kleinunternehmer im Sinne von § 19 Abs. 1 UStG wird keine Umsatzsteuer berechnet und ausgewiesen.
+          </p>
+        </section>
+
+        <section className="mb-8">
           <h2 className="text-xl font-semibold mb-3">Kontakt</h2>
           <p className="text-gray-400 leading-relaxed">
             Telefon: [Telefonnummer]<br />
@@ -27,7 +34,7 @@ export default function ImpressumPage() {
         <section className="mb-8">
           <h2 className="text-xl font-semibold mb-3">Umsatzsteuer-ID</h2>
           <p className="text-gray-400 leading-relaxed">
-            Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: Wird nachgereicht.
+            Gemäß § 19 UStG (Kleinunternehmerregelung) ist keine Umsatzsteuer-Identifikationsnummer erforderlich.
           </p>
         </section>
 

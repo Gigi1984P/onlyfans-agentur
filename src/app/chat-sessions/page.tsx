@@ -74,7 +74,6 @@ export default function ChatSessionsPage() {
       const data = await res.json();
       setCreators(data.data || []);
     } catch {
-      console.error('Fehler beim Laden der Creator');
     }
   };
 

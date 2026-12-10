@@ -64,7 +64,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ received: true });
   } catch (error) {
-    console.error('Revolut webhook error:', error);
     return NextResponse.json({ error: 'Webhook processing failed' }, { status: 400 });
   }
 }

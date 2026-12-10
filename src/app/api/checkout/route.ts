@@ -105,7 +105,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ checkoutUrl });
   } catch (error: any) {
-    console.error('Checkout error:', error);
     return NextResponse.json(
       { error: error.message || 'Fehler beim Erstellen des Checkouts' },
       { status: 500 }

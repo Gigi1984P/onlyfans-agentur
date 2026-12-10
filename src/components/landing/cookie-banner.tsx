@@ -29,9 +29,7 @@ export function CookieBanner() {
         <div className="flex-1 text-sm text-gray-300">
           <p className="font-semibold text-white mb-1">Cookie-Einstellungen</p>
           <p>
-            Wir verwenden Cookies, um dir die beste Nutzungserfahrung zu bieten.
-            Notwendige Cookies sind für den Betrieb der Seite erforderlich.
-            Analyse-Cookies helfen uns, die Seite zu verbessern.
+            Wir verwenden ausschließlich technisch notwendige Cookies, die für den Betrieb der Seite erforderlich sind.
             Weitere Informationen findest du in unserer{' '}
             <Link href="/datenschutz" className="text-pink-400 hover:underline">Datenschutzerklärung</Link>.
           </p>
@@ -39,15 +37,9 @@ export function CookieBanner() {
         <div className="flex flex-wrap gap-3">
           <button
             onClick={acceptNecessary}
-            className="rounded-lg border border-gray-600 px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 transition-colors"
-          >
-            Nur notwendige
-          </button>
-          <button
-            onClick={acceptAll}
             className="rounded-lg bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 transition-colors"
           >
-            Alle akzeptieren
+            Verstanden
           </button>
         </div>
       </div>

@@ -37,7 +37,6 @@ export async function GET(req: Request) {
     const streams = await db.select().from(livestreams).where(conditions);
     return NextResponse.json({ streams: streams.sort((a: any, b: any) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()) });
   } catch (error) {
-    console.error('Error fetching livestreams:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -72,7 +71,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ stream });
   } catch (error) {
-    console.error('Error creating livestream:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }
@@ -99,7 +97,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ stream });
   } catch (error) {
-    console.error('Error updating livestream:', error);
     return NextResponse.json({ error: 'Server-Fehler' }, { status: 500 });
   }
 }

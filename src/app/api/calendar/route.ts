@@ -68,7 +68,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json(createPaginatedResponse(data, total, page, limit));
   } catch (error) {
-    console.error('Error fetching calendar:', error);
     return NextResponse.json({ error: 'Fehler beim Laden des Kalenders' }, { status: 500 });
   }
 }
@@ -116,7 +115,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ event }, { status: 201 });
   } catch (error) {
-    console.error('Error creating calendar event:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen des Kalendereintrags' }, { status: 500 });
   }
 }
@@ -171,7 +169,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ event: updated });
   } catch (error) {
-    console.error('Error updating calendar event:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Kalendereintrags' }, { status: 500 });
   }
 }
@@ -197,7 +194,6 @@ export async function DELETE(req: Request) {
     await db.delete(contentCalendar).where(eq(contentCalendar.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting calendar event:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen des Kalendereintrags' }, { status: 500 });
   }
 }

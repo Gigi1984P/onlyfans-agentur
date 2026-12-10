@@ -67,7 +67,6 @@ export async function GET(req: Request) {
       pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
     });
   } catch (error) {
-    console.error('Error fetching pipeline:', error);
     return NextResponse.json({ error: 'Fehler beim Laden der Pipeline' }, { status: 500 });
   }
 }
@@ -102,7 +101,6 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({ event: updated });
   } catch (error) {
-    console.error('Error updating pipeline status:', error);
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Status' }, { status: 500 });
   }
 }
@@ -141,7 +139,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ event }, { status: 201 });
   } catch (error) {
-    console.error('Error creating pipeline item:', error);
     return NextResponse.json({ error: 'Fehler beim Erstellen des Eintrags' }, { status: 500 });
   }
 }
@@ -167,7 +164,6 @@ export async function DELETE(req: Request) {
     await db.delete(contentCalendar).where(eq(contentCalendar.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting pipeline item:', error);
     return NextResponse.json({ error: 'Fehler beim Löschen' }, { status: 500 });
   }
 }
