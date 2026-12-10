@@ -629,9 +629,6 @@ export default function LandingPage() {
 
       <ExitIntentModal />
 
-      {/* ── STICKY CTA BAR ── */}
-      <StickyCtaBar />
-
       <PublicFooter />
     </div>
   );
