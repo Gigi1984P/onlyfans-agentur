@@ -64,27 +64,9 @@ export function PublicFooter() {
             </div>
           ))}
         </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-gray-800/60 pt-8 md:flex-row">
-          <p className="text-xs text-gray-600">
-            © {new Date().getFullYear()} OnlyFans Agentur SaaS. Alle Rechte vorbehalten.
-          </p>
-          <div className="flex items-center gap-6">
-            <Link href="/datenschutz" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
-              Datenschutz
-            </Link>
-            <Link href="/impressum" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
-              Impressum
-            </Link>
-            <Link href="/agb" className="text-xs text-gray-600 transition-colors hover:text-gray-400">
-              AGB
-            </Link>
-            <button onClick={() => { localStorage.removeItem('cookie-consent'); window.location.reload(); }} className="text-xs text-gray-600 transition-colors hover:text-gray-400">
-              Cookie-Einstellungen
-            </button>
-          </div>
-        </div>
+        <p className="mt-10 text-center text-xs text-gray-600 border-t border-gray-800/60 pt-6">
+          © {new Date().getFullYear()} OnlyFans Agentur SaaS. Alle Rechte vorbehalten.
+        </p>
       </div>
     </footer>
   );
