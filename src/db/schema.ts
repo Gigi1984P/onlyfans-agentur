@@ -16,6 +16,17 @@ export const tenants = pgTable('tenants', {
   revolutSubscriptionId: varchar('revolut_subscription_id', { length: 255 }),
   subscriptionStatus: subscriptionStatusEnum('subscription_status').default('trial'),
   trialEndsAt: timestamp('trial_ends_at'),
+  // CRM fields
+  contactEmail: varchar('contact_email', { length: 255 }),
+  contactPhone: varchar('contact_phone', { length: 50 }),
+  address: text('address'),
+  tags: jsonb('tags').default([]),
+  crmStatus: varchar('crm_status', { length: 50 }).default('prospect'), // prospect, active, churned, paused
+  mrr: integer('mrr').default(0), // Monthly Recurring Revenue in cents
+  lifetimeValue: integer('lifetime_value').default(0), // in cents
+  churnedAt: timestamp('churned_at'),
+  nextBillingAt: timestamp('next_billing_at'),
+  notes: text('notes'),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });
@@ -488,4 +499,17 @@ export const creatorOnboardingRelations = relations(creatorOnboarding, ({ one })
 export const contractsRelations = relations(contracts, ({ one }) => ({
   tenant: one(tenants, { fields: [contracts.tenantId], references: [tenants.id] }),
   creator: one(creators, { fields: [contracts.creatorId], references: [creators.id] }),
+}));
+
+// 31. Customer Notes (SaaS CRM)
+export const customerNotes = pgTable('customer_notes', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  content: text('content').notNull(),
+  createdBy: varchar('created_by', { length: 255 }), // clerkId of superadmin
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const customerNotesRelations = relations(customerNotes, ({ one }) => ({
+  tenant: one(tenants, { fields: [customerNotes.tenantId], references: [tenants.id] }),
 }));

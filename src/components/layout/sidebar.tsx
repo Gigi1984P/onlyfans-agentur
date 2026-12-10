@@ -74,6 +74,7 @@ export function Sidebar() {
     { href: '/chat-templates', labelKey: 'nav.chatTemplates', icon: MessageSquare, minRole: 'agency_operator' },
     { href: '/settings', labelKey: 'nav.settings', icon: Settings, minRole: 'agency_admin' },
     { href: '/superadmin', labelKey: 'nav.superadmin', icon: Shield, minRole: 'saas_admin' },
+    { href: '/superadmin/crm', labelKey: 'nav.crm', icon: Users, minRole: 'saas_admin' },
   ];
 
   useEffect(() => {

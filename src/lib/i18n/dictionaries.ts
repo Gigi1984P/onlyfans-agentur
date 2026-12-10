@@ -27,6 +27,7 @@ export const de: Translations = {
     contracts: 'Verträge',
     settings: 'Einstellungen',
     superadmin: 'SaaS Admin',
+    crm: 'Customer CRM',
   },
   roles: {
     saas_admin: 'SaaS Admin',
@@ -176,6 +177,7 @@ export const en: Translations = {
     contracts: 'Contracts',
     settings: 'Settings',
     superadmin: 'SaaS Admin',
+    crm: 'Customer CRM',
   },
   roles: {
     saas_admin: 'SaaS Admin',
