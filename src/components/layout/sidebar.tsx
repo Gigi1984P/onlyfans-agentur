@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useI18n } from '@/lib/i18n/provider';
+import { NotificationBell } from '@/components/notifications/notification-bell';
 
 type Role = 'saas_admin' | 'agency_admin' | 'agency_manager' | 'agency_operator';
 
@@ -212,6 +213,7 @@ export function Sidebar() {
               {role ? t(`roles.${role}`) : ''}
             </span>
             <div className="flex items-center gap-1">
+              <NotificationBell />
               <button
                 onClick={toggleLang}
                 className="text-xs px-2 py-1 rounded bg-gray-800 text-gray-300 hover:bg-gray-700 transition-colors"
@@ -263,6 +265,7 @@ export function Sidebar() {
               {role ? t(`roles.${role}`) : ''}
             </span>
             <div className="flex items-center gap-1">
+              <NotificationBell />
               <button
                 onClick={toggleLang}
                 className="text-xs px-2 py-1 rounded bg-gray-800 text-gray-300 hover:bg-gray-700 transition-colors"
