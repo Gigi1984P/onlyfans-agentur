@@ -187,19 +187,19 @@ export default function LandingPage() {
             </div>
             <div className="flex flex-wrap justify-center gap-4 mb-16">
               <Link
-                href="/sign-up"
-                className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40"
-              >
-                <Play className="h-5 w-5" />
-                14 Tage kostenlos testen
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
                 href="/demo"
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40"
               >
                 <CalendarDays className="h-5 w-5" />
                 Demo buchen
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                href="/sign-up"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+              >
+                <Play className="h-5 w-5" />
+                14 Tage kostenlos testen
               </Link>
             </div>
 
@@ -381,6 +381,23 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── FEATURES CTA ── */}
+      <section className="py-16 px-6 border-t border-gray-800/60">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">Möchtest du mehr erfahren?</h2>
+          <p className="text-gray-400 mb-6">
+            Wir zeigen dir in 30 Minuten, wie du mit OnlyFans Agentur Zeit sparst und deine Einnahmen steigerst.
+          </p>
+          <Link
+            href="/demo"
+            className="inline-flex items-center gap-2 rounded-lg bg-pink-500 px-6 py-3 text-white font-medium hover:bg-pink-600 transition-colors"
+          >
+            <CalendarDays className="h-5 w-5" />
+            Jetzt Demo buchen
+          </Link>
         </div>
       </section>
 
@@ -625,8 +642,34 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      {/* Small footer CTA removed - using PublicFooter only */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-6">
+            <CalendarDays className="h-4 w-4" />
+            Persönliche Beratung
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Noch Fragen?</h2>
+          <p className="text-lg text-gray-400 mb-8 max-w-xl mx-auto">
+            Buche eine kostenlose 30-minütige Demo. Wir zeigen dir alle Features live und beantworten deine Fragen.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              href="/demo"
+              className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40"
+            >
+              <CalendarDays className="h-5 w-5" />
+              Demo buchen
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <Link
+              href="/sign-up"
+              className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+            >
+              14 Tage kostenlos testen
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <ExitIntentModal />
 

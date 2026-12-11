@@ -41,16 +41,16 @@ export function PublicHeader() {
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
           <Link
+            href="/demo"
+            className="rounded-lg bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 transition-colors"
+          >
+            Demo buchen
+          </Link>
+          <Link
             href="/sign-in"
             className="text-sm text-gray-400 transition-colors hover:text-white px-3 py-2"
           >
             Anmelden
-          </Link>
-          <Link
-            href="/sign-up"
-            className="rounded-lg bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 transition-colors"
-          >
-            Kostenlos testen
           </Link>
         </div>
 
@@ -78,8 +78,14 @@ export function PublicHeader() {
               </Link>
             ))}
             <Link
-              href="/sign-up"
+              href="/demo"
               className="rounded-lg bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 transition-colors text-center mt-2"
+            >
+              Demo buchen
+            </Link>
+            <Link
+              href="/sign-up"
+              className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 transition-colors text-center"
             >
               Kostenlos testen
             </Link>
