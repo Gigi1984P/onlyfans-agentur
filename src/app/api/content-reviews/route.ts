@@ -69,7 +69,28 @@ export async function POST(req: NextRequest) {
       ...(mediaUrls ? { mediaUrls } : {}),
     } as any).returning();
 
-    return NextResponse.json({ data: res[0] });
+    const review = res[0];
+
+    await logActivity(tenantId, {
+      action: 'requested_review',
+      targetType: 'review',
+      targetId: review.id,
+      targetName: review.title,
+    });
+    await logAudit(tenantId, {
+      action: 'create',
+      entityType: 'review',
+      entityId: review.id,
+      details: { title: review.title, creatorId },
+    });
+    await createNotification(tenantId, {
+      type: 'review',
+      title: 'Neue Content Review angefordert',
+      message: `"${review.title}" wartet auf Freigabe.`,
+      link: '/reviews',
+    });
+
+    return NextResponse.json({ data: review });
   } catch (error) {
     console.error('Content reviews POST error:', error);
     return NextResponse.json({ error: 'Internal error' }, { status: 500 });

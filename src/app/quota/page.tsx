@@ -28,24 +28,11 @@ export default function QuotaPage() {
   const fetchQuota = async () => {
     setLoading(true);
     try {
-      const [planRes, creatorsRes, usersRes] = await Promise.all([
-        fetch('/api/plans'),
-        fetch('/api/creators'),
-        fetch('/api/users'),
-      ]);
-
-      if (planRes.ok) {
-        const p = await planRes.json();
-        setPlan(p.data || null);
-      }
-      if (creatorsRes.ok && usersRes.ok) {
-        const c = await creatorsRes.json();
-        const u = await usersRes.json();
-        setUsage({
-          creators: c.data?.length || 0,
-          users: u.data?.length || 0,
-          storageUsed: 0, // Would need actual storage API
-        });
+      const res = await fetch('/api/quota');
+      if (res.ok) {
+        const data = await res.json();
+        setPlan(data.data?.plan || null);
+        setUsage(data.data?.usage || null);
       }
     } catch {
       toast.error('Fehler beim Laden');
@@ -54,7 +41,10 @@ export default function QuotaPage() {
     }
   };
 
-  const getPercent = (used: number, max: number) => Math.min((used / max) * 100, 100);
+  const getPercent = (used: number, max: number) => {
+    if (!max) return 0;
+    return Math.min((used / max) * 100, 100);
+  };
 
   return (
     <div className="max-w-4xl mx-auto">
@@ -85,7 +75,7 @@ export default function QuotaPage() {
                   <item.icon className="h-5 w-5 text-gray-400" />
                   <span className="font-medium">{item.label}</span>
                 </div>
-                <span className="text-sm text-gray-400">{item.used} / {item.max} {item.unit || ''}</span>
+                <span className="text-sm text-gray-400">{item.used.toFixed(1)} / {item.max} {item.unit || ''}</span>
               </div>
               <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
                 <div

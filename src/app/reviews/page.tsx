@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ClipboardCheck, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { ClipboardCheck, CheckCircle, XCircle, Clock, Plus, X } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface Review {
@@ -17,13 +17,23 @@ interface Review {
   creator?: { displayName: string };
 }
 
+interface Creator {
+  id: number;
+  displayName: string;
+}
+
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [creators, setCreators] = useState<Creator[]>([]);
   const [filter, setFilter] = useState<'' | 'pending' | 'approved' | 'rejected'>('');
   const [loading, setLoading] = useState(true);
+  const [showModal, setShowModal] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ title: '', description: '', creatorId: '' });
 
   useEffect(() => {
     fetchReviews();
+    fetchCreators();
   }, [filter]);
 
   const fetchReviews = async () => {
@@ -38,6 +48,46 @@ export default function ReviewsPage() {
       toast.error('Fehler beim Laden');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchCreators = async () => {
+    try {
+      const res = await fetch('/api/creators?limit=500');
+      if (res.ok) {
+        const data = await res.json();
+        setCreators(data.data || []);
+      }
+    } catch {
+      // silent
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch('/api/content-reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: form.title,
+          description: form.description,
+          creatorId: form.creatorId ? parseInt(form.creatorId) : null,
+        }),
+      });
+      if (res.ok) {
+        toast.success('Review angefordert');
+        setShowModal(false);
+        setForm({ title: '', description: '', creatorId: '' });
+        fetchReviews();
+      } else {
+        toast.error('Fehler beim Anfordern');
+      }
+    } catch {
+      toast.error('Fehler beim Anfordern');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -67,14 +117,23 @@ export default function ReviewsPage() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="p-3 bg-amber-500/10 rounded-xl">
-          <ClipboardCheck className="w-6 h-6 text-amber-500" />
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <div className="p-3 bg-amber-500/10 rounded-xl">
+            <ClipboardCheck className="w-6 h-6 text-amber-500" />
+          </div>
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold">Content Reviews</h1>
+            <p className="text-sm text-gray-400">Content-Workflow: Pending → Approved → Published</p>
+          </div>
         </div>
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Content Reviews</h1>
-          <p className="text-sm text-gray-400">Content-Workflow: Pending → Approved → Published</p>
-        </div>
+        <button
+          onClick={() => setShowModal(true)}
+          className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
+        >
+          <Plus className="h-4 w-4" />
+          Review anfordern
+        </button>
       </div>
 
       <div className="flex gap-2 mb-6">
@@ -147,6 +206,68 @@ export default function ReviewsPage() {
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      {showModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-gray-700 bg-gray-900 shadow-2xl p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold">Content Review anfordern</h2>
+              <button onClick={() => setShowModal(false)} className="p-1 rounded-lg hover:bg-gray-800">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Titel</label>
+                <input
+                  type="text"
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Creator</label>
+                <select
+                  value={form.creatorId}
+                  onChange={(e) => setForm({ ...form, creatorId: e.target.value })}
+                  className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm"
+                >
+                  <option value="">Bitte wählen...</option>
+                  {creators.map((c) => (
+                    <option key={c.id} value={c.id}>{c.displayName}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Beschreibung</label>
+                <textarea
+                  value={form.description}
+                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm min-h-[80px]"
+                />
+              </div>
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowModal(false)}
+                  className="px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+                >
+                  Abbrechen
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="px-4 py-2 rounded-lg text-sm bg-pink-500 hover:bg-pink-600 text-white font-medium transition-colors disabled:opacity-50"
+                >
+                  {saving ? 'Speichert...' : 'Anfordern'}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </div>

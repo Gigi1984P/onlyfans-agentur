@@ -3,6 +3,7 @@ import { requireRole } from '@/lib/auth';
 import { db } from '@/db';
 import { mediaFiles } from '@/db/schema';
 import { eq, desc, and } from 'drizzle-orm';
+import { logActivity, logAudit } from '@/lib/activity';
 
 // GET /api/media
 export async function GET(req: NextRequest) {
@@ -70,7 +71,21 @@ export async function POST(req: NextRequest) {
 
     const res = await db.insert(mediaFiles).values(insertData).returning();
 
-    return NextResponse.json({ data: res[0] });
+    const file = res[0];
+    await logActivity(tenantId, {
+      action: 'uploaded_media',
+      targetType: 'media',
+      targetId: file.id,
+      targetName: file.name,
+    });
+    await logAudit(tenantId, {
+      action: 'create',
+      entityType: 'media',
+      entityId: file.id,
+      details: { name: file.name, type: file.type },
+    });
+
+    return NextResponse.json({ data: file });
   } catch (error) {
     console.error('Media POST error:', error);
     return NextResponse.json({ error: 'Internal error' }, { status: 500 });

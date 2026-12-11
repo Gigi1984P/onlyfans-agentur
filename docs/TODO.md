@@ -128,13 +128,23 @@ Letzte Aktualisierung: 10. Dezember 2026
 ---
 
 ### Sprint 3: Core Business Features (Aktuell)
-5. **Revenue Split / Payouts** – Creator-Abrechnungen, Splits, Auszahlungen tracken
-6. **Media Vault** – Zentrale Medienverwaltung für alle Creator
-7. **Notifications Center** – In-App Benachrichtigungen für Team-Ereignisse
-8. **Audit Log** – Nachvollziehbarkeit: Wer hat was gemacht?
-9. **Content Review Workflow** – Operator erstellt → Manager approved → Published
-10. **Team Activity Feed** – Echtzeit-Übersicht der Team-Aktivitäten
-11. **Usage Quota Dashboard** – Limits anzeigen (Creator, Speicher, Features)
+5. **Revenue Split / Payouts** – Creator-Abrechnungen, Splits, Auszahlungen tracken ✅
+6. **Media Vault** – Zentrale Medienverwaltung für alle Creator ✅
+7. **Notifications Center** – In-App Benachrichtigungen für Team-Ereignisse ✅
+8. **Audit Log** – Nachvollziehbarkeit: Wer hat was gemacht? ✅
+9. **Content Review Workflow** – Operator erstellt → Manager approved → Published ✅
+10. **Team Activity Feed** – Echtzeit-Übersicht der Team-Aktivitäten ✅
+11. **Usage Quota Dashboard** – Limits anzeigen (Creator, Speicher, Features) ✅
+
+---
+
+## 🎯 Nächste Prioritäten (Empfehlung)
+
+### Sprint 4: Vollständigkeit
+1. **Media Upload** – Upload-Button + Modal im Media Vault
+2. **Review Request** – Formular für neue Content-Reviews
+3. **Echte Quota-Daten** – Speicherberechnung aus DB
+4. **GitHub Push** – PAT mit `repo`-Scope erstellen
 
 ---
 
