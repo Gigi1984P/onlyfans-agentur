@@ -729,9 +729,11 @@ export const demoRequests = pgTable('demo_requests', {
   id: serial('id').primaryKey(),
   name: varchar('name', { length: 255 }).notNull(),
   email: varchar('email', { length: 255 }).notNull(),
+  phone: varchar('phone', { length: 50 }),
   agencyName: varchar('agency_name', { length: 255 }),
   creators: varchar('creators', { length: 50 }),
   message: text('message'),
+  scheduledAt: timestamp('scheduled_at'),
   status: varchar('status', { length: 50 }).default('pending'), // pending, contacted, scheduled, completed
   createdAt: timestamp('created_at').defaultNow(),
 });
