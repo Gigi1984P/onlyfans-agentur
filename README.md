@@ -13,9 +13,11 @@ Multitenant-SaaS für OnlyFans-Agenturen. Verwalte Creator, plane Content, koord
 | Payments | Revolut Merchant API |
 | Storage | Supabase Storage |
 | Hosting | Vercel |
+| E-Mail | Resend |
 
 ## Features
 
+### Core
 - **Multitenancy**: Jede Agentur = eigener Tenant (RLS-isoliert)
 - **Creator-Management**: Profile, Revenue-Share, Notizen – mit CRUD Modal
 - **Content-Kalender**: Monats-/Wochen-/Tagesansicht mit FullCalendar, Drag & Drop, Media-Uploads
@@ -26,108 +28,94 @@ Multitenant-SaaS für OnlyFans-Agenturen. Verwalte Creator, plane Content, koord
 - **Daten-Export**: CSV/JSON für alle Entitäten
 - **Automatische Backups**: Tägliche JSON-ZIP Backups zu Supabase Storage
 - **SaaS-Billing**: 14-Tage-Trial, Revolut Subscription via Hosted Payment Page
-- **Onboarding**: Automatische Tenant-Erstellung nach Sign-Up
+- **Onboarding**: 3-Schritte-Wizard (Agentur → Creator → Team)
 - **SaaS-Admin Dashboard**: Superadmin-Panel für Plattform-Management
+
+### Sprint 3 (Dezember 2026)
+- **Revenue & Payouts**: Creator-Abrechnungen, Splits, Auszahlungen tracken
+- **Media Vault**: Zentrale Medienverwaltung mit Upload-Modal für alle Creator
+- **Notifications Center**: In-App Benachrichtigungen mit Bell-Icon und Dropdown
+- **Audit Log**: Nachvollziehbarkeit – wer hat was wann gemacht?
+- **Content Review Workflow**: Operator erstellt → Manager approved → Published
+- **Team Activity Feed**: Echtzeit-Übersicht aller Team-Aktivitäten
+- **Usage Quota Dashboard**: Live-Anzeige von Creator-Limits, Team-Größe, Speicher
+- **Dashboard mit echten Daten**: Live-Stats, Revenue, Pending Reviews, Activity Feed
+- **HTML E-Mail-Templates**: Professionelles Dark-Theme für Trial-Reminder, Payment-Failed
+- **Pricing Page**: `/pricing` mit 3 Tarifen und Feature-Vergleich
+- **Demo-Booking**: `/demo` mit Formular und Resend-Integration
 
 ## Projektstruktur
 
 ```
 ├── src/
 │   ├── app/                 # Next.js App Router
-│   │   ├── api/             # API Routes (alle mit GET/POST/PUT/DELETE)
-│   │   │   ├── tenant/      # Tenant CRUD
-│   │   │   ├── creators/    # Creator CRUD
-│   │   │   ├── calendar/    # Content Calendar CRUD
-│   │   │   ├── tasks/       # Task CRUD
-│   │   │   ├── chat-templates/ # Template CRUD
-│   │   │   ├── invites/     # Team-Einladungen
-│   │   │   ├── upload/      # Datei-Uploads
-│   │   │   ├── export/      # Daten-Export
-│   │   │   ├── checkout/    # Revolut Payment
-│   │   │   ├── webhooks/    # Clerk & Revolut Webhooks
-│   │   │   └── superadmin/  # SaaS-Admin Endpunkte
-│   │   ├── dashboard/       # Dashboard mit echten Stats
-│   │   ├── creators/        # Creator UI mit Modal
-│   │   ├── calendar/        # FullCalendar mit Drag & Drop
-│   │   ├── tasks/           # Aufgaben mit Checkboxen
-│   │   ├── chat-templates/  # Templates mit Kopieren-Funktion
-│   │   ├── settings/        # Agentur-Profil, Tarif, Team, Export
-│   │   ├── onboarding/        # Tenant-Erstellung nach Sign-Up
-│   │   ├── superadmin/        # SaaS-Admin Dashboard
-│   │   ├── sign-in/           # Clerk Sign-In
-│   │   ├── sign-up/           # Clerk Sign-Up
-│   │   └── page.tsx           # Landing Page mit Pricing
-│   ├── components/ui/         # Reusable UI (Modal, ConfirmDialog)
-│   ├── db/                    # Drizzle Schema & Connection
-│   └── lib/                   # Utils (Revolut, Tenant, Auth, Storage)
-├── docs/                      # Vollständige Dokumentation
-├── scripts/                   # Backup-Skripte
-├── drizzle.config.ts          # Drizzle ORM Config
-├── .env.local.example         # Environment Variables
-└── .github/workflows/           # Auto-Deploy zu Vercel
+│   │   ├── api/             # API Routes
+│   │   ├── dashboard/       # Echtzeit-Dashboard
+│   │   ├── creators/        # Creator UI
+│   │   ├── calendar/        # FullCalendar
+│   │   ├── tasks/           # Aufgaben
+│   │   ├── notifications/   # Notifications
+│   │   ├── revenue/         # Revenue & Payouts
+│   │   ├── media/           # Media Vault
+│   │   ├── reviews/         # Content Reviews
+│   │   ├── audit/           # Audit Log
+│   │   ├── activity/        # Activity Feed
+│   │   ├── quota/           # Usage Quota
+│   │   ├── pricing/         # Public Pricing
+│   │   ├── demo/            # Demo-Booking
+│   │   ├── onboarding/      # 3-Schritte Wizard
+│   │   ├── settings/        # Einstellungen
+│   │   └── superadmin/      # SaaS-Admin
+│   ├── components/          # Reusable UI
+│   ├── db/                  # Drizzle Schema
+│   └── lib/                 # Utils
+├── docs/                    # Dokumentation
+├── scripts/                 # Backup-Skripte
+└── .github/workflows/       # Auto-Deploy
 ```
 
-## Setup (lokal)
+## Setup
 
-1. **Dependencies installieren**:
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+cp .env.local.example .env.local
+# Werte ausfüllen (siehe docs/ENVIRONMENT.md)
+npx drizzle-kit push --force
+npm run dev
+```
 
-2. **Umgebungsvariablen**:
-   ```bash
-   cp .env.local.example .env.local
-   ```
-   Alle Werte ausfüllen (siehe `docs/ENVIRONMENT.md`).
+## Live
 
-3. **Datenbank-Tabellen erstellen**:
-   ```bash
-   npx drizzle-kit push --force
-   ```
-
-4. **Seed-Daten einspielen**:
-   ```bash
-   npx tsx src/lib/seed-plans.ts
-   ```
-
-5. **Entwicklungsserver starten**:
-   ```bash
-   npm run dev
-   ```
-
-## Deployment (Vercel)
-
-Siehe `docs/DEPLOYMENT.md` für den vollständigen Guide.
-
-### Kurzfassung:
-
-1. GitHub Secrets in `docs/ENVIRONMENT.md` anlegen
-2. Vercel Token generieren
-3. Clerk & Revolut Webhooks konfigurieren
-4. Push auf `master` → Auto-Deploy
-
-## Umgebungsvariablen
-
-Siehe `docs/ENVIRONMENT.md` für die vollständige Liste.
-
-**Wichtig:** `.env.local` ist in `.gitignore` eingetragen. Niemals Secrets committen!
+- **App**: https://onlyfans-agentur.vercel.app
+- **Pricing**: https://onlyfans-agentur.vercel.app/pricing
+- **Demo buchen**: https://onlyfans-agentur.vercel.app/demo
 
 ## Dokumentation
 
 | Dokument | Inhalt |
 |----------|--------|
-| `docs/ARCHITECTURE.md` | Systemarchitektur, Tech-Stack Details |
-| `docs/DATABASE.md` | Datenbank-Schema, Tabellen, Relationen |
-| `docs/API.md` | API-Endpunkte, Request/Response |
-| `docs/ENVIRONMENT.md` | Alle Umgebungsvariablen |
-| `docs/ROLES.md` | Rollen-System, Berechtigungsmatrix |
+| `docs/ARCHITECTURE.md` | Systemarchitektur |
+| `docs/DATABASE.md` | Datenbank-Schema |
+| `docs/API.md` | API-Endpunkte |
+| `docs/ENVIRONMENT.md` | Umgebungsvariablen |
+| `docs/ROLES.md` | Rollen-System |
 | `docs/DEPLOYMENT.md` | Deployment-Guide |
-| `docs/TODO.md` | Offene Aufgaben & Roadmap |
+| `docs/TODO.md` | Roadmap |
 
 ## Roadmap
 
-- [x] Analytics-Dashboard mit Charts (Trends, Export, Creator-Breakdown)
-- [x] KI-gestützte Content-Vorschläge (Chat-Templates, Content-Ideen, Insights)
+- [x] Analytics-Dashboard mit Charts
+- [x] KI-gestützte Content-Vorschläge
+- [x] Revenue & Payouts
+- [x] Media Vault
+- [x] Notifications Center
+- [x] Audit Log
+- [x] Content Review Workflow
+- [x] Team Activity Feed
+- [x] Usage Quota Dashboard
+- [x] HTML E-Mail-Templates
+- [x] Pricing Page
+- [x] Demo-Booking
 - [ ] Massen-Upload für Content
 - [ ] Integration mit OnlyFans (sofern API verfügbar)
 - [ ] Mobile App
