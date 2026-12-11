@@ -155,12 +155,24 @@ Letzte Aktualisierung: 10. Dezember 2026
 10. **404 Seite** – Custom Not-Found Page ✅
 11. **OG-Image** – Social Sharing Preview Bild ✅
 
+## 🎯 Nächste Prioritäten (Empfehlung)
+
 ### Sprint 6: Skalierung & Wachstum
-12. **Redis-Caching aktivieren** – `/api/dashboard`, `/api/quota`
-13. **PostgreSQL Connection Pooling** – PgBouncer
-14. **Load Testing** – K6 oder Artillery
-15. **White-Label Custom Domains** – CNAME + Vercel DNS pro Tenant
-16. **PWA** – App-Manifest, Service Worker, Offline-Fähigkeit
+12. **Redis-Caching aktivieren** – `/api/dashboard`, `/api/quota` ✅ Code deployed (aktiv sobald Upstash Redis Env-Vars gesetzt sind)
+13. **PostgreSQL Connection Pooling** – PgBouncer (nicht möglich auf Hostinger Shared Hosting)
+14. **Load Testing** – K6 oder Artillery ✅ Skript ready
+15. **White-Label Custom Domains** – CNAME + Vercel DNS pro Tenant ✅ Code ready, DB-Migration `custom_domain` ausstehend
+16. **PWA** – App-Manifest, Service Worker, Offline-Fähigkeit ✅ Live
+
+### 🚨 KRITISCH: DB-Netzwerk-Blocker
+Die PostgreSQL-Datenbank (187.124.0.184:32843) ist von Vercel aus nicht erreichbar (ETIMEDOUT). Alle API-Routen mit DB-Zugriff funktionieren in Production nicht.
+
+**Lösungsoptionen:**
+1. **Hostinger Firewall öffnen** – Vercel IP-Ranges in Hostinger whitelisten
+2. **Auf Supabase PostgreSQL umsteigen** – Von überall erreichbar, kostenlos bis 500MB
+3. **Auf Neon PostgreSQL umsteigen** – Serverless Postgres, kostenlos bis 500MB
+
+**Empfohlene Sofort-Maßnahme:** Supabase-Projekt erstellen, Datenbank migrieren, DATABASE_URL in Vercel aktualisieren.
 
 ---
 
