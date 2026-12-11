@@ -6,6 +6,7 @@ import { requireRole, checkPlanLimit } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
 import { inngest } from '@/lib/inngest';
+import { logActivity, logAudit, createNotification } from '@/lib/activity';
 
 
 export const dynamic = 'force-dynamic';
@@ -90,6 +91,25 @@ export async function POST(req: Request) {
       });
     }
 
+    await logActivity(tenantId, {
+      action: 'added_creator',
+      targetType: 'creator',
+      targetId: creator.id,
+      targetName: creator.displayName,
+    });
+    await logAudit(tenantId, {
+      action: 'create',
+      entityType: 'creator',
+      entityId: creator.id,
+      details: { displayName: creator.displayName },
+    });
+    await createNotification(tenantId, {
+      type: 'creator',
+      title: 'Neuer Creator hinzugefügt',
+      message: `Creator "${creator.displayName}" wurde der Agentur hinzugefügt.`,
+      link: '/creators',
+    });
+
     return NextResponse.json({ creator }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Erstellen des Creators' }, { status: 500 });
@@ -105,6 +125,8 @@ export async function PUT(req: Request) {
   if (result.response) return result.response;
 
   try {
+    const { user } = result;
+    const tenantId = user.tenantId!;
     const body = await req.json();
     const { id, ...updates } = body;
 
@@ -130,6 +152,19 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Creator nicht gefunden' }, { status: 404 });
     }
 
+    await logActivity(tenantId, {
+      action: 'updated_creator',
+      targetType: 'creator',
+      targetId: updated.id,
+      targetName: updated.displayName,
+    });
+    await logAudit(tenantId, {
+      action: 'update',
+      entityType: 'creator',
+      entityId: updated.id,
+      details: cleanUpdates,
+    });
+
     return NextResponse.json({ creator: updated });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Creators' }, { status: 500 });
@@ -145,6 +180,9 @@ export async function DELETE(req: Request) {
   if (result.response) return result.response;
 
   try {
+    const { user } = result;
+    const tenantId = user.tenantId!;
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) return NextResponse.json({ error: 'ID ist erforderlich' }, { status: 400 });
@@ -155,6 +193,18 @@ export async function DELETE(req: Request) {
     }
 
     await db.delete(creators).where(eq(creators.id, numericId));
+
+    await logActivity(tenantId, {
+      action: 'deleted_creator',
+      targetType: 'creator',
+      targetId: numericId,
+    });
+    await logAudit(tenantId, {
+      action: 'delete',
+      entityType: 'creator',
+      entityId: numericId,
+    });
+
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Löschen des Creators' }, { status: 500 });

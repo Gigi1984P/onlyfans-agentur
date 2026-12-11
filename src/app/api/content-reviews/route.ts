@@ -3,6 +3,7 @@ import { requireRole } from '@/lib/auth';
 import { db } from '@/db';
 import { contentReviews } from '@/db/schema';
 import { eq, desc, and } from 'drizzle-orm';
+import { logActivity, logAudit, createNotification } from '@/lib/activity';
 
 // GET /api/content-reviews
 export async function GET(req: NextRequest) {
@@ -89,6 +90,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     const { user } = result;
+    const tenantId = user.tenantId!;
     const updates: any = { status, reviewedBy: user.id, reviewedAt: new Date() };
     if (feedback) updates.feedback = feedback;
 
@@ -97,7 +99,29 @@ export async function PATCH(req: NextRequest) {
       .where(eq(contentReviews.id, id))
       .returning();
 
-    return NextResponse.json({ data: res[0] });
+    const updated = res[0];
+
+    await logActivity(tenantId, {
+      action: `review_${status}`,
+      targetType: 'review',
+      targetId: updated.id,
+      targetName: updated.title,
+    });
+    await logAudit(tenantId, {
+      action: 'update',
+      entityType: 'review',
+      entityId: updated.id,
+      details: { status, feedback },
+    });
+    await createNotification(tenantId, {
+      userId: updated.requestedBy,
+      type: 'review',
+      title: `Content Review ${status === 'approved' ? 'genehmigt' : 'abgelehnt'}`,
+      message: `"${updated.title}" wurde ${status === 'approved' ? 'genehmigt' : 'abgelehnt'}${feedback ? ': ' + feedback : ''}.`,
+      link: '/reviews',
+    });
+
+    return NextResponse.json({ data: updated });
   } catch (error) {
     console.error('Content reviews PATCH error:', error);
     return NextResponse.json({ error: 'Internal error' }, { status: 500 });

@@ -5,6 +5,7 @@ import { eq, and, gte, lte, count } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
+import { logActivity, logAudit, createNotification } from '@/lib/activity';
 
 export const dynamic = 'force-dynamic';
 
@@ -113,6 +114,19 @@ export async function POST(req: Request) {
       createdBy: user.id,
     }).returning();
 
+    await logActivity(tenantId, {
+      action: 'created_calendar_event',
+      targetType: 'calendar',
+      targetId: event.id,
+      targetName: event.title,
+    });
+    await logAudit(tenantId, {
+      action: 'create',
+      entityType: 'calendar',
+      entityId: event.id,
+      details: { title: event.title, scheduledFor: event.scheduledFor },
+    });
+
     return NextResponse.json({ event }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Erstellen des Kalendereintrags' }, { status: 500 });
@@ -128,6 +142,9 @@ export async function PUT(req: Request) {
   if (result.response) return result.response;
 
   try {
+    const { user } = result;
+    const tenantId = user.tenantId!;
+
     const body = await req.json();
     const { id, ...updates } = body;
 
@@ -167,6 +184,19 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Kalendereintrag nicht gefunden' }, { status: 404 });
     }
 
+    await logActivity(tenantId, {
+      action: 'updated_calendar_event',
+      targetType: 'calendar',
+      targetId: updated.id,
+      targetName: updated.title,
+    });
+    await logAudit(tenantId, {
+      action: 'update',
+      entityType: 'calendar',
+      entityId: updated.id,
+      details: cleanUpdates,
+    });
+
     return NextResponse.json({ event: updated });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Kalendereintrags' }, { status: 500 });
@@ -182,6 +212,9 @@ export async function DELETE(req: Request) {
   if (result.response) return result.response;
 
   try {
+    const { user } = result;
+    const tenantId = user.tenantId!;
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) return NextResponse.json({ error: 'ID ist erforderlich' }, { status: 400 });
@@ -192,6 +225,18 @@ export async function DELETE(req: Request) {
     }
 
     await db.delete(contentCalendar).where(eq(contentCalendar.id, numericId));
+
+    await logActivity(tenantId, {
+      action: 'deleted_calendar_event',
+      targetType: 'calendar',
+      targetId: numericId,
+    });
+    await logAudit(tenantId, {
+      action: 'delete',
+      entityType: 'calendar',
+      entityId: numericId,
+    });
+
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Löschen des Kalendereintrags' }, { status: 500 });

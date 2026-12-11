@@ -5,6 +5,7 @@ import { eq, and, count } from 'drizzle-orm';
 import { requireRole, getCurrentUser } from '@/lib/auth';
 import { getPaginationParams, createPaginatedResponse } from '@/lib/pagination';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
+import { logActivity, logAudit, createNotification } from '@/lib/activity';
 
 
 export const dynamic = 'force-dynamic';
@@ -93,6 +94,27 @@ export async function POST(req: Request) {
       createdBy: user.id,
     }).returning();
 
+    await logActivity(tenantId, {
+      action: 'created_task',
+      targetType: 'task',
+      targetId: task.id,
+      targetName: task.title,
+    });
+    await logAudit(tenantId, {
+      action: 'create',
+      entityType: 'task',
+      entityId: task.id,
+      details: { title: task.title },
+    });
+    if (body.assignedTo) {
+      await createNotification(tenantId, {
+        type: 'task',
+        title: 'Neue Aufgabe zugewiesen',
+        message: `Dir wurde eine neue Aufgabe zugewiesen: "${task.title}"`,
+        link: '/tasks',
+      });
+    }
+
     return NextResponse.json({ task }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Erstellen des Tasks' }, { status: 500 });
@@ -163,6 +185,19 @@ export async function PUT(req: Request) {
       .where(eq(tasks.id, id))
       .returning();
 
+    await logActivity(tenantId, {
+      action: 'updated_task',
+      targetType: 'task',
+      targetId: updated.id,
+      targetName: updated.title,
+    });
+    await logAudit(tenantId, {
+      action: 'update',
+      entityType: 'task',
+      entityId: updated.id,
+      details: cleanUpdates,
+    });
+
     return NextResponse.json({ task: updated });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Aktualisieren des Tasks' }, { status: 500 });
@@ -178,6 +213,9 @@ export async function DELETE(req: Request) {
   if (result.response) return result.response;
 
   try {
+    const { user } = result;
+    const tenantId = user.tenantId!;
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) return NextResponse.json({ error: 'ID ist erforderlich' }, { status: 400 });
@@ -188,6 +226,18 @@ export async function DELETE(req: Request) {
     }
 
     await db.delete(tasks).where(eq(tasks.id, numericId));
+
+    await logActivity(tenantId, {
+      action: 'deleted_task',
+      targetType: 'task',
+      targetId: numericId,
+    });
+    await logAudit(tenantId, {
+      action: 'delete',
+      entityType: 'task',
+      entityId: numericId,
+    });
+
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Löschen des Tasks' }, { status: 500 });
