@@ -1,0 +1,116 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireRole } from '@/lib/auth';
+import { db } from '@/db';
+import { creators, tasks, contentCalendar, contentReviews, notifications, revenueEntries, activityLogs } from '@/db/schema';
+import { eq, and, gte, lte, count, desc, sql } from 'drizzle-orm';
+
+export async function GET(req: NextRequest) {
+  const result = await requireRole(['agency_operator', 'agency_manager', 'agency_admin', 'saas_admin']);
+  if (result.response) return result.response;
+
+  try {
+    const { user } = result;
+    const tenantId = user.tenantId;
+    if (!tenantId) return NextResponse.json({ error: 'No tenant' }, { status: 403 });
+
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 1);
+    const weekEnd = new Date(weekStart.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+    // Active creators
+    const creatorsRes = await db.select({ value: count() }).from(creators)
+      .where(and(eq(creators.tenantId, tenantId), eq(creators.isActive, true)));
+    const activeCreators = creatorsRes[0]?.value || 0;
+
+    // Total creators
+    const totalCreatorsRes = await db.select({ value: count() }).from(creators)
+      .where(eq(creators.tenantId, tenantId));
+    const totalCreators = totalCreatorsRes[0]?.value || 0;
+
+    // Open tasks
+    const tasksRes = await db.select({ value: count() }).from(tasks)
+      .where(and(eq(tasks.tenantId, tenantId), eq(tasks.status, 'todo')));
+    const openTasks = tasksRes[0]?.value || 0;
+
+    // High priority tasks
+    const highPriorityTasksRes = await db.select({ value: count() }).from(tasks)
+      .where(and(eq(tasks.tenantId, tenantId), eq(tasks.priority, 'high'), eq(tasks.status, 'todo')));
+    const highPriorityTasks = highPriorityTasksRes[0]?.value || 0;
+
+    // Posts this week
+    const postsRes = await db.select({ value: count() }).from(contentCalendar)
+      .where(and(
+        eq(contentCalendar.tenantId, tenantId),
+        gte(contentCalendar.scheduledFor, weekStart),
+        lte(contentCalendar.scheduledFor, weekEnd)
+      ));
+    const postsThisWeek = postsRes[0]?.value || 0;
+
+    // Pending reviews
+    const reviewsRes = await db.select({ value: count() }).from(contentReviews)
+      .where(and(eq(contentReviews.tenantId, tenantId), eq(contentReviews.status, 'pending')));
+    const pendingReviews = reviewsRes[0]?.value || 0;
+
+    // Unread notifications
+    const notifRes = await db.select({ value: count() }).from(notifications)
+      .where(and(eq(notifications.tenantId, tenantId), eq(notifications.read, false)));
+    const unreadNotifications = notifRes[0]?.value || 0;
+
+    // Revenue this month (using createdAt since there's no date field)
+    const revenueRes = await db.select({ total: sql`COALESCE(SUM(${revenueEntries.amount}), 0)` })
+      .from(revenueEntries)
+      .where(and(
+        eq(revenueEntries.tenantId, tenantId),
+        gte(revenueEntries.createdAt, monthStart)
+      ));
+    const revenueThisMonth = Number(revenueRes[0]?.total) || 0;
+
+    // Upcoming posts (next 7 days)
+    const upcomingPosts = await db.select().from(contentCalendar)
+      .where(and(
+        eq(contentCalendar.tenantId, tenantId),
+        gte(contentCalendar.scheduledFor, now)
+      ))
+      .orderBy(contentCalendar.scheduledFor)
+      .limit(5);
+
+    // Priority tasks
+    const priorityTasks = await db.select().from(tasks)
+      .where(and(
+        eq(tasks.tenantId, tenantId),
+        eq(tasks.status, 'todo'),
+        eq(tasks.priority, 'high')
+      ))
+      .orderBy(tasks.dueDate)
+      .limit(5);
+
+    // Recent activity
+    const recentActivity = await db.query.activityLogs.findMany({
+      where: eq(activityLogs.tenantId, tenantId),
+      orderBy: [desc(activityLogs.createdAt)],
+      limit: 5,
+    });
+
+    return NextResponse.json({
+      data: {
+        stats: {
+          activeCreators,
+          totalCreators,
+          openTasks,
+          highPriorityTasks,
+          postsThisWeek,
+          pendingReviews,
+          unreadNotifications,
+          revenueThisMonth,
+        },
+        upcomingPosts,
+        priorityTasks,
+        recentActivity,
+      },
+    });
+  } catch (error) {
+    console.error('Dashboard GET error:', error);
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
+  }
+}
