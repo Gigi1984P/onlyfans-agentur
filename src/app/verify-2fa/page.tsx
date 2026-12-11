@@ -5,6 +5,8 @@ import { useAuth } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Loader2, Shield, KeyRound } from 'lucide-react';
+import { PublicHeader } from '@/components/landing/public-header';
+import { PublicFooter } from '@/components/landing/public-footer';
 
 export default function Verify2FAPage() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -84,59 +86,66 @@ export default function Verify2FAPage() {
 
   if (!isLoaded || !checked) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-950">
-        <Loader2 className="h-8 w-8 animate-spin text-pink-500" />
-      </div>
+      <>
+        <PublicHeader />
+        <div className="flex min-h-screen items-center justify-center bg-gray-950">
+          <Loader2 className="h-8 w-8 animate-spin text-pink-500" />
+        </div>
+      </>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-950 p-4">
-      <div className="w-full max-w-md rounded-xl border border-gray-800 bg-gray-900 p-8 shadow-xl">
-        <div className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-pink-500/10">
-            <Shield className="h-6 w-6 text-pink-500" />
+    <>
+      <PublicHeader />
+      <div className="flex min-h-screen items-center justify-center bg-gray-950 p-4">
+        <div className="w-full max-w-md rounded-xl border border-gray-800 bg-gray-900 p-8 shadow-xl">
+          <div className="text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-pink-500/10">
+              <Shield className="h-6 w-6 text-pink-500" />
+            </div>
+            <h1 className="text-2xl font-bold text-white mb-2">Zwei-Faktor-Authentifizierung</h1>
+            <p className="text-gray-400 mb-6">
+              Gib den 6-stelligen Code ein, der an deine E-Mail gesendet wurde.
+            </p>
           </div>
-          <h1 className="text-2xl font-bold text-white mb-2">Zwei-Faktor-Authentifizierung</h1>
-          <p className="text-gray-400 mb-6">
-            Gib den 6-stelligen Code ein, der an deine E-Mail gesendet wurde.
-          </p>
-        </div>
 
-        <form onSubmit={verifyCode} className="space-y-4">
-          <input
-            type="text"
-            inputMode="numeric"
-            maxLength={9}
-            placeholder="123456 oder ABCD-EFGH"
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/[^a-zA-Z0-9-]/g, '').toUpperCase())}
-            className="w-full rounded-lg border border-gray-700 bg-gray-950 px-4 py-3 text-center text-2xl tracking-[0.3em] text-white placeholder:text-gray-600 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
-            autoFocus
-          />
-          <p className="text-xs text-center text-gray-500">
-            <KeyRound className="inline h-3 w-3 mr-1" />
-            Du kannst auch einen Backup-Code verwenden (Format: XXXX-XXXX)
-          </p>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-pink-600 px-4 py-3 font-medium text-white hover:bg-pink-500 disabled:opacity-50 transition-colors"
-          >
-            {loading ? 'Wird geprüft...' : 'Verifizieren'}
-          </button>
-        </form>
+          <form onSubmit={verifyCode} className="space-y-4">
+            <input
+              type="text"
+              inputMode="numeric"
+              maxLength={9}
+              placeholder="123456 oder ABCD-EFGH"
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/[^a-zA-Z0-9-]/g, '').toUpperCase())}
+              className="w-full rounded-lg border border-gray-700 bg-gray-950 px-4 py-3 text-center text-2xl tracking-[0.3em] text-white placeholder:text-gray-600 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+              autoFocus
+            />
+            <p className="text-xs text-center text-gray-500">
+              <KeyRound className="inline h-3 w-3 mr-1" />
+              Du kannst auch einen Backup-Code verwenden (Format: XXXX-XXXX)
+            </p>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-lg bg-pink-600 px-4 py-3 font-medium text-white hover:bg-pink-500 disabled:opacity-50 transition-colors"
+            >
+              {loading ? 'Wird geprüft...' : 'Verifizieren'}
+            </button>
+          </form>
 
-        <div className="mt-4 text-center">
-          <button
-            onClick={sendCode}
-            disabled={sending}
-            className="text-sm text-gray-400 hover:text-white transition-colors"
-          >
-            {sending ? 'Wird gesendet...' : 'Code erneut senden'}
-          </button>
+          <div className="mt-4 text-center">
+            <button
+              onClick={sendCode}
+              disabled={sending}
+              className="text-sm text-gray-400 hover:text-white transition-colors"
+            >
+              {sending ? 'Wird gesendet...' : 'Code erneut senden'}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+      <PublicFooter />
+    </>
   );
 }
