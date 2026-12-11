@@ -5,6 +5,7 @@ import { auth } from "@clerk/nextjs/server";
 import { Sidebar } from "@/components/layout/sidebar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n/provider";
+import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   keywords: ["OnlyFans", "Agentur", "SaaS", "Creator Management", "Content Kalender", "Revenue Tracking", "Chat Operator"],
   authors: [{ name: "Gianluigi Plantone", url: "https://gianluigi-plantone.de" }],
   creator: "Gianluigi Plantone",
+  manifest: "/manifest.json",
   metadataBase: new URL("https://onlyfans-agentur.vercel.app"),
   openGraph: {
     type: "website",
@@ -85,6 +87,7 @@ export default async function RootLayout({
                 </main>
               </div>
               <Toaster />
+              <RegisterServiceWorker />
             </I18nProvider>
           </ThemeProvider>
         </body>

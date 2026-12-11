@@ -27,6 +27,7 @@ export const tenants = pgTable('tenants', {
   churnedAt: timestamp('churned_at'),
   nextBillingAt: timestamp('next_billing_at'),
   notes: text('notes'),
+  customDomain: varchar('custom_domain', { length: 255 }).unique(),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });

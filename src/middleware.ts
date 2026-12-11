@@ -22,6 +22,15 @@ const isPublicRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  // White-Label: Custom Domain Header
+  const host = req.headers.get('host') || '';
+  const isMainDomain = host.includes('onlyfans-agentur.vercel.app') || host.includes('localhost');
+  if (!isMainDomain) {
+    // TODO: Lookup tenant by customDomain and set x-tenant-id header
+    // Requires DB query – implement when white-label feature is fully activated
+    req.headers.set('x-custom-domain', host);
+  }
+
   if (isPublicRoute(req)) {
     return NextResponse.next();
   }

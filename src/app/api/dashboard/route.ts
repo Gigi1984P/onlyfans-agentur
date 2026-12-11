@@ -3,6 +3,7 @@ import { requireRole } from '@/lib/auth';
 import { db } from '@/db';
 import { creators, tasks, contentCalendar, contentReviews, notifications, revenueEntries, activityLogs } from '@/db/schema';
 import { eq, and, gte, lte, count, desc, sql } from 'drizzle-orm';
+import { cacheGet, cacheSet } from '@/lib/cache';
 
 export async function GET(req: NextRequest) {
   const result = await requireRole(['agency_operator', 'agency_manager', 'agency_admin', 'saas_admin']);
@@ -12,6 +13,12 @@ export async function GET(req: NextRequest) {
     const { user } = result;
     const tenantId = user.tenantId;
     if (!tenantId) return NextResponse.json({ error: 'No tenant' }, { status: 403 });
+
+    const cacheKey = `dashboard:${tenantId}`;
+    const cached = await cacheGet<unknown>(cacheKey);
+    if (cached) {
+      return NextResponse.json({ data: cached, cached: true });
+    }
 
     const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -92,23 +99,25 @@ export async function GET(req: NextRequest) {
       limit: 5,
     });
 
-    return NextResponse.json({
-      data: {
-        stats: {
-          activeCreators,
-          totalCreators,
-          openTasks,
-          highPriorityTasks,
-          postsThisWeek,
-          pendingReviews,
-          unreadNotifications,
-          revenueThisMonth,
-        },
-        upcomingPosts,
-        priorityTasks,
-        recentActivity,
+    const data = {
+      stats: {
+        activeCreators,
+        totalCreators,
+        openTasks,
+        highPriorityTasks,
+        postsThisWeek,
+        pendingReviews,
+        unreadNotifications,
+        revenueThisMonth,
       },
-    });
+      upcomingPosts,
+      priorityTasks,
+      recentActivity,
+    };
+
+    await cacheSet(cacheKey, data, 60);
+
+    return NextResponse.json({ data, cached: false });
   } catch (error) {
     console.error('Dashboard GET error:', error);
     return NextResponse.json({ error: 'Internal error' }, { status: 500 });

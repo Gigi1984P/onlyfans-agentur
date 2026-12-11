@@ -1,0 +1,33 @@
+config:
+  target: "https://onlyfans-agentur.vercel.app"
+  phases:
+    - duration: 60
+      arrivalRate: 5
+    - duration: 60
+      arrivalRate: 10
+    - duration: 60
+      arrivalRate: 20
+scenarios:
+  - name: "Landingpage"
+    requests:
+      - get:
+          url: "/"
+  - name: "Dashboard (auth required – wird 401/redirect ergeben)"
+    requests:
+      - get:
+          url: "/api/dashboard"
+  - name: "Quota (auth required)"
+    requests:
+      - get:
+          url: "/api/quota"
+  - name: "Demo buchen"
+    requests:
+      - get:
+          url: "/demo"
+      - post:
+          url: "/api/demo-request"
+          json:
+            name: "Load Test"
+            email: "load@test.de"
+            phone: "+49 123 456789"
+            scheduledAt: "2027-01-01T10:00:00"
