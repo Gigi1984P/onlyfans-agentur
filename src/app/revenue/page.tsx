@@ -1,0 +1,188 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { DollarSign, TrendingUp, Calendar, Plus, CheckCircle, Clock } from 'lucide-react';
+import { toast } from 'sonner';
+
+interface RevenueEntry {
+  id: number;
+  creatorId: number;
+  amount: number;
+  source: string;
+  description?: string;
+  periodStart?: string;
+  periodEnd?: string;
+  createdAt: string;
+  creator?: { displayName: string };
+}
+
+interface Payout {
+  id: number;
+  creatorId: number;
+  amount: number;
+  splitPercent: number;
+  status: string;
+  paidAt?: string;
+  paymentMethod?: string;
+  creator?: { displayName: string };
+}
+
+export default function RevenuePage() {
+  const [tab, setTab] = useState<'revenue' | 'payouts'>('revenue');
+  const [revenue, setRevenue] = useState<RevenueEntry[]>([]);
+  const [payouts, setPayouts] = useState<Payout[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [showModal, setShowModal] = useState(false);
+  const [creators, setCreators] = useState<{ id: number; displayName: string }[]>([]);
+
+  useEffect(() => {
+    fetchData();
+  }, [tab]);
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const [revRes, payRes, creatorsRes] = await Promise.all([
+        fetch('/api/revenue'),
+        fetch('/api/payouts'),
+        fetch('/api/creators'),
+      ]);
+      if (revRes.ok) {
+        const revData = await revRes.json();
+        setRevenue(revData.data || []);
+      }
+      if (payRes.ok) {
+        const payData = await payRes.json();
+        setPayouts(payData.data || []);
+      }
+      if (creatorsRes.ok) {
+        const cData = await creatorsRes.json();
+        setCreators(cData.data || []);
+      }
+    } catch {
+      toast.error('Fehler beim Laden');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const totalRevenue = revenue.reduce((s, r) => s + r.amount, 0);
+  const totalPending = payouts.filter(p => p.status === 'pending').reduce((s, p) => s + p.amount, 0);
+
+  return (
+    <div className="max-w-6xl mx-auto">
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <div className="p-3 bg-green-500/10 rounded-xl">
+            <DollarSign className="w-6 h-6 text-green-500" />
+          </div>
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold">Revenue & Payouts</h1>
+            <p className="text-sm text-gray-400">Einnahmen und Creator-Auszahlungen verwalten</p>
+          </div>
+        </div>
+        <button
+          onClick={() => setShowModal(true)}
+          className="flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
+        >
+          <Plus className="h-4 w-4" />
+          Neuer Eintrag
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-5">
+          <p className="text-sm text-gray-400">Gesamteinnahmen</p>
+          <p className="text-2xl font-bold text-green-400">€{(totalRevenue / 100).toFixed(2)}</p>
+        </div>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-5">
+          <p className="text-sm text-gray-400">Ausstehende Payouts</p>
+          <p className="text-2xl font-bold text-amber-400">€{(totalPending / 100).toFixed(2)}</p>
+        </div>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-5">
+          <p className="text-sm text-gray-400">Creator</p>
+          <p className="text-2xl font-bold text-white">{creators.length}</p>
+        </div>
+      </div>
+
+      <div className="flex gap-2 mb-6">
+        <button
+          onClick={() => setTab('revenue')}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            tab === 'revenue' ? 'bg-pink-500/10 text-pink-400 border border-pink-500/20' : 'text-gray-400 hover:text-white'
+          }`}
+        >
+          Einnahmen
+        </button>
+        <button
+          onClick={() => setTab('payouts')}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            tab === 'payouts' ? 'bg-pink-500/10 text-pink-400 border border-pink-500/20' : 'text-gray-400 hover:text-white'
+          }`}
+        >
+          Payouts
+        </button>
+      </div>
+
+      {tab === 'revenue' ? (
+        <div className="rounded-xl border border-gray-800 bg-gray-900/30 overflow-hidden">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-gray-800">
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Creator</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Betrag</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Quelle</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Zeitraum</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Datum</th>
+              </tr>
+            </thead>
+            <tbody>
+              {revenue.map((r) => (
+                <tr key={r.id} className="border-b border-gray-800/50 hover:bg-gray-800/30">
+                  <td className="px-4 py-3">{r.creator?.displayName || '-'}</td>
+                  <td className="px-4 py-3 text-green-400 font-medium">€{(r.amount / 100).toFixed(2)}</td>
+                  <td className="px-4 py-3">{r.source}</td>
+                  <td className="px-4 py-3 text-gray-500">{r.periodStart && r.periodEnd ? `${new Date(r.periodStart).toLocaleDateString('de-DE')} - ${new Date(r.periodEnd).toLocaleDateString('de-DE')}` : '-'}</td>
+                  <td className="px-4 py-3 text-gray-500">{new Date(r.createdAt).toLocaleDateString('de-DE')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="rounded-xl border border-gray-800 bg-gray-900/30 overflow-hidden">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-gray-800">
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Creator</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Betrag</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Split</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Zahlungsmethode</th>
+              </tr>
+            </thead>
+            <tbody>
+              {payouts.map((p) => (
+                <tr key={p.id} className="border-b border-gray-800/50 hover:bg-gray-800/30">
+                  <td className="px-4 py-3">{p.creator?.displayName || '-'}</td>
+                  <td className="px-4 py-3 font-medium">€{(p.amount / 100).toFixed(2)}</td>
+                  <td className="px-4 py-3">{p.splitPercent}% / {100 - p.splitPercent}%</td>
+                  <td className="px-4 py-3">
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                      p.status === 'paid' ? 'bg-green-500/10 text-green-400' :
+                      p.status === 'pending' ? 'bg-amber-500/10 text-amber-400' :
+                      'bg-gray-500/10 text-gray-400'
+                    }`}>
+                      {p.status}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-gray-500">{p.paymentMethod || '-'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

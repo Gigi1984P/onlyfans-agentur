@@ -23,6 +23,12 @@ import {
   ShieldAlert,
   Rocket,
   Mail,
+  Bell,
+  DollarSign,
+  Image as ImageIcon,
+  ClipboardCheck,
+  ShieldCheck,
+  Activity,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useI18n } from '@/lib/i18n/provider';
@@ -74,6 +80,12 @@ export function Sidebar() {
     { href: '/tasks', labelKey: 'nav.tasks', icon: CheckSquare, minRole: 'agency_operator' },
     { href: '/chat-templates', labelKey: 'nav.chatTemplates', icon: MessageSquare, minRole: 'agency_operator' },
     { href: '/email', labelKey: 'nav.email', icon: Mail, minRole: 'agency_operator' },
+    { href: '/notifications', labelKey: 'nav.notifications', icon: Bell, minRole: 'agency_operator' },
+    { href: '/revenue', labelKey: 'nav.revenue', icon: DollarSign, minRole: 'agency_manager' },
+    { href: '/media', labelKey: 'nav.media', icon: ImageIcon, minRole: 'agency_operator' },
+    { href: '/reviews', labelKey: 'nav.reviews', icon: ClipboardCheck, minRole: 'agency_operator' },
+    { href: '/audit', labelKey: 'nav.audit', icon: ShieldCheck, minRole: 'agency_admin' },
+    { href: '/activity', labelKey: 'nav.activity', icon: Activity, minRole: 'agency_operator' },
     { href: '/settings', labelKey: 'nav.settings', icon: Settings, minRole: 'agency_admin' },
     { href: '/superadmin', labelKey: 'nav.superadmin', icon: Shield, minRole: 'saas_admin' },
     { href: '/superadmin/crm', labelKey: 'nav.crm', icon: Users, minRole: 'saas_admin' },
