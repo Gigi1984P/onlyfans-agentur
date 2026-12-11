@@ -6,6 +6,7 @@ import { users, emailAccounts } from '@/db/schema';
 import { eq, and, gt } from 'drizzle-orm';
 import { auth } from '@clerk/nextjs/server';
 import nodemailer from 'nodemailer';
+import { decrypt } from '@/lib/encryption';
 
 function generateCode(): string {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -55,13 +56,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (account) {
+      const smtpPass = decrypt(account.smtpPassword);
       const transporter = nodemailer.createTransport({
         host: account.smtpHost || 'localhost',
         port: account.smtpPort || 587,
         secure: account.smtpSecure || false,
         auth: {
           user: account.smtpUser || '',
-          pass: account.smtpPassword || '',
+          pass: smtpPass || '',
         },
       });
 

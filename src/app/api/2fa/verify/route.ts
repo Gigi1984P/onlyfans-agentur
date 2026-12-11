@@ -5,6 +5,7 @@ import { db } from '@/db';
 import { users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { auth } from '@clerk/nextjs/server';
+import { decrypt } from '@/lib/encryption';
 
 export async function POST(req: NextRequest) {
   try {
@@ -33,6 +34,25 @@ export async function POST(req: NextRequest) {
 
     // Check if code matches and not expired
     if (user.twoFactorCode !== code) {
+      // Try backup codes
+      const backupCodes = user.twoFactorBackupCodes as string[] | null;
+      if (backupCodes && backupCodes.length > 0) {
+        const decryptedCodes = backupCodes.map(c => decrypt(c)).filter(Boolean) as string[];
+        const matchIndex = decryptedCodes.findIndex(c => c === code);
+        if (matchIndex !== -1) {
+          // Remove used backup code
+          const newCodes = [...backupCodes];
+          newCodes.splice(matchIndex, 1);
+          await db.update(users)
+            .set({
+              twoFactorBackupCodes: newCodes,
+              twoFactorCode: null,
+              twoFactorCodeExpiresAt: null,
+            })
+            .where(eq(users.id, user.id));
+          return NextResponse.json({ success: true, usedBackupCode: true });
+        }
+      }
       return NextResponse.json({ error: 'Invalid code' }, { status: 400 });
     }
 

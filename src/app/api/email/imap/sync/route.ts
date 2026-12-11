@@ -7,6 +7,7 @@ import { eq, and, isNotNull } from 'drizzle-orm';
 import { auth } from '@clerk/nextjs/server';
 import Imap from 'imap';
 import { simpleParser } from 'mailparser';
+import { decrypt } from '@/lib/encryption';
 
 function extractAddresses(input: unknown): string[] {
   if (!input) return [];
@@ -110,7 +111,7 @@ async function syncAccount(account: typeof emailAccounts.$inferSelect, tenantId:
       host: account.imapHost!,
       port: account.imapPort || 993,
       user: account.imapUser!,
-      password: account.imapPassword!,
+      password: decrypt(account.imapPassword!) || '',
       secure: account.imapSecure ?? true,
     });
 

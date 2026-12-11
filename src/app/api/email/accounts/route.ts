@@ -5,6 +5,7 @@ import { db } from '@/db';
 import { emailAccounts, users } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { auth } from '@clerk/nextjs/server';
+import { encrypt, decrypt } from '@/lib/encryption';
 
 export async function GET(req: NextRequest) {
   try {
@@ -17,7 +18,7 @@ export async function GET(req: NextRequest) {
     const tenantId = userRows[0].tenantId;
     const accounts = await db.select().from(emailAccounts).where(eq(emailAccounts.tenantId, tenantId));
 
-    return NextResponse.json({ accounts: accounts.map(a => ({ ...a, smtpPassword: undefined })) });
+    return NextResponse.json({ accounts: accounts.map(a => ({ ...a, smtpPassword: undefined, imapPassword: undefined })) });
   } catch {
     return NextResponse.json({ error: 'Failed to fetch accounts' }, { status: 500 });
   }
@@ -47,8 +48,9 @@ export async function POST(req: NextRequest) {
       smtpHost: smtpHost || null,
       smtpPort: smtpPort || 587,
       smtpUser: smtpUser || null,
-      smtpPassword: smtpPassword || null,
+      smtpPassword: encrypt(smtpPassword) || null,
       smtpSecure: smtpSecure ?? false,
+      imapPassword: encrypt(body.imapPassword) || null,
       isDefault: isDefault ?? false,
     }).returning();
 
@@ -74,7 +76,8 @@ export async function PATCH(req: NextRequest) {
     if (updates.smtpHost !== undefined) setData.smtpHost = updates.smtpHost;
     if (updates.smtpPort !== undefined) setData.smtpPort = updates.smtpPort;
     if (updates.smtpUser !== undefined) setData.smtpUser = updates.smtpUser;
-    if (updates.smtpPassword !== undefined) setData.smtpPassword = updates.smtpPassword;
+    if (updates.smtpPassword !== undefined) setData.smtpPassword = encrypt(updates.smtpPassword) || null;
+    if (updates.imapPassword !== undefined) setData.imapPassword = encrypt(updates.imapPassword) || null;
     if (updates.smtpSecure !== undefined) setData.smtpSecure = updates.smtpSecure;
     if (updates.isDefault !== undefined) setData.isDefault = updates.isDefault;
     if (updates.isActive !== undefined) setData.isActive = updates.isActive;

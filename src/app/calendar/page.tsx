@@ -108,11 +108,11 @@ export default function CalendarPage() {
       status: event.status,
       creator: event.creator,
       creatorId: event.creatorId,
+      mediaUrls: event.mediaUrls,
     },
   }));
 
   const handleEventClick = (info: any) => {
-    if (!canManage) return;
     const evt = events.find((e) => String(e.id) === info.event.id);
     if (evt) {
       setEditingEvent(evt);
@@ -177,6 +177,7 @@ export default function CalendarPage() {
 
       if (!res.ok) throw new Error('Failed to move');
       toast.success('Event verschoben');
+      fetchEvents();
     } catch {
       toast.error('Fehler beim Verschieben');
       dropInfo.revert();
@@ -278,10 +279,13 @@ export default function CalendarPage() {
             fetchEvents(arg.start.toISOString(), arg.end.toISOString());
           }}
           eventContent={(eventInfo) => (
-            <div className="text-xs truncate px-1 py-0.5">
-              <span className="font-medium">{eventInfo.event.title}</span>
+            <div className="text-xs truncate px-1 py-0.5 flex items-center gap-1">
+              {eventInfo.event.extendedProps.mediaUrls?.length > 0 && (
+                <ImageIcon className="w-3 h-3 opacity-70 flex-shrink-0" />
+              )}
+              <span className="font-medium truncate">{eventInfo.event.title}</span>
               {eventInfo.event.extendedProps.creator && (
-                <span className="block opacity-80 truncate">{eventInfo.event.extendedProps.creator.displayName}</span>
+                <span className="opacity-80 truncate">{eventInfo.event.extendedProps.creator.displayName}</span>
               )}
             </div>
           )}
@@ -299,7 +303,13 @@ export default function CalendarPage() {
       <Modal
         isOpen={modal.isOpen}
         onClose={modal.close}
-        title={editingEvent ? 'Event bearbeiten' : 'Post planen'}
+        title={
+          !canManage
+            ? 'Post Details'
+            : editingEvent
+              ? 'Event bearbeiten'
+              : 'Post planen'
+        }
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -308,7 +318,8 @@ export default function CalendarPage() {
               name="title"
               defaultValue={editingEvent?.title || ''}
               required
-              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              disabled={!canManage}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
           <div>
@@ -317,12 +328,13 @@ export default function CalendarPage() {
               name="description"
               rows={3}
               defaultValue={editingEvent?.description || ''}
-              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              disabled={!canManage}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1">Datum & Zeit *</label>
+              <label className="block text-sm font-medium text-gray-400 mb-1">Datum &amp; Zeit *</label>
               <input
                 name="scheduledFor"
                 type="datetime-local"
@@ -332,7 +344,8 @@ export default function CalendarPage() {
                     : selectedDate || ''
                 }
                 required
-                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+                disabled={!canManage}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </div>
             <div>
@@ -341,7 +354,8 @@ export default function CalendarPage() {
                 name="creatorId"
                 defaultValue={editingEvent?.creatorId || ''}
                 required
-                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+                disabled={!canManage}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="">Creator wählen...</option>
                 {creators.map((c) => (
@@ -356,7 +370,8 @@ export default function CalendarPage() {
               <select
                 name="platform"
                 defaultValue={editingEvent?.platform || 'onlyfans'}
-                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+                disabled={!canManage}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="onlyfans">OnlyFans</option>
                 <option value="instagram">Instagram</option>
@@ -369,7 +384,8 @@ export default function CalendarPage() {
               <select
                 name="status"
                 defaultValue={editingEvent?.status || 'planned'}
-                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+                disabled={!canManage}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="planned">Geplant</option>
                 <option value="in_progress">In Bearbeitung</option>
@@ -378,55 +394,61 @@ export default function CalendarPage() {
               </select>
             </div>
           </div>
-          {/* Upload-Bereich */}
+          {/* Medien-Vorschau / Upload */}
           <div>
             <label className="block text-sm font-medium text-gray-400 mb-1">Medien</label>
             <div className="border border-dashed border-gray-700 rounded-lg p-4 bg-gray-950/50">
-              {uploadedMedia.length > 0 && (
+              {uploadedMedia.length > 0 ? (
                 <div className="grid grid-cols-4 gap-2 mb-3">
                   {uploadedMedia.map((media) => (
                     <div key={media.url} className="relative group aspect-square bg-gray-900 rounded overflow-hidden">
                       {media.type === 'video' ? (
-                        <video src={media.url} className="w-full h-full object-cover" />
+                        <video src={media.url} className="w-full h-full object-cover" controls={!canManage} />
                       ) : (
                         <img src={media.url} alt="" className="w-full h-full object-cover" />
                       )}
-                      <button
-                        type="button"
-                        onClick={() => removeMedia(media.url)}
-                        className="absolute top-1 right-1 p-1 bg-black/60 rounded hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
+                      {canManage && (
+                        <button
+                          type="button"
+                          onClick={() => removeMedia(media.url)}
+                          className="absolute top-1 right-1 p-1 bg-black/60 rounded hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
+              ) : (
+                <p className="text-sm text-gray-500 mb-3">Keine Medien hochgeladen.</p>
               )}
-              <label className="flex items-center justify-center gap-2 cursor-pointer text-sm text-gray-400 hover:text-white transition-colors">
-                <input
-                  type="file"
-                  accept="image/*,video/*"
-                  onChange={handleUpload}
-                  disabled={uploading}
-                  className="hidden"
-                />
-                {uploading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-gray-600 border-t-pink-500 rounded-full animate-spin" />
-                    <span>Wird hochgeladen...</span>
-                  </>
-                ) : (
-                  <>
-                    <Upload className="w-4 h-4" />
-                    <span>Bild oder Video hochladen</span>
-                  </>
-                )}
-              </label>
+              {canManage && (
+                <label className="flex items-center justify-center gap-2 cursor-pointer text-sm text-gray-400 hover:text-white transition-colors">
+                  <input
+                    type="file"
+                    accept="image/*,video/*"
+                    onChange={handleUpload}
+                    disabled={uploading}
+                    className="hidden"
+                  />
+                  {uploading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-gray-600 border-t-pink-500 rounded-full animate-spin" />
+                      <span>Wird hochgeladen...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="w-4 h-4" />
+                      <span>Bild oder Video hochladen</span>
+                    </>
+                  )}
+                </label>
+              )}
             </div>
           </div>
 
           <div className="flex gap-3 pt-2">
-            {editingEvent && (
+            {editingEvent && canManage && (
               <button
                 type="button"
                 onClick={() => handleDelete(editingEvent.id)}
@@ -441,14 +463,16 @@ export default function CalendarPage() {
               onClick={modal.close}
               className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
             >
-              Abbrechen
+              {canManage ? 'Abbrechen' : 'Schließen'}
             </button>
-            <button
-              type="submit"
-              className="flex-1 px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-colors"
-            >
-              {editingEvent ? 'Speichern' : 'Erstellen'}
-            </button>
+            {canManage && (
+              <button
+                type="submit"
+                className="flex-1 px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-colors"
+              >
+                {editingEvent ? 'Speichern' : 'Erstellen'}
+              </button>
+            )}
           </div>
         </form>
       </Modal>

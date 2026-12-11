@@ -18,7 +18,8 @@ interface Task {
   dueDate: string | null;
   completedAt: string | null;
   creator: { displayName: string } | null;
-  assignedUser: { name: string | null } | null;
+  assignedUser: { id: number; name: string | null } | null;
+  assignedTo: number | null;  // ID des zugewiesenen Users
   createdAt: string;
 }
 
@@ -43,7 +44,9 @@ export default function TasksPage() {
   const modal = useModal();
   const confirmDialog = useConfirmDialog();
   const [deletingId, setDeletingId] = useState<number | null>(null);
-  const { canManage } = useAuthRole();
+  const { role, canManage } = useAuthRole();
+
+  const [teamMembers, setTeamMembers] = useState<{ id: number; name: string | null }[]>([]);
 
   const fetchTasks = useCallback(async (pageNum = 1) => {
     try {
@@ -61,9 +64,21 @@ export default function TasksPage() {
     }
   }, []);
 
+  const fetchTeamMembers = useCallback(async () => {
+    try {
+      const res = await fetch('/api/users');
+      if (!res.ok) throw new Error('Failed');
+      const data = await res.json();
+      setTeamMembers(data.users || []);
+    } catch {
+      // silently fail
+    }
+  }, []);
+
   useEffect(() => {
     fetchTasks(1);
-  }, [fetchTasks]);
+    fetchTeamMembers();
+  }, [fetchTasks, fetchTeamMembers]);
 
   const handleCreate = () => {
     setEditingTask(null);
@@ -115,16 +130,32 @@ export default function TasksPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const payload = {
-      title: formData.get('title'),
-      description: formData.get('description'),
-      priority: formData.get('priority'),
-      dueDate: formData.get('dueDate') ? new Date(formData.get('dueDate') as string).toISOString() : null,
-    };
+
+    // Operator darf nur Status und assignedTo ändern
+    const isOperator = role === 'agency_operator';
+
+    let payload: any;
+    if (isOperator && editingTask) {
+      payload = {
+        id: editingTask.id,
+        status: formData.get('status'),
+        assignedTo: formData.get('assignedTo') ? Number(formData.get('assignedTo')) : null,
+      };
+    } else {
+      payload = {
+        title: formData.get('title'),
+        description: formData.get('description'),
+        priority: formData.get('priority'),
+        dueDate: formData.get('dueDate') ? new Date(formData.get('dueDate') as string).toISOString() : null,
+      };
+      if (editingTask) {
+        payload.id = editingTask.id;
+      }
+    }
 
     try {
       const method = editingTask ? 'PUT' : 'POST';
-      const body = editingTask ? { id: editingTask.id, ...payload } : payload;
+      const body = editingTask ? { ...payload } : payload;
 
       const res = await fetch('/api/tasks', {
         method,
@@ -218,21 +249,21 @@ export default function TasksPage() {
                   </div>
                 </div>
                 <div className="flex gap-1">
+                  <button
+                    onClick={() => handleEdit(task)}
+                    className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
+                    title="Bearbeiten"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
                   {canManage && (
-                    <>
-                      <button
-                        onClick={() => handleEdit(task)}
-                        className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => handleDelete(task.id)}
-                        className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </>
+                    <button
+                      onClick={() => handleDelete(task.id)}
+                      className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+                      title="Löschen"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   )}
                 </div>
               </div>
@@ -254,16 +285,23 @@ export default function TasksPage() {
       <Modal
         isOpen={modal.isOpen}
         onClose={modal.close}
-        title={editingTask ? 'Aufgabe bearbeiten' : 'Aufgabe erstellen'}
+        title={
+          editingTask
+            ? role === 'agency_operator'
+              ? 'Status / Zuweisung ändern'
+              : 'Aufgabe bearbeiten'
+            : 'Aufgabe erstellen'
+        }
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Titel *</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Titel * </label>
             <input
               name="title"
               defaultValue={editingTask?.title || ''}
-              required
-              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              required={canManage}
+              disabled={!canManage}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
           <div>
@@ -272,7 +310,8 @@ export default function TasksPage() {
               name="description"
               rows={3}
               defaultValue={editingTask?.description || ''}
-              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              disabled={!canManage}
+              className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -281,7 +320,8 @@ export default function TasksPage() {
               <select
                 name="priority"
                 defaultValue={editingTask?.priority || 'medium'}
-                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+                disabled={!canManage}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="low">Niedrig</option>
                 <option value="medium">Mittel</option>
@@ -294,8 +334,38 @@ export default function TasksPage() {
                 name="dueDate"
                 type="date"
                 defaultValue={editingTask?.dueDate ? new Date(editingTask.dueDate).toISOString().split('T')[0] : ''}
-                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+                disabled={!canManage}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-400 mb-1">Status</label>
+              <select
+                name="status"
+                defaultValue={editingTask?.status || 'todo'}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
+              >
+                <option value="todo">Offen</option>
+                <option value="in_progress">In Bearbeitung</option>
+                <option value="done">Erledigt</option>
+                <option value="cancelled">Abgebrochen</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-400 mb-1">Zugewiesen an</label>
+              <select
+                name="assignedTo"
+                defaultValue={editingTask?.assignedTo || ''}
+                disabled={!canManage && role !== 'agency_operator'}
+                className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <option value="">Nicht zugewiesen</option>
+                {teamMembers.map((member) => (
+                  <option key={member.id} value={member.id}>{member.name || 'Unbekannt'}</option>
+                ))}
+              </select>
             </div>
           </div>
           <div className="flex gap-3 pt-2">

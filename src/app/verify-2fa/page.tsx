@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Loader2, Shield } from 'lucide-react';
+import { Loader2, Shield, KeyRound } from 'lucide-react';
 
 export default function Verify2FAPage() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -107,13 +107,17 @@ export default function Verify2FAPage() {
           <input
             type="text"
             inputMode="numeric"
-            maxLength={6}
-            placeholder="123456"
+            maxLength={9}
+            placeholder="123456 oder ABCD-EFGH"
             value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-            className="w-full rounded-lg border border-gray-700 bg-gray-950 px-4 py-3 text-center text-2xl tracking-[0.5em] text-white placeholder:text-gray-600 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            onChange={(e) => setCode(e.target.value.replace(/[^a-zA-Z0-9-]/g, '').toUpperCase())}
+            className="w-full rounded-lg border border-gray-700 bg-gray-950 px-4 py-3 text-center text-2xl tracking-[0.3em] text-white placeholder:text-gray-600 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
             autoFocus
           />
+          <p className="text-xs text-center text-gray-500">
+            <KeyRound className="inline h-3 w-3 mr-1" />
+            Du kannst auch einen Backup-Code verwenden (Format: XXXX-XXXX)
+          </p>
           <button
             type="submit"
             disabled={loading}

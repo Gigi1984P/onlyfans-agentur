@@ -15,6 +15,7 @@ import {
 import { eq, and, lte, gte } from 'drizzle-orm';
 import { sendTrialReminderEmail, sendTrialExpiredEmail } from '@/lib/email';
 import nodemailer from 'nodemailer';
+import { decrypt } from '@/lib/encryption';
 
 export const dynamic = 'force-dynamic';
 
@@ -257,13 +258,14 @@ const emailSequenceProcessor = inngest.createFunction(
           }
 
           // Send via nodemailer
+          const smtpPass = decrypt(account.smtpPassword);
           const transporter = nodemailer.createTransport({
             host: account.smtpHost,
             port: account.smtpPort || 587,
             secure: account.smtpSecure ?? false,
             auth: {
               user: account.smtpUser,
-              pass: account.smtpPassword,
+              pass: smtpPass || '',
             },
           });
 
@@ -390,11 +392,12 @@ const creatorOnboardingEmail = inngest.createFunction(
 
     // Send via nodemailer
     if (account.smtpHost && account.smtpUser && account.smtpPassword) {
+      const smtpPass = decrypt(account.smtpPassword);
       const transporter = nodemailer.createTransport({
         host: account.smtpHost,
         port: account.smtpPort || 587,
         secure: account.smtpSecure ?? false,
-        auth: { user: account.smtpUser, pass: account.smtpPassword },
+        auth: { user: account.smtpUser, pass: smtpPass || '' },
       });
 
       await transporter.sendMail({

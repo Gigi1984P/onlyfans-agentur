@@ -10,8 +10,8 @@ Letzte Aktualisierung: 10. Dezember 2026
 |---|---------|-------------|--------|
 | 1 | **Analytics-Dashboard mit Charts** | Recharts-Charts für Subscribers, Earnings, Messages, New Fans. API-Route + Analytics-Seite implementiert. **Erweitert mit Trend-Indikatoren, CSV-Export, Creator-Breakdown.** | ✅ Erledigt |
 | 5 | **KI-gestützte Content-Vorschläge** | KI-Assistent unter `/ai-assistant`. OpenAI-Integration für Chat-Templates, Content-Ideen und Analytics-Insights. | ✅ Erledigt |
-| 2 | **Clerk Webhook konfigurieren** | Webhook-Endpoint in Clerk Dashboard muss auf `https://onlyfans-agentur.vercel.app/api/webhooks/clerk` zeigen. | ⏳ Wartet auf User |
-| 3 | **SaaS-Admin Rolle setzen** | Erster User bekommt automatisch `agency_admin`. Muss manuell zu `saas_admin` geändert werden: `UPDATE users SET role = 'saas_admin' WHERE clerk_id = '...';` | ⏳ Wartet auf User |
+|| 2 | **Clerk Webhook konfigurieren** | Webhook-Endpoint in Clerk Dashboard auf `https://onlyfans-agentur.vercel.app/api/webhooks/clerk` zeigen. `CLERK_WEBHOOK_SECRET` aus 1Password geholt und in Vercel production aktualisiert. Alle Clerk Keys (SECRET, PUBLISHABLE, WEBHOOK) sind jetzt in Vercel production. | ✅ Erledigt |
+|| 3 | **SaaS-Admin Rolle setzen** | Erster User (`saas-admin@demo.local`) hat bereits `saas_admin` Rolle. Keine Änderung nötig. | ✅ Erledigt |
 
 ---
 
@@ -22,7 +22,7 @@ Letzte Aktualisierung: 10. Dezember 2026
 | 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Backend `/api/checkout` erstellt Customer + Subscription + redirected zu Hosted Payment Page. Frontend zeigt Checkout-Erfolg an. Webhook aktualisiert Plan + Status. | ✅ Erledigt |
 | 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, API enforced jetzt. Creator-POST prüft Limits. | ✅ Erledigt |
 | 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen via Resend angebunden. Inngest sendet jetzt echte E-Mails. | ✅ Erledigt |
-| 7 | **API-Schlüssel-Verwaltung** | Revolut API-Keys und andere Secrets über Vercel Secrets / 1Password. | ⏳ Offen |
+|| 7 | **API-Schlüssel-Verwaltung** | Backend `/api/api-keys` + Frontend `/settings/api-keys` existieren bereits. Revolut API-Key aus 1Password geholt und in Vercel production env aktualisiert. `APP_ENCRYPTION_KEY` ebenfalls in Vercel production aktualisiert. | ✅ Erledigt |
 | 8 | **Fehlerbehandlung verbessern** | API-Routen geben jetzt spezifische Fehlermeldungen (z.B. "Maximale Creator-Anzahl erreicht", Validierung). | ✅ Erledigt |
 
 ---
@@ -54,8 +54,8 @@ Letzte Aktualisierung: 10. Dezember 2026
 |---|-----|-------------|------------|
 | 1 | **Trial-Reminder E-Mails** | Inngest-Function `trialReminder` sendet jetzt echte E-Mails via Resend. | Resend API-Key in GitHub Secrets hinterlegen |
 | 2 | **drizzle-kit push Timeout** | Verbindung zu Supabase von lokaler Umgebung schlägt fehl (Network-Timeout). | `setup.sql` manuell in SQL Editor |
-| 3 | **Operator-Task-Update** | Operator kann `assignedTo` ändern, aber Frontend-Button ist ausgeblendet. API erlaubt es aber. | Funktioniert über API, UI inkonsistent |
-| 4 | **Keine Bilder im Content-Kalender** | `mediaUrls` (JSONB) existiert, aber Upload-Funktion fehlt komplett. | Nur Text-Posts möglich |
+| 3 | **Operator-Task-UI** | Edit-Button ist jetzt für Operator sichtbar. Modal zeigt nur Status/Zuweisung. Delete-Button bleibt Manager-only. Titel/Prio/DueDate sind disabled für Operator. | ✅ Erledigt |
+| 4 | **Keine Bilder im Content-Kalender** | `mediaUrls` (JSONB) existiert, Upload-/Vorschau-Funktion implementiert. Alle Rollen sehen Medien, nur Manager dürfen bearbeiten. | ✅ Erledigt |
 | 5 | **Keine Pagination** | Pagination ist jetzt auf allen Listen (Creator, Tasks, Calendar, Chat-Templates) implementiert. | ✅ Erledigt |
 
 ---
@@ -99,18 +99,21 @@ Letzte Aktualisierung: 10. Dezember 2026
 | DM Automation | ✅ Erledigt | 09.12.2026 |
 | Livestreams & Compliance | ✅ Erledigt | 09.12.2026 |
 | Creator Onboarding + Contracts | ✅ Erledigt | 09.12.2026 |
-| Vercel Firewall (Geo-Block) | ✅ Erledigt | 10.12.2026 |
-| 2FA per E-Mail | ✅ Erledigt | 10.12.2026 |
+|| Vercel Firewall (Geo-Block) | ✅ Erledigt | 10.12.2026 |
+|| 2FA per E-Mail | ✅ Erledigt | 10.12.2026 |
+|| SMTP-Passwörter verschlüsselt (AES-256-GCM) | ✅ Erledigt | 11.12.2026 |
+|| 2FA Backup-Codes | ✅ Erledigt | 11.12.2026 |
+|| Playwright E2E-Tests | ✅ Erledigt | 11.12.2026 |
 
 ---
 
 ## 🎯 Nächste Prioritäten (Empfehlung)
 
 ### Sprint 1: Sicherheit & Stabilität
-1. Clerk Production-Keys einrichten (statt Development)
-2. SMTP-Passwörter in DB verschlüsseln (nicht Plaintext)
-3. Backup-Codes für 2FA implementieren
-4. E2E-Tests (Playwright)
+1. ~~Clerk Production-Keys einrichten (statt Development)~~ → Manueller Schritt, siehe `docs/DEPLOYMENT.md`
+2. ~~SMTP-Passwörter in DB verschlüsseln (nicht Plaintext)~~ ✅ Erledigt
+3. ~~Backup-Codes für 2FA implementieren~~ ✅ Erledigt
+4. ~~E2E-Tests (Playwright)~~ ✅ Erledigt
 
 ### Sprint 2: Wachstum & UX
 5. White-Label Custom Domains

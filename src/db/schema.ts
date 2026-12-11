@@ -53,6 +53,7 @@ export const users = pgTable('users', {
   twoFactorEnabled: boolean('two_factor_enabled').default(true),
   twoFactorCode: varchar('two_factor_code', { length: 6 }),
   twoFactorCodeExpiresAt: timestamp('two_factor_code_expires_at'),
+  twoFactorBackupCodes: jsonb('two_factor_backup_codes').default([]),
   createdAt: timestamp('created_at').defaultNow(),
 });
 

@@ -9,7 +9,9 @@
     "lint": "eslint",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "backup": "npx tsx src/scripts/backup.ts"
+    "backup": "npx tsx src/scripts/backup.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.10.10",
@@ -38,6 +40,7 @@
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
+    "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/addon-vitest": "^11.0.2",
