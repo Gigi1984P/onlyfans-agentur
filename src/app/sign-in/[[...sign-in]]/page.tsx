@@ -1,3 +1,5 @@
+'use client';
+
 import { SignIn } from "@clerk/nextjs";
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
