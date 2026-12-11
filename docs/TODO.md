@@ -141,10 +141,26 @@ Letzte Aktualisierung: 10. Dezember 2026
 ## 🎯 Nächste Prioritäten (Empfehlung)
 
 ### Sprint 4: Vollständigkeit
-1. **Media Upload** – Upload-Button + Modal im Media Vault
-2. **Review Request** – Formular für neue Content-Reviews
-3. **Echte Quota-Daten** – Speicherberechnung aus DB
-4. **GitHub Push** – PAT mit `repo`-Scope erstellen
+1. **Media Upload** – Upload-Button + Modal im Media Vault ✅
+2. **Review Request** – Formular für neue Content-Reviews ✅
+3. **Echte Quota-Daten** – Speicherberechnung aus DB ✅
+4. **GitHub Push** – SSH-Key eingerichtet, Push funktioniert ✅
+
+### Sprint 5: SEO, Performance & Production-Polish
+5. **Meta-Tags & OG** – Title, Description, OpenGraph, Twitter Cards ✅
+6. **Error Boundary** – Globale Fehlerbehandlung ✅
+7. **Sitemap + robots.txt** – Für Google-Indexierung ✅
+8. **Security Headers** – CSP, HSTS, X-Frame-Options ✅
+9. **Favicon** – App-Icon für Browser-Tabs ✅
+10. **404 Seite** – Custom Not-Found Page ✅
+11. **OG-Image** – Social Sharing Preview Bild ✅
+
+### Sprint 6: Skalierung & Wachstum
+12. **Redis-Caching aktivieren** – `/api/dashboard`, `/api/quota`
+13. **PostgreSQL Connection Pooling** – PgBouncer
+14. **Load Testing** – K6 oder Artillery
+15. **White-Label Custom Domains** – CNAME + Vercel DNS pro Tenant
+16. **PWA** – App-Manifest, Service Worker, Offline-Fähigkeit
 
 ---
 
