@@ -1,5 +1,10 @@
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'AGB',
+};
 
 export const dynamic = 'force-dynamic';
 

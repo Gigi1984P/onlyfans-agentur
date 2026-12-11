@@ -9,7 +9,8 @@ export function PublicHeader() {
 
   const navLinks = [
     { label: 'Features', href: '/#features' },
-    { label: 'Preise', href: '/#pricing' },
+    { label: 'Preise', href: '/pricing' },
+    { label: 'Demo buchen', href: '/demo' },
     { label: 'Login', href: '/sign-in' },
   ];
 

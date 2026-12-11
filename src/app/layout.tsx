@@ -19,8 +19,49 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OnlyFans Agentur SaaS",
-  description: "Multitenant OnlyFans Management Software",
+  title: {
+    default: "OnlyFans Agentur SaaS – Multitenant Management Plattform",
+    template: "%s | OnlyFans Agentur",
+  },
+  description: "Verwalte Creator, plane Content, koordiniere Chat-Operator und behalte den Überblick über Einnahmen. Die All-in-One SaaS für OnlyFans-Agenturen.",
+  keywords: ["OnlyFans", "Agentur", "SaaS", "Creator Management", "Content Kalender", "Revenue Tracking", "Chat Operator"],
+  authors: [{ name: "Gianluigi Plantone", url: "https://gianluigi-plantone.de" }],
+  creator: "Gianluigi Plantone",
+  metadataBase: new URL("https://onlyfans-agentur.vercel.app"),
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    url: "https://onlyfans-agentur.vercel.app",
+    siteName: "OnlyFans Agentur",
+    title: "OnlyFans Agentur SaaS",
+    description: "Die All-in-One Management Plattform für OnlyFans-Agenturen.",
+    images: [{
+      url: "/og-image.png",
+      width: 1200,
+      height: 630,
+      alt: "OnlyFans Agentur SaaS Dashboard",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OnlyFans Agentur SaaS",
+    description: "Die All-in-One Management Plattform für OnlyFans-Agenturen.",
+    creator: "@gianluigi_",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  verification: {
+    google: "pending",
+  },
 };
 
 export default async function RootLayout({
