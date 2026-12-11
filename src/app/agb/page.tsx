@@ -1,8 +1,13 @@
+import { PublicHeader } from '@/components/landing/public-header';
+import { PublicFooter } from '@/components/landing/public-footer';
+
 export const dynamic = 'force-dynamic';
 
 export default function AGBPage() {
   return (
-    <div className="min-h-screen bg-gray-950 text-white py-24 px-6">
+    <>
+      <PublicHeader />
+      <div className="min-h-screen bg-gray-950 text-white py-24 px-6">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-4xl font-bold mb-8">Allgemeine Geschäftsbedingungen</h1>
         <p className="text-gray-400 text-sm mb-8">Stand: Dezember 2026</p>
@@ -105,5 +110,7 @@ export default function AGBPage() {
         </section>
       </div>
     </div>
+    <PublicFooter />
+    </>
   );
 }
