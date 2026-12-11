@@ -735,3 +735,139 @@ export const demoRequests = pgTable('demo_requests', {
   status: varchar('status', { length: 50 }).default('pending'), // pending, contacted, scheduled, completed
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+// 43. Notifications (In-App)
+export const notifications = pgTable('notifications', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  userId: varchar('user_id', { length: 255 }), // Clerk user ID, optional (null = all users)
+  type: varchar('type', { length: 50 }).notNull(), // 'task', 'calendar', 'creator', 'payout', 'review', 'system'
+  title: varchar('title', { length: 255 }).notNull(),
+  message: text('message').notNull(),
+  link: varchar('link', { length: 500 }), // optional redirect URL
+  read: boolean('read').default(false),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+  tenant: one(tenants, { fields: [notifications.tenantId], references: [tenants.id] }),
+}));
+
+// 44. Revenue Entries (Einnahmen pro Creator)
+export const revenueEntries = pgTable('revenue_entries', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  amount: integer('amount').notNull(), // in cents
+  source: varchar('source', { length: 50 }).notNull(), // 'subscription', 'tip', 'ppv', 'other'
+  description: text('description'),
+  periodStart: timestamp('period_start'),
+  periodEnd: timestamp('period_end'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const revenueEntriesRelations = relations(revenueEntries, ({ one }) => ({
+  tenant: one(tenants, { fields: [revenueEntries.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [revenueEntries.creatorId], references: [creators.id] }),
+}));
+
+// 45. Payouts (Auszahlungen an Creator)
+export const payouts = pgTable('payouts', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  amount: integer('amount').notNull(), // in cents
+  splitPercent: integer('split_percent').default(70), // Creator-Anteil in %
+  status: varchar('status', { length: 50 }).default('pending'), // pending, processing, paid, failed
+  paidAt: timestamp('paid_at'),
+  paymentMethod: varchar('payment_method', { length: 50 }), // 'bank', 'paypal', 'crypto', etc.
+  transactionId: varchar('transaction_id', { length: 255 }),
+  notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const payoutsRelations = relations(payouts, ({ one }) => ({
+  tenant: one(tenants, { fields: [payouts.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [payouts.creatorId], references: [creators.id] }),
+}));
+
+// 46. Media Files (Media Vault)
+export const mediaFiles = pgTable('media_files', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  creatorId: integer('creator_id').references(() => creators.id),
+  name: varchar('name', { length: 255 }).notNull(),
+  url: text('url').notNull(),
+  thumbnailUrl: text('thumbnail_url'),
+  type: varchar('type', { length: 50 }).notNull(), // 'image', 'video', 'gif', 'document'
+  size: integer('size'), // bytes
+  tags: jsonb('tags').default([]),
+  usageCount: integer('usage_count').default(0),
+  uploadedBy: varchar('uploaded_by', { length: 255 }), // Clerk user ID
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const mediaFilesRelations = relations(mediaFiles, ({ one }) => ({
+  tenant: one(tenants, { fields: [mediaFiles.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [mediaFiles.creatorId], references: [creators.id] }),
+}));
+
+// 47. Content Reviews (Review Workflow)
+export const contentReviews = pgTable('content_reviews', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  calendarEventId: integer('calendar_event_id').references(() => contentCalendar.id),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description'),
+  mediaUrls: jsonb('media_urls').default([]),
+  status: varchar('status', { length: 50 }).default('pending'), // pending, approved, rejected, published
+  requestedBy: varchar('requested_by', { length: 255 }).notNull(), // Clerk user ID
+  reviewedBy: varchar('reviewed_by', { length: 255 }), // Clerk user ID
+  reviewedAt: timestamp('reviewed_at'),
+  feedback: text('feedback'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const contentReviewsRelations = relations(contentReviews, ({ one }) => ({
+  tenant: one(tenants, { fields: [contentReviews.tenantId], references: [tenants.id] }),
+  creator: one(creators, { fields: [contentReviews.creatorId], references: [creators.id] }),
+  calendarEvent: one(contentCalendar, { fields: [contentReviews.calendarEventId], references: [contentCalendar.id] }),
+}));
+
+// 48. Audit Logs (Compliance / Nachvollziehbarkeit)
+export const auditLogs = pgTable('audit_logs', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  userId: varchar('user_id', { length: 255 }).notNull(), // Clerk user ID
+  userEmail: varchar('user_email', { length: 255 }),
+  action: varchar('action', { length: 50 }).notNull(), // 'create', 'update', 'delete', 'login', 'export', 'approve'
+  entityType: varchar('entity_type', { length: 50 }).notNull(), // 'creator', 'task', 'calendar', 'template', 'settings'
+  entityId: integer('entity_id'),
+  details: jsonb('details').default({}),
+  ipAddress: varchar('ip_address', { length: 50 }),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const auditLogsRelations = relations(auditLogs, ({ one }) => ({
+  tenant: one(tenants, { fields: [auditLogs.tenantId], references: [tenants.id] }),
+}));
+
+// 49. Activity Logs (Team Activity Feed)
+export const activityLogs = pgTable('activity_logs', {
+  id: serial('id').primaryKey(),
+  tenantId: integer('tenant_id').references(() => tenants.id).notNull(),
+  userId: varchar('user_id', { length: 255 }).notNull(),
+  userName: varchar('user_name', { length: 255 }),
+  userAvatar: varchar('user_avatar', { length: 500 }),
+  action: varchar('action', { length: 50 }).notNull(), // 'created_task', 'published_post', 'added_creator', etc.
+  targetType: varchar('target_type', { length: 50 }).notNull(), // 'task', 'creator', 'calendar', 'template'
+  targetId: integer('target_id'),
+  targetName: varchar('target_name', { length: 255 }), // e.g. creator name or task title
+  metadata: jsonb('metadata').default({}),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const activityLogsRelations = relations(activityLogs, ({ one }) => ({
+  tenant: one(tenants, { fields: [activityLogs.tenantId], references: [tenants.id] }),
+}));
