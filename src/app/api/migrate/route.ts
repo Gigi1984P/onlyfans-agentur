@@ -9,7 +9,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const sql = postgres(process.env.DATABASE_URL!);
+    // Kurzer Timeout für die Verbindung
+    const sql = postgres(process.env.DATABASE_URL!, { connect_timeout: 5, idle_timeout: 5 });
 
     // Prüfen ob custom_domain existiert
     const col = await sql`
