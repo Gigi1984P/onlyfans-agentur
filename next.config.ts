@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.onlyfans-agentur.vercel.app https://challenges.cloudflare.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com; img-src 'self' blob: data: https://**.supabase.co https://img.clerk.com https://*.clerk.accounts.dev; font-src 'self'; connect-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://api.clerk.com https://api.resend.com https://api.revolut.com https://eager-robin-2497.clerk.accounts.dev; frame-src 'self' https://*.clerk.accounts.dev https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self';",
+            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.onlyfans-agentur.vercel.app https://challenges.cloudflare.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com; img-src 'self' blob: data: https://*.supabase.co https://img.clerk.com https://*.clerk.accounts.dev; font-src 'self'; connect-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://api.clerk.com https://api.resend.com https://api.revolut.com https://eager-robin-2497.clerk.accounts.dev; frame-src 'self' https://*.clerk.accounts.dev https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self';",
           },
         ],
       },
