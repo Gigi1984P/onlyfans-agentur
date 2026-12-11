@@ -195,10 +195,11 @@ export default function LandingPage() {
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
-                href="#pricing"
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 transition-colors"
+                href="/demo"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
               >
-                Preise anzeigen
+                <CalendarDays className="h-5 w-5" />
+                Demo buchen
               </Link>
             </div>
 

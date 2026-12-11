@@ -723,3 +723,15 @@ export const emailAttachments = pgTable('email_attachments', {
 export const emailAttachmentsRelations = relations(emailAttachments, ({ one }) => ({
   email: one(emails, { fields: [emailAttachments.emailId], references: [emails.id] }),
 }));
+
+// 42. Demo Requests
+export const demoRequests = pgTable('demo_requests', {
+  id: serial('id').primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  agencyName: varchar('agency_name', { length: 255 }),
+  creators: varchar('creators', { length: 50 }),
+  message: text('message'),
+  status: varchar('status', { length: 50 }).default('pending'), // pending, contacted, scheduled, completed
+  createdAt: timestamp('created_at').defaultNow(),
+});
