@@ -13,8 +13,6 @@ export function PublicFooter() {
       { label: 'Creator Portal', href: '/creator-portal' },
     ],
     Ressourcen: [
-      { label: 'Dokumentation', href: '/docs' },
-      { label: 'API Referenz', href: '/docs' },
       { label: 'Partner werden', href: '/partner' },
       { label: 'Support', href: '#' },
     ],
