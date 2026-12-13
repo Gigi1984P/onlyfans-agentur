@@ -81,6 +81,8 @@ export default function LandingPage() {
     { icon: BarChart3, title: 'Creator Analytics', description: 'Echtzeit-Charts für Subscribers, Earnings, Messages und New Fans.', stat: '±3%', statLabel: 'Forecast-Genauigkeit', color: 'text-amber-400', bg: 'bg-amber-500/10' },
     { icon: Shield, title: 'Multitenancy', description: 'Jede Agentur sieht nur ihre Daten. Sichere Tenant-Isolation auf Datenbank-Ebene.', stat: '100%', statLabel: 'DSGVO-konform', color: 'text-violet-400', bg: 'bg-violet-500/10' },
     { icon: Zap, title: 'Schneller Workflow', description: 'Von der Content-Idee bis zur Veröffentlichung in Minuten statt Stunden.', stat: '80%', statLabel: 'weniger Overhead', color: 'text-rose-400', bg: 'bg-rose-500/10' },
+    { icon: Globe, title: 'White-Label', description: 'Bringe deine eigene Domain und dein Branding mit. Deine Creator sehen dein Logo.', stat: '1', statLabel: 'eigene Domain', color: 'text-cyan-400', bg: 'bg-cyan-500/10' },
+    { icon: Heart, title: 'Creator Portal', description: 'Creator können ihre Einnahmen, Payouts und Verträge selbst einsehen – per Magic-Link.', stat: '24/7', statLabel: 'Self-Service', color: 'text-orange-400', bg: 'bg-orange-500/10' },
   ];
 
   const testimonials = [

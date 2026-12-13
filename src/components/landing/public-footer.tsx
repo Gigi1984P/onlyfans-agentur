@@ -10,6 +10,7 @@ export function PublicFooter() {
       { label: 'Preise', href: '/#pricing' },
       { label: 'Content Kalender', href: '/#features' },
       { label: 'Creator Analytics', href: '/#features' },
+      { label: 'Creator Portal', href: '/creator-portal' },
     ],
     Ressourcen: [
       { label: 'Dokumentation', href: '/docs' },
