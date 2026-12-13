@@ -1,10 +1,17 @@
 import { NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
 
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL || '',
-  token: process.env.UPSTASH_REDIS_REST_TOKEN || '',
-});
+let redis: Redis | null = null;
+
+try {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (url && token && url.startsWith('https://')) {
+    redis = new Redis({ url, token });
+  }
+} catch {
+  redis = null;
+}
 
 export interface RateLimitConfig {
   maxRequests: number;
@@ -28,6 +35,11 @@ export async function checkRateLimit(
   resetAt: number;
 }> {
   const { maxRequests, windowSeconds, keyPrefix } = { ...DEFAULT_CONFIG, ...config };
+
+  // Ohne Redis: Rate-Limiting deaktiviert (alle Anfragen erlaubt)
+  if (!redis) {
+    return { allowed: true, limit: maxRequests, remaining: maxRequests - 1, resetAt: Date.now() + windowSeconds * 1000 };
+  }
 
   const key = `${keyPrefix}:${identifier}`;
   const now = Date.now();
