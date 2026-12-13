@@ -23,6 +23,10 @@ const isPublicRoute = createRouteMatcher([
   '/pricing',
   '/api/demo-request(.*)',
   '/migrate',
+  '/partner',
+  '/api/affiliate-apply',
+  '/creator-portal',
+  '/api/creator-portal(.*)',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
