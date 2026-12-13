@@ -28,6 +28,11 @@ export const tenants = pgTable('tenants', {
   nextBillingAt: timestamp('next_billing_at'),
   notes: text('notes'),
   customDomain: varchar('custom_domain', { length: 255 }).unique(),
+  // White-Label Branding
+  brandColor: varchar('brand_color', { length: 7 }).default('#ec4899'),
+  brandLogo: text('brand_logo'),
+  brandName: varchar('brand_name', { length: 255 }),
+  favicon: text('favicon'),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });

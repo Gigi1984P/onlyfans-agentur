@@ -35,6 +35,7 @@ export const de: Translations = {
     settings: 'Einstellungen',
     superadmin: 'SaaS Admin',
     crm: 'Customer CRM',
+    whiteLabel: 'White-Label',
   },
   roles: {
     saas_admin: 'SaaS Admin',
@@ -199,6 +200,7 @@ export const en: Translations = {
     settings: 'Settings',
     superadmin: 'SaaS Admin',
     crm: 'Customer CRM',
+    whiteLabel: 'White-Label',
   },
   roles: {
     saas_admin: 'SaaS Admin',

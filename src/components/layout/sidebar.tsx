@@ -90,6 +90,7 @@ export function Sidebar() {
     { href: '/settings', labelKey: 'nav.settings', icon: Settings, minRole: 'agency_admin' },
     { href: '/superadmin', labelKey: 'nav.superadmin', icon: Shield, minRole: 'saas_admin' },
     { href: '/superadmin/crm', labelKey: 'nav.crm', icon: Users, minRole: 'saas_admin' },
+    { href: '/superadmin/white-label', labelKey: 'nav.whiteLabel', icon: ImageIcon, minRole: 'saas_admin' },
   ];
 
   useEffect(() => {
