@@ -493,6 +493,8 @@ export const contracts = pgTable('contracts', {
   signedByCreator: boolean('signed_by_creator').default(false),
   signedByAgency: boolean('signed_by_agency').default(false),
   renewalReminderSentAt: timestamp('renewal_reminder_sent_at'),
+  docusignEnvelopeId: varchar('docusign_envelope_id', { length: 255 }),
+  signedPdfUrl: varchar('signed_pdf_url', { length: 500 }),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });
@@ -766,6 +768,8 @@ export const revenueEntries = pgTable('revenue_entries', {
   description: text('description'),
   periodStart: timestamp('period_start'),
   periodEnd: timestamp('period_end'),
+  sevdeskVoucherId: varchar('sevdesk_voucher_id', { length: 255 }),
+  sevdeskSyncedAt: timestamp('sevdesk_synced_at'),
   createdAt: timestamp('created_at').defaultNow(),
 });
 
@@ -786,6 +790,8 @@ export const payouts = pgTable('payouts', {
   paymentMethod: varchar('payment_method', { length: 50 }), // 'bank', 'paypal', 'crypto', etc.
   transactionId: varchar('transaction_id', { length: 255 }),
   notes: text('notes'),
+  sevdeskVoucherId: varchar('sevdesk_voucher_id', { length: 255 }),
+  sevdeskSyncedAt: timestamp('sevdesk_synced_at'),
   createdAt: timestamp('created_at').defaultNow(),
 });
 

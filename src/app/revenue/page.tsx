@@ -13,6 +13,8 @@ interface RevenueEntry {
   periodStart?: string;
   periodEnd?: string;
   createdAt: string;
+  sevdeskVoucherId?: string | null;
+  sevdeskSyncedAt?: string | null;
   creator?: { displayName: string };
 }
 
@@ -24,6 +26,8 @@ interface Payout {
   status: string;
   paidAt?: string;
   paymentMethod?: string;
+  sevdeskVoucherId?: string | null;
+  sevdeskSyncedAt?: string | null;
   creator?: { displayName: string };
 }
 
@@ -68,6 +72,22 @@ export default function RevenuePage() {
 
   const totalRevenue = revenue.reduce((s, r) => s + r.amount, 0);
   const totalPending = payouts.filter(p => p.status === 'pending').reduce((s, p) => s + p.amount, 0);
+
+  const syncToSevdesk = async (id: number, type: 'revenue' | 'payout') => {
+    try {
+      const res = await fetch('/api/integrations/sevdesk/sync-revenue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(type === 'revenue' ? { revenueId: id } : { payoutId: id }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Fehler');
+      toast.success(data.message || 'Nach Sevdesk übertragen');
+      fetchData();
+    } catch (e: any) {
+      toast.error(e.message || 'Sevdesk-Fehler');
+    }
+  };
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -134,6 +154,7 @@ export default function RevenuePage() {
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Quelle</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Zeitraum</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Datum</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Sevdesk</th>
               </tr>
             </thead>
             <tbody>
@@ -144,6 +165,20 @@ export default function RevenuePage() {
                   <td className="px-4 py-3">{r.source}</td>
                   <td className="px-4 py-3 text-gray-500">{r.periodStart && r.periodEnd ? `${new Date(r.periodStart).toLocaleDateString('de-DE')} - ${new Date(r.periodEnd).toLocaleDateString('de-DE')}` : '-'}</td>
                   <td className="px-4 py-3 text-gray-500">{new Date(r.createdAt).toLocaleDateString('de-DE')}</td>
+                  <td className="px-4 py-3">
+                    {r.sevdeskSyncedAt ? (
+                      <span className="text-xs text-green-400 flex items-center gap-1">
+                        <CheckCircle className="w-3 h-3" /> Synced
+                      </span>
+                    ) : (
+                      <button
+                        onClick={() => syncToSevdesk(r.id, 'revenue')}
+                        className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded"
+                      >
+                        → Sevdesk
+                      </button>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -159,6 +194,7 @@ export default function RevenuePage() {
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Split</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Zahlungsmethode</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">Sevdesk</th>
               </tr>
             </thead>
             <tbody>
@@ -177,6 +213,20 @@ export default function RevenuePage() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-gray-500">{p.paymentMethod || '-'}</td>
+                  <td className="px-4 py-3">
+                    {p.sevdeskSyncedAt ? (
+                      <span className="text-xs text-green-400 flex items-center gap-1">
+                        <CheckCircle className="w-3 h-3" /> Synced
+                      </span>
+                    ) : (
+                      <button
+                        onClick={() => syncToSevdesk(p.id, 'payout')}
+                        className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded"
+                      >
+                        → Sevdesk
+                      </button>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

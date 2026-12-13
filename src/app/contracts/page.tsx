@@ -18,6 +18,7 @@ interface Contract {
   signedByCreator: boolean;
   signedByAgency: boolean;
   signedAt: string | null;
+  docusignEnvelopeId: string | null;
 }
 
 export default function ContractsPage() {
@@ -66,6 +67,25 @@ export default function ContractsPage() {
       setFormData({ creatorId: '', title: '', type: 'creator_agency', fileUrl: '', startDate: '', endDate: '', revenueSharePercent: '20', monthlyGuarantee: '', terminationNoticeDays: '30' });
       fetchContracts();
     } catch { toast.error('Fehler beim Erstellen'); }
+  };
+
+  const sendForSignature = async (id: number) => {
+    try {
+      const res = await fetch('/api/integrations/docusign/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contractId: id }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Fehler');
+      toast.success(data.message || 'Zur digitalen Unterschrift gesendet');
+      if (data.signingUrl) {
+        window.open(data.signingUrl, '_blank');
+      }
+      fetchContracts();
+    } catch (e: any) {
+      toast.error(e.message || 'DocuSign-Fehler');
+    }
   };
 
   const signContract = async (id: number, who: 'creator' | 'agency') => {
@@ -127,6 +147,11 @@ export default function ContractsPage() {
                 </div>
                 <div className="flex flex-col gap-2 ml-4">
                   {c.fileUrl && <a href={c.fileUrl} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white flex items-center gap-1 text-xs"><Download className="w-4 h-4" /> PDF</a>}
+                  {!c.signedByCreator && !c.docusignEnvelopeId && (
+                    <button onClick={() => sendForSignature(c.id)} className="text-xs px-2 py-1 bg-green-500/10 text-green-400 hover:bg-green-500/20 rounded flex items-center gap-1">
+                      📨 Digital unterschreiben
+                    </button>
+                  )}
                   <div className="flex gap-2">
                     {!c.signedByCreator && <button onClick={() => signContract(c.id, 'creator')} className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded">Creator sign</button>}
                     {!c.signedByAgency && <button onClick={() => signContract(c.id, 'agency')} className="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 rounded">Agency sign</button>}
