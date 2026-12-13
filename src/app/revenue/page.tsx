@@ -15,6 +15,8 @@ interface RevenueEntry {
   createdAt: string;
   sevdeskVoucherId?: string | null;
   sevdeskSyncedAt?: string | null;
+  lexofficeVoucherId?: string | null;
+  lexofficeSyncedAt?: string | null;
   creator?: { displayName: string };
 }
 
@@ -28,6 +30,8 @@ interface Payout {
   paymentMethod?: string;
   sevdeskVoucherId?: string | null;
   sevdeskSyncedAt?: string | null;
+  lexofficeVoucherId?: string | null;
+  lexofficeSyncedAt?: string | null;
   creator?: { displayName: string };
 }
 
@@ -86,6 +90,22 @@ export default function RevenuePage() {
       fetchData();
     } catch (e: any) {
       toast.error(e.message || 'Sevdesk-Fehler');
+    }
+  };
+
+  const syncToLexoffice = async (id: number, type: 'revenue' | 'payout') => {
+    try {
+      const res = await fetch('/api/integrations/lexoffice/sync-revenue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(type === 'revenue' ? { revenueId: id } : { payoutId: id }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Fehler');
+      toast.success(data.message || 'Nach Lexoffice übertragen');
+      fetchData();
+    } catch (e: any) {
+      toast.error(e.message || 'Lexoffice-Fehler');
     }
   };
 
@@ -166,18 +186,32 @@ export default function RevenuePage() {
                   <td className="px-4 py-3 text-gray-500">{r.periodStart && r.periodEnd ? `${new Date(r.periodStart).toLocaleDateString('de-DE')} - ${new Date(r.periodEnd).toLocaleDateString('de-DE')}` : '-'}</td>
                   <td className="px-4 py-3 text-gray-500">{new Date(r.createdAt).toLocaleDateString('de-DE')}</td>
                   <td className="px-4 py-3">
-                    {r.sevdeskSyncedAt ? (
-                      <span className="text-xs text-green-400 flex items-center gap-1">
-                        <CheckCircle className="w-3 h-3" /> Synced
-                      </span>
-                    ) : (
-                      <button
-                        onClick={() => syncToSevdesk(r.id, 'revenue')}
-                        className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded"
-                      >
-                        → Sevdesk
-                      </button>
-                    )}
+                    <div className="flex flex-col gap-1">
+                      {r.sevdeskSyncedAt ? (
+                        <span className="text-xs text-green-400 flex items-center gap-1">
+                          <CheckCircle className="w-3 h-3" /> Sevdesk
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => syncToSevdesk(r.id, 'revenue')}
+                          className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded"
+                        >
+                          → Sevdesk
+                        </button>
+                      )}
+                      {r.lexofficeSyncedAt ? (
+                        <span className="text-xs text-green-400 flex items-center gap-1">
+                          <CheckCircle className="w-3 h-3" /> Lexoffice
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => syncToLexoffice(r.id, 'revenue')}
+                          className="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 rounded"
+                        >
+                          → Lexoffice
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -214,18 +248,32 @@ export default function RevenuePage() {
                   </td>
                   <td className="px-4 py-3 text-gray-500">{p.paymentMethod || '-'}</td>
                   <td className="px-4 py-3">
-                    {p.sevdeskSyncedAt ? (
-                      <span className="text-xs text-green-400 flex items-center gap-1">
-                        <CheckCircle className="w-3 h-3" /> Synced
-                      </span>
-                    ) : (
-                      <button
-                        onClick={() => syncToSevdesk(p.id, 'payout')}
-                        className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded"
-                      >
-                        → Sevdesk
-                      </button>
-                    )}
+                    <div className="flex flex-col gap-1">
+                      {p.sevdeskSyncedAt ? (
+                        <span className="text-xs text-green-400 flex items-center gap-1">
+                          <CheckCircle className="w-3 h-3" /> Sevdesk
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => syncToSevdesk(p.id, 'payout')}
+                          className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded"
+                        >
+                          → Sevdesk
+                        </button>
+                      )}
+                      {p.lexofficeSyncedAt ? (
+                        <span className="text-xs text-green-400 flex items-center gap-1">
+                          <CheckCircle className="w-3 h-3" /> Lexoffice
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => syncToLexoffice(p.id, 'payout')}
+                          className="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 rounded"
+                        >
+                          → Lexoffice
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

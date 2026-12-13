@@ -770,6 +770,8 @@ export const revenueEntries = pgTable('revenue_entries', {
   periodEnd: timestamp('period_end'),
   sevdeskVoucherId: varchar('sevdesk_voucher_id', { length: 255 }),
   sevdeskSyncedAt: timestamp('sevdesk_synced_at'),
+  lexofficeVoucherId: varchar('lexoffice_voucher_id', { length: 255 }),
+  lexofficeSyncedAt: timestamp('lexoffice_synced_at'),
   createdAt: timestamp('created_at').defaultNow(),
 });
 
@@ -792,6 +794,8 @@ export const payouts = pgTable('payouts', {
   notes: text('notes'),
   sevdeskVoucherId: varchar('sevdesk_voucher_id', { length: 255 }),
   sevdeskSyncedAt: timestamp('sevdesk_synced_at'),
+  lexofficeVoucherId: varchar('lexoffice_voucher_id', { length: 255 }),
+  lexofficeSyncedAt: timestamp('lexoffice_synced_at'),
   createdAt: timestamp('created_at').defaultNow(),
 });
 
