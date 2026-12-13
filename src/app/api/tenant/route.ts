@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { name, slug, email, refCode } = body;
+    const { name, slug, email, refCode, planId, billingCycle, directPurchase } = body;
 
     if (!name || typeof name !== 'string' || name.trim().length === 0) {
       return NextResponse.json({ error: 'Name ist erforderlich' }, { status: 400 });
@@ -36,12 +36,18 @@ export async function POST(req: Request) {
     }
 
     // Create tenant
-    const [tenant] = await db.insert(tenants).values({
+    const tenantInsert: any = {
       name: name.trim(),
       slug: cleanSlug,
-      subscriptionStatus: 'trial',
-      trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days trial
-    }).returning();
+      subscriptionStatus: directPurchase ? 'active' : 'trial',
+      trialEndsAt: directPurchase ? null : new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+    };
+
+    if (planId && typeof planId === 'number') {
+      tenantInsert.planId = planId;
+    }
+
+    const [tenant] = await db.insert(tenants).values(tenantInsert).returning();
 
     // Affiliate Tracking
     if (refCode) {

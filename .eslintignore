@@ -1,0 +1,15 @@
+# Build artifacts
+.next/
+.vercel/
+out/
+dist/
+
+# Dependencies
+node_modules/
+
+# Coverage
+coverage/
+
+# Misc
+*.min.js
+*.min.css

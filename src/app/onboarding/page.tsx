@@ -15,17 +15,36 @@ export default function OnboardingPage() {
   const [step, setStep] = useState<Step>('agency');
   const [submitting, setSubmitting] = useState(false);
 
-  // Affiliate ref code aus URL
+  // Affiliate ref code und Plan-Params aus URL
   const [refCode, setRefCode] = useState('');
+  const [directPlanId, setDirectPlanId] = useState<number | null>(null);
+  const [directBilling, setDirectBilling] = useState<'monthly' | 'yearly'>('monthly');
+  const [skipTrial, setSkipTrial] = useState(false);
+
   useEffect(() => {
     const ref = searchParams.get('ref');
     if (ref) {
       setRefCode(ref);
-      // Speichere für später, falls User refresht
       localStorage.setItem('affiliateRef', ref);
     } else {
       const stored = localStorage.getItem('affiliateRef');
       if (stored) setRefCode(stored);
+    }
+
+    const planSlug = searchParams.get('plan');
+    const billing = searchParams.get('billing') as 'monthly' | 'yearly';
+    const trial = searchParams.get('trial');
+
+    if (planSlug) {
+      const planMap: Record<string, number> = { creator: 1, growth: 2, agency: 3 };
+      const pid = planMap[planSlug];
+      if (pid) setDirectPlanId(pid);
+    }
+    if (billing === 'monthly' || billing === 'yearly') {
+      setDirectBilling(billing);
+    }
+    if (trial === 'false') {
+      setSkipTrial(true);
     }
   }, [searchParams]);
 
@@ -64,6 +83,9 @@ export default function OnboardingPage() {
           slug: slug || defaultSlug,
           email: user.primaryEmailAddress?.emailAddress,
           refCode: refCode || undefined,
+          planId: directPlanId || undefined,
+          billingCycle: directBilling,
+          directPurchase: skipTrial,
         }),
       });
       if (!res.ok) {
@@ -102,6 +124,34 @@ export default function OnboardingPage() {
       toast.error('Fehler beim Erstellen des Creators');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  // Direkt-Checkout nach Onboarding bei Direktkauf
+  const startCheckout = async () => {
+    if (!directPlanId) {
+      router.push('/dashboard');
+      return;
+    }
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          planId: directPlanId,
+          billingCycle: directBilling,
+        }),
+      });
+      const data = await res.json();
+      if (data.checkoutUrl) {
+        window.location.href = data.checkoutUrl;
+      } else {
+        toast.error(data.error || 'Checkout fehlgeschlagen');
+        router.push('/settings');
+      }
+    } catch {
+      toast.error('Fehler beim Starten des Checkouts');
+      router.push('/settings');
     }
   };
 
@@ -301,12 +351,22 @@ export default function OnboardingPage() {
             <div className="text-center py-8">
               <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
               <h1 className="text-2xl font-bold mb-2">Alles bereit!</h1>
-              <p className="text-gray-400 mb-6">Deine Agentur ist eingerichtet. Du wirst zum Dashboard weitergeleitet.</p>
+              <p className="text-gray-400 mb-6">
+                {skipTrial
+                  ? 'Deine Agentur ist eingerichtet. Du wirst jetzt zur Zahlung weitergeleitet.'
+                  : 'Deine Agentur ist eingerichtet. Du wirst zum Dashboard weitergeleitet.'}
+              </p>
               <button
-                onClick={() => router.push('/dashboard')}
+                onClick={() => {
+                  if (skipTrial) {
+                    startCheckout();
+                  } else {
+                    router.push('/dashboard');
+                  }
+                }}
                 className="px-6 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white font-medium transition-colors"
               >
-                Zum Dashboard
+                {skipTrial ? 'Jetzt bezahlen' : 'Zum Dashboard'}
               </button>
             </div>
           )}

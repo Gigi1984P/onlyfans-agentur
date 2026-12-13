@@ -7,11 +7,11 @@ export async function seedPlans() {
 
   await db.insert(plans).values([
     {
-      name: 'Solo',
-      slug: 'solo',
-      description: 'Für Einzel-Creator, die gerade anfangen',
-      priceMonthly: 0,
-      priceYearly: 0,
+      name: 'Creator',
+      slug: 'creator',
+      description: 'Für Einzel-Creator, die professionell starten wollen',
+      priceMonthly: 1900, // 19€
+      priceYearly: 19000, // 190€ (2 Monate geschenkt)
       maxCreators: 1,
       maxUsers: 1,
       maxStorage: 5,
@@ -21,7 +21,9 @@ export async function seedPlans() {
         '5 GB Speicher',
         'Content-Kalender',
         'Task-Management',
+        'Chat Templates',
         'Basis Analytics',
+        'E-Mail Support',
       ]),
       sortOrder: 1,
     },
@@ -67,30 +69,6 @@ export async function seedPlans() {
         'Priority Support',
       ]),
       sortOrder: 3,
-    },
-    {
-      name: 'Enterprise',
-      slug: 'enterprise',
-      description: 'Für große Agenturen ohne Limits',
-      priceMonthly: 29900, // 299€
-      priceYearly: 299000, // 2990€ (2 Monate geschenkt)
-      maxCreators: 999,
-      maxUsers: 999,
-      maxStorage: 500,
-      features: JSON.stringify([
-        'Unbegrenzte Creator',
-        'Unbegrenzte Team-Mitglieder',
-        '500 GB Speicher',
-        'Content-Kalender',
-        'Task-Management',
-        'Chat Templates',
-        'Analytics Dashboard',
-        'API-Zugang',
-        'White-Label Option',
-        'Dedicated Account Manager',
-        'SSO / SAML',
-      ]),
-      sortOrder: 4,
     },
   ]);
 

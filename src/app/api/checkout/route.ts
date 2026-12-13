@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { planId } = body;
+    const { planId, billingCycle = 'monthly' } = body;
 
     if (!planId || typeof planId !== 'number') {
       return NextResponse.json({ error: 'Plan-ID ist erforderlich' }, { status: 400 });
@@ -48,13 +48,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Tarif nicht gefunden' }, { status: 404 });
     }
 
-    if (!targetPlan.revolutPlanId) {
-      return NextResponse.json(
-        { error: 'Dieser Tarif ist noch nicht für Zahlungen konfiguriert' },
-        { status: 400 }
-      );
-    }
-
     const appUrl = process.env.APP_URL || 'http://localhost:3000';
 
     // Revolut Customer erstellen, falls noch nicht vorhanden
@@ -76,31 +69,72 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Revolut Customer konnte nicht erstellt werden' }, { status: 500 });
     }
 
-    // Subscription erstellen (Hosted Payment Page Flow)
-    const subscription = await revolutApi.createSubscription({
-      customerId: revolutCustomerId,
-      planVariationId: targetPlan.revolutPlanId,
-      setupOrderRedirectUrl: `${appUrl}/settings?checkout=success`,
-      externalReference: `tenant-${tenantId}-plan-${planId}`,
-    });
+    let checkoutUrl: string;
 
-    // Setup-Order abrufen, um checkout_url zu bekommen
-    const setupOrderId = subscription.setup_order_id;
-    if (!setupOrderId) {
-      return NextResponse.json(
-        { error: 'Keine Setup-Order von Revolut erhalten' },
-        { status: 500 }
-      );
-    }
+    if (billingCycle === 'yearly') {
+      // Jahreszahlung: Einmaliger Order mit Rabatt (10 Monate statt 12)
+      const directDiscount = 0.20;
+      const yearlyAmount = Math.round(targetPlan.priceMonthly * (1 - directDiscount) * 10); // 10 Monate
 
-    const order = await revolutApi.getOrder(setupOrderId);
-    const checkoutUrl = order.checkout_url;
+      const order = await revolutApi.createOrder({
+        amount: yearlyAmount,
+        currency: targetPlan.currency || 'EUR',
+        customerId: revolutCustomerId,
+        description: `${targetPlan.name} - Jahreszahlung`,
+        redirectUrl: `${appUrl}/settings?checkout=success`,
+      });
 
-    if (!checkoutUrl) {
-      return NextResponse.json(
-        { error: 'Keine Checkout-URL von Revolut erhalten' },
-        { status: 500 }
-      );
+      checkoutUrl = order.checkout_url;
+      if (!checkoutUrl) {
+        return NextResponse.json(
+          { error: 'Keine Checkout-URL von Revolut erhalten' },
+          { status: 500 }
+        );
+      }
+
+      // Tenant aktualisieren
+      await db.update(tenants)
+        .set({
+          planId: targetPlan.id,
+          subscriptionStatus: 'active',
+          trialEndsAt: null,
+        })
+        .where(eq(tenants.id, tenantId));
+    } else {
+      // Monatliche Subscription
+      if (!targetPlan.revolutPlanId) {
+        return NextResponse.json(
+          { error: 'Dieser Tarif ist noch nicht für Zahlungen konfiguriert' },
+          { status: 400 }
+        );
+      }
+
+      // Subscription erstellen (Hosted Payment Page Flow)
+      const subscription = await revolutApi.createSubscription({
+        customerId: revolutCustomerId,
+        planVariationId: targetPlan.revolutPlanId,
+        setupOrderRedirectUrl: `${appUrl}/settings?checkout=success`,
+        externalReference: `tenant-${tenantId}-plan-${planId}`,
+      });
+
+      // Setup-Order abrufen, um checkout_url zu bekommen
+      const setupOrderId = subscription.setup_order_id;
+      if (!setupOrderId) {
+        return NextResponse.json(
+          { error: 'Keine Setup-Order von Revolut erhalten' },
+          { status: 500 }
+        );
+      }
+
+      const order = await revolutApi.getOrder(setupOrderId);
+      checkoutUrl = order.checkout_url;
+
+      if (!checkoutUrl) {
+        return NextResponse.json(
+          { error: 'Keine Checkout-URL von Revolut erhalten' },
+          { status: 500 }
+        );
+      }
     }
 
     return NextResponse.json({ checkoutUrl });

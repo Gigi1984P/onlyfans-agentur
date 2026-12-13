@@ -56,7 +56,26 @@ export const revolutApi = {
       }),
     }),
 
-  // Retrieve order (to get checkout_url for Hosted Payment Page)
+  // Create one-time order (for yearly upfront payments)
+  createOrder: (data: {
+    amount: number;
+    currency: string;
+    customerId?: string;
+    description?: string;
+    redirectUrl?: string;
+  }) =>
+    revolutRequest('/orders', {
+      method: 'POST',
+      body: JSON.stringify({
+        amount: data.amount,
+        currency: data.currency,
+        ...(data.customerId && { customer_id: data.customerId }),
+        ...(data.description && { description: data.description }),
+        ...(data.redirectUrl && { redirect_url: data.redirectUrl }),
+      }),
+    }),
+
+  // Retrieve order
   getOrder: (orderId: string) =>
     revolutRequest(`/orders/${orderId}`),
 
