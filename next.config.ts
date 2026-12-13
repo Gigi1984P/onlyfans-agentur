@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Externe Pakete, die nur serverseitig genutzt werden (kein Bundling)
+  serverExternalPackages: ['docusign-esign'],
   images: {
     remotePatterns: [
       {
