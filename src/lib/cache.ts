@@ -1,11 +1,16 @@
 import { Redis } from '@upstash/redis';
 
-const redis = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-  ? new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL,
-      token: process.env.UPSTASH_REDIS_REST_TOKEN,
-    })
-  : null;
+let redis: Redis | null = null;
+
+try {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (url && token && url.startsWith('https://')) {
+    redis = new Redis({ url, token });
+  }
+} catch {
+  redis = null;
+}
 
 export async function cacheGet<T>(key: string): Promise<T | null> {
   if (!redis) return null;
