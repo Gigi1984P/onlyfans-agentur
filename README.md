@@ -116,7 +116,7 @@ npm run dev
 - [x] HTML E-Mail-Templates
 - [x] Pricing Page
 - [x] Demo-Booking
-- [ ] Massen-Upload für Content
+- [x] Massen-Upload für Content
 - [ ] Integration mit OnlyFans (sofern API verfügbar)
 - [ ] Mobile App
 - [ ] Automatische Posting-Integration
