@@ -6,7 +6,7 @@ import {
   Zap, Users, CalendarDays, MessageSquare, BarChart3,
   Shield, Sparkles, ArrowRight, Play, Star, Check,
   ChevronDown, TrendingUp, Lock, Globe, Clock, Heart,
-  User,
+  User, Gift,
 } from 'lucide-react';
 import { CookieBanner } from '@/components/landing/cookie-banner';
 import {
@@ -92,10 +92,9 @@ export default function LandingPage() {
   ];
 
   const pricingPlans = [
-    { name: 'Creator', price: '19', period: '€/Monat', description: 'Für Einzel-Creator, die professionell starten wollen.', features: ['1 Creator', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Basis Analytics', '5 GB Speicher', 'E-Mail Support'], cta: 'Jetzt starten', highlighted: false },
-    { name: 'Growth', price: '49', period: '€/Monat', description: 'Für wachsende Agenturen. Alle Features, die du brauchst.', features: ['Bis 5 Creator', '3 Team-Mitglieder', '25 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'E-Mail Support', '14 Tage gratis testen'], cta: 'Jetzt 14 Tage gratis testen', highlighted: true },
-    { name: 'Agency', price: '99', period: '€/Monat', description: 'Für etablierte Agenturen mit mehreren Creator.', features: ['Bis 15 Creator', '10 Team-Mitglieder', '100 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'Priority Support', 'Contract Management'], cta: 'Kostenlos testen', highlighted: false },
-    { name: 'Enterprise', price: '299', period: '€/Monat', description: 'Für große Agenturen ohne Limits.', features: ['Unbegrenzte Creator', 'Unbegrenzte Team-Mitglieder', '500 GB Speicher', 'Analytics Dashboard', 'API-Zugang', 'White-Label', 'SSO / SAML', 'Dedicated Account Manager'], cta: 'Demo buchen', highlighted: false },
+    { slug: 'creator', name: 'Creator', priceMonthly: 1900, description: 'Für Einzel-Creator, die professionell starten wollen.', features: ['1 Creator', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Basis Analytics', '5 GB Speicher', 'E-Mail Support'], highlighted: false },
+    { slug: 'growth', name: 'Growth', priceMonthly: 4900, description: 'Für wachsende Agenturen. Alle Features, die du brauchst.', features: ['Bis 5 Creator', '3 Team-Mitglieder', '25 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'E-Mail Support'], highlighted: true },
+    { slug: 'agency', name: 'Agency', priceMonthly: 9900, description: 'Für etablierte Agenturen mit mehreren Creator.', features: ['Bis 15 Creator', '10 Team-Mitglieder', '100 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'Priority Support', 'Contract Management'], highlighted: false },
   ];
 
   const stats = [
@@ -582,47 +581,75 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 items-start">
-            {pricingPlans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`rounded-xl border p-6 transition-all relative ${
-                  plan.highlighted
-                    ? 'border-pink-500/30 bg-gradient-to-b from-pink-500/5 to-gray-900/50 shadow-lg shadow-pink-500/10 scale-[1.02]'
-                    : 'border-gray-800 bg-gray-900/50 hover:border-gray-700'
-                }`}
-              >
-                {plan.highlighted && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-pink-500/25">
-                    Beliebt
-                  </div>
-                )}
-                <h3 className="text-lg font-semibold mb-2">{plan.name}</h3>
-                <div className="mb-4">
-                  <span className="text-4xl font-bold">{plan.price}</span>
-                  <span className="text-gray-400">{plan.period}</span>
-                </div>
-                <p className="text-sm text-gray-400 mb-6">{plan.description}</p>
-                <ul className="mb-6 space-y-3">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-sm">
-                      <Check className={`h-4 w-4 flex-shrink-0 ${plan.highlighted ? 'text-pink-400' : 'text-gray-500'}`} />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/sign-up"
-                  className={`block w-full rounded-lg px-4 py-3 text-center font-medium transition-colors ${
+          <div className="grid gap-6 md:grid-cols-3 items-start">
+            {pricingPlans.map((plan) => {
+              const monthlyPrice = plan.priceMonthly;
+              const discountedPrice = Math.round(monthlyPrice * 0.8);
+              const yearlyPrice = Math.round(discountedPrice * 10);
+              const displayPrice = monthlyPrice === discountedPrice ? monthlyPrice : discountedPrice;
+              return (
+                <div
+                  key={plan.slug}
+                  className={`rounded-xl border p-6 transition-all relative ${
                     plan.highlighted
-                      ? 'bg-pink-500 hover:bg-pink-600 text-white shadow-lg shadow-pink-500/20'
-                      : 'border border-gray-700 hover:bg-gray-800 text-gray-300'
+                      ? 'border-pink-500/30 bg-gradient-to-b from-pink-500/5 to-gray-900/50 shadow-lg shadow-pink-500/10 scale-[1.02]'
+                      : 'border-gray-800 bg-gray-900/50 hover:border-gray-700'
                   }`}
                 >
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
+                  {plan.highlighted && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-pink-500/25">
+                      Beliebt
+                    </div>
+                  )}
+                  <h3 className="text-lg font-semibold mb-2">{plan.name}</h3>
+                  <div className="mb-4">
+                    <span className="text-4xl font-bold">€{(displayPrice / 100).toFixed(0)}</span>
+                    <span className="text-gray-400">/Monat</span>
+                    {displayPrice !== monthlyPrice && (
+                      <span className="text-sm text-gray-500 line-through ml-2">€{(monthlyPrice / 100).toFixed(0)}</span>
+                    )}
+                  </div>
+                  <p className="text-sm text-gray-400 mb-6">{plan.description}</p>
+                  <ul className="mb-6 space-y-3">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex items-center gap-2 text-sm">
+                        <Check className={`h-4 w-4 flex-shrink-0 ${plan.highlighted ? 'text-pink-400' : 'text-gray-500'}`} />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="space-y-3">
+                    <Link
+                      href={`/sign-up?plan=${plan.slug}&billing=monthly&trial=true`}
+                      className={`block w-full rounded-lg px-4 py-3 text-center font-medium transition-colors border ${
+                        plan.highlighted
+                          ? 'border-gray-700 text-gray-300 hover:bg-gray-800'
+                          : 'border-gray-700 text-gray-300 hover:bg-gray-800'
+                      }`}
+                    >
+                      14 Tage gratis testen
+                    </Link>
+                    <Link
+                      href={`/sign-up?plan=${plan.slug}&billing=monthly&trial=false`}
+                      className={`block w-full rounded-lg px-4 py-3 text-center font-medium transition-colors flex items-center justify-center gap-2 ${
+                        plan.highlighted
+                          ? 'bg-pink-500 hover:bg-pink-600 text-white shadow-lg shadow-pink-500/20'
+                          : 'bg-gray-800 hover:bg-gray-700 text-white'
+                      }`}
+                    >
+                      <Gift className="w-4 h-4" />
+                      Sofort kaufen (-20%)
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/pricing" className="text-pink-400 hover:text-pink-300 transition-colors inline-flex items-center gap-2">
+              Alle Preisoptionen ansehen
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -674,7 +701,7 @@ export default function LandingPage() {
       </section>
 
       <ExitIntentModal />
-
+      <StickyCtaBar />
       <PublicFooter />
     </div>
   );
