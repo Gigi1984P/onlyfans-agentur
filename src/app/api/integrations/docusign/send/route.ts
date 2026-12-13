@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
 
-  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager']);
+  const result = await requireRole(['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator']);
   if (result.response) return result.response;
   const { user } = result;
   const tenantId = user.tenantId!;
