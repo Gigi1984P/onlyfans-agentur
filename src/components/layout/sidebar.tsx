@@ -91,6 +91,7 @@ export function Sidebar() {
     { href: '/superadmin', labelKey: 'nav.superadmin', icon: Shield, minRole: 'saas_admin' },
     { href: '/superadmin/crm', labelKey: 'nav.crm', icon: Users, minRole: 'saas_admin' },
     { href: '/superadmin/white-label', labelKey: 'nav.whiteLabel', icon: ImageIcon, minRole: 'saas_admin' },
+    { href: '/superadmin/affiliates', labelKey: 'nav.affiliateApplications', icon: Users, minRole: 'saas_admin' },
   ];
 
   useEffect(() => {

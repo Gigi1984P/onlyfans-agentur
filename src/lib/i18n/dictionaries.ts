@@ -36,6 +36,7 @@ export const de: Translations = {
     superadmin: 'SaaS Admin',
     crm: 'Customer CRM',
     whiteLabel: 'White-Label',
+    affiliateApplications: 'Affiliate-Bewerbungen',
   },
   roles: {
     saas_admin: 'SaaS Admin',
@@ -201,6 +202,7 @@ export const en: Translations = {
     superadmin: 'SaaS Admin',
     crm: 'Customer CRM',
     whiteLabel: 'White-Label',
+    affiliateApplications: 'Affiliate-Bewerbungen',
   },
   roles: {
     saas_admin: 'SaaS Admin',
