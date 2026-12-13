@@ -10,31 +10,31 @@ export async function GET() {
     const tablesResult = await db.execute(
       sql`SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name`
     );
-    const tables = tablesResult.rows.map((r: any) => r.table_name);
+    const tables = (tablesResult as any[]).map((r) => r.table_name);
 
     // 2. Prüfe DocuSign Spalten
     const docusignResult = await db.execute(
       sql`SELECT column_name FROM information_schema.columns WHERE table_name = 'contracts' AND column_name IN ('docusign_envelope_id', 'signed_pdf_url')`
     );
-    const docusignCols = docusignResult.rows.map((r: any) => r.column_name);
+    const docusignCols = (docusignResult as any[]).map((r) => r.column_name);
 
     // 3. Prüfe Sevdesk Spalten
     const sevdeskResult = await db.execute(
       sql`SELECT table_name, column_name FROM information_schema.columns WHERE table_name IN ('revenue_entries', 'payouts') AND column_name IN ('sevdesk_voucher_id', 'sevdesk_synced_at') ORDER BY table_name, column_name`
     );
-    const sevdeskCols = sevdeskResult.rows.map((r: any) => `${r.table_name}.${r.column_name}`);
+    const sevdeskCols = (sevdeskResult as any[]).map((r) => `${r.table_name}.${r.column_name}`);
 
     // 4. Prüfe Lexoffice Spalten
     const lexofficeResult = await db.execute(
       sql`SELECT table_name, column_name FROM information_schema.columns WHERE table_name IN ('revenue_entries', 'payouts') AND column_name IN ('lexoffice_voucher_id', 'lexoffice_synced_at') ORDER BY table_name, column_name`
     );
-    const lexofficeCols = lexofficeResult.rows.map((r: any) => `${r.table_name}.${r.column_name}`);
+    const lexofficeCols = (lexofficeResult as any[]).map((r) => `${r.table_name}.${r.column_name}`);
 
     // 5. Prüfe Enums
     const enumResult = await db.execute(
       sql`SELECT typname FROM pg_type WHERE typtype = 'e' ORDER BY typname`
     );
-    const enums = enumResult.rows.map((r: any) => r.typname);
+    const enums = (enumResult as any[]).map((r) => r.typname);
 
     const expectedTables = [
       'tenants', 'users', 'creators', 'contracts', 'tasks',
