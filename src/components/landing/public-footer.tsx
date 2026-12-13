@@ -15,7 +15,7 @@ export function PublicFooter() {
     Ressourcen: [
       { label: 'Dokumentation', href: '/docs' },
       { label: 'API Referenz', href: '/docs' },
-      { label: 'Status', href: '#' },
+      { label: 'Partner werden', href: '/partner' },
       { label: 'Support', href: '#' },
     ],
     Rechtliches: [
