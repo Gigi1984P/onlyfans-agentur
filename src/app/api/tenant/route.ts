@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { db } from '@/db';
-import { tenants, users } from '@/db/schema';
+import { tenants, users, affiliates } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { requireRole } from '@/lib/auth';
 import { rateLimitMiddleware } from '@/lib/rate-limit';
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { name, slug, email } = body;
+    const { name, slug, email, refCode } = body;
 
     if (!name || typeof name !== 'string' || name.trim().length === 0) {
       return NextResponse.json({ error: 'Name ist erforderlich' }, { status: 400 });
@@ -42,6 +42,22 @@ export async function POST(req: Request) {
       subscriptionStatus: 'trial',
       trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days trial
     }).returning();
+
+    // Affiliate Tracking
+    if (refCode) {
+      try {
+        const affiliate = await db.query.affiliates.findFirst({
+          where: eq(affiliates.code, refCode),
+        });
+        if (affiliate) {
+          await db.update(affiliates)
+            .set({ referredTenantId: tenant.id, status: 'active' })
+            .where(eq(affiliates.id, affiliate.id));
+        }
+      } catch {
+        // Silent fail — affiliate tracking should not block signup
+      }
+    }
 
     // Create user linked to tenant as agency_admin
     await db.insert(users).values({

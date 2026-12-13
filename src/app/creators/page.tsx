@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
-import { Pencil, Trash2, Users, Mail } from 'lucide-react';
+import { Pencil, Trash2, Users, Mail, ExternalLink } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
 import { Pagination } from '@/components/ui/pagination';
@@ -76,6 +76,23 @@ export default function CreatorsPage() {
   const handleDelete = (id: number) => {
     setDeletingId(id);
     confirmDialog.open();
+  };
+
+  const generatePortalLink = async (creatorId: number) => {
+    try {
+      const res = await fetch('/api/creator-portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ creatorId }),
+      });
+      if (!res.ok) throw new Error('Failed');
+      const data = await res.json();
+      const fullUrl = `${window.location.origin}${data.url}`;
+      await navigator.clipboard.writeText(fullUrl);
+      toast.success('Portal-Link kopiert!');
+    } catch {
+      toast.error('Fehler beim Generieren');
+    }
   };
 
   const confirmDelete = async () => {
@@ -197,12 +214,21 @@ export default function CreatorsPage() {
                           <button
                             onClick={() => handleEdit(creator)}
                             className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
+                            title="Bearbeiten"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
                           <button
+                            onClick={() => generatePortalLink(creator.id)}
+                            className="p-2 hover:bg-blue-500/10 rounded-lg text-gray-400 hover:text-blue-400 transition-colors"
+                            title="Portal-Link generieren"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </button>
+                          <button
                             onClick={() => handleDelete(creator.id)}
                             className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+                            title="Löschen"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

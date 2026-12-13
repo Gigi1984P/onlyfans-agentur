@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useUser } from '@clerk/nextjs';
 import { toast } from 'sonner';
 import { Building2, UserPlus, Users, ChevronRight, CheckCircle, SkipForward } from 'lucide-react';
@@ -11,8 +11,23 @@ type Step = 'agency' | 'creator' | 'team' | 'done';
 export default function OnboardingPage() {
   const { user, isLoaded } = useUser();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [step, setStep] = useState<Step>('agency');
   const [submitting, setSubmitting] = useState(false);
+
+  // Affiliate ref code aus URL
+  const [refCode, setRefCode] = useState('');
+  useEffect(() => {
+    const ref = searchParams.get('ref');
+    if (ref) {
+      setRefCode(ref);
+      // Speichere für später, falls User refresht
+      localStorage.setItem('affiliateRef', ref);
+    } else {
+      const stored = localStorage.getItem('affiliateRef');
+      if (stored) setRefCode(stored);
+    }
+  }, [searchParams]);
 
   // Form states
   const [agencyName, setAgencyName] = useState('');
@@ -48,6 +63,7 @@ export default function OnboardingPage() {
           name: agencyName,
           slug: slug || defaultSlug,
           email: user.primaryEmailAddress?.emailAddress,
+          refCode: refCode || undefined,
         }),
       });
       if (!res.ok) {

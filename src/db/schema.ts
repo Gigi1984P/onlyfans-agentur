@@ -92,6 +92,7 @@ export const creatorsRelations = relations(creators, ({ one, many }) => ({
   chatTemplates: many(chatTemplates),
   analytics: many(analytics),
   chatSessions: many(chatSessions),
+  accessTokens: many(creatorAccessTokens),
 }));
 
 // Content Calendar
@@ -261,6 +262,20 @@ export const affiliates = pgTable('affiliates', {
   status: varchar('status', { length: 50 }).default('pending'), // pending, active, paid, cancelled
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+// Creator Portal Access Tokens (Magic Links)
+export const creatorAccessTokens = pgTable('creator_access_tokens', {
+  id: serial('id').primaryKey(),
+  creatorId: integer('creator_id').references(() => creators.id).notNull(),
+  token: varchar('token', { length: 255 }).notNull().unique(),
+  expiresAt: timestamp('expires_at').defaultNow(),
+  usedAt: timestamp('used_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const creatorAccessTokensRelations = relations(creatorAccessTokens, ({ one }) => ({
+  creator: one(creators, { fields: [creatorAccessTokens.creatorId], references: [creators.id] }),
+}));
 
 // Reports Log
 export const reports = pgTable('reports', {
