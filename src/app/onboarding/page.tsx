@@ -31,18 +31,26 @@ export default function OnboardingPage() {
       if (stored) setRefCode(stored);
     }
 
-    const planSlug = searchParams.get('plan');
-    const billing = searchParams.get('billing') as 'monthly' | 'yearly';
-    const trial = searchParams.get('trial');
+    // Query-Parameter aus URL lesen (direkter Zugriff)
+    const planFromUrl = searchParams.get('plan');
+    const billingFromUrl = searchParams.get('billing') as 'monthly' | 'yearly';
+    const trialFromUrl = searchParams.get('trial');
 
-    if (planSlug) {
+    // Fallback auf localStorage (Clerk entfernt manchmal Query-Params beim Redirect)
+    const planFromStorage = localStorage.getItem('signup_plan');
+    const billingFromStorage = localStorage.getItem('signup_billing') as 'monthly' | 'yearly';
+    const trialFromStorage = localStorage.getItem('signup_trial');
+
+    const plan = planFromUrl || planFromStorage;
+    const billing = billingFromUrl || billingFromStorage || 'monthly';
+    const trial = trialFromUrl || trialFromStorage;
+
+    if (plan) {
       const planMap: Record<string, number> = { creator: 1, growth: 2, agency: 3 };
-      const pid = planMap[planSlug];
+      const pid = planMap[plan];
       if (pid) setDirectPlanId(pid);
     }
-    if (billing === 'monthly' || billing === 'yearly') {
-      setDirectBilling(billing);
-    }
+    setDirectBilling(billing);
     if (trial === 'false') {
       setSkipTrial(true);
     }
