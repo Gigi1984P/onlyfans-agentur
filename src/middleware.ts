@@ -22,6 +22,7 @@ const isPublicRoute = createRouteMatcher([
   '/demo',
   '/pricing',
   '/api/demo-request(.*)',
+  '/migrate',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
