@@ -27,15 +27,29 @@ const isPublicRoute = createRouteMatcher([
   '/api/affiliate-apply',
   '/creator-portal',
   '/api/creator-portal(.*)',
+  '/api/tenant/resolve',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
-  // White-Label: Custom Domain Header
+  // White-Label: Custom Domain → Tenant Lookup
   const host = req.headers.get('host') || '';
   const isMainDomain = host.includes('onlyfans-agentur.vercel.app') || host.includes('localhost');
   if (!isMainDomain) {
-    // TODO: Lookup tenant by customDomain and set x-tenant-id header
-    // Requires DB query – implement when white-label feature is fully activated
+    try {
+      const resolveUrl = new URL('/api/tenant/resolve', req.url);
+      resolveUrl.searchParams.set('domain', host);
+      const res = await fetch(resolveUrl.toString(), {
+        signal: AbortSignal.timeout(2000),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.tenant?.id) {
+          req.headers.set('x-tenant-id', String(data.tenant.id));
+        }
+      }
+    } catch {
+      // Silent fallback — let API routes handle resolution
+    }
     req.headers.set('x-custom-domain', host);
   }
 
