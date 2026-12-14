@@ -1,4 +1,4 @@
-# CreatQuill — Domain & Trademark Status
+# Zylerio — Domain & Trademark Status
 
 **Status:** Tracking-Dokument — wird laufend aktualisiert
 
@@ -10,25 +10,25 @@
 
 | Domain | Status | Registriert am | Läuft ab | Registrar | Aktion |
 |---|---|---|---|---|---|
-| **creatquill.com** | 🟡 Nicht registriert | — | — | — | ➡️ Registrieren |
-| **creatquill.io** | 🟡 Nicht registriert | — | — | — | ➡️ Registrieren |
+| **zylerio.com** | 🟡 Nicht registriert | — | — | — | ➡️ Registrieren |
+| **zylerio.io** | 🟡 Nicht registriert | — | — | — | ➡️ Registrieren |
 
 ### 1.2 Defensiv-Registrierungen (empfohlen)
 
 | Domain | Status | Priorität |
 |---|---|---|
-| creatquill.app | 🟡 Offen | Niedrig |
-| creatquill.co | 🟡 Offen | Niedrig |
-| creatquill.net | 🟡 Offen | Niedrig |
-| creatquill.de | 🟡 Offen | Niedrig (für DE-Markt) |
+| zylerio.app | 🟡 Offen | Niedrig |
+| zylerio.co | 🟡 Offen | Niedrig |
+| zylerio.net | 🟡 Offen | Niedrig |
+| zylerio.de | 🟡 Offen | Niedrig (für DE-Markt) |
 
-### 1.3 Typosquatting-Schutz (optional)
+### 1.3 Alternativ-Kandidaten (falls Zylerio nicht gewünscht)
 
-| Domain | Status |
-|---|---|
-| creatquil.com | 🟡 Offen |
-| creatquilll.com | 🟡 Offen |
-| creat-quill.com | 🟡 Offen |
+| Domain | .com | .io | Notiz |
+|---|---|---|---|
+| lyratix.com | ✅ Frei | ✅ Wahrscheinlich frei | Kreativer Fokus |
+| mlivio.com | ✅ Frei | ✅ Wahrscheinlich frei | Ultra-kurz |
+| tyxano.com | ✅ Frei | ✅ Wahrscheinlich frei | Futuristisch |
 
 ---
 
@@ -36,12 +36,12 @@
 
 | Plattform | Gewünschter Handle | Status | Link | Notiz |
 |---|---|---|---|---|
-| **LinkedIn** | /company/creatquill | 🔴 Ungeprüft | — | B2B-Priorität #1 |
-| **Instagram** | @creatquill | 🔴 Ungeprüft | — | Creator-Priorität #1 |
-| **Twitter/X** | @creatquill | 🔴 Ungeprüft | — | Tech-SaaS-Community |
-| **YouTube** | @creatquill | 🔴 Ungeprüft | — | Tutorials & Demos |
-| **TikTok** | @creatquill | 🔴 Ungeprüft | — | Creator-Content |
-| **GitHub** | /creatquill | 🔴 Ungeprüft | — | Developer-Presence |
+| **LinkedIn** | /company/zylerio | 🔴 Ungeprüft | — | B2B-Priorität #1 |
+| **Instagram** | @zylerio | 🔴 Ungeprüft | — | Creator-Priorität #1 |
+| **Twitter/X** | @zylerio | 🔴 Ungeprüft | — | Tech-SaaS-Community |
+| **YouTube** | @zylerio | 🔴 Ungeprüft | — | Tutorials & Demos |
+| **TikTok** | @zylerio | 🔴 Ungeprüft | — | Creator-Content |
+| **GitHub** | /zylerio | 🔴 Ungeprüft | — | Developer-Presence |
 
 ---
 
@@ -80,26 +80,25 @@
 
 | Marke | Klasse | Status | Risiko |
 |---|---|---|---|
-| **CreatQuill** | — | Keine identische Marke gefunden | Niedrig |
+| **Zylerio** | — | Keine identische Marke gefunden | Niedrig |
 
 ### 4.2 Ähnliche Marken (phonetisch / visuell)
 
 | Marke | Ähnlichkeit | Risiko | Notiz |
 |---|---|---|---|
-| **Quill.com** | Niedrig | Niedrig | Office Supplies, anderer Markt |
-| **Quillbot** | Niedrig | Niedrig | AI-Tool, anderer Markt |
-| **Creative Quill** | Mittel | Niedrig | Generische Beschreibung, keine eigene Marke |
+| **Zylera** | Mittel | Niedrig | Pharma-Marke, anderer Markt, andere Buchstaben |
+| **Lyrix** | Niedrig | Niedrig | Tote Marke (1984, Computer-Software, expunged 2005) |
 
-**Gesamtrisiko:** Niedrig. "CreatQuill" ist ein erfundenes Wort ohne direkte Konkurrenz.
+**Gesamtrisiko:** Niedrig. "Zylerio" ist ein erfundenes Wort ohne direkte Konkurrenz.
 
 ---
 
 ## 5. Nächste Schritte
 
-| # | Aufgabe | Verantwortlich | Deadline | Status |
+| # | Aufgabe | Verantwortlicher | Deadline | Status |
 |---|---|---|---|---|
-| 1 | `creatquill.com` registrieren | — | ASAP | 🟡 Offen |
-| 2 | `creatquill.io` registrieren | — | ASAP | 🟡 Offen |
+| 1 | `zylerio.com` registrieren | — | ASAP | 🟡 Offen |
+| 2 | `zylerio.io` registrieren | — | ASAP | 🟡 Offen |
 | 3 | Social-Media-Handles beanspruchen | — | Nach Domain-Reg | 🟡 Offen |
 | 4 | DPMA-Similaritätsrecherche | Rechtsanwalt | Q1 2027 | 🔴 Offen |
 | 5 | Trademark-Anmeldung DPMA | Rechtsanwalt | Q1 2027 | 🔴 Offen |

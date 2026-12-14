@@ -1,19 +1,20 @@
-# CreatQuill — Brand Identity
+# Zylerio — Brand Identity
 
 **Projekt:** OnlyFans-Agentur SaaS-Plattform  
-**Markenname:** CreatQuill  
+**Markenname:** Zylerio  
 **Status:** Entwurf — zur Freigabe
 
 ---
 
 ## 1. Markenname
 
-**CreatQuill**
+**Zylerio**
 
-- **Herkunft:** Creator + Quill (Schreibfeder, Kreativität)
-- **Bedeutung:** Die Feder, die Creator zum Erfolg führt
-- **Aussprache:** Creat-Quill (3 Silben)
-- **Länge:** 10 Buchstaben — merkbar, international aussprechbar
+- **Herkunft:** Komplett erfunden (Phantasiename)
+- **Bedeutung:** Keine direkte — assoziiert: "Zy" (modern, techy) + "lerio" (elegant, fließend)
+- **Aussprache:** Zy-le-rio (3 Silben)
+- **Länge:** 7 Buchstaben — merkbar, international aussprechbar
+- **Stil:** Web 2.0 — vergleichbar mit Klaviyo, Zendesk, Notion
 
 ---
 
@@ -25,7 +26,7 @@ Wir machen OnlyFans-Agenturen profitabler, indem wir Chaos in Struktur verwandel
 
 ## 3. Vision
 
-CreatQuill wird zum Standard-Tool für professionelle OnlyFans-Agenturen weltweit. Wir ermöglichen es Agenturen, ihre Creator skalierbar zu managen, ohne dabei die menschliche Bindung zu Fans zu verlieren.
+Zylerio wird zum Standard-Tool für professionelle OnlyFans-Agenturen weltweit. Wir ermöglichen es Agenturen, ihre Creator skalierbar zu managen, ohne dabei die menschliche Bindung zu Fans zu verlieren.
 
 ---
 
@@ -44,22 +45,22 @@ CreatQuill wird zum Standard-Tool für professionelle OnlyFans-Agenturen weltwei
 
 ### 5.1 Marktposition
 
-**Segment:** B2B SaaS für OnlyFans-Management-Agenturen
-**Preisniveau:** Mid-Market (€19–€99/Monat)
+**Segment:** B2B SaaS für OnlyFans-Management-Agenturen  
+**Preisniveau:** Mid-Market (€19–€99/Monat)  
 **Differenzierung:** All-in-One Plattform statt punktueller Tools
 
 ### 5.2 Wettbewerbsabgrenzung
 
-| Aspekt | CreatQuill | Infloww | CreatorHero | OFManager |
+| Aspekt | Zylerio | Infloww | CreatorHero | OFManager |
 |---|---|---|---|---|
 | **Fokus** | Agentur-Management | Multi-Plattform | Scripted PPV | Free-Tier |
 | **Preis** | €19–€99 | $40/Account | $40–$300 | Free–$15 |
-| **Vibe** | Elegant, kreativ, professionell | Funktional | Feature-overload | Budget |
+| **Vibe** | Elegant, modern, professionell | Funktional | Feature-overload | Budget |
 | **Unser Vorteil** | Struktur & Skalierung | — | — | — |
 
 ### 5.3 Elevator Pitch
 
-> CreatQuill ist das CRM für OnlyFans-Agenturen. Statt zwischen Excel, Telegram und fünf Tools zu jonglieren, managen Creator, Chatter und Agentur-Inhaber alles an einem Ort — von Fan-Chat-Management über automatisierte DM-Sequenzen bis zur Revenue-Analyse.
+> Zylerio ist das CRM für OnlyFans-Agenturen. Statt zwischen Excel, Telegram und fünf Tools zu jonglieren, managen Creator, Chatter und Agentur-Inhaber alles an einem Ort — von Fan-Chat-Management über automatisierte DM-Sequenzen bis zur Revenue-Analyse.
 
 ---
 
@@ -85,11 +86,11 @@ CreatQuill wird zum Standard-Tool für professionelle OnlyFans-Agenturen weltwei
 ## 7. Marken-Architektur
 
 ```
-CreatQuill (Masterbrand)
-├── CreatQuill CRM (Produkt)
-├── CreatQuill Creator Portal (Sub-Feature)
-├── CreatQuill Analytics (Sub-Feature)
-└── CreatQuill Affiliate (Partner-Programm)
+Zylerio (Masterbrand)
+├── Zylerio CRM (Produkt)
+├── Zylerio Creator Portal (Sub-Feature)
+├── Zylerio Analytics (Sub-Feature)
+└── Zylerio Affiliate (Partner-Programm)
 ```
 
 ---
@@ -98,12 +99,12 @@ CreatQuill (Masterbrand)
 
 | Kanal | Ziel-Handle | Status |
 |---|---|---|
-| Website | creatquill.com | 🟡 Zu registrieren |
-| Website (Fallback) | creatquill.io | 🟡 Zu registrieren |
-| LinkedIn | /company/creatquill | 🟡 Zu beanspruchen |
-| Instagram | @creatquill | 🟡 Zu prüfen |
-| Twitter/X | @creatquill | 🟡 Zu prüfen |
-| YouTube | @creatquill | 🟡 Zu prüfen |
+| Website | zylerio.com | 🟡 Zu registrieren |
+| Website (Fallback) | zylerio.io | 🟡 Zu registrieren |
+| LinkedIn | /company/zylerio | 🟡 Zu beanspruchen |
+| Instagram | @zylerio | 🟡 Zu prüfen |
+| Twitter/X | @zylerio | 🟡 Zu prüfen |
+| YouTube | @zylerio | 🟡 Zu prüfen |
 
 ---
 

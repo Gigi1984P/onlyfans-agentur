@@ -1,4 +1,4 @@
-# CreatQuill — Design System
+# Zylerio — Design System
 
 **Status:** Entwurf — Farben & Typografie zur Freigabe
 
@@ -154,7 +154,7 @@ Inter ist optimiert für UI-Density und Lesbarkeit auf Bildschirmen — perfekt 
 
 ### 6.1 Konzept
 
-**Abstrakt:** Eine Feder (Quill), die in einen Kreis/Cursor übergeht — minimalistisch, geometrisch.
+**Abstrakt:** Ein stilisiertes "Z", das in einen fließenden Strich übergeht — minimalistisch, geometrisch.  
 **Typo:** Inter Bold, Tracking leicht angezogen (+0.02em).
 
 ### 6.2 Varianten
@@ -167,7 +167,7 @@ Inter ist optimiert für UI-Density und Lesbarkeit auf Bildschirmen — perfekt 
 
 ### 6.3 Clear Space
 
-Mindestens die Höhe des Buchstabens "C" als Abstand rund um das Logo.
+Mindestens die Höhe des Buchstabens "Z" als Abstand rund um das Logo.
 
 ### 6.4 Farbvarianten
 

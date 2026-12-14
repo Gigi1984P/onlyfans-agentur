@@ -1,4 +1,4 @@
-# CreatQuill — Brand Voice & Messaging
+# Zylerio — Brand Voice & Messaging
 
 **Status:** Entwurf
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | **Direkt** | Kein Marketing-Flair, klare Aussagen | ❌ "Steigern Sie Ihre Produktivität" → ✅ "Mehr Creator, weniger Chaos" |
 | **Professionell** | Expertise zeigen, ohne arrogant zu wirken | ❌ "Wir sind die Besten" → ✅ "Agenturen vertrauen uns ihren Workflow an" |
-| **Empowering** | Den Nutzer in den Mittelpunkt stellen | ❌ "CreatQuill macht dich erfolgreich" → ✅ "Deine Creator verdienen mehr. Wir zeigen dir wie." |
+| **Empowering** | Den Nutzer in den Mittelpunkt stellen | ❌ "Zylerio macht dich erfolgreich" → ✅ "Deine Creator verdienen mehr. Wir zeigen dir wie." |
 | **Strukturiert** | Ordnung und Klarheit vermitteln | Listen, klare Steps, keine verschachtelten Sätze |
 
 ### Was wir NICHT sind
@@ -51,18 +51,18 @@ Ausnahme: Formelle Dokumente (AGB, Datenschutzerklärung).
 
 ### 3.1 Agentur-Inhaber
 
-**Pain:** Chaos, überforderte Chatter, keine Skalierung
+**Pain:** Chaos, überforderte Chatter, keine Skalierung  
 **Promise:** Struktur, die mitwächst
 
 | Kontext | Headline | Subline |
 |---|---|---|
-| Landingpage Hero | "Deine Agentur. Endlich unter Kontrolle." | "CreatQuill verbindet Creator, Fans und Team an einem Ort — mit Workflows, die skalieren." |
+| Landingpage Hero | "Deine Agentur. Endlich unter Kontrolle." | "Zylerio verbindet Creator, Fans und Team an einem Ort — mit Workflows, die skalieren." |
 | Pricing | "Ein Plan. Keine versteckten Kosten." | "Starte mit 14 Tagen gratis. Keine Kreditkarte nötig." |
 | Onboarding | "Richte deine Agentur in 3 Minuten ein." | "Creator importieren, Team einladen, erste Sequenzen starten." |
 
 ### 3.2 Creator
 
-**Pain:** Zu viele Plattformen, keine Zeit für Fans
+**Pain:** Zu viele Plattformen, keine Zeit für Fans  
 **Promise:** Mehr Einnahmen bei weniger Aufwand
 
 | Kontext | Headline | Subline |
@@ -72,7 +72,7 @@ Ausnahme: Formelle Dokumente (AGB, Datenschutzerklärung).
 
 ### 3.3 Chatter / VAs
 
-**Pain:** Unklare Prozesse, keine Templates
+**Pain:** Unklare Prozesse, keine Templates  
 **Promise:** Effizient arbeiten, bessere Conversion
 
 | Kontext | Headline | Subline |
@@ -87,7 +87,7 @@ Ausnahme: Formelle Dokumente (AGB, Datenschutzerklärung).
 
 | Begriff | Verwendung |
 |---|---|
-| **CreatQuill** | Immer mit großem C, großem Q. Nie "Creatquill" oder "Creat-Quill". |
+| **Zylerio** | Immer mit großem Z. Nie "zylerio" oder "Zyler-io". |
 | **Dashboard** | Hauptansicht nach Login. Nicht "Home" oder "Übersicht". |
 | **Creator** | Die Person, deren Content verkauft wird. Nicht "Model" oder "Talent". |
 | **Chatter** | Die Person, die im Namen des Creators antwortet. Nicht "VA" oder "Operator" (außer im technischen Kontext). |
@@ -112,9 +112,9 @@ Ausnahme: Formelle Dokumente (AGB, Datenschutzerklärung).
 
 ```
 —
-CreatQuill
+Zylerio
 Das CRM für OnlyFans-Agenturen
-creatquill.com
+zylerio.com
 ```
 
 ---
