@@ -36,7 +36,7 @@ export default function SettingsPage() {
   const [invites, setInvites] = useState<Invite[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [checkoutLoading, setCheckoutLoading] = useState<number | null>(null);
+  const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null);
   const [inviteLoading, setInviteLoading] = useState(false);
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState('agency_operator');
@@ -118,13 +118,13 @@ export default function SettingsPage() {
     }
   };
 
-  const handleUpgrade = async (planId: number) => {
-    setCheckoutLoading(planId);
+  const handleUpgrade = async (planSlug: string) => {
+    setCheckoutLoading(planSlug);
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId }),
+        body: JSON.stringify({ planSlug, billingCycle: 'monthly' }),
       });
 
       const data = await res.json();
@@ -312,11 +312,11 @@ export default function SettingsPage() {
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-medium">{(plan.priceMonthly / 100).toFixed(0)}€/Mo</span>
                       <button
-                        onClick={() => handleUpgrade(plan.id)}
-                        disabled={checkoutLoading === plan.id}
+                        onClick={() => handleUpgrade(plan.slug)}
+                        disabled={checkoutLoading === plan.slug}
                         className="text-xs px-3 py-1 bg-pink-500/10 text-pink-500 rounded hover:bg-pink-500/20 transition-colors flex items-center gap-1 disabled:opacity-50"
                       >
-                        {checkoutLoading === plan.id ? 'Laden...' : (
+                        {checkoutLoading === plan.slug ? 'Laden...' : (
                           <>
                             Upgrade
                             <ArrowRight className="w-3 h-3" />

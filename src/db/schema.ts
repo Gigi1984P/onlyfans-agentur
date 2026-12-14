@@ -14,6 +14,8 @@ export const tenants = pgTable('tenants', {
   planId: integer('plan_id').references(() => plans.id),
   revolutCustomerId: varchar('revolut_customer_id', { length: 255 }),
   revolutSubscriptionId: varchar('revolut_subscription_id', { length: 255 }),
+  stripeCustomerId: varchar('stripe_customer_id', { length: 255 }),
+  stripeSubscriptionId: varchar('stripe_subscription_id', { length: 255 }),
   subscriptionStatus: subscriptionStatusEnum('subscription_status').default('trial'),
   trialEndsAt: timestamp('trial_ends_at'),
   // CRM fields

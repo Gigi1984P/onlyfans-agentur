@@ -18,6 +18,7 @@ export default function OnboardingPage() {
   // Affiliate ref code und Plan-Params aus URL
   const [refCode, setRefCode] = useState('');
   const [directPlanId, setDirectPlanId] = useState<number | null>(null);
+  const [directPlanSlug, setDirectPlanSlug] = useState<string>('');
   const [directBilling, setDirectBilling] = useState<'monthly' | 'yearly'>('monthly');
   const [skipTrial, setSkipTrial] = useState(false);
 
@@ -49,6 +50,7 @@ export default function OnboardingPage() {
       const planMap: Record<string, number> = { creator: 1, growth: 2, agency: 3 };
       const pid = planMap[plan];
       if (pid) setDirectPlanId(pid);
+      setDirectPlanSlug(plan);
     }
     setDirectBilling(billing);
     if (trial === 'false') {
@@ -137,7 +139,7 @@ export default function OnboardingPage() {
 
   // Direkt-Checkout nach Onboarding bei Direktkauf
   const startCheckout = async () => {
-    if (!directPlanId) {
+    if (!directPlanSlug) {
       router.push('/dashboard');
       return;
     }
@@ -146,7 +148,7 @@ export default function OnboardingPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          planId: directPlanId,
+          planSlug: directPlanSlug,
           billingCycle: directBilling,
         }),
       });

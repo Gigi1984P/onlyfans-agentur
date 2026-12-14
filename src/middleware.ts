@@ -28,6 +28,7 @@ const isPublicRoute = createRouteMatcher([
   '/creator-portal',
   '/api/creator-portal(.*)',
   '/api/tenant/resolve',
+  '/api/webhooks/stripe',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
