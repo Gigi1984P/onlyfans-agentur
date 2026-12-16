@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import { db } from '@/db';
-import { tenants } from '@/db/schema';
+import { tenants, plans } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { getStripe } from '@/lib/stripe';
 
@@ -35,6 +35,7 @@ export async function POST(req: Request) {
         const session = event.data.object as any;
         const tenantId = session.metadata?.tenantId;
         const planSlug = session.metadata?.planSlug;
+        const planId = session.metadata?.planId;
         const billingCycle = session.metadata?.billingCycle;
 
         if (!tenantId) {
@@ -54,12 +55,15 @@ export async function POST(req: Request) {
         if (session.subscription) {
           updates.stripeSubscriptionId = session.subscription;
         }
+        if (planId) {
+          updates.planId = parseInt(planId);
+        }
 
         await db.update(tenants)
           .set(updates)
           .where(eq(tenants.id, parseInt(tenantId)));
 
-        console.log(`Tenant ${tenantId} aktiviert via Stripe Checkout (${planSlug}/${billingCycle})`);
+        console.log(`Tenant ${tenantId} aktiviert via Stripe Checkout (${planSlug}/${billingCycle}, planId=${planId})`);
         break;
       }
 
@@ -92,6 +96,31 @@ export async function POST(req: Request) {
           if (tenant) {
             await db.update(tenants)
               .set({ subscriptionStatus: 'past_due' })
+              .where(eq(tenants.id, tenant.id));
+          }
+        }
+        break;
+      }
+
+      case 'customer.subscription.updated': {
+        const subscription = event.data.object as any;
+        const customerId = subscription.customer;
+        const status = subscription.status;
+        const currentPeriodEnd = subscription.current_period_end;
+
+        if (customerId) {
+          const tenant = await db.query.tenants.findFirst({
+            where: eq(tenants.stripeCustomerId, customerId),
+          });
+          if (tenant) {
+            const updates: any = {
+              subscriptionStatus: status === 'active' ? 'active' : status,
+            };
+            if (currentPeriodEnd) {
+              updates.nextBillingAt = new Date(currentPeriodEnd * 1000);
+            }
+            await db.update(tenants)
+              .set(updates)
               .where(eq(tenants.id, tenant.id));
           }
         }

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
-import { tenants } from '@/db/schema';
+import { tenants, plans } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { getStripe, STRIPE_PRICE_IDS } from '@/lib/stripe';
 import { requireRole } from '@/lib/auth';
@@ -66,6 +66,15 @@ export async function POST(req: Request) {
       );
     }
 
+    // Plan-ID aus DB holen (für Tenant-Update)
+    const plan = await db.query.plans.findFirst({
+      where: eq(plans.slug, planSlug),
+    });
+
+    if (!plan) {
+      return NextResponse.json({ error: 'Plan nicht in Datenbank gefunden' }, { status: 500 });
+    }
+
     // Checkout Session erstellen
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
@@ -81,6 +90,7 @@ export async function POST(req: Request) {
       metadata: {
         tenantId: String(tenantId),
         planSlug,
+        planId: String(plan.id),
         billingCycle,
       },
     });
