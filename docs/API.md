@@ -3,7 +3,7 @@
 ## Basis-URL
 
 ```
-Production: https://zylerio.vercel.app
+Production: https://zylerio.com
 Local:      http://localhost:3000
 ```
 

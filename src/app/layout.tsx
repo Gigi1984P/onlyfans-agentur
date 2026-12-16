@@ -30,11 +30,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Gianluigi Plantone", url: "https://gianluigi-plantone.de" }],
   creator: "Gianluigi Plantone",
   manifest: "/manifest.json",
-  metadataBase: new URL("https://zylerio.vercel.app"),
+  metadataBase: new URL("https://zylerio.com"),
   openGraph: {
     type: "website",
     locale: "de_DE",
-    url: "https://zylerio.vercel.app",
+    url: "https://zylerio.com",
     siteName: "Zylerio",
     title: "Zylerio – Influencer Management Plattform",
     description: "Die All-in-One Management Plattform für Influencer-Agenturen.",

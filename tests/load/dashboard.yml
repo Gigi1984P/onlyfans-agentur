@@ -1,5 +1,5 @@
 config:
-  target: "https://zylerio.vercel.app"
+  target: "https://zylerio.com"
   phases:
     - duration: 60
       arrivalRate: 5

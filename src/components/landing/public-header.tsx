@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Zap, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export function PublicHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -19,10 +19,7 @@ export function PublicHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-500/10 text-pink-400">
-            <Zap className="h-5 w-5" />
-          </div>
-          <span className="text-lg font-bold tracking-tight">Zylerio</span>
+          <img src="/logo.svg" alt="Zylerio" className="h-8 w-auto" />
         </Link>
 
         {/* Desktop Nav */}

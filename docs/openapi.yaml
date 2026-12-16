@@ -6,7 +6,7 @@ info:
   contact:
     name: Gigi1984P
 servers:
-  - url: https://zylerio.vercel.app/api
+  - url: https://zylerio.com/api
     description: Production
   - url: http://localhost:3000/api
     description: Local Development

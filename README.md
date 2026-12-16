@@ -86,9 +86,9 @@ npm run dev
 
 ## Live
 
-- **App**: https://zylerio.vercel.app
-- **Pricing**: https://zylerio.vercel.app/pricing
-- **Demo buchen**: https://zylerio.vercel.app/demo
+- **App**: https://zylerio.com
+- **Pricing**: https://zylerio.com/pricing
+- **Demo buchen**: https://zylerio.com/demo
 
 ## Dokumentation
 

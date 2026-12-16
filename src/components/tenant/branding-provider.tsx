@@ -37,7 +37,7 @@ export function BrandingProvider({ children }: { children: React.ReactNode }) {
     const loadBranding = async () => {
       try {
         const host = window.location.host;
-        const isMain = host.includes('zylerio.vercel.app') || host.includes('localhost');
+        const isMain = host.includes('zylerio.com') || host.includes('localhost');
         
         if (isMain) {
           setBranding(defaultBranding);

@@ -371,7 +371,7 @@ Die Zylerio SaaS-Plattform bietet eine komplette Management-Lösung für Influen
 
 ## 16. Deployment
 
-- **Production URL**: https://zylerio.vercel.app
+- **Production URL**: https://zylerio.com
 - **GitHub**: Gigi1984P/zylerio
 - **DB**: PostgreSQL auf Hostinger VM (187.124.0.184:32782)
 - **Vercel Project**: plantone/zylerio

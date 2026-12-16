@@ -219,7 +219,7 @@ export default function LandingPage() {
                   <div className="flex-1 text-center">
                     <div className="inline-flex items-center gap-2 rounded-md bg-gray-800 px-3 py-1 text-xs text-gray-400">
                       <Lock className="h-3 w-3" />
-                      zylerio.vercel.app
+                      zylerio.com
                     </div>
                   </div>
                 </div>

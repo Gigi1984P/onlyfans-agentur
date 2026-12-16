@@ -59,7 +59,7 @@ npx drizzle-kit push --force
 
 1. dashboard.clerk.com → Add Application
 2. Name: `Zylerio SaaS`
-3. Redirect URL nach Sign-In: `https://zylerio.vercel.app/dashboard`
+3. Redirect URL nach Sign-In: `https://zylerio.com/dashboard`
 
 ### 2.2 Keys kopieren
 
@@ -69,7 +69,7 @@ npx drizzle-kit push --force
 ### 2.3 Webhook einrichten
 
 1. Configure → Webhooks → Add Endpoint
-2. URL: `https://zylerio.vercel.app/api/webhooks/clerk`
+2. URL: `https://zylerio.com/api/webhooks/clerk`
 3. Events aktivieren:
    - `user.created`
    - `user.updated`
@@ -101,7 +101,7 @@ In Project Settings → Environment Variables:
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase Service Role Key | Production |
 | `REVOLUT_API_KEY` | Revolut API Key | Production |
 | `REVOLUT_WEBHOOK_SECRET` | Revolut Webhook Secret | Production |
-| `APP_URL` | `https://zylerio.vercel.app` | Production |
+| `APP_URL` | `https://zylerio.com` | Production |
 | `VERCEL_TOKEN` | Vercel Token (für CI/CD) | GitHub Secret |
 | `VERCEL_ORG_ID` | Vercel Organization ID | GitHub Secret |
 | `VERCEL_PROJECT_ID` | Vercel Project ID | GitHub Secret |
@@ -129,7 +129,7 @@ Folgende Secrets anlegen:
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase Service Role Key |
 | `REVOLUT_API_KEY` | Revolut API Key |
 | `REVOLUT_WEBHOOK_SECRET` | Revolut Webhook Secret |
-| `APP_URL` | `https://zylerio.vercel.app` |
+| `APP_URL` | `https://zylerio.com` |
 | `VERCEL_TOKEN` | Vercel Token (vercel.com/account/tokens) |
 | `VERCEL_ORG_ID` | Vercel Org ID (aus Project Settings) |
 | `VERCEL_PROJECT_ID` | Vercel Project ID (aus Project Settings) |
@@ -180,7 +180,7 @@ Ab jetzt wird bei jedem Push auf `master` automatisch deployt.
 
 ## Schritt 6: Ersten User als SaaS-Admin einrichten
 
-1. App öffnen: https://zylerio.vercel.app
+1. App öffnen: https://zylerio.com
 2. Mit Clerk anmelden (Sign-Up)
 3. Onboarding durchführen (Agentur erstellen)
 4. In der Datenbank (lokal via `psql` oder direkt auf Hostinger VM):

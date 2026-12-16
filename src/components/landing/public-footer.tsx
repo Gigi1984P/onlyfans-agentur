@@ -32,10 +32,7 @@ export function PublicFooter() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="mb-4 flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-500/10 text-pink-400">
-                <Zap className="h-5 w-5" />
-              </div>
-              <span className="text-lg font-bold tracking-tight">Zylerio</span>
+              <img src="/logo.svg" alt="Zylerio" className="h-8 w-auto" />
             </Link>
             <p className="mb-4 text-sm text-gray-500 leading-relaxed">
               Die komplette SaaS-Lösung für Influencer-Management-Agenturen. Content-Planung, Chat-Management und Team-Koordination.

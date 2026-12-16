@@ -50,7 +50,7 @@ function emailLayout(content: string, previewText?: string): string {
     <div class="footer">
       <p>Influencer-Agentur by Gianluigi Plantone</p>
       <p>Rauhe Hardt 1c, 58642 Iserlohn, Deutschland</p>
-      <p style="margin-top: 12px;"><a href="https://zylerio.vercel.app">Website besuchen</a> · <a href="mailto:info@gianluigi-plantone.de">Support</a></p>
+      <p style="margin-top: 12px;"><a href="https://zylerio.com">Website besuchen</a> · <a href="mailto:info@gianluigi-plantone.de">Support</a></p>
     </div>
   </div>
 </body>

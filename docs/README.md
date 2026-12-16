@@ -4,7 +4,7 @@
 
 Multitenant-SaaS für Influencer-Agenturen. Agenturen können ihre Creator, Content-Kalender, Aufgaben und Chat-Templates zentral verwalten. Das System ist als SaaS-Plattform ausgelegt: Mehrere Agenturen (Tenants) teilen sich eine Instanz, sehen aber nur ihre eigenen Daten.
 
-**Live-URL:** https://zylerio.vercel.app  
+**Live-URL:** https://zylerio.com  
 **GitHub:** https://github.com/Gigi1984P/zylerio
 
 ---

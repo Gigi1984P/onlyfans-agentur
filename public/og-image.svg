@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f1a"/>
+      <stop offset="100%" style="stop-color:#1a0f2e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ec4899"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="60" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  
+  <!-- Glow accents -->
+  <circle cx="900" cy="150" r="250" fill="#ec4899" opacity="0.15" filter="url(#glow)"/>
+  <circle cx="300" cy="500" r="200" fill="#8b5cf6" opacity="0.12" filter="url(#glow)"/>
+  
+  <!-- Icon box -->
+  <rect x="540" y="140" width="120" height="120" rx="24" fill="url(#accentGrad)"/>
+  <path d="M565 175 L635 175 L595 225 L635 225" stroke="white" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Brand name -->
+  <text x="600" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="80" font-weight="800" fill="#f8fafc" text-anchor="middle" letter-spacing="-2">Zylerio</text>
+  
+  <!-- Tagline -->
+  <text x="600" y="430" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="400" fill="#a1a1aa" text-anchor="middle">Influencer Management Plattform</text>
+  
+  <!-- Feature badges -->
+  <g transform="translate(600, 500)">
+    <rect x="-280" y="-18" width="160" height="36" rx="18" fill="none" stroke="#ec4899" stroke-width="1.5" opacity="0.6"/>
+    <text x="-200" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#ec4899" text-anchor="middle">Creator Management</text>
+    
+    <rect x="-80" y="-18" width="160" height="36" rx="18" fill="none" stroke="#8b5cf6" stroke-width="1.5" opacity="0.6"/>
+    <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#8b5cf6" text-anchor="middle">Content Kalender</text>
+    
+    <rect x="120" y="-18" width="160" height="36" rx="18" fill="none" stroke="#ec4899" stroke-width="1.5" opacity="0.6"/>
+    <text x="200" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#ec4899" text-anchor="middle">Revenue Tracking</text>
+  </g>
+</svg>
