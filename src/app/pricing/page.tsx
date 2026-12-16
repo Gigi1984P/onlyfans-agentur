@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Check, Zap, ArrowRight, Gift, Calendar } from 'lucide-react';
+import { Check, Zap, ArrowRight, CreditCard, Calendar } from 'lucide-react';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
@@ -177,14 +177,14 @@ export default function PricingPage() {
 
                     {/* Direct purchase CTA */}
                     <Link
-                      href={`/sign-up?plan=${plan.slug}&billing=${billingCycle}&trial=false`}
+                      href={`/checkout?plan=${plan.slug}&billing=${billingCycle}`}
                       className={`block w-full text-center py-3 rounded-xl font-medium transition-colors flex items-center justify-center gap-2 ${
                         plan.highlighted
                           ? 'bg-pink-500 hover:bg-pink-600 text-white'
                           : 'bg-gray-800 hover:bg-gray-700 text-white'
                       }`}
                     >
-                      <Gift className="w-4 h-4" />
+                      <CreditCard className="w-4 h-4" />
                       Sofort kaufen
                       <ArrowRight className="w-4 h-4" />
                     </Link>
