@@ -103,6 +103,13 @@ export default function OnboardingPage() {
         throw new Error(error.error || 'Failed to create tenant');
       }
       toast.success('Agentur erstellt!');
+      
+      // Bei Direktkauf: überspringe Creator/Team Schritte
+      if (skipTrial && directPlanSlug) {
+        startCheckout();
+        return;
+      }
+      
       setStep('creator');
     } catch (error: any) {
       toast.error(error.message || 'Fehler beim Erstellen');
@@ -181,7 +188,10 @@ export default function OnboardingPage() {
       if (!res.ok) throw new Error('Failed to invite');
       toast.success('Einladung gesendet!');
       setStep('done');
-      setTimeout(() => router.push('/dashboard'), 1500);
+      // Nur automatisch weiterleiten wenn Trial (kein Direktkauf)
+      if (!skipTrial) {
+        setTimeout(() => router.push('/dashboard'), 1500);
+      }
     } catch {
       toast.error('Fehler beim Einladen');
     } finally {
@@ -340,11 +350,17 @@ export default function OnboardingPage() {
               <div className="flex gap-3">
                 <button
                   type="button"
-                  onClick={() => setStep('done')}
+                  onClick={() => {
+                    if (skipTrial) {
+                      startCheckout();
+                    } else {
+                      setStep('done');
+                    }
+                  }}
                   className="flex-1 px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors font-medium flex items-center justify-center gap-2"
                 >
                   <SkipForward className="w-4 h-4" />
-                  Überspringen
+                  {skipTrial ? 'Direkt zur Zahlung' : 'Überspringen'}
                 </button>
                 <button
                   type="submit"
