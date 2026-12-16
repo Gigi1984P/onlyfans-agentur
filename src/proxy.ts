@@ -5,6 +5,7 @@ const isPublicRoute = createRouteMatcher([
   '/sign-in(.*)',
   '/sign-up(.*)',
   '/onboarding',
+  '/checkout',
   '/api/webhooks/(.*)',
   '/api/inngest',
   '/api/migrate',
@@ -29,6 +30,7 @@ const isPublicRoute = createRouteMatcher([
   '/api/creator-portal(.*)',
   '/api/tenant/resolve',
   '/api/webhooks/stripe',
+  '/api/checkout/guest',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
