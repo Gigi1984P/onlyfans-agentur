@@ -6,7 +6,7 @@ import {
   Zap, Users, CalendarDays, MessageSquare, BarChart3,
   Shield, Sparkles, ArrowRight, Play, Star, Check,
   ChevronDown, TrendingUp, Lock, Globe, Clock, Heart,
-  User, Gift, Calendar,
+  User, Gift, Calendar, CreditCard,
 } from 'lucide-react';
 import { CookieBanner } from '@/components/landing/cookie-banner';
 import {
@@ -687,14 +687,14 @@ export default function LandingPage() {
                     </Link>
 
                     <Link
-                      href={`/sign-up?plan=${plan.slug}&billing=${landingBillingCycle}&trial=false`}
+                      href={`/checkout?plan=${plan.slug}&billing=${landingBillingCycle}`}
                       className={`block w-full text-center py-3 rounded-xl font-medium transition-colors flex items-center justify-center gap-2 ${
                         plan.highlighted
                           ? 'bg-pink-500 hover:bg-pink-600 text-white'
                           : 'bg-gray-800 hover:bg-gray-700 text-white'
                       }`}
                     >
-                      <Gift className="w-4 h-4" />
+                      <CreditCard className="w-4 h-4" />
                       Sofort kaufen
                       <ArrowRight className="w-4 h-4" />
                     </Link>
