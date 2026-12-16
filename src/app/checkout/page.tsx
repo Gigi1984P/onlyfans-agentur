@@ -6,7 +6,7 @@ import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 import {
   CreditCard, Mail, ArrowRight, Loader2, Check, Shield,
-  Lock, Star, Users, Zap, Calendar, Clock, Sparkles, ChevronLeft
+  Lock, Users, Zap, Calendar, Clock, Sparkles, ChevronLeft
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -26,7 +26,6 @@ function CheckoutForm() {
     priceMonthly: number;
     priceYearly: number;
     features: string[];
-    testimonial: { quote: string; author: string; role: string };
   }> = {
     creator: {
       name: 'Creator',
@@ -41,11 +40,6 @@ function CheckoutForm() {
         'Basis Analytics',
         '5 GB Speicher',
       ],
-      testimonial: {
-        quote: 'Endlich habe ich alles an einem Ort. Der Kalender allein hat mir 10 Stunden pro Woche gespart.',
-        author: 'Lisa M.',
-        role: 'Solo Creator, Berlin'
-      }
     },
     growth: {
       name: 'Growth',
@@ -62,11 +56,6 @@ function CheckoutForm() {
         'Revenue Tracking',
         'Contract Management',
       ],
-      testimonial: {
-        quote: 'Von 3 auf 12 Creator skaliert – ohne zusätzliches Personal. Das hat unsere Agentur komplett verändert.',
-        author: 'Mark S.',
-        role: 'Agency Owner, Hamburg'
-      }
     },
     agency: {
       name: 'Agency',
@@ -83,11 +72,6 @@ function CheckoutForm() {
         'Custom Integrations',
         'Dedicated Account Manager',
       ],
-      testimonial: {
-        quote: 'Mit der Agency-Version haben wir unsere komplette Pipeline automatisiert. Der ROI ist immens.',
-        author: 'Sophie K.',
-        role: 'Operations Lead, München'
-      }
     },
   };
 
@@ -218,27 +202,6 @@ function CheckoutForm() {
                     {feature}
                   </div>
                 ))}
-              </div>
-            </div>
-
-            {/* Testimonial */}
-            <div className="bg-gray-900/50 rounded-2xl border border-gray-800 p-6">
-              <div className="flex items-center gap-1 mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-pink-500 text-pink-500" />
-                ))}
-              </div>
-              <blockquote className="text-gray-300 text-sm leading-relaxed mb-4">
-                "{plan.testimonial.quote}"
-              </blockquote>
-              <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-pink-500/20 text-pink-400 text-xs font-bold">
-                  {plan.testimonial.author.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div className="text-sm">
-                  <div className="font-medium">{plan.testimonial.author}</div>
-                  <div className="text-gray-500 text-xs">{plan.testimonial.role}</div>
-                </div>
               </div>
             </div>
 
