@@ -32,7 +32,13 @@ export async function POST(req: Request) {
   try {
     switch (event.type) {
       case 'checkout.session.completed': {
-        const session = event.data.object as any;
+        let session = event.data.object as any;
+        
+        // Thin Events: object ist nur eine ID → per API nachladen
+        if (typeof session === 'string') {
+          session = await stripe.checkout.sessions.retrieve(session);
+        }
+        
         const tenantId = session.metadata?.tenantId;
         const planSlug = session.metadata?.planSlug;
         const planId = session.metadata?.planId;
@@ -68,7 +74,10 @@ export async function POST(req: Request) {
       }
 
       case 'invoice.paid': {
-        const invoice = event.data.object as any;
+        let invoice = event.data.object as any;
+        if (typeof invoice === 'string') {
+          invoice = await stripe.invoices.retrieve(invoice);
+        }
         const customerId = invoice.customer;
 
         if (customerId) {
@@ -86,7 +95,10 @@ export async function POST(req: Request) {
       }
 
       case 'invoice.payment_failed': {
-        const invoice = event.data.object as any;
+        let invoice = event.data.object as any;
+        if (typeof invoice === 'string') {
+          invoice = await stripe.invoices.retrieve(invoice);
+        }
         const customerId = invoice.customer;
 
         if (customerId) {
@@ -103,7 +115,10 @@ export async function POST(req: Request) {
       }
 
       case 'customer.subscription.updated': {
-        const subscription = event.data.object as any;
+        let subscription = event.data.object as any;
+        if (typeof subscription === 'string') {
+          subscription = await stripe.subscriptions.retrieve(subscription);
+        }
         const customerId = subscription.customer;
         const status = subscription.status;
         const currentPeriodEnd = subscription.current_period_end;
@@ -128,7 +143,10 @@ export async function POST(req: Request) {
       }
 
       case 'customer.subscription.deleted': {
-        const subscription = event.data.object as any;
+        let subscription = event.data.object as any;
+        if (typeof subscription === 'string') {
+          subscription = await stripe.subscriptions.retrieve(subscription);
+        }
         const customerId = subscription.customer;
 
         if (customerId) {
