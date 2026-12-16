@@ -138,7 +138,7 @@ function generateCode(): string {
 - Löscht Code aus DB nach erfolgreicher Verifizierung
 - Setzt Cookie `2fa-verified=true` (Max-Age: 86400 Sekunden = 24h)
 
-**3. Middleware-Prüfung (`middleware.ts`):**
+**3. Middleware-Prüfung (`proxy.ts`):**
 ```typescript
 // Public Routes (keine 2FA-Prüfung):
 // /sign-in, /sign-up, /onboarding, /verify-2fa
