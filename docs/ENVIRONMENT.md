@@ -50,7 +50,7 @@ Diese Variablen werden in `.env.local` (lokal) oder als Vercel Environment Varia
 |----------|-------------|---------|
 | `UPSTASH_REDIS_REST_URL` | Upstash Redis URL | – |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis Token | – |
-| `NEXT_PUBLIC_APP_URL` | Öffentliche App-URL | `https://onlyfans-agentur.vercel.app` |
+| `NEXT_PUBLIC_APP_URL` | Öffentliche App-URL | `https://zylerio.vercel.app` |
 
 ---
 
@@ -74,7 +74,7 @@ REVOLUT_API_KEY=sk_xxxxxxxxxxxxxxxxx
 REVOLUT_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxx
 
 # App URL
-NEXT_PUBLIC_APP_URL=https://onlyfans-agentur.vercel.app
+NEXT_PUBLIC_APP_URL=https://zylerio.vercel.app
 ```
 
 ---

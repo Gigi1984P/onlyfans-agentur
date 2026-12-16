@@ -84,14 +84,14 @@ Das Schema ist in PostgreSQL (Hostinger VM) implementiert. Drizzle ORM verwendet
 
 ---
 
-### `creators` – OnlyFans-Creator
+### `creators` – Influencer-Creator
 
 | Spalte | Typ | Beschreibung |
 |--------|-----|-------------|
 | `id` | SERIAL PK | Interne ID |
 | `tenant_id` | INTEGER FK → tenants | Zugehörige Agentur |
 | `display_name` | VARCHAR(255) | Anzeigename |
-| `onlyfans_username` | VARCHAR(255) | OnlyFans-Handle |
+| `onlyfans_username` | VARCHAR(255) | Influencer-Handle |
 | `notes` | TEXT | Interne Notizen |
 | `revenue_share` | INTEGER | Umsatzbeteiligung in % |
 | `is_active` | BOOLEAN | Aktiv / Inaktiv |

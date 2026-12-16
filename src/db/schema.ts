@@ -74,7 +74,7 @@ export const usersRelations = relations(users, ({ one, many }) => ({
   chatSessions: many(chatSessions),
 }));
 
-// Creators = OnlyFans-Creator, die die Agentur betreut
+// Creators = Influencer-Creator, die die Agentur betreut
 export const creators = pgTable('creators', {
   id: serial('id').primaryKey(),
   tenantId: integer('tenant_id').references(() => tenants.id).notNull(),

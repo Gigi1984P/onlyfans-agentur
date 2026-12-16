@@ -1,5 +1,5 @@
 config:
-  target: "https://onlyfans-agentur.vercel.app"
+  target: "https://zylerio.vercel.app"
   phases:
     - duration: 60
       arrivalRate: 5

@@ -1,7 +1,7 @@
 import { Inngest } from 'inngest';
 
 export const inngest = new Inngest({
-  id: 'onlyfans-agentur',
+  id: 'zylerio',
   eventKey: process.env.INNGEST_EVENT_KEY,
 });
 

@@ -161,7 +161,7 @@ export async function POST(request: Request) {
         list: finalEnums.map((r: any) => r.typname),
       },
       results,
-      healthCheck: 'https://onlyfans-agentur.vercel.app/api/health/db',
+      healthCheck: 'https://zylerio.vercel.app/api/health/db',
     });
 
   } catch (error: any) {

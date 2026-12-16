@@ -34,7 +34,7 @@ const isPublicRoute = createRouteMatcher([
 export default clerkMiddleware(async (auth, req) => {
   // White-Label: Custom Domain → Tenant Lookup
   const host = req.headers.get('host') || '';
-  const isMainDomain = host.includes('onlyfans-agentur.vercel.app') || host.includes('localhost');
+  const isMainDomain = host.includes('zylerio.vercel.app') || host.includes('localhost');
   if (!isMainDomain) {
     try {
       const resolveUrl = new URL('/api/tenant/resolve', req.url);

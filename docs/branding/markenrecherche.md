@@ -1,7 +1,7 @@
 # Branding-Recherche: Markenname & Domain
 
 **Datum:** 14. Dezember 2026  
-**Projekt:** OnlyFans-Agentur SaaS-Plattform  
+**Projekt:** Influencer-Agentur SaaS-Plattform  
 **Status:** Abgeschlossen — Empfehlung ausgesprochen  
 **Methode:** RDAP (offizieller WHOIS-Nachfolger) + DNS-Prüfung + Google-Suche
 
@@ -217,7 +217,7 @@
 ## 10. Quellen
 
 - crmchat.ai – Infloww/CreatorHero/OnlyMonster Alternatives (Nov 2026)
-- fanstracker.com – OnlyFans CRM Comparison (Okt 2026)
+- fanstracker.com – Influencer CRM Comparison (Okt 2026)
 - creatorhero.com – Best CRM for OFM (Dez 2026)
 - Domain-Checks via RDAP (rdap.verisign-grs.com), durchgeführt am 14.12.2026
 - DNS-Checks via Python socket (NXDOMAIN-Prüfung)

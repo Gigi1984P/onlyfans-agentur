@@ -12,7 +12,7 @@ Das Creator Onboarding ist ein 7-Schritte-Wizard, der neue Creator durch den Ein
 ┌─────────────────────────────────────────────────────────────┐
 │  Schritt 1: Profil anlegen                                  │
 │  • Foto hochladen                                           │
-│  • OnlyFans Username                                        │
+│  • Influencer Username                                        │
 │  • Social Media Links                                       │
 ├─────────────────────────────────────────────────────────────┤
 │  Schritt 2: Vertrag & Compliance                          │
@@ -26,7 +26,7 @@ Das Creator Onboarding ist ein 7-Schritte-Wizard, der neue Creator durch den Ein
 │  • Upload-Zeitplan festlegen                               │
 ├─────────────────────────────────────────────────────────────┤
 │  Schritt 4: Accounts verbinden                             │
-│  • OnlyFans Account verbinden                              │
+│  • Influencer Account verbinden                              │
 │  • Social Media verknüpfen                                 │
 │  • Analytics-Tracking einrichten                           │
 ├─────────────────────────────────────────────────────────────┤

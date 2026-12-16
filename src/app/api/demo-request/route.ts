@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
       // Admin-E-Mail
       if (process.env.ADMIN_EMAIL) {
         await resend.emails.send({
-          from: 'OnlyFans Agentur <noreply@onlyfans-agentur.de>',
+          from: 'Zylerio <noreply@zylerio.de>',
           to: process.env.ADMIN_EMAIL,
           subject: `Neue Demo-Buchung von ${name}`,
           html: `<!DOCTYPE html><html><head><style>body{font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;}h2{color:#ec4899;}table{width:100%;border-collapse:collapse;margin:16px 0;}td{padding:8px;border-bottom:1px solid #eee;}td:first-child{font-weight:600;width:140px;color:#666;}</style></head><body><h2>Neue Demo-Buchung</h2><table><tr><td>Name</td><td>${name}</td></tr><tr><td>E-Mail</td><td>${email}</td></tr><tr><td>Telefon</td><td>${phone || '-'}</td></tr><tr><td>Agentur</td><td>${agencyName || '-'}</td></tr><tr><td>Creator-Anzahl</td><td>${creators || '-'}</td></tr><tr><td>Termin</td><td>${formattedDate}</td></tr><tr><td>Nachricht</td><td>${message || '-'}</td></tr></table></body></html>`,
@@ -51,10 +51,10 @@ export async function POST(req: NextRequest) {
 
       // Bestätigungs-E-Mail an Nutzer
       await resend.emails.send({
-        from: 'OnlyFans Agentur <noreply@onlyfans-agentur.de>',
+        from: 'Zylerio <noreply@zylerio.de>',
         to: email,
-        subject: scheduledAt ? 'Dein Demo-Termin ist bestätigt' : 'Deine Demo-Anfrage bei OnlyFans Agentur',
-        html: `<!DOCTYPE html><html><head><style>body{font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;}h2{color:#ec4899;}.box{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin:20px 0;}</style></head><body><h2>Hallo ${name},</h2><p>vielen Dank für deine Demo-Anfrage.</p>${scheduledAt ? `<div class="box"><p style="margin:0;font-weight:600;">Dein Termin ist bestätigt:</p><p style="margin:8px 0 0;font-size:18px;color:#ec4899;">${formattedDate}</p></div><p>Wir melden uns bei dir mit dem Video-Call-Link.</p>` : `<p>Wir melden uns innerhalb von 24 Stunden bei dir, um einen Termin zu vereinbaren.</p>`}<p>Bei Fragen erreichst du uns unter <a href="mailto:info@gianluigi-plantone.de">info@gianluigi-plantone.de</a>.</p><p>Beste Grüße,<br/>Das OnlyFans Agentur Team</p></body></html>`,
+        subject: scheduledAt ? 'Dein Demo-Termin ist bestätigt' : 'Deine Demo-Anfrage bei Zylerio',
+        html: `<!DOCTYPE html><html><head><style>body{font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;}h2{color:#ec4899;}.box{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin:20px 0;}</style></head><body><h2>Hallo ${name},</h2><p>vielen Dank für deine Demo-Anfrage.</p>${scheduledAt ? `<div class="box"><p style="margin:0;font-weight:600;">Dein Termin ist bestätigt:</p><p style="margin:8px 0 0;font-size:18px;color:#ec4899;">${formattedDate}</p></div><p>Wir melden uns bei dir mit dem Video-Call-Link.</p>` : `<p>Wir melden uns innerhalb von 24 Stunden bei dir, um einen Termin zu vereinbaren.</p>`}<p>Bei Fragen erreichst du uns unter <a href="mailto:info@gianluigi-plantone.de">info@gianluigi-plantone.de</a>.</p><p>Beste Grüße,<br/>Das Zylerio Team</p></body></html>`,
       });
     } catch (emailErr) {
       console.error('Demo e-mail failed (non-fatal):', emailErr);

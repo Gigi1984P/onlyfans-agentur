@@ -22,7 +22,7 @@ export function PublicHeader() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-500/10 text-pink-400">
             <Zap className="h-5 w-5" />
           </div>
-          <span className="text-lg font-bold tracking-tight">OnlyFans Agentur</span>
+          <span className="text-lg font-bold tracking-tight">Zylerio</span>
         </Link>
 
         {/* Desktop Nav */}

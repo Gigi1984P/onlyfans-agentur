@@ -1,6 +1,6 @@
 # Zylerio — Brand Identity
 
-**Projekt:** OnlyFans-Agentur SaaS-Plattform  
+**Projekt:** Influencer-Agentur SaaS-Plattform  
 **Markenname:** Zylerio  
 **Status:** Entwurf — zur Freigabe
 
@@ -20,13 +20,13 @@
 
 ## 2. Mission
 
-Wir machen OnlyFans-Agenturen profitabler, indem wir Chaos in Struktur verwandeln. Unsere Plattform verbindet Creator, Fans und Agentur-Teams an einem Ort — mit klaren Workflows, automatisierter Kommunikation und datengetriebenen Entscheidungen.
+Wir machen Influencer-Agenturen profitabler, indem wir Chaos in Struktur verwandeln. Unsere Plattform verbindet Creator, Fans und Agentur-Teams an einem Ort — mit klaren Workflows, automatisierter Kommunikation und datengetriebenen Entscheidungen.
 
 ---
 
 ## 3. Vision
 
-Zylerio wird zum Standard-Tool für professionelle OnlyFans-Agenturen weltweit. Wir ermöglichen es Agenturen, ihre Creator skalierbar zu managen, ohne dabei die menschliche Bindung zu Fans zu verlieren.
+Zylerio wird zum Standard-Tool für professionelle Influencer-Management-Agenturen weltweit. Wir ermöglichen es Agenturen, ihre Creator skalierbar zu managen, ohne dabei die menschliche Bindung zu Fans zu verlieren.
 
 ---
 
@@ -45,7 +45,7 @@ Zylerio wird zum Standard-Tool für professionelle OnlyFans-Agenturen weltweit. 
 
 ### 5.1 Marktposition
 
-**Segment:** B2B SaaS für OnlyFans-Management-Agenturen  
+**Segment:** B2B SaaS für Influencer-Management-Agenturen  
 **Preisniveau:** Mid-Market (€19–€99/Monat)  
 **Differenzierung:** All-in-One Plattform statt punktueller Tools
 
@@ -60,7 +60,7 @@ Zylerio wird zum Standard-Tool für professionelle OnlyFans-Agenturen weltweit. 
 
 ### 5.3 Elevator Pitch
 
-> Zylerio ist das CRM für OnlyFans-Agenturen. Statt zwischen Excel, Telegram und fünf Tools zu jonglieren, managen Creator, Chatter und Agentur-Inhaber alles an einem Ort — von Fan-Chat-Management über automatisierte DM-Sequenzen bis zur Revenue-Analyse.
+> Zylerio ist das CRM für Influencer-Agenturen. Statt zwischen Excel, Telegram und fünf Tools zu jonglieren, managen Creator, Chatter und Agentur-Inhaber alles an einem Ort — von Fan-Chat-Management über automatisierte DM-Sequenzen bis zur Revenue-Analyse.
 
 ---
 

@@ -35,10 +35,10 @@ export function PublicFooter() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-500/10 text-pink-400">
                 <Zap className="h-5 w-5" />
               </div>
-              <span className="text-lg font-bold tracking-tight">OnlyFans Agentur</span>
+              <span className="text-lg font-bold tracking-tight">Zylerio</span>
             </Link>
             <p className="mb-4 text-sm text-gray-500 leading-relaxed">
-              Die komplette SaaS-Lösung für OnlyFans-Agenturen. Content-Planung, Chat-Management und Team-Koordination.
+              Die komplette SaaS-Lösung für Influencer-Management-Agenturen. Content-Planung, Chat-Management und Team-Koordination.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export function PublicFooter() {
           ))}
         </div>
         <p className="mt-10 text-center text-xs text-gray-600 border-t border-gray-800/60 pt-6">
-          © {new Date().getFullYear()} OnlyFans Agentur SaaS. Alle Rechte vorbehalten.
+          © {new Date().getFullYear()} Zylerio. Alle Rechte vorbehalten.
         </p>
       </div>
     </footer>

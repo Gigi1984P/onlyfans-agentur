@@ -100,7 +100,7 @@ export default function TwoFactorSettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onlyfans-agentur-backup-codes.txt';
+    a.download = 'zylerio-backup-codes.txt';
     a.click();
     URL.revokeObjectURL(url);
   };

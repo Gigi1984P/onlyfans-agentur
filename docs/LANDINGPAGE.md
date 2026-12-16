@@ -3,7 +3,7 @@
 ## Übersicht
 
 Die Plattform hat zwei Conversion-getunete Landingpages:
-1. **Agency Landingpage** (`/`) – Für OnlyFans-Agenturen
+1. **Agency Landingpage** (`/`) – Für Influencer-Agenturen
 2. **Creator Landingpage** (`/for-creators`) – Für Einzel-Creator
 
 ---
@@ -11,7 +11,7 @@ Die Plattform hat zwei Conversion-getunete Landingpages:
 ## 1. Agency Landingpage (`/`)
 
 ### Hero-Bereich
-- Headline: "Scale deine OnlyFans Agency mit KI"
+- Headline: "Scale deine Influencer Agency mit KI"
 - Subheadline mit Value Proposition
 - CTA-Button → Clerk Sign-Up
 - Trust Badges: "DSGVO-konform", "SSL-verschlüsselt", "99.9% Uptime"
@@ -62,7 +62,7 @@ Die Plattform hat zwei Conversion-getunete Landingpages:
 ## 2. Creator Landingpage (`/for-creators`)
 
 ### Hero-Bereich
-- Headline: "Verdoppel deinen OnlyFans-Umsatz – Solo oder mit uns"
+- Headline: "Verdoppel deinen Influencer-Umsatz – Solo oder mit uns"
 - Fokus auf Einzel-Creator
 - CTA: Solo Plan auswählen
 

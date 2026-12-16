@@ -264,7 +264,7 @@ export default function PipelinePage() {
                     onChange={(e) => setFormData({ ...formData, platform: e.target.value })}
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
                   >
-                    <option value="onlyfans">OnlyFans</option>
+                    <option value="onlyfans">Influencer</option>
                     <option value="instagram">Instagram</option>
                     <option value="twitter">Twitter/X</option>
                     <option value="tiktok">TikTok</option>

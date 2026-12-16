@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const FROM_EMAIL = process.env.FROM_EMAIL || 'noreply@onlyfans-agentur.de';
+const FROM_EMAIL = process.env.FROM_EMAIL || 'noreply@zylerio.de';
 
 export interface EmailPayload {
   to: string | string[];
@@ -17,7 +17,7 @@ function emailLayout(content: string, previewText?: string): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OnlyFans-Agentur</title>
+  <title>Influencer-Agentur</title>
   <style>
     body { margin: 0; padding: 0; background-color: #0f0f0f; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     .wrapper { max-width: 600px; margin: 0 auto; background-color: #111; }
@@ -42,15 +42,15 @@ function emailLayout(content: string, previewText?: string): string {
   ${previewText ? `<div style="display:none;font-size:1px;color:#0f0f0f;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">${previewText}</div>` : ''}
   <div class="wrapper">
     <div class="header">
-      <h1>OnlyFans<span>-Agentur</span></h1>
+      <h1>Influencer<span>-Agentur</span></h1>
     </div>
     <div class="content">
       ${content}
     </div>
     <div class="footer">
-      <p>OnlyFans-Agentur by Gianluigi Plantone</p>
+      <p>Influencer-Agentur by Gianluigi Plantone</p>
       <p>Rauhe Hardt 1c, 58642 Iserlohn, Deutschland</p>
-      <p style="margin-top: 12px;"><a href="https://onlyfans-agentur.vercel.app">Website besuchen</a> · <a href="mailto:info@gianluigi-plantone.de">Support</a></p>
+      <p style="margin-top: 12px;"><a href="https://zylerio.vercel.app">Website besuchen</a> · <a href="mailto:info@gianluigi-plantone.de">Support</a></p>
     </div>
   </div>
 </body>
@@ -99,7 +99,7 @@ export async function sendTrialReminderEmail(
 
   const html = emailLayout(`
     <p>Hallo <strong>${tenantName}</strong>,</p>
-    <p>Dein Trial-Zugang für die OnlyFans-Agentur Software endet in <span class="highlight">${daysLeft} Tagen</span> (${formattedDate}).</p>
+    <p>Dein Trial-Zugang für die Influencer-Agentur Software endet in <span class="highlight">${daysLeft} Tagen</span> (${formattedDate}).</p>
     <div class="box">
       <p style="margin:0;font-size:14px;color:#999;">Nach dem Trial verlierst du den Zugriff auf deine Daten, es sei denn, du upgradest rechtzeitig.</p>
     </div>
@@ -110,7 +110,7 @@ export async function sendTrialReminderEmail(
 
   return sendEmail({
     to,
-    subject: `Dein Trial endet in ${daysLeft} Tagen – OnlyFans-Agentur`,
+    subject: `Dein Trial endet in ${daysLeft} Tagen – Influencer-Agentur`,
     html,
   });
 }
@@ -131,7 +131,7 @@ export async function sendTrialExpiredEmail(
 
   return sendEmail({
     to,
-    subject: 'Dein Trial ist abgelaufen – OnlyFans-Agentur',
+    subject: 'Dein Trial ist abgelaufen – Influencer-Agentur',
     html,
   });
 }
@@ -152,7 +152,7 @@ export async function sendPaymentFailedEmail(
 
   return sendEmail({
     to,
-    subject: 'Zahlung fehlgeschlagen – OnlyFans-Agentur',
+    subject: 'Zahlung fehlgeschlagen – Influencer-Agentur',
     html,
   });
 }

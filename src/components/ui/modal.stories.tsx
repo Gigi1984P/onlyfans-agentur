@@ -45,7 +45,7 @@ export const WithForm: Story = {
         <div>
           <label className="block text-sm text-gray-400 mb-1">Plattform</label>
           <select className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white">
-            <option>OnlyFans</option>
+            <option>Influencer</option>
             <option>Instagram</option>
           </select>
         </div>

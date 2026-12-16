@@ -58,8 +58,8 @@ npx drizzle-kit push --force
 ### 2.1 Neue Application erstellen
 
 1. dashboard.clerk.com → Add Application
-2. Name: `OnlyFans Agentur SaaS`
-3. Redirect URL nach Sign-In: `https://onlyfans-agentur.vercel.app/dashboard`
+2. Name: `Zylerio SaaS`
+3. Redirect URL nach Sign-In: `https://zylerio.vercel.app/dashboard`
 
 ### 2.2 Keys kopieren
 
@@ -69,7 +69,7 @@ npx drizzle-kit push --force
 ### 2.3 Webhook einrichten
 
 1. Configure → Webhooks → Add Endpoint
-2. URL: `https://onlyfans-agentur.vercel.app/api/webhooks/clerk`
+2. URL: `https://zylerio.vercel.app/api/webhooks/clerk`
 3. Events aktivieren:
    - `user.created`
    - `user.updated`
@@ -83,7 +83,7 @@ npx drizzle-kit push --force
 ### 3.1 Neues Projekt
 
 1. vercel.com → Add New Project
-2. GitHub-Repository importieren: `Gigi1984P/onlyfans-agentur`
+2. GitHub-Repository importieren: `Gigi1984P/zylerio`
 3. Framework Preset: Next.js
 
 ### 3.2 Environment Variables
@@ -101,7 +101,7 @@ In Project Settings → Environment Variables:
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase Service Role Key | Production |
 | `REVOLUT_API_KEY` | Revolut API Key | Production |
 | `REVOLUT_WEBHOOK_SECRET` | Revolut Webhook Secret | Production |
-| `APP_URL` | `https://onlyfans-agentur.vercel.app` | Production |
+| `APP_URL` | `https://zylerio.vercel.app` | Production |
 | `VERCEL_TOKEN` | Vercel Token (für CI/CD) | GitHub Secret |
 | `VERCEL_ORG_ID` | Vercel Organization ID | GitHub Secret |
 | `VERCEL_PROJECT_ID` | Vercel Project ID | GitHub Secret |
@@ -129,7 +129,7 @@ Folgende Secrets anlegen:
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase Service Role Key |
 | `REVOLUT_API_KEY` | Revolut API Key |
 | `REVOLUT_WEBHOOK_SECRET` | Revolut Webhook Secret |
-| `APP_URL` | `https://onlyfans-agentur.vercel.app` |
+| `APP_URL` | `https://zylerio.vercel.app` |
 | `VERCEL_TOKEN` | Vercel Token (vercel.com/account/tokens) |
 | `VERCEL_ORG_ID` | Vercel Org ID (aus Project Settings) |
 | `VERCEL_PROJECT_ID` | Vercel Project ID (aus Project Settings) |
@@ -180,7 +180,7 @@ Ab jetzt wird bei jedem Push auf `master` automatisch deployt.
 
 ## Schritt 6: Ersten User als SaaS-Admin einrichten
 
-1. App öffnen: https://onlyfans-agentur.vercel.app
+1. App öffnen: https://zylerio.vercel.app
 2. Mit Clerk anmelden (Sign-Up)
 3. Onboarding durchführen (Agentur erstellen)
 4. In der Datenbank (lokal via `psql` oder direkt auf Hostinger VM):
@@ -205,7 +205,7 @@ Supabase führt automatisch tägliche Backups durch. Manuelles Backup:
 npm run backup
 ```
 
-Backups werden als ZIP zu Supabase Storage hochgeladen (Bucket: `backups/onlyfans-agentur`). Retention: 7 Tage.
+Backups werden als ZIP zu Supabase Storage hochgeladen (Bucket: `backups/zylerio`). Retention: 7 Tage.
 
 ### Logs
 

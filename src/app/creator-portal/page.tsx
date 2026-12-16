@@ -196,7 +196,7 @@ function CreatorPortalContent() {
                     >
                       <div>
                         <p className="text-sm font-medium">{formatDate(r.periodStart)} – {formatDate(r.periodEnd)}</p>
-                        <p className="text-xs text-gray-500">{r.platform || 'OnlyFans'}</p>
+                        <p className="text-xs text-gray-500">{r.platform || 'Influencer'}</p>
                       </div>
                       <p className="text-sm font-semibold text-green-400">{formatMoney(r.amount)}</p>
                     </div>
@@ -221,7 +221,7 @@ function CreatorPortalContent() {
                   >
                     <div>
                       <p className="text-sm font-medium">{formatDate(r.periodStart)} – {formatDate(r.periodEnd)}</p>
-                      <p className="text-xs text-gray-500">{r.platform || 'OnlyFans'}</p>
+                      <p className="text-xs text-gray-500">{r.platform || 'Influencer'}</p>
                     </div>
                     <p className="text-sm font-semibold text-green-400">{formatMoney(r.amount)}</p>
                   </div>
@@ -302,7 +302,7 @@ function CreatorPortalContent() {
         )}
 
         <div className="mt-8 pt-6 border-t border-gray-800 text-center text-xs text-gray-600">
-          <p>Erstellt mit OnlyFans Agentur SaaS · Nur für autorisierte Creator</p>
+          <p>Erstellt mit Zylerio SaaS · Nur für autorisierte Creator</p>
         </div>
       </div>
     </div>

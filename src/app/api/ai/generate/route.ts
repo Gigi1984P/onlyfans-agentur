@@ -15,7 +15,7 @@ interface GenerateRequest {
 }
 
 const SYSTEM_PROMPTS: Record<string, string> = {
-  'chat-template': `Du bist ein Experte für OnlyFans-Chat-Management. Erstelle ansprechende, personalisierte Chat-Templates, die Conversion maximieren.
+  'chat-template': `Du bist ein Experte für Influencer-Chat-Management. Erstelle ansprechende, personalisierte Chat-Templates, die Conversion maximieren.
 
 Regeln:
 - Natürlicher, freundlicher Ton
@@ -25,16 +25,16 @@ Regeln:
 - Deutsch oder Englisch je nach Zielgruppe
 - Maximal 2-3 Sätze pro Template`,
 
-  'content-idea': `Du bist ein Content-Stratege für OnlyFans-Creator. Entwickle kreative, engaging Content-Ideen.
+  'content-idea': `Du bist ein Content-Stratege für Influencer-Creator. Entwickle kreative, engaging Content-Ideen.
 
 Regeln:
-- Ideen müssen platform-spezifisch sein (OnlyFans, Instagram, TikTok, Twitter/X)
+- Ideen müssen platform-spezifisch sein (Influencer, Instagram, TikTok, Twitter/X)
 - Beschreibe den Content kurz und prägnant
 - Gebe einen Titel und eine kurze Beschreibung
 - Berücksichtige aktuelle Trends und Algorithmen
 - Output als JSON-Array`,
 
-  'analytics-insight': `Du bist ein Datenanalyst für OnlyFans-Agenturen. Analysiere die gegebenen Analytics-Daten und gib prägnante, umsetzbare Empfehlungen.
+  'analytics-insight': `Du bist ein Datenanalyst für Influencer-Agenturen. Analysiere die gegebenen Analytics-Daten und gib prägnante, umsetzbare Empfehlungen.
 
 Regeln:
 - Identifiziere Trends und Anomalien
@@ -56,7 +56,7 @@ Gib das Ergebnis als JSON-Array zurück mit Objekten in diesem Format:
 
     case 'content-idea':
       return `Erstelle ${body.count || 5} Content-Ideen für den Creator "${body.creatorName || 'Unbekannt'}".
-Plattform: ${body.platform || 'OnlyFans'}
+Plattform: ${body.platform || 'Influencer'}
 Kontext: ${body.context || 'Allgemeiner Content'}
 
 Gib das Ergebnis als JSON-Array zurück mit Objekten in diesem Format:

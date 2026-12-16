@@ -27,11 +27,11 @@ export async function POST(req: Request) {
     const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
     const baseUrl = process.env.OPENAI_BASE_URL || 'https://api.openai.com';
 
-    const prompt = `Du bist ein Experte für OnlyFans Chat-Management. Ein Fan hat gerade geschrieben:
+    const prompt = `Du bist ein Experte für Influencer Chat-Management. Ein Fan hat gerade geschrieben:
 
 "${fanMessage}"
 
-Creator Kontext: ${creatorContext || 'Standard OnlyFans Creator'}
+Creator Kontext: ${creatorContext || 'Standard Influencer Creator'}
 Gewünschter Ton: ${tone || 'flirtend, freundlich, professionell'}
 
 Gib 3 Antwort-Vorschläge zurück. Jeder Vorschlag sollte:

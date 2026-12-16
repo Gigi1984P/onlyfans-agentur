@@ -1,7 +1,7 @@
 {
-  "name": "OnlyFans Agentur",
-  "short_name": "OFA",
-  "description": "SaaS für OnlyFans Agenturen – Creator Management, Content Kalender, Analytics",
+  "name": "Zylerio",
+  "short_name": "Zylerio",
+  "description": "SaaS für Influencer-Agenturen – Creator Management, Content Kalender, Analytics",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

@@ -1,12 +1,12 @@
 openapi: 3.0.4
 info:
-  title: OnlyFans Agentur API
-  description: Multitenant OnlyFans Management SaaS API
+  title: Zylerio API
+  description: Multitenant Influencer Management SaaS API
   version: 0.1.0
   contact:
     name: Gigi1984P
 servers:
-  - url: https://onlyfans-agentur.vercel.app/api
+  - url: https://zylerio.vercel.app/api
     description: Production
   - url: http://localhost:3000/api
     description: Local Development

@@ -4,7 +4,7 @@ export interface Translations {
 
 export const de: Translations = {
   app: {
-    name: 'OnlyFans Agentur',
+    name: 'Zylerio',
     tagline: 'SaaS Management',
   },
   nav: {
@@ -97,7 +97,7 @@ export const de: Translations = {
     add: 'Creator hinzufügen',
     edit: 'Creator bearbeiten',
     displayName: 'Anzeigename',
-    onlyfansUsername: 'OnlyFans Username',
+    onlyfansUsername: 'Influencer Username',
     revenueShare: 'Revenue Share (%)',
     notes: 'Notizen',
     deleteConfirm: 'Bist du sicher, dass du diesen Creator löschen möchtest?',
@@ -126,7 +126,7 @@ export const de: Translations = {
     dateTime: 'Datum & Zeit',
     platform: 'Plattform',
     platforms: {
-      onlyfans: 'OnlyFans',
+      onlyfans: 'Influencer',
       instagram: 'Instagram',
       twitter: 'Twitter/X',
       tiktok: 'TikTok',
@@ -170,7 +170,7 @@ export const de: Translations = {
 
 export const en: Translations = {
   app: {
-    name: 'OnlyFans Agency',
+    name: 'Influencer Agency',
     tagline: 'SaaS Management',
   },
   nav: {
@@ -263,7 +263,7 @@ export const en: Translations = {
     add: 'Add Creator',
     edit: 'Edit Creator',
     displayName: 'Display Name',
-    onlyfansUsername: 'OnlyFans Username',
+    onlyfansUsername: 'Influencer Username',
     revenueShare: 'Revenue Share (%)',
     notes: 'Notes',
     deleteConfirm: 'Are you sure you want to delete this creator?',
@@ -292,7 +292,7 @@ export const en: Translations = {
     dateTime: 'Date & Time',
     platform: 'Platform',
     platforms: {
-      onlyfans: 'OnlyFans',
+      onlyfans: 'Influencer',
       instagram: 'Instagram',
       twitter: 'Twitter/X',
       tiktok: 'TikTok',

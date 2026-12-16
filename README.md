@@ -1,6 +1,6 @@
-# OnlyFans-Agentur SaaS
+# Influencer-Agentur SaaS
 
-Multitenant-SaaS für OnlyFans-Agenturen. Verwalte Creator, plane Content, koordiniere Chat-Operator, behalte den Überblick über Einnahmen und lade Team-Mitglieder ein.
+Multitenant-SaaS für Influencer-Agenturen. Verwalte Creator, plane Content, koordiniere Chat-Operator, behalte den Überblick über Einnahmen und lade Team-Mitglieder ein.
 
 ## Tech Stack
 
@@ -86,9 +86,9 @@ npm run dev
 
 ## Live
 
-- **App**: https://onlyfans-agentur.vercel.app
-- **Pricing**: https://onlyfans-agentur.vercel.app/pricing
-- **Demo buchen**: https://onlyfans-agentur.vercel.app/demo
+- **App**: https://zylerio.vercel.app
+- **Pricing**: https://zylerio.vercel.app/pricing
+- **Demo buchen**: https://zylerio.vercel.app/demo
 
 ## Dokumentation
 
@@ -117,6 +117,6 @@ npm run dev
 - [x] Pricing Page
 - [x] Demo-Booking
 - [x] Massen-Upload für Content
-- [ ] Integration mit OnlyFans (sofern API verfügbar)
+- [ ] Integration mit Influencer (sofern API verfügbar)
 - [ ] Mobile App
 - [ ] Automatische Posting-Integration

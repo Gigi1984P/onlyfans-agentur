@@ -3,7 +3,7 @@
 ## Basis-URL
 
 ```
-Production: https://onlyfans-agentur.vercel.app
+Production: https://zylerio.vercel.app
 Local:      http://localhost:3000
 ```
 

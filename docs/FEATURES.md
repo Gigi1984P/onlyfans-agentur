@@ -1,8 +1,8 @@
-# OnlyFans Agentur SaaS – Feature-Übersicht
+# Zylerio SaaS – Feature-Übersicht
 
 ## Gesamtübersicht
 
-Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung für OnlyFans-Agenturen und einzelne Creator. Die Plattform ist als Multitenant-SaaS aufgebaut und unterstützt verschiedene Rollen (SaaS Admin, Agency Admin, Manager, Operator).
+Die Zylerio SaaS-Plattform bietet eine komplette Management-Lösung für Influencer-Agenturen und einzelne Creator. Die Plattform ist als Multitenant-SaaS aufgebaut und unterstützt verschiedene Rollen (SaaS Admin, Agency Admin, Manager, Operator).
 
 ---
 
@@ -57,7 +57,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 - CRUD für Creator
 - E-Mail-Adresse für direkte Kommunikation
 - Revenue Share Konfiguration
-- OnlyFans Username
+- Influencer Username
 - Aktiv/Inaktiv Status
 - Direct-Mail Button (wenn E-Mail hinterlegt)
 
@@ -86,7 +86,7 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 ### Content Kalender (`/calendar`)
 - Wochen-/Monats-Ansicht
 - Scheduled Posts
-- Platform-Auswahl (OnlyFans, Fansly, etc.)
+- Platform-Auswahl (Influencer, Fansly, etc.)
 - Media Upload
 
 ---
@@ -371,10 +371,10 @@ Die OnlyFans Agentur SaaS-Plattform bietet eine komplette Management-Lösung fü
 
 ## 16. Deployment
 
-- **Production URL**: https://onlyfans-agentur.vercel.app
-- **GitHub**: Gigi1984P/onlyfans-agentur
+- **Production URL**: https://zylerio.vercel.app
+- **GitHub**: Gigi1984P/zylerio
 - **DB**: PostgreSQL auf Hostinger VM (187.124.0.184:32782)
-- **Vercel Project**: plantone/onlyfans-agentur
+- **Vercel Project**: plantone/zylerio
 - **SSH Key**: `~/.ssh/id_ed25519_onlyfans`
 
 ### Wichtige Build-Regeln

@@ -54,7 +54,7 @@ export default function PartnerPage() {
             <span className="text-pink-500">20% Provision</span> pro Verkauf
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
-            Du hast Kontakte zu OnlyFans-Agenturen oder Creator? Empfiehl uns und verdiene 
+            Du hast Kontakte zu Influencer-Agenturen oder Creator? Empfiehl uns und verdiene 
             lebenslang 20% wiederkehrende Provision auf jeden MRR.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mb-12">

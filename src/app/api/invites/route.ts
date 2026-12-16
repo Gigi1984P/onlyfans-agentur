@@ -125,11 +125,11 @@ export async function POST(req: Request) {
 
     const emailResult = await sendEmail({
       to: email.trim().toLowerCase(),
-      subject: 'Einladung zur OnlyFans-Agentur Plattform',
+      subject: 'Einladung zur Influencer-Agentur Plattform',
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
           <h2>Du wurdest eingeladen!</h2>
-          <p>Du wurdest zur OnlyFans-Agentur Plattform eingeladen.</p>
+          <p>Du wurdest zur Influencer-Agentur Plattform eingeladen.</p>
           <p>Klicke auf den Button, um deinen Account zu erstellen:</p>
           <a href="${inviteUrl}" style="display: inline-block; padding: 12px 24px; background: #ec4899; color: white; text-decoration: none; border-radius: 6px;">Account erstellen</a>
           <p style="margin-top: 24px; color: #666; font-size: 14px;">Dieser Link ist 48 Stunden gültig.</p>

@@ -20,7 +20,7 @@ export default function AGBPage() {
         <section className="mb-8">
           <h2 className="text-xl font-semibold mb-3">1. Geltungsbereich</h2>
           <p className="text-gray-400 leading-relaxed">
-            Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für die Nutzung der Software „OnlyFans Agentur Suite“ (nachfolgend „Software“) und alle damit zusammenhängenden Dienstleistungen. Mit der Registrierung oder Nutzung der Software akzeptieren Sie diese AGB.
+            Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für die Nutzung der Software „Zylerio Suite“ (nachfolgend „Software“) und alle damit zusammenhängenden Dienstleistungen. Mit der Registrierung oder Nutzung der Software akzeptieren Sie diese AGB.
           </p>
         </section>
 

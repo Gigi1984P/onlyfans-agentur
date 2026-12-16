@@ -63,7 +63,7 @@ export async function createContact(args: {
   const body = {
     category: { id: 3, objectName: 'Category' }, // 3 = Kunde
     name: args.name,
-    description: 'Creator aus OnlyFans-Agentur',
+    description: 'Creator aus Influencer-Agentur',
     ...(args.email && { email: args.email }),
     ...(args.phone && { phone: args.phone }),
     ...(args.address && { address: args.address }),

@@ -233,7 +233,7 @@ export default function OnboardingPage() {
                   onChange={(e) => setAgencyName(e.target.value)}
                   required
                   autoFocus
-                  placeholder="Meine OnlyFans Agentur"
+                  placeholder="Meine Zylerio"
                   className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
                 />
               </div>

@@ -176,17 +176,17 @@ const welcomeEmail = inngest.createFunction(
             Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           },
           body: JSON.stringify({
-            from: process.env.FROM_EMAIL || 'noreply@onlyfans-agentur.de',
+            from: process.env.FROM_EMAIL || 'noreply@zylerio.de',
             to: email,
-            subject: 'Willkommen bei OnlyFans Agentur SaaS!',
-            text: `Hallo!\n\nwillkommen in deiner neuen OnlyFans Agentur Management Software.\n\nErste Schritte:\n1. Creator hinzufügen\n2. Content planen\n3. Team einladen\n\nViel Erfolg!`,
+            subject: 'Willkommen bei Zylerio SaaS!',
+            text: `Hallo!\n\nwillkommen in deiner neuen Zylerio Management Software.\n\nErste Schritte:\n1. Creator hinzufügen\n2. Content planen\n3. Team einladen\n\nViel Erfolg!`,
           }),
         });
 
         await db.insert(emailLogs).values({
           tenantId,
           type: 'welcome',
-          subject: 'Willkommen bei OnlyFans Agentur SaaS!',
+          subject: 'Willkommen bei Zylerio SaaS!',
           status: res.ok ? 'sent' : 'failed',
           sentAt: new Date(),
         });

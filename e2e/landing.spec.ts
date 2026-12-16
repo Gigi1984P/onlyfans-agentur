@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Landing Page', () => {
   test('should load and display key sections', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/OnlyFans Agentur/);
+    await expect(page).toHaveTitle(/Zylerio/);
     await expect(page.locator('text=Features')).toBeVisible();
     await expect(page.locator('text=Pricing')).toBeVisible();
     await expect(page.locator('text=Sign In')).toBeVisible();

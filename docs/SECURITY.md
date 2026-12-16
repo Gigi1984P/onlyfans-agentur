@@ -2,7 +2,7 @@
 
 ## Übersicht
 
-Diese Dokumentation beschreibt alle Sicherheitsmaßnahmen der OnlyFans Agentur SaaS-Plattform, einschließlich Firewall-Konfiguration, 2FA-Implementierung und allgemeine Sicherheitsrichtlinien.
+Diese Dokumentation beschreibt alle Sicherheitsmaßnahmen der Zylerio SaaS-Plattform, einschließlich Firewall-Konfiguration, 2FA-Implementierung und allgemeine Sicherheitsrichtlinien.
 
 ---
 

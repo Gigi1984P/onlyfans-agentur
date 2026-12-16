@@ -8,15 +8,15 @@ if (!dbUrl) { console.error('DATABASE_URL not set'); process.exit(1); }
 
 const sql = postgres(dbUrl, { max: 1 });
 
-// ── Default SaaS Email Templates für OnlyFans Agentur ──
+// ── Default SaaS Email Templates für Zylerio ──
 const templates = [
   {
     name: 'Willkommen nach Registrierung',
     category: 'onboarding',
-    subject: 'Willkommen bei OnlyFans Agentur – los geht\'s!',
+    subject: 'Willkommen bei Zylerio – los geht\'s!',
     bodyText: `Hallo {{firstName}},
 
-willkommen bei OnlyFans Agentur! Schön, dass du dabei bist.
+willkommen bei Zylerio! Schön, dass du dabei bist.
 
 Dein Account ist jetzt aktiv. Hier sind die nächsten Schritte:
 1. Logge dich ein: {{loginUrl}}
@@ -37,7 +37,7 @@ Liebe Grüße
         <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#111827;border-radius:12px;overflow:hidden;border:1px solid #374151;">
           <tr>
             <td style="background:linear-gradient(135deg,#ec4899,#8b5cf6);padding:32px;text-align:center;">
-              <h1 style="color:#fff;margin:0;font-size:24px;">OnlyFans Agentur</h1>
+              <h1 style="color:#fff;margin:0;font-size:24px;">Zylerio</h1>
             </td>
           </tr>
           <tr>
@@ -64,7 +64,7 @@ Liebe Grüße
     subject: 'Deine Testphase endet in 3 Tagen',
     bodyText: `Hallo {{firstName}},
 
-deine Testphase bei OnlyFans Agentur endet am {{trialEndsAt}}.
+deine Testphase bei Zylerio endet am {{trialEndsAt}}.
 
 Falls du weiter nutzen möchtest, aktiviere jetzt dein Abonnement:
 {{billingUrl}}
@@ -181,7 +181,7 @@ Liebe Grüße
     subject: 'Dein Abonnement wurde gekündigt',
     bodyText: `Hallo {{firstName}},
 
-dein Abonnement bei OnlyFans Agentur wurde gekündigt.
+dein Abonnement bei Zylerio wurde gekündigt.
 
 Ende der Laufzeit: {{subscriptionEndDate}}
 
@@ -214,7 +214,7 @@ Liebe Grüße
   {
     name: 'Onboarding – Erste Schritte',
     category: 'onboarding',
-    subject: 'So startest du mit OnlyFans Agentur durch',
+    subject: 'So startest du mit Zylerio durch',
     bodyText: `Hallo {{firstName}},
 
 hier ist deine Schritt-für-Schritt-Anleitung:
@@ -264,7 +264,7 @@ Liebe Grüße
     subject: 'Neu: {{featureName}} ist jetzt live!',
     bodyText: `Hallo {{firstName}},
 
-wir haben wieder an OnlyFans Agentur gearbeitet. Neu ab heute:
+wir haben wieder an Zylerio gearbeitet. Neu ab heute:
 
 {{featureName}}
 {{featureDescription}}
@@ -286,7 +286,7 @@ Liebe Grüße
       </td></tr>
       <tr><td style="padding:32px;color:#e5e7eb;line-height:1.6;">
         <p>Hallo {{firstName}},</p>
-        <p>wir haben wieder an OnlyFans Agentur gearbeitet.</p>
+        <p>wir haben wieder an Zylerio gearbeitet.</p>
         <div style="background:#1f2937;border-radius:8px;padding:20px;margin:20px 0;">
           <h3 style="margin-top:0;color:#fff;">{{featureName}}</h3>
           <p style="margin-bottom:0;">{{featureDescription}}</p>

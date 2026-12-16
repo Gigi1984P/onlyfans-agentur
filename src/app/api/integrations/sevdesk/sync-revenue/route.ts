@@ -60,7 +60,7 @@ export async function POST(req: Request) {
         creatorName: creator.displayName,
         creatorEmail: creator.email || 'kein-email@placeholder.de',
         amount: entry.amount,
-        description: `Revenue ${entry.source || 'OnlyFans'} – ${entry.periodStart?.toLocaleDateString('de-DE')}`,
+        description: `Revenue ${entry.source || 'Influencer'} – ${entry.periodStart?.toLocaleDateString('de-DE')}`,
         date: entry.periodStart ? entry.periodStart.toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
         type: 'income',
       });

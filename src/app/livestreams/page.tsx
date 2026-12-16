@@ -140,7 +140,7 @@ export default function LivestreamsPage() {
                 onChange={(e) => setFormData({ ...formData, platform: e.target.value })}
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
               >
-                <option value="onlyfans">OnlyFans</option>
+                <option value="onlyfans">Influencer</option>
                 <option value="instagram">Instagram Live</option>
                 <option value="tiktok">TikTok Live</option>
                 <option value="youtube">YouTube Live</option>

@@ -130,7 +130,7 @@ export default function MigratePage() {
       <div className="migrate-wrap">
         <div className="migrate-container">
           <h1 className="migrate-h1">🚀 Supabase Migration</h1>
-          <p className="migrate-sub">OnlyFans-Agentur Datenbank einrichten</p>
+          <p className="migrate-sub">Influencer-Agentur Datenbank einrichten</p>
 
           <div className="migrate-group">
             <label className="migrate-label">Migration Secret</label>

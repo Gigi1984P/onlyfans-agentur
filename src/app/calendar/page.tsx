@@ -294,7 +294,7 @@ export default function CalendarPage() {
 
       {/* Legend */}
       <div className="flex flex-wrap gap-4 mt-4 text-xs text-gray-400">
-        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.onlyfans }} /> OnlyFans</div>
+        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.onlyfans }} /> Influencer</div>
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.instagram }} /> Instagram</div>
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.twitter }} /> Twitter/X</div>
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full" style={{ background: PLATFORM_COLORS.tiktok }} /> TikTok</div>
@@ -373,7 +373,7 @@ export default function CalendarPage() {
                 disabled={!canManage}
                 className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <option value="onlyfans">OnlyFans</option>
+                <option value="onlyfans">Influencer</option>
                 <option value="instagram">Instagram</option>
                 <option value="twitter">Twitter/X</option>
                 <option value="tiktok">TikTok</option>

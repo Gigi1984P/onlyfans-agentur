@@ -113,7 +113,7 @@ Ausnahme: Formelle Dokumente (AGB, Datenschutzerklärung).
 ```
 —
 Zylerio
-Das CRM für OnlyFans-Agenturen
+Das CRM für Influencer-Agenturen
 zylerio.com
 ```
 

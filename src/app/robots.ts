@@ -14,6 +14,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/dashboard/', '/creators/', '/calendar/', '/tasks/', '/settings/', '/api/'],
       },
     ],
-    sitemap: 'https://onlyfans-agentur.vercel.app/sitemap.xml',
+    sitemap: 'https://zylerio.vercel.app/sitemap.xml',
   };
 }

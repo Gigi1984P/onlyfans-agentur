@@ -10,7 +10,7 @@ Letzte Aktualisierung: 10. Dezember 2026
 |---|---------|-------------|--------|
 | 1 | **Analytics-Dashboard mit Charts** | Recharts-Charts für Subscribers, Earnings, Messages, New Fans. API-Route + Analytics-Seite implementiert. **Erweitert mit Trend-Indikatoren, CSV-Export, Creator-Breakdown.** | ✅ Erledigt |
 | 5 | **KI-gestützte Content-Vorschläge** | KI-Assistent unter `/ai-assistant`. OpenAI-Integration für Chat-Templates, Content-Ideen und Analytics-Insights. | ✅ Erledigt |
-|| 2 | **Clerk Webhook konfigurieren** | Webhook-Endpoint in Clerk Dashboard auf `https://onlyfans-agentur.vercel.app/api/webhooks/clerk` zeigen. `CLERK_WEBHOOK_SECRET` aus 1Password geholt und in Vercel production aktualisiert. Alle Clerk Keys (SECRET, PUBLISHABLE, WEBHOOK) sind jetzt in Vercel production. | ✅ Erledigt |
+|| 2 | **Clerk Webhook konfigurieren** | Webhook-Endpoint in Clerk Dashboard auf `https://zylerio.vercel.app/api/webhooks/clerk` zeigen. `CLERK_WEBHOOK_SECRET` aus 1Password geholt und in Vercel production aktualisiert. Alle Clerk Keys (SECRET, PUBLISHABLE, WEBHOOK) sind jetzt in Vercel production. | ✅ Erledigt |
 || 3 | **SaaS-Admin Rolle setzen** | Erster User (`saas-admin@demo.local`) hat bereits `saas_admin` Rolle. Keine Änderung nötig. | ✅ Erledigt |
 
 ---
@@ -179,7 +179,7 @@ Die PostgreSQL-Datenbank (187.124.0.184:32843) ist von Vercel aus nicht erreichb
 ## 💡 Ideen für die Zukunft
 
 - **AI-Integration**: ChatGPT-Assistent für Chat-Templates
-- **OnlyFans API**: Direkte Verbindung zur OnlyFans API (falls verfügbar)
+- **Influencer API**: Direkte Verbindung zur Influencer API (falls verfügbar)
 - **White-Label**: Custom Domain + Branding pro Agentur
 - **Mobile App**: React Native oder PWA
 - **API für Drittanbieter**: Öffentliche API mit API-Keys

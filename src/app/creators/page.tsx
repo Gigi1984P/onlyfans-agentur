@@ -172,7 +172,7 @@ export default function CreatorsPage() {
           <thead className="bg-gray-800">
             <tr>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">OnlyFans</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Influencer</th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">E-Mail</th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Revenue Share</th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Status</th>
@@ -279,7 +279,7 @@ export default function CreatorsPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">OnlyFans Username</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Influencer Username</label>
             <input
               name="onlyfansUsername"
               defaultValue={editingCreator?.onlyfansUsername || ''}

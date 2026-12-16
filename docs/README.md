@@ -1,11 +1,11 @@
-# OnlyFans-Agentur SaaS – Dokumentation
+# Influencer-Agentur SaaS – Dokumentation
 
 ## Projekt-Übersicht
 
-Multitenant-SaaS für OnlyFans-Agenturen. Agenturen können ihre Creator, Content-Kalender, Aufgaben und Chat-Templates zentral verwalten. Das System ist als SaaS-Plattform ausgelegt: Mehrere Agenturen (Tenants) teilen sich eine Instanz, sehen aber nur ihre eigenen Daten.
+Multitenant-SaaS für Influencer-Agenturen. Agenturen können ihre Creator, Content-Kalender, Aufgaben und Chat-Templates zentral verwalten. Das System ist als SaaS-Plattform ausgelegt: Mehrere Agenturen (Tenants) teilen sich eine Instanz, sehen aber nur ihre eigenen Daten.
 
-**Live-URL:** https://onlyfans-agentur.vercel.app  
-**GitHub:** https://github.com/Gigi1984P/onlyfans-agentur
+**Live-URL:** https://zylerio.vercel.app  
+**GitHub:** https://github.com/Gigi1984P/zylerio
 
 ---
 
@@ -51,8 +51,8 @@ Multitenant-SaaS für OnlyFans-Agenturen. Agenturen können ihre Creator, Conten
 
 ```bash
 # 1. Repository klonen
-git clone git@github.com:Gigi1984P/onlyfans-agentur.git
-cd onlyfans-agentur
+git clone git@github.com:Gigi1984P/zylerio.git
+cd zylerio
 
 # 2. Dependencies installieren
 npm install
@@ -84,7 +84,7 @@ npm run backup
 - SaaS-Admin kann alle Tenants sehen
 
 ### Creator-Management
-- CRUD für OnlyFans-Creator
+- CRUD für Influencer-Creator
 - Revenue-Share-Verwaltung (Prozent)
 - Status: Aktiv / Inaktiv
 - Notizen pro Creator
@@ -93,7 +93,7 @@ npm run backup
 - Monats-/Wochen-/Tagesansicht mit FullCalendar.js
 - Drag & Drop zum Verschieben von Events
 - Zuordnung zu Creator
-- Plattform-Auswahl (OnlyFans, Instagram, Twitter/X, TikTok)
+- Plattform-Auswahl (Influencer, Instagram, Twitter/X, TikTok)
 - Bilder/Videos hochladen (Supabase Storage)
 - Status: Geplant, In Bearbeitung, Veröffentlicht, Abgesagt
 

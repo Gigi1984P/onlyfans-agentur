@@ -6,7 +6,7 @@ import { execSync } from 'child_process';
 import { readdirSync, statSync, unlinkSync, writeFileSync, mkdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
-const BACKUP_DIR = '/opt/data/backups/onlyfans-agentur';
+const BACKUP_DIR = '/opt/data/backups/zylerio';
 const RETENTION_DAYS = 7;
 const TABLES = [
   'users',
@@ -85,7 +85,7 @@ async function runBackup() {
       if (error) console.warn('Bucket erstellen fehlgeschlagen:', error.message);
     }
 
-    const fileName = `onlyfans-agentur/${backupName}.zip`;
+    const fileName = `zylerio/${backupName}.zip`;
     const fileBuffer = readFileSync(zipPath);
     const { error: uploadError } = await supabase.storage
       .from('backups')
@@ -105,7 +105,7 @@ async function runBackup() {
 
     // Alte Backups aus Supabase Storage löschen (Retention)
     console.log('  🧹 Prüfe alte Backups...');
-    const { data: files } = await supabase.storage.from('backups').list('onlyfans-agentur');
+    const { data: files } = await supabase.storage.from('backups').list('zylerio');
     if (files && files.length > RETENTION_DAYS) {
       const cutoff = Date.now() - RETENTION_DAYS * 24 * 60 * 60 * 1000;
       const toDelete = files
@@ -113,7 +113,7 @@ async function runBackup() {
           const created = new Date(f.created_at || 0).getTime();
           return created < cutoff;
         })
-        .map((f) => `onlyfans-agentur/${f.name}`);
+        .map((f) => `zylerio/${f.name}`);
 
       if (toDelete.length > 0) {
         const { error: delError } = await supabase.storage.from('backups').remove(toDelete);
