@@ -6,7 +6,7 @@ import {
   Zap, Users, CalendarDays, MessageSquare, BarChart3,
   Shield, Sparkles, ArrowRight, Play, Star, Check,
   ChevronDown, TrendingUp, Lock, Globe, Clock, Heart,
-  User, Gift,
+  User, Gift, Calendar,
 } from 'lucide-react';
 import { CookieBanner } from '@/components/landing/cookie-banner';
 import {
@@ -145,6 +145,8 @@ export default function LandingPage() {
     { q: 'Wie kann ich mein Team einladen?', a: 'Als Agency-Admin kannst du per E-Mail Manager und Operator einladen. Sie erhalten einen sicheren Einladungslink.' },
     { q: 'Was passiert, wenn ich kündige?', a: 'Du kannst jederzeit kündigen. Deine Daten bleiben 30 Tage lang gespeichert, damit du sie exportieren kannst.' },
   ];
+
+  const [landingBillingCycle, setLandingBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
 
   return (
     <div className="min-h-screen bg-gray-950 text-white">
@@ -574,54 +576,108 @@ export default function LandingPage() {
       {/* ── PRICING ── */}
       <section id="pricing" className="py-24 border-t border-gray-800/60">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Transparente Preise</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              Starte kostenlos und skaliere mit deinem Wachstum. Keine versteckten Kosten.
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-sm font-medium mb-6">
+              <Zap className="w-4 h-4" />
+              Transparente Preise
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Wähle deinen Plan</h2>
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+              Starte kostenlos und skaliere mit deinem Wachstum. Keine versteckten Kosten, keine Überraschungen.
             </p>
+          </div>
+
+          {/* Billing Toggle */}
+          <div className="flex justify-center mb-12">
+            <div className="inline-flex bg-gray-900 rounded-full border border-gray-800 p-1">
+              <button
+                onClick={() => setLandingBillingCycle('monthly')}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
+                  landingBillingCycle === 'monthly'
+                    ? 'bg-pink-500 text-white'
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                Monatlich
+              </button>
+              <button
+                onClick={() => setLandingBillingCycle('yearly')}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2 ${
+                  landingBillingCycle === 'yearly'
+                    ? 'bg-pink-500 text-white'
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                Jährlich
+                <span className="text-[10px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded">2 Monate gratis</span>
+              </button>
+            </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3 items-start">
             {pricingPlans.map((plan) => {
-              const monthlyPrice = plan.priceMonthly;
-              const discountedPrice = Math.round(monthlyPrice * 0.8);
-              const yearlyPrice = Math.round(discountedPrice * 10);
-              const displayPrice = monthlyPrice === discountedPrice ? monthlyPrice : discountedPrice;
+              const monthlyOriginal = plan.priceMonthly;
+              const monthlyDiscounted = Math.round(monthlyOriginal * 0.8);
+              const yearlyOriginal = monthlyOriginal * 12;
+              const yearlyDiscounted = Math.round(monthlyDiscounted * 10);
+              const isMonthly = landingBillingCycle === 'monthly';
+              const displayPrice = isMonthly ? monthlyDiscounted : yearlyDiscounted;
+              const originalPrice = isMonthly ? monthlyOriginal : yearlyOriginal;
+              const savings = isMonthly ? monthlyOriginal - monthlyDiscounted : yearlyOriginal - yearlyDiscounted;
+              const perMonthYearly = Math.round(yearlyDiscounted / 12);
+
               return (
                 <div
                   key={plan.slug}
-                  className={`rounded-xl border p-6 transition-all relative ${
+                  className={`relative rounded-2xl p-8 border transition-all hover:border-gray-600 ${
                     plan.highlighted
-                      ? 'border-pink-500/30 bg-gradient-to-b from-pink-500/5 to-gray-900/50 shadow-lg shadow-pink-500/10 scale-[1.02]'
-                      : 'border-gray-800 bg-gray-900/50 hover:border-gray-700'
+                      ? 'bg-gray-900 border-pink-500/30 shadow-lg shadow-pink-500/5'
+                      : 'bg-gray-900/50 border-gray-800'
                   }`}
                 >
                   {plan.highlighted && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-pink-500/25">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-pink-500 text-white text-xs font-semibold rounded-full">
                       Beliebt
                     </div>
                   )}
-                  <h3 className="text-lg font-semibold mb-2">{plan.name}</h3>
-                  <div className="mb-4">
-                    <span className="text-4xl font-bold">€{(displayPrice / 100).toFixed(0)}</span>
-                    <span className="text-gray-400">/Monat</span>
-                    {displayPrice !== monthlyPrice && (
-                      <span className="text-sm text-gray-500 line-through ml-2">€{(monthlyPrice / 100).toFixed(0)}</span>
-                    )}
+
+                  <div className="mb-6">
+                    <h3 className="text-xl font-semibold mb-2">{plan.name}</h3>
+                    <p className="text-gray-400 text-sm">{plan.description}</p>
                   </div>
-                  <p className="text-sm text-gray-400 mb-6">{plan.description}</p>
-                  <ul className="mb-6 space-y-3">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm">
-                        <Check className={`h-4 w-4 flex-shrink-0 ${plan.highlighted ? 'text-pink-400' : 'text-gray-500'}`} />
-                        {f}
+
+                  <div className="mb-2">
+                    <span className="text-4xl font-bold">€{(displayPrice / 100).toFixed(2).replace('.', ',')}</span>
+                    <span className="text-gray-400">{isMonthly ? '/Monat' : '/Jahr'}</span>
+                  </div>
+
+                  {!isMonthly && (
+                    <div className="text-sm text-gray-500 mb-1">
+                      ≈ €{(perMonthYearly / 100).toFixed(2).replace('.', ',')}/Monat
+                    </div>
+                  )}
+
+                  <div className="flex items-center gap-2 mb-6">
+                    <span className="text-sm text-gray-500 line-through">€{(originalPrice / 100).toFixed(2).replace('.', ',')}</span>
+                    <span className="text-xs bg-green-500/10 text-green-400 px-2 py-0.5 rounded-full">
+                      Du sparst €{(savings / 100).toFixed(2).replace('.', ',')}
+                    </span>
+                  </div>
+
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm">
+                        <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${plan.highlighted ? 'text-pink-400' : 'text-green-400'}`} />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
+
                   <div className="space-y-3">
                     <Link
-                      href={`/sign-up?plan=${plan.slug}&billing=monthly&trial=true`}
-                      className={`block w-full rounded-lg px-4 py-3 text-center font-medium transition-colors border ${
+                      href={`/sign-up?plan=${plan.slug}&billing=${landingBillingCycle}&trial=true`}
+                      className={`block w-full text-center py-3 rounded-xl font-medium transition-colors border ${
                         plan.highlighted
                           ? 'border-gray-700 text-gray-300 hover:bg-gray-800'
                           : 'border-gray-700 text-gray-300 hover:bg-gray-800'
@@ -629,16 +685,18 @@ export default function LandingPage() {
                     >
                       14 Tage gratis testen
                     </Link>
+
                     <Link
-                      href={`/sign-up?plan=${plan.slug}&billing=monthly&trial=false`}
-                      className={`block w-full rounded-lg px-4 py-3 text-center font-medium transition-colors flex items-center justify-center gap-2 ${
+                      href={`/sign-up?plan=${plan.slug}&billing=${landingBillingCycle}&trial=false`}
+                      className={`block w-full text-center py-3 rounded-xl font-medium transition-colors flex items-center justify-center gap-2 ${
                         plan.highlighted
-                          ? 'bg-pink-500 hover:bg-pink-600 text-white shadow-lg shadow-pink-500/20'
+                          ? 'bg-pink-500 hover:bg-pink-600 text-white'
                           : 'bg-gray-800 hover:bg-gray-700 text-white'
                       }`}
                     >
                       <Gift className="w-4 h-4" />
-                      Sofort kaufen (-20%)
+                      Sofort kaufen
+                      <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
