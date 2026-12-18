@@ -69,11 +69,11 @@ export default clerkMiddleware(async (auth, req) => {
     return NextResponse.redirect(new URL('/sign-in', req.url));
   }
 
-  // Check 2FA verification
-  const twoFactorVerified = req.cookies.get('2fa-verified')?.value;
-  if (!twoFactorVerified) {
-    return NextResponse.redirect(new URL('/verify-2fa', req.url));
-  }
+  // TEMPORÄR DEAKTIVIERT: 2FA Check verursacht Redirect-Loop
+  // const twoFactorVerified = req.cookies.get('2fa-verified')?.value;
+  // if (!twoFactorVerified) {
+  //   return NextResponse.redirect(new URL('/verify-2fa', req.url));
+  // }
 
   return NextResponse.next();
 });
