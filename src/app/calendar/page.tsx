@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { toast } from 'sonner';
-import { CalendarDays, ChevronLeft, ChevronRight, Clock, FileSpreadsheet } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Clock, FileSpreadsheet, CalendarIcon } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 import { useI18n } from '@/lib/i18n/provider';
 import BulkImportModal from '@/components/import/bulk-import-modal';
@@ -260,6 +260,22 @@ export default function CalendarPage() {
               Import
             </button>
           )}
+          <div className="relative">
+            <input
+              type="date"
+              value={formatDateISO(currentDate)}
+              onChange={(e) => {
+                const d = e.target.value ? new Date(e.target.value + 'T00:00:00') : new Date();
+                setCurrentDate(d);
+                if (scheduleRef.current) {
+                  scheduleRef.current.value = formatDateISO(d);
+                  scheduleRef.current.render();
+                }
+              }}
+              className="pl-9 pr-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm focus:outline-none focus:border-pink-500 transition-colors"
+            />
+            <CalendarIcon className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          </div>
           <button onClick={navigatePrev} className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 transition-colors">
             <ChevronLeft className="w-5 h-5" />
           </button>
