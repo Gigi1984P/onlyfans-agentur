@@ -103,6 +103,14 @@ export function Sidebar() {
           const data = await res.json();
           setRole(data.role);
           setError(null);
+        } else if (res.status === 401) {
+          const data = await res.json();
+          if (data.requiresOnboarding) {
+            // User ist in Clerk aber nicht in DB → Onboarding erforderlich
+            window.location.href = '/onboarding';
+            return;
+          }
+          setError('Nicht authentifiziert. Bitte neu anmelden.');
         } else {
           const text = await res.text();
           setError(`API-Fehler ${res.status}: ${text}`);
