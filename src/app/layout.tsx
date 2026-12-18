@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import { Sidebar } from "@/components/layout/sidebar";
+import { AppLayout } from "@/components/layout/app-layout";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
@@ -82,12 +82,7 @@ export default async function RootLayout({
           <ThemeProvider>
             <I18nProvider>
               <BrandingProvider>
-                <div className="flex min-h-screen">
-                  {isLoggedIn && <Sidebar />}
-                  <main className={`flex-1 p-4 md:p-8 w-full ${isLoggedIn ? 'md:ml-64' : ''}`}>
-                    {children}
-                  </main>
-                </div>
+                <AppLayout isLoggedIn={isLoggedIn}>{children}</AppLayout>
                 <Toaster />
                 <RegisterServiceWorker />
               </BrandingProvider>
