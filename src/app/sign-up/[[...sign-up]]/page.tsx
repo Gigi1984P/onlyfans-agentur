@@ -1,5 +1,5 @@
-import { SignUp } from "@clerk/nextjs";
+import SignUpWrapper from '@/components/auth/sign-up-wrapper';
 
 export default function SignUpPage() {
-  return <SignUp path="/sign-up" />;
+  return <SignUpWrapper />;
 }
