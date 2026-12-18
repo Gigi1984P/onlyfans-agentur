@@ -18,8 +18,38 @@ export async function GET(req: Request) {
     const { user } = result;
     const tenantId = user.tenantId!;
 
-    const data = await db.select().from(reports).where(eq(reports.tenantId, tenantId)).orderBy(reports.createdAt);
-    return NextResponse.json({ reports: data });
+    // Reports Liste
+    const reportList = await db.select().from(reports).where(eq(reports.tenantId, tenantId)).orderBy(reports.createdAt);
+
+    // Analytics der letzten 90 Tage für Charts
+    const startDate = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    const analyticsData = await db.select().from(analytics)
+      .where(and(eq(analytics.tenantId, tenantId), gte(analytics.date, startDate)))
+      .orderBy(analytics.date);
+
+    // Nach Monat aggregieren
+    const monthlyData: Record<string, { earnings: number; subscribers: number; messages: number; newFans: number } > = {};
+    analyticsData.forEach((item) => {
+      const key = item.date.toISOString().slice(0, 7); // YYYY-MM
+      if (!monthlyData[key]) monthlyData[key] = { earnings: 0, subscribers: 0, messages: 0, newFans: 0 };
+      monthlyData[key].earnings += item.earnings || 0;
+      monthlyData[key].subscribers += item.subscribers || 0;
+      monthlyData[key].messages += item.messagesSent || 0;
+      monthlyData[key].newFans += item.newFans || 0;
+    });
+
+    const chartData = Object.entries(monthlyData).map(([month, vals]) => ({
+      month: new Date(month + '-01').toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+      earnings: vals.earnings,
+      subscribers: vals.subscribers,
+      messages: vals.messages,
+      newFans: vals.newFans,
+    }));
+
+    return NextResponse.json({ 
+      reports: reportList,
+      chartData,
+    });
   } catch (error) {
     return NextResponse.json({ error: 'Fehler beim Laden' }, { status: 500 });
   }
