@@ -1,5 +1,7 @@
+'use client';
+
 import Link from 'next/link';
-import { Zap, Home, ArrowLeft } from 'lucide-react';
+import { Home, ArrowLeft } from 'lucide-react';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
