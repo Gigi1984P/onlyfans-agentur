@@ -1,7 +1,5 @@
 'use client';
 
-import { SignIn } from "@clerk/nextjs";
-
 export default function SignInPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-950">
@@ -10,7 +8,7 @@ export default function SignInPage() {
           <h1 className="text-3xl font-bold text-white mb-2">Zylerio</h1>
           <p className="text-gray-400">Melde dich an, um fortzufahren</p>
         </div>
-        <SignIn path="/sign-in" />
+        <p className="text-white">SignIn-Komponente temporär entfernt zum Testen.</p>
       </div>
     </div>
   );
