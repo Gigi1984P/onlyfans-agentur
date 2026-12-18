@@ -40,6 +40,81 @@ interface Sequence {
   status: string; steps: SequenceStep[];
 }
 
+// ── Default Email Templates (hardcoded, shown immediately) ──
+const DEFAULT_EMAIL_TEMPLATES: Template[] = [
+  {
+    id: -1,
+    name: 'Creator Onboarding',
+    subject: 'Willkommen bei Zylerio 🚀',
+    bodyText: `Hallo {{creatorName}},\n\nwillkommen in unserer Agency! 🎉\n\nWir freuen uns, dich an Bord zu haben. Hier ist dein Onboarding-Paket:\n\n📋 Nächste Schritte:\n1. Vertrag unterschreiben\n2. Profil-Setup vervollständigen\n3. Erste Content-Ideen besprechen\n\n📅 Erstes Meeting: {{meetingDate}}\n👤 Dein Account Manager: {{managerName}}\n\nBei Fragen erreichst du uns jederzeit.\n\nLiebe Grüße,\nDein Zylerio Team`,
+    bodyHtml: null,
+    category: 'onboarding',
+    variables: ['creatorName', 'meetingDate', 'managerName'],
+  },
+  {
+    id: -2,
+    name: 'Content Approval Request',
+    subject: 'Content Review für {{creatorName}}',
+    bodyText: `Hallo Team,\n\nder neue Content von {{creatorName}} steht zur Freigabe bereit.\n\n📝 Details:\n- Plattform: {{platform}}\n- Typ: {{contentType}}\n- Geplant für: {{scheduledDate}}\n\nBitte bis {{deadline}} reviewen und freigeben oder mit Kommentar ablehnen.\n\nLink zum Review-Portal: {{reviewLink}}\n\nDanke!`,
+    bodyHtml: null,
+    category: 'workflow',
+    variables: ['creatorName', 'platform', 'contentType', 'scheduledDate', 'deadline', 'reviewLink'],
+  },
+  {
+    id: -3,
+    name: 'Payout Notification',
+    subject: 'Deine Auszahlung ist unterwegs 💰',
+    bodyText: `Hallo {{creatorName}},\n\ndeine monatliche Auszahlung wurde verarbeitet!\n\n💰 Betrag: €{{amount}}\n📅 Zeitraum: {{period}}\n🏦 Auszahlungsart: {{payoutMethod}}\n\nDie Überweisung erfolgt in 3-5 Werktagen.\n\nBei Fragen melde dich bei {{managerName}}.\n\nLiebe Grüße,\nDein Zylerio Team`,
+    bodyHtml: null,
+    category: 'finance',
+    variables: ['creatorName', 'amount', 'period', 'payoutMethod', 'managerName'],
+  },
+  {
+    id: -4,
+    name: 'Weekly Performance Report',
+    subject: 'Deine Weekly Stats 📊',
+    bodyText: `Hey {{creatorName}},\n\nhier sind deine Zahlen der Woche:\n\n📊 Performance:\n- Neue Fans: {{newFans}}\n- Messages gesendet: {{messagesSent}}\n- Einnahmen: €{{revenue}}\n- Conversion Rate: {{conversionRate}}%\n\n🚀 Tipp: {{weeklyTip}}\n\nWeiter so! 🙌\n\nDein Zylerio Team`,
+    bodyHtml: null,
+    category: 'analytics',
+    variables: ['creatorName', 'newFans', 'messagesSent', 'revenue', 'conversionRate', 'weeklyTip'],
+  },
+  {
+    id: -5,
+    name: 'Content Reminder',
+    subject: 'Erinnerung: Content für morgen 🗓️',
+    bodyText: `Hallo {{creatorName}},\n\nnur als freundliche Erinnerung: Morgen ist Content-Upload fällig!\n\n📅 Fällig: {{dueDate}}\n📝 Geplant: {{contentTitle}}\n📱 Plattform: {{platform}}\n\nBitte stelle sicher, dass der Content bis spätestens 22:00 Uhr im System ist.\n\nBei Fragen melde dich bei {{managerName}}.\n\nLiebe Grüße,\nDein Zylerio Team`,
+    bodyHtml: null,
+    category: 'reminder',
+    variables: ['creatorName', 'dueDate', 'contentTitle', 'platform', 'managerName'],
+  },
+  {
+    id: -6,
+    name: 'Partnership Proposal',
+    subject: 'Kooperationsanfrage: {{brandName}} 🤝',
+    bodyText: `Hallo {{creatorName}},\n\nwir haben eine spannende Kooperationsanfrage für dich erhalten!\n\n🏢 Brand: {{brandName}}\n💰 Angebot: €{{offerAmount}}\n📅 Laufzeit: {{duration}}\n📝 Brief: {{campaignBrief}}\n\nInteressiert? Antworte uns einfach auf diese Mail.\n\nLiebe Grüße,\nDein Zylerio Team`,
+    bodyHtml: null,
+    category: 'partnership',
+    variables: ['creatorName', 'brandName', 'offerAmount', 'duration', 'campaignBrief'],
+  },
+];
+
+function combineTemplates(dbTemplates: Template[]): Template[] {
+  const dbNames = new Set(dbTemplates.map((t) => t.name));
+  const filteredDefaults = DEFAULT_EMAIL_TEMPLATES.filter((t) => !dbNames.has(t.name));
+  return [...filteredDefaults, ...dbTemplates];
+}
+
+function fillTemplate(template: Template, vars: Record<string, string>): { subject: string; body: string } {
+  let subject = template.subject;
+  let body = template.bodyText || '';
+  for (const [key, value] of Object.entries(vars)) {
+    const regex = new RegExp(`{{${key}}}`, 'g');
+    subject = subject.replace(regex, value);
+    body = body.replace(regex, value);
+  }
+  return { subject, body };
+}
+
 const tabs = [
   { key: 'inbox', label: 'Posteingang', icon: Inbox },
   { key: 'sent', label: 'Gesendet', icon: Send },
@@ -498,29 +573,59 @@ export default function EmailClientPage() {
 
           {/* Templates */}
           {activeTab === 'templates' && (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {templates.length === 0 && <p className="text-gray-500 col-span-full">Keine Vorlagen.</p>}
-              {templates.map((tmpl) => (
-                <div key={tmpl.id} className="rounded-xl border border-gray-800 bg-gray-900/30 p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-medium">{tmpl.name}</span>
-                    <button onClick={() => deleteTemplate(tmpl.id)} className="text-gray-500 hover:text-red-400">
-                      <Trash2 className="h-4 w-4" />
+            <div className="space-y-6">
+              {combineTemplates(templates).length === 0 && (
+                <p className="text-gray-500">Keine Vorlagen.</p>
+              )}
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {combineTemplates(templates).map((tmpl) => (
+                  <div key={tmpl.id} className={`rounded-xl border border-gray-800 bg-gray-900/30 p-4 space-y-3 ${tmpl.id < 0 ? 'border-pink-500/20' : ''}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium">{tmpl.name}</span>
+                        {tmpl.id < 0 && (
+                          <span className="text-[10px] bg-pink-500/10 text-pink-400 px-1.5 py-0.5 rounded-full">Standard</span>
+                        )}
+                      </div>
+                      {tmpl.id > 0 && (
+                        <button onClick={() => deleteTemplate(tmpl.id)} className="text-gray-500 hover:text-red-400">
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                    <div className="text-sm text-gray-500">{tmpl.subject}</div>
+                    <div className="text-xs text-gray-600 line-clamp-3">{tmpl.bodyText || tmpl.bodyHtml || 'Kein Inhalt'}</div>
+                    {tmpl.variables && tmpl.variables.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {tmpl.variables.map((v) => (
+                          <span key={v} className="text-[10px] bg-gray-800 text-gray-400 px-1.5 py-0.5 rounded">{`{{${v}}}`}</span>
+                        ))}
+                      </div>
+                    )}
+                    <button
+                      onClick={() => {
+                        if (tmpl.id < 0 && tmpl.variables?.length) {
+                          // Für Standard-Templates: Dialog mit Variablen-Eingabe
+                          const vars: Record<string, string> = {};
+                          for (const v of tmpl.variables) {
+                            const val = prompt(`Wert für {{${v}}}:`);
+                            if (val === null) return;
+                            vars[v] = val;
+                          }
+                          const filled = fillTemplate(tmpl, vars);
+                          setComposerData({ to: '', cc: '', bcc: '', subject: filled.subject, body: filled.body, accountId: '', attachments: [] });
+                        } else {
+                          setComposerData({ to: '', cc: '', bcc: '', subject: tmpl.subject, body: tmpl.bodyText || '', accountId: '', attachments: [] });
+                        }
+                        setShowComposer(true);
+                      }}
+                      className="text-xs text-pink-400 hover:text-pink-300 flex items-center gap-1"
+                    >
+                      <Send className="h-3 w-3" /> Mit Vorlage senden
                     </button>
                   </div>
-                  <div className="text-sm text-gray-500">{tmpl.subject}</div>
-                  <div className="text-xs text-gray-600 line-clamp-3">{tmpl.bodyText || tmpl.bodyHtml || 'Kein Inhalt'}</div>
-                  <button
-                    onClick={() => {
-                      setComposerData({ to: '', cc: '', bcc: '', subject: tmpl.subject, body: tmpl.bodyText || '', accountId: '', attachments: [] });
-                      setShowComposer(true);
-                    }}
-                    className="text-xs text-pink-400 hover:text-pink-300 flex items-center gap-1"
-                  >
-                    <Send className="h-3 w-3" /> Mit Vorlage senden
-                  </button>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
 
@@ -652,6 +757,35 @@ export default function EmailClientPage() {
                     <option value="">Standard-Konto</option>
                     {accounts.map((acc) => (
                       <option key={acc.id} value={acc.id}>{acc.name} ({acc.fromEmail})</option>
+                    ))}
+                  </select>
+                </div>
+                {/* Template Picker */}
+                <div>
+                  <select
+                    value=""
+                    onChange={(e) => {
+                      const tmpl = combineTemplates(templates).find((t) => t.id === Number(e.target.value));
+                      if (!tmpl) return;
+                      if (tmpl.id < 0 && tmpl.variables?.length) {
+                        const vars: Record<string, string> = {};
+                        for (const v of tmpl.variables) {
+                          const val = prompt(`Wert für {{${v}}}:`);
+                          if (val === null) { e.target.value = ''; return; }
+                          vars[v] = val;
+                        }
+                        const filled = fillTemplate(tmpl, vars);
+                        setComposerData({ ...composerData, subject: filled.subject, body: filled.body });
+                      } else {
+                        setComposerData({ ...composerData, subject: tmpl.subject, body: tmpl.bodyText || '' });
+                      }
+                      e.target.value = '';
+                    }}
+                    className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white"
+                  >
+                    <option value="">📄 Vorlage wählen...</option>
+                    {combineTemplates(templates).map((tmpl) => (
+                      <option key={tmpl.id} value={tmpl.id}>{tmpl.name}</option>
                     ))}
                   </select>
                 </div>
