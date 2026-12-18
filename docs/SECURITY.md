@@ -190,7 +190,53 @@ Der 2FA-Code wird über das konfigurierte E-Mail-Konto versendet:
 
 ---
 
-## 3. Rate Limiting
+## 3. Content-Security-Policy (CSP)
+
+### Aktuelle CSP-Konfiguration
+
+In `next.config.ts`:
+
+```typescript
+contentSecurityPolicy: {
+  'default-src': "'self'",
+  'script-src': "'self' 'unsafe-eval' 'unsafe-inline' blob: https://*.clerk.accounts.dev https://*.clerk.com https://clerk.zylerio.com https://challenges.cloudflare.com https://browser.sentry-cdn.com https://cdn.jsdelivr.net",
+  'style-src': "'self' 'unsafe-inline' https://*.clerk.com https://clerk.zylerio.com",
+  'img-src': "'self' data: blob: https://*.clerk.com https://clerk.zylerio.com https://*.supabase.co",
+  'connect-src': "'self' https://*.clerk.com https://clerk.zylerio.com https://*.supabase.co wss://*.supabase.co https://api.clerk.dev https://api.openai.com",
+  'frame-src': "'self' https://challenges.cloudflare.com https://*.clerk.accounts.dev",
+  'font-src': "'self' https://*.clerk.com",
+}
+```
+
+**Wichtige CSP-Einträge:**
+- `https://clerk.zylerio.com` – Clerk Frontend API (DNS muss auf Cloudflare/Clerk zeigen)
+- `https://cdn.jsdelivr.net` – CalendarJS CDN-Fallback
+- `https://challenges.cloudflare.com` – Cloudflare Turnstile
+
+### Permissions-Policy
+
+```typescript
+permissionsPolicy: {
+  camera: "'self'",
+  microphone: "'self'",
+  geolocation: "'none'",
+}
+```
+
+**Hinweis:** `interest-cohort` wurde entfernt (veraltetes Chrome-Feature).
+
+---
+
+## 4. Service Worker (Deaktiviert)
+
+- Service Worker wurde **komplett deaktiviert**
+- Ursache: Interferenz mit Clerk Script Loading und Auto-Reloads
+- `src/components/pwa/register-sw.tsx` gibt `null` zurück
+- PWA-Features temporär nicht verfügbar
+
+---
+
+## 5. Rate Limiting
 
 - Alle API-Routen haben IP-basiertes Rate-Limiting
 - Schutz vor Brute-Force auf Login-Endpunkte
@@ -199,7 +245,7 @@ Der 2FA-Code wird über das konfigurierte E-Mail-Konto versendet:
 
 ---
 
-## 4. Allgemeine Sicherheitsrichtlinien
+## 6. Allgemeine Sicherheitsrichtlinien
 
 ### Credentials
 - **NIE** Credentials in Chat oder Git-History speichern
@@ -221,14 +267,17 @@ Der 2FA-Code wird über das konfigurierte E-Mail-Konto versendet:
 
 ---
 
-## 5. Änderungshistorie
+## 7. Änderungshistorie
 
-| Datum | Änderung | Commit |
+|| Datum | Änderung | Commit |
 |-------|----------|--------|
-| 10.12.2026 | Vercel Firewall Geo-Block für DACH+IT | `7db6cca` |
-| 10.12.2026 | 2FA per E-Mail implementiert | `7db6cca` |
-| 10.12.2026 | 2FA Default auf true für neue User | `d32b128` |
+|| 10.12.2026 | Vercel Firewall Geo-Block für DACH+IT | `7db6cca` |
+|| 10.12.2026 | 2FA per E-Mail implementiert | `7db6cca` |
+|| 10.12.2026 | 2FA Default auf true für neue User | `d32b128` |
+|| 18.12.2026 | CSP erweitert um `clerk.zylerio.com` | `fix(csp)` |
+|| 18.12.2026 | Service Worker deaktiviert | `fix: Service Worker temporär deaktiviert` |
+|| 18.12.2026 | `interest-cohort` aus Permissions-Policy entfernt | `fix: interest-cohort entfernt` |
 
 ---
 
-*Letzte Aktualisierung: 10. Dezember 2026*
+*Letzte Aktualisierung: 19. Dezember 2026*

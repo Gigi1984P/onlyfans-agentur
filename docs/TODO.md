@@ -17,13 +17,24 @@ Letzte Aktualisierung: 10. Dezember 2026
 
 ## 🟡 Wichtig (Sollte als Nächstes)
 
-| # | Aufgabe | Beschreibung | Status |
-|---|---------|-------------|--------|
-| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Backend `/api/checkout` erstellt Customer + Subscription + redirected zu Hosted Payment Page. Frontend zeigt Checkout-Erfolg an. Webhook aktualisiert Plan + Status. | ✅ Erledigt |
-| 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, API enforced jetzt. Creator-POST prüft Limits. | ✅ Erledigt |
-| 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen via Resend angebunden. Inngest sendet jetzt echte E-Mails. | ✅ Erledigt |
-|| 7 | **API-Schlüssel-Verwaltung** | Backend `/api/api-keys` + Frontend `/settings/api-keys` existieren bereits. Revolut API-Key aus 1Password geholt und in Vercel production env aktualisiert. `APP_ENCRYPTION_KEY` ebenfalls in Vercel production aktualisiert. | ✅ Erledigt |
-| 8 | **Fehlerbehandlung verbessern** | API-Routen geben jetzt spezifische Fehlermeldungen (z.B. "Maximale Creator-Anzahl erreicht", Validierung). | ✅ Erledigt |
+|| # | Aufgabe | Beschreibung | Status |
+||---|---------|-------------|--------|
+|| 4 | **Revolut Payment Integration** | Revolut Checkout für Plan-Upgrades. Backend `/api/checkout` erstellt Customer + Subscription + redirected zu Hosted Payment Page. Frontend zeigt Checkout-Erfolg an. Webhook aktualisiert Plan + Status. | ✅ Erledigt |
+|| 5 | **Tarif-Limits durchsetzen** | `maxCreators`, `maxUsers` im `plans`-Schema vorhanden, API enforced jetzt. Creator-POST prüft Limits. | ✅ Erledigt |
+|| 6 | **E-Mail-Versand** | Trial-Reminder und andere Benachrichtigungen via Resend angebunden. Inngest sendet jetzt echte E-Mails. | ✅ Erledigt |
+||| 7 | **API-Schlüssel-Verwaltung** | Backend `/api/api-keys` + Frontend `/settings/api-keys` existieren bereits. Revolut API-Key aus 1Password geholt und in Vercel production env aktualisiert. `APP_ENCRYPTION_KEY` ebenfalls in Vercel production aktualisiert. | ✅ Erledigt |
+|| 8 | **Fehlerbehandlung verbessern** | API-Routen geben jetzt spezifische Fehlermeldungen (z.B. "Maximale Creator-Anzahl erreicht", Validierung). | ✅ Erledigt |
+|| 9 | **Wartungsmodus** | Superadmin kann Maintenance-Mode über DB-Toggle aktivieren. Landingpage zeigt Wartungsseite. Kein Redeploy nötig. | ✅ Erledigt |
+|| 10 | **Dashboard Charts** | 5 Charts: Revenue AreaChart, Content Posts BarChart, Creator Growth BarChart, Task Status Donut, Fan Conversion Funnel. | ✅ Erledigt |
+|| 11 | **Reports Charts** | 3 Chart-Sektionen: Earnings AreaChart, Combo BarChart, Fans Distribution PieChart. | ✅ Erledigt |
+|| 12 | **CalendarJS Integration** | `@calendarjs/ce` mit Wochen-/Tages-/Werktage-Ansicht, Date-Picker, Event-CRUD. | ✅ Erledigt |
+|| 13 | **Kanban Board** | Reines React mit HTML5 Drag & Drop, 6 Spalten. LemonadeJS entfernt (React 19 inkompatibel). | ✅ Erledigt |
+|| 14 | **Creator Timeline** | Chronologische Timeline pro Creator mit Events aus DB. Onboarding Funnel visualisiert. | ✅ Erledigt |
+|| 15 | **Bulk Import** | TabularJS für XLSX/CSV/ODS. Creators + Content Bulk-Import mit Preview. | ✅ Erledigt |
+|| 16 | **KI-Chat Interface** | Streaming API mit Memory, Creator Context, Session-Management. 14 Chat-Templates. | ✅ Erledigt |
+|| 17 | **Fan-DM Autopilot** | AI-Vorschläge mit Tonfall-Auswahl und Conversion-Probability. | ✅ Erledigt |
+|| 18 | **Chat Templates erweitert** | 24 Standard-Templates in 6 Kategorien, Template-Auswahl im Chat. | ✅ Erledigt |
+|| 19 | **Email Templates** | 6 Standard-Vorlagen mit Variable-Substitution, Template-Picker im Composer. | ✅ Erledigt |
 
 ---
 
@@ -104,6 +115,17 @@ Letzte Aktualisierung: 10. Dezember 2026
 || SMTP-Passwörter verschlüsselt (AES-256-GCM) | ✅ Erledigt | 11.12.2026 |
 || 2FA Backup-Codes | ✅ Erledigt | 11.12.2026 |
 || Playwright E2E-Tests | ✅ Erledigt | 11.12.2026 |
+|| Wartungsmodus (Maintenance Mode) | ✅ Erledigt | 18.12.2026 |
+|| Dashboard Charts (5 Charts) | ✅ Erledigt | 18.12.2026 |
+|| Reports Charts (3 Sektionen) | ✅ Erledigt | 18.12.2026 |
+|| CalendarJS Integration | ✅ Erledigt | 18.12.2026 |
+|| Kanban Board (reines React) | ✅ Erledigt | 18.12.2026 |
+|| Creator Timeline + Funnel | ✅ Erledigt | 18.12.2026 |
+|| Bulk Import (TabularJS) | ✅ Erledigt | 18.12.2026 |
+|| KI-Chat Interface (Memory + Streaming) | ✅ Erledigt | 19.12.2026 |
+|| Fan-DM Autopilot | ✅ Erledigt | 19.12.2026 |
+|| Chat Templates (24 Standard) | ✅ Erledigt | 19.12.2026 |
+|| Email Templates (6 Standard + Picker) | ✅ Erledigt | 19.12.2026 |
 
 ---
 

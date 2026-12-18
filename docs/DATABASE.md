@@ -391,6 +391,33 @@ email_tracking ── email (emails)
 email_attachments ── email (emails)
 ```
 
+### Neue Tabellen (Dezember 2026)
+
+#### `system_settings` – Wartungsmodus & System-Konfiguration
+
+| Spalte | Typ | Beschreibung |
+|--------|-----|-------------|
+| `id` | SERIAL PK | Interne ID |
+| `key` | VARCHAR(255) UNIQUE | Setting-Key (z.B. `maintenance_mode`) |
+| `value` | TEXT | Setting-Wert (z.B. `true`/`false`) |
+| `updated_at` | TIMESTAMP | Letzte Änderung |
+
+**Seed:** `maintenance_mode = 'false'`
+
+---
+
+#### Erweiterte Tabellen
+
+**`tenants`** – Zusätzliche Spalten:
+| `stripe_customer_id` | VARCHAR(255) | Stripe Customer ID |
+| `stripe_subscription_id` | VARCHAR(255) | Stripe Subscription ID |
+
+**`chat_sessions`** – Zusätzliche Spalten:
+| `revenue_generated` | INTEGER | Umsatz in Cent (default: 0) |
+| `messages_count` | INTEGER | Anzahl Nachrichten (default: 0) |
+| `first_response_time` | INTEGER | Sekunden bis zur ersten Antwort |
+| `avg_response_time` | INTEGER | Durchschnittliche Response-Zeit in Sekunden |
+
 ---
 
 ## RLS-Policies

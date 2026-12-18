@@ -38,10 +38,15 @@ Multitenant-SaaS für Influencer-Agenturen. Agenturen können ihre Creator, Cont
 | Styling | Tailwind CSS | 3.4.17 |
 | Datenbank | PostgreSQL | 16 (Hostinger VM) |
 | ORM | Drizzle ORM | 0.45.4 |
-| Authentifizierung | Clerk | 7.10.10 |
-| Payments | Revolut Merchant API | – |
+| Auth | Clerk | 7.12.4 |
+| Payments | Revolut Merchant API + Stripe | – |
+| Charts | Recharts | 3.11.3 |
+| Calendar | CalendarJS (@calendarjs/ce) | – |
+| Bulk Import | TabularJS | – |
+| E-Mail | Nodemailer | 10.6.6 |
 | Storage | Supabase Storage | – |
 | Hosting | Vercel | – |
+| Serverless Functions | Vercel (Node 18) | – |
 
 ---
 
@@ -82,32 +87,70 @@ npm run backup
 - Jede Agentur = eigener Tenant (RLS-isoliert)
 - Tenant-ID wird automatisch aus dem eingeloggten User ermittelt
 - SaaS-Admin kann alle Tenants sehen
+- **Auto-Create**: Beim ersten Login wird User + Tenant automatisch erstellt
+
+### Wartungsmodus
+- Superadmin toggelt Maintenance-Mode über DB (kein Redeploy)
+- Statische Wartungsseite mit Branding
+- Öffentliche API für Status-Check
+
+### Dashboard & Analytics
+- **5 Charts**: Revenue AreaChart, Content Posts BarChart, Creator Growth BarChart, Task Status Donut, Fan Conversion Funnel
+- Stat-Cards mit Trend-Pfeilen (↑/↓)
+- Upcoming Posts, Priority Tasks, Activity Feed
 
 ### Creator-Management
 - CRUD für Influencer-Creator
 - Revenue-Share-Verwaltung (Prozent)
 - Status: Aktiv / Inaktiv
 - Notizen pro Creator
+- **Timeline**: Chronologischer Lebenszyklus mit Events (Posts, Verträge, Payouts)
+- **Onboarding Funnel**: Visualisiert den gesamten Creator-Lifecycle
 
 ### Content-Kalender
-- Monats-/Wochen-/Tagesansicht mit FullCalendar.js
-- Drag & Drop zum Verschieben von Events
-- Zuordnung zu Creator
-- Plattform-Auswahl (Influencer, Instagram, Twitter/X, TikTok)
-- Bilder/Videos hochladen (Supabase Storage)
-- Status: Geplant, In Bearbeitung, Veröffentlicht, Abgesagt
+- **CalendarJS Schedule** mit Wochen-/Tages-/Werktage-Ansicht
+- Event-CRUD mit Farbcodierung nach Plattform
+- **Date-Picker** für schnelles Datum-Wechseln
+- **Bulk-Import** via TabularJS (XLSX/CSV/ODS)
+
+### Content Pipeline / Kanban
+- **Reines React Kanban-Board** mit HTML5 Drag & Drop
+- 6 Spalten: Idee → Genehmigt → Aufgenommen → Geplant → Gepostet → Archiviert
+- Keine externe DnD-Library (React 19 kompatibel)
 
 ### Task-Management
 - Aufgaben mit Titel, Beschreibung, Priorität
 - Zuweisung an Team-Mitglieder
 - Status-Workflow: Todo → In Progress → Done
 - Fälligkeitsdatum
+- **Kanban-Board**: Drag & Drop zwischen Spalten
 
 ### Chat-Templates
+- **24 Standard-Templates** in 6 Kategorien (Begrüßung, Smalltalk, Upsell & PPV, Verträge & Compliance, Abschied, Spezial)
 - Wiederverwendbare Nachrichten-Vorlagen
-- Kategorisierung
+- Kategorisierung mit Accordion
+- Suche + Filter
 - 1-Klick Kopieren
 - Nutzungszähler
+
+### KI-Assistent
+- **Streaming Chat** mit Memory (letzte 20 Nachrichten)
+- Creator Context für personalisierte Antworten
+- **14 Chat-Templates** direkt im Input-Feld auswählbar
+- Regenerate, Copy, localStorage-Sessions
+
+### Fan-DM Autopilot
+- AI-generierte Antwort-Vorschläge mit Conversion-Probability
+- 4 Tonfälle: Flirty, Freundlich, Professionell, Dominant
+- One-Click Copy in Zwischenablage
+
+### E-Mail Client
+- **Pro-Tenant SMTP-Konfiguration** (jeder Tenant seine eigenen Zugangsdaten)
+- SMTP-Passwörter werden AES-256-GCM verschlüsselt
+- **6 Standard-E-Mail-Vorlagen** mit Variable-Substitution
+- Template-Picker im Composer
+- Open/Click Tracking
+- Anhänge via Supabase Storage
 
 ### Team-Einladungen
 - Agency-Admin kann Manager/Operator per E-Mail einladen
@@ -144,6 +187,14 @@ npm run backup
 │   │   │   ├── calendar/       # Content Calendar CRUD
 │   │   │   ├── tasks/          # Task CRUD
 │   │   │   ├── chat-templates/ # Template CRUD
+│   │   │   ├── chat-sessions/  # Chat Session CRUD
+│   │   │   ├── ai/             # KI-API (Chat, Suggestions, Generate)
+│   │   │   ├── pipeline/       # Kanban-Board API
+│   │   │   ├── dashboard/      # Dashboard Analytics API
+│   │   │   ├── reports/        # Reports Analytics API
+│   │   │   ├── system/         # Wartungsmodus API
+│   │   │   ├── users/          # Team-Mitglieder API
+│   │   │   ├── email/          # E-Mail Client API
 │   │   │   ├── invites/        # Team-Einladungen
 │   │   │   ├── upload/         # Datei-Uploads
 │   │   │   ├── export/         # Daten-Export
@@ -151,14 +202,18 @@ npm run backup
 │   │   │   ├── superadmin/     # SaaS-Admin Endpunkte
 │   │   │   ├── webhooks/       # Clerk & Revolut Webhooks
 │   │   │   └── inngest/        # Background Jobs
-│   │   ├── dashboard/          # Dashboard mit Stats
+│   │   ├── dashboard/          # Dashboard mit Charts
 │   │   ├── creators/           # Creator UI
-│   │   ├── calendar/           # FullCalendar mit Drag & Drop
-│   │   ├── tasks/              # Aufgaben-UI
+│   │   ├── calendar/           # CalendarJS mit Date-Picker
+│   │   ├── tasks/              # Aufgaben-UI + Kanban-Board
 │   │   ├── chat-templates/     # Templates-UI
+│   │   ├── chat-sessions/      # Chat-Sessions UI
+│   │   ├── ai-assistant/       # KI-Chat Interface
+│   │   ├── email/              # E-Mail Client UI
 │   │   ├── settings/           # Agentur-Profil, Tarif, Team, Export
-│   │   ├── onboarding/          # Tenant-Erstellung
+│   │   ├── onboarding/          # Tenant-Erstellung (deaktiviert)
 │   │   ├── superadmin/         # SaaS-Admin Dashboard
+│   │   ├── maintenance/        # Wartungsseite
 │   │   ├── sign-in/            # Clerk Sign-In
 │   │   ├── sign-up/            # Clerk Sign-Up
 │   │   └── page.tsx            # Landing Page mit Pricing

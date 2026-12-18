@@ -22,182 +22,216 @@ Die Zylerio SaaS-Plattform bietet eine komplette Management-Lösung für Influen
 
 ---
 
-## 3. Security 🔒
-
-### Vercel Firewall
-- **Geo-Blocking**: Automatischer Block aller Länder außer DACH+IT
-  - Erlaubt: DE (Deutschland), AT (Österreich), CH (Schweiz), IT (Italien)
-  - Blockiert: Alle anderen Länder via `geo_country` Regel
-  - Action: `deny` (sofortige Verbindungsverweigerung)
-  - Layer: Edge (Vercel CDN), keine Kosten für blockierte Requests
-
-### 2FA per E-Mail
-- 6-stelliger numerischer Code wird per E-Mail versendet
-- Gültigkeit: 10 Minuten
-- Tenant-isoliert (Code wird in `users` Tabelle gespeichert)
-- **Default für neue User**: automatisch aktiviert
-- Bestehende User können es unter `/settings/2fa` aktivieren
-- Flow:
-  1. Clerk Auth → Login erfolgreich
-  2. Wenn `two_factor_enabled = true` → Redirect zu `/verify-2fa`
-  3. Code per E-Mail anfordern (`/api/2fa/send`)
-  4. Code eingeben und verifizieren (`/api/2fa/verify`)
-  5. Cookie `2fa-verified` gesetzt (24h)
-- Benötigt konfiguriertes E-Mail-Konto für Versand
-
-### Rate Limiting
-- Alle API-Routen haben IP-basiertes Rate-Limiting
-- Schutz vor Brute-Force auf Login und 2FA
+### Wartungsmodus (Superadmin)
+- Runtime-Toggle durch Superadmin ohne Redeploy
+- DB-Tabelle `system_settings` mit Key `maintenance_mode`
+- Öffentliche API: `GET /api/system/settings` (gibt `maintenanceMode: boolean` zurück)
+- Protected API: `POST /api/system/maintenance` (erfordert `saas_admin`)
+- Statische Wartungsseite unter `/maintenance` mit Branding
+- Landingpage (`/`) prüft DB-Status und rendert Conditional
 
 ---
 
-## 4. Creator Management
+## 3. Dashboard & Analytics
 
-### Creator-Verwaltung (`/creators`)
-- CRUD für Creator
-- E-Mail-Adresse für direkte Kommunikation
-- Revenue Share Konfiguration
-- Influencer Username
-- Aktiv/Inaktiv Status
-- Direct-Mail Button (wenn E-Mail hinterlegt)
+### Dashboard (`/dashboard`)
+- **Stat-Cards**: Aktive Creator, Offene Tasks, Umsatz, Reviews
+- **Charts** (Recharts):
+  - Revenue AreaChart (6 Monate, pink `#ec4899`)
+  - Content Posts BarChart (pro Monat, blau `#3b82f6`)
+  - Neue Creator BarChart (pro Monat, pink `#ec4899`)
+  - Task Status Donut Chart (Offen/In Bearbeitung/Erledigt)
+  - **Fan Conversion Funnel** (Chat Sessions → Converted → Revenue)
+- Trend-Pfeile (↑/↓) auf Stat-Cards
+- Upcoming Posts (nächste 7 Tage)
+- High Priority Tasks
+- Recent Activity Feed
 
-### Creator Onboarding (`/creator-onboarding`)
-- 7-Schritte Onboarding-Wizard
-- Progress-Tracking
-- Automatische Onboarding-E-Mail bei Erstellung
-- Vertrags-Management
-
-### Verträge (`/contracts`)
-- Digitale Verträge mit E-Signatur
-- Revenue Share Konfiguration
-- Countdown-Timer für Ablauf
-- Export als PDF
+### Reports (`/reports`)
+- **Charts** (Recharts):
+  - Earnings AreaChart (90 Tage, `#ec4899` + `#3b82f6`)
+  - Subscribers/Messages/NewFans Combo BarChart
+  - Fans Distribution PieChart (`#ec4899`, `#3b82f6`, `#10b981`, `#f59e0b`, `#8b5cf6`)
+- Monatliche Datenaggregation
 
 ---
 
 ## 4. Content Management
 
-### Content Pipeline (`/pipeline`)
-- Kanban-Board mit 6 Status-Spalten:
-  - `idea` → `approved` → `recorded` → `scheduled` → `posted` → `archived`
-- Drag & Drop (vorbereitet)
-- Creator-Zuordnung
+### Content Pipeline (`/tasks/board`)
+- **Reines React Kanban-Board** mit HTML5 Drag & Drop
+- 6 Spalten: Idee → Genehmigt → Aufgenommen → Geplant → Gepostet → Archiviert
+- Keine externe DnD-Library (LemonadeJS inkompatibel mit React 19)
+- Drag & Drop aus `/api/pipeline`
 
 ### Content Kalender (`/calendar`)
-- Wochen-/Monats-Ansicht
-- Scheduled Posts
-- Platform-Auswahl (Influencer, Fansly, etc.)
-- Media Upload
+- **CalendarJS Schedule-Komponente** (`@calendarjs/ce`)
+- Wochen-/Tages-/Werktage-Ansicht
+- Event-CRUD (`/api/calendar`)
+- Farbcodierung nach Plattform
+- **Date-Picker** (`<input type="date">`) für schnelles Datum-Wechseln
+- **Bulk-Import** via TabularJS (XLSX/CSV/ODS)
+
+### Bulk Import
+- **TabularJS** für client-seitiges Parsing
+- **Creators-Bulk** (`/api/creators/bulk`): max 100 Creator pro Request
+- **Content-Bulk** (`/api/calendar/bulk`): max 100 Content-Einträge pro Request
+- Drag & Drop Upload, Preview-Tabelle, Demo-CSV-Download
 
 ---
 
-## 5. Chat & Kommunikation
+## 5. Creator Management
+
+### Creator-Verwaltung (`/creators`)
+- CRUD für Creator
+- Direct-Mail Button (wenn E-Mail hinterlegt)
+- **Timeline-Link** pro Creator (`Clock`-Icon)
+
+### Creator Timeline (`/creators/[id]/timeline`)
+- Chronologische Timeline aggregiert aus:
+  - `creators` (creator_created)
+  - `contentCalendar` (content_posted, content_scheduled)
+  - `contracts` (contract_signed, contract_created)
+  - `payouts` (payout_paid, payout_pending)
+  - `activityLogs` (activity)
+- Gruppiert nach Monat/Jahr
+- **Creator Onboarding Funnel**: Hinzugefügt → Vertrag erstellt → Vertrag unterschrieben → Erster Post → Erste Auszahlung
+- Stat-Cards: Posts, Payouts, Verträge
+
+---
+
+## 6. Chat & Kommunikation
 
 ### Chat Templates (`/chat-templates`)
-- Wiederverwendbare Chat-Vorlagen
-- Kategorien
-- Variablen-Substitution
+- **24 vordefinierte Standard-Templates** in 6 Kategorien:
+  - Begrüßung (3) | Smalltalk (5) | Upsell & PPV (3)
+  - Verträge & Compliance (2) | Abschied (2) | Spezial (4)
+- Accordion-Ansicht (auf-/zuklappbar)
+- Suche + Filter nach Kategorie
+- Eigene CRUD-Templates
+- One-Click Kopieren in Zwischenablage
 
 ### Chat Sessions (`/chat-sessions`)
-- Session-Management
-- Pagination
+- Session-Management mit Pagination
 - Operator-Zuordnung
+- **AI Autopilot** (`/api/ai/chat-suggestions`):
+  - Fan-Nachricht eingeben
+  - Creator Kontext + Tonfall wählen (Flirty/Freundlich/Professionell/Dominant)
+  - 3 Antwort-Vorschläge mit Conversion-Probability (high/medium/low)
+  - One-Click Copy
 
 ### KI-Assistent (`/ai-assistant`)
-- OpenRouter-kompatible KI-Integration
-- 3 Tabs: Chat-Template, Content-Ideen, Analytics Insights
-- Konfigurierbar über `OPENAI_BASE_URL`
-
-### DM Automation (`/dm-sequences`)
-- Automatisierte DM-Sequenzen
-- Trigger: Manual, Onboarding, Trial Ending, No Reply
-- Step-basierte Verzögerung
-- Bedingungen (if_no_reply, if_not_opened)
-
----
-
-## 6. Analytics & Reporting
-
-### Analytics Dashboard (`/analytics`)
-- Recharts-basierte Charts
-- Revenue Area Chart (12 Monate)
-- Creator-Breakdown
-- Vorperiode-Vergleich
-
-### Reports (`/reports`)
-- Automatische Report-Generierung
-- CSV-Export
-- Inngest-Cron: Wöchentlich Montag 8 Uhr
-
-### Sentiment Analysis (`/sentiment`)
-- Fan-Score Berechnung
-- Sentiment-Tracking pro Creator
-- Heuristische Analyse
-
-### Operator Performance (`/operators`)
-- Aggregierte Stats pro Operator
-- Response Time
-- Conversion Rate
-- Message Count
+- **Streaming Chat-API** (`/api/ai/chat`):
+  - SSE-Streaming mit `ReadableStream`
+  - Session-Memory (in-memory Map, letzte 20 Nachrichten, 24h Cleanup)
+  - Creator Context (lädt Creator aus DB)
+  - System-Prompt für OnlyFans-Agency-Assistent
+- Chat-Sessions Sidebar (gespeichert in localStorage)
+- Creator Dropdown für personalisierte Antworten
+- Regenerate, Copy, Timestamp
+- **Template-Auswahl** (`📄` Button) direkt im Input-Feld
+- 14 vordefinierte Chat-Templates
 
 ---
 
-## 7. Fan Management
-
-### Fan CRM (`/fans`)
-- Fan-Profile mit Notizen
-- Tags & Kategorisierung
-- LTV-Berechnung
-- Suchfunktion
-
-### Livestreams (`/livestreams`)
-- Planung von Livestreams
-- Platform-Auswahl
-- Status: `scheduled`, `live`, `ended`, `cancelled`
-
-### Compliance Checker (`/compliance`)
-- Risk Score Berechnung
-- Manual Review Workflow
-- Status: `pending`, `passed`, `flagged`, `blocked`
-
----
-
-## 8. E-Mail Client (`/email`) ⭐ NEU
+## 7. E-Mail Client (`/email`)
 
 ### Posteingang
 - IMAP-Empfang (manueller Sync via `/api/email/imap/sync`)
 - Inbox / Sent / Drafts
-- Pagination
-- Suche
+- Pagination, Suche
 
 ### SMTP-Versand
-- Mehrere E-Mail-Konten pro Tenant
+- **Mehrere E-Mail-Konten pro Tenant** (jeder Tenant seine eigenen Zugangsdaten)
 - SMTP-Konfiguration (Host, Port, SSL)
+- Passwörter werden **AES-256-GCM verschlüsselt** in DB gespeichert
 - Anhänge (Upload zu Supabase Storage)
-- Tracking Pixel (Open Rates)
-- Click Tracking (Link-Klicks)
+- Tracking Pixel (Open Rates) + Click Tracking
 
 ### E-Mail Templates
-- 15+ vordefinierte SaaS-Templates:
-  - Willkommen, Trial-Reminder, Zahlung, Kündigung
-  - Creator-spezifisch: Vertrag, Onboarding, Content-Erinnerung
-- HTML + Text-Version
-- Variablen-Substitution (`{{firstName}}`, etc.)
+- **6 Standard-Vorlagen** (sofort verfügbar, nicht löschbar):
+  - Creator Onboarding | Content Approval Request | Payout Notification
+  - Weekly Performance Report | Content Reminder | Partnership Proposal
+- **Variable-Substitution** (`{{creatorName}}`, `{{amount}}`, etc.)
+- Beim Senden: Prompt für Variablen-Eingabe
+- **Template-Picker** im Composer direkt über Betreff
+- DB-Vorlagen überschreiben Standard-Vorlagen
 
 ### Follow-up Sequenzen
 - Automatisierte E-Mail-Sequenzen
 - Stündlicher Cron via Inngest
 - Bedingungen: `if_no_reply`, `if_not_opened`, `always`
-- Delay-Konfiguration in Stunden
 
 ---
 
-## 9. SaaS Admin Features
+## 8. SaaS Admin Features
 
 ### Superadmin Dashboard (`/superadmin`)
 - Tenant-Übersicht
 - User-Management
 - Plan-Verwaltung
+- **System-Tab**: Wartungsmodus Toggle mit Status-Badge
+
+### Sidebar Navigation
+- **7 Gruppen** mit Accordion (auf-/zuklappbar):
+  1. Übersicht (Dashboard)
+  2. Creator (Creators, Timeline, Verträge)
+  3. Content (Kalender, Pipeline/Board)
+  4. Kommunikation (Chat-Sessions, Templates, E-Mail)
+  5. Finanzen (Reports, Auszahlungen)
+  6. Verwaltung (Tasks, Settings)
+  7. Superadmin (nur `saas_admin`)
+
+---
+
+## 9. Onboarding & Auth
+
+### Auto-Create User/Tenant
+- Kein manuelles Onboarding mehr
+- `/api/me` erstellt User + Default-Tenant automatisch beim ersten Login
+- Default-Rolle: `agency_admin`
+- Onboarding-Seite zeigt nur Platzhalter-Text
+
+### Sign-In / Sign-Up
+- Clerk `<SignIn />` / `<SignUp />` als Client Components
+- **Suspense** Boundary (Next.js 16 erfordert)
+- Redirect nach Login: `/dashboard`
+- **CSP-Fix**: `clerk.zylerio.com` in `script-src`, `style-src`, `connect-src`, `img-src`
+- DNS: `clerk.zylerio.com` zeigt auf Cloudflare/Clerk
+
+---
+
+## 10. Security & Performance
+
+### Vercel Firewall
+- Geo-Blocking: Nur DACH+IT
+
+### Rate Limiting
+- IP-basiert via Upstash Redis
+- 100 req/min pro IP
+
+### Content-Security-Policy
+- `script-src`: `'self'`, `'unsafe-eval'`, `'unsafe-inline'`, `blob:`, `https://*.clerk.accounts.dev`, `https://*.clerk.com`, `https://clerk.zylerio.com`, `https://challenges.cloudflare.com`, `https://browser.sentry-cdn.com`, `https://cdn.jsdelivr.net`
+- Keine `interest-cohort` Permissions-Policy (veraltetes Chrome-Feature)
+
+### Service Worker
+- Komplett deaktiviert (verursachte Clerk-Probleme und Auto-Reloads)
+
+---
+
+## 11. Database Schema
+
+### Neue Tabellen
+- `system_settings` (`id`, `key`, `value`, `updatedAt`) – für Wartungsmodus
+- `email_accounts` – SMTP/IMAP pro Tenant
+- `emails` – Inbox/Sent/Drafts
+- `email_templates` – E-Mail-Vorlagen
+- `email_sequences` – Follow-up Automatisierung
+- `email_sequence_steps` – Einzelne Schritte
+
+### Erweiterte Tabellen
+- `tenants`: `stripe_customer_id`, `stripe_subscription_id`
+- `chat_sessions`: `revenueGenerated`, `messagesCount`, `firstResponseTime`, `avgResponseTime`
 
 ### Customer CRM (`/superadmin/crm`) ⭐ NEU
 - Kunden-Tabelle mit Suche & Filter
