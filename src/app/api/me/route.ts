@@ -1,26 +1,67 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
-import { getCurrentUser, requireRole } from '@/lib/auth';
+import { db } from '@/db';
+import { users, tenants } from '@/db/schema';
+import { eq } from 'drizzle-orm';
+import { requireRole } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
-// GET /api/me - Return current user with role
+// GET /api/me - Return current user with role (auto-creates user if missing)
 export async function GET() {
   try {
-    // Prüfe ob Clerk-Session existiert
     const { userId } = await auth();
     if (!userId) {
       return NextResponse.json({ error: 'Nicht authentifiziert' }, { status: 401 });
     }
 
     // Prüfe ob User in lokaler DB existiert
-    const user = await getCurrentUser();
+    let user = await db.query.users.findFirst({
+      where: eq(users.clerkId, userId),
+      with: {
+        tenant: {
+          with: {
+            plan: true,
+          },
+        },
+      },
+    });
+
+    // Wenn nicht: Auto-create mit Default-Tenant
     if (!user) {
-      return NextResponse.json({ 
-        error: 'Onboarding erforderlich',
-        message: 'User existiert in Clerk, aber nicht in der lokalen Datenbank. Bitte Onboarding abschließen.',
-        requiresOnboarding: true 
-      }, { status: 401 });
+      const clerkUser = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
+        headers: {
+          Authorization: `Bearer ${process.env.CLERK_SECRET_KEY}`,
+        },
+      }).then(r => r.json()).catch(() => null);
+
+      const email = clerkUser?.email_addresses?.[0]?.email_address || 'unknown@example.com';
+      const name = clerkUser?.first_name 
+        ? `${clerkUser.first_name} ${clerkUser.last_name || ''}`.trim()
+        : email.split('@')[0];
+      const defaultSlug = email.split('@')[0].replace(/[^a-z0-9]/g, '-').toLowerCase() || 'my-agency';
+
+      // Create default tenant
+      const [tenant] = await db.insert(tenants).values({
+        name: name + 's Agency',
+        slug: defaultSlug,
+        subscriptionStatus: 'trial',
+        trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+      }).returning();
+
+      // Create user linked to tenant
+      const [newUser] = await db.insert(users).values({
+        tenantId: tenant.id,
+        clerkId: userId,
+        email: email.toLowerCase(),
+        name: name,
+        role: 'agency_admin',
+      }).returning();
+
+      user = {
+        ...newUser,
+        tenant: { ...tenant, plan: null },
+      };
     }
 
     // Prüfe erlaubte Rolle
