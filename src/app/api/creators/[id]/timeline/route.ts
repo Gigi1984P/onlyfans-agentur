@@ -151,6 +151,20 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     // Sortiere chronologisch (neueste zuerst)
     timelineEvents.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+    // Onboarding Funnel berechnen
+    const hasContractCreated = contractItems.length > 0;
+    const hasContractSigned = contractItems.some((c) => c.signedAt);
+    const hasContentPosted = contentItems.some((item) => item.status === 'posted' || item.status === 'published');
+    const hasPayout = payoutItems.some((p) => p.status === 'paid');
+
+    const onboardingFunnel = [
+      { name: 'Hinzugefügt', value: 1, color: '#6b7280' },
+      { name: 'Vertrag erstellt', value: hasContractCreated ? 1 : 0, color: '#3b82f6' },
+      { name: 'Vertrag unterschrieben', value: hasContractSigned ? 1 : 0, color: '#8b5cf6' },
+      { name: 'Erster Post', value: hasContentPosted ? 1 : 0, color: '#ec4899' },
+      { name: 'Erste Auszahlung', value: hasPayout ? 1 : 0, color: '#10b981' },
+    ];
+
     return NextResponse.json({
       creator: {
         id: creator.id,
@@ -162,6 +176,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         createdAt: creator.createdAt,
       },
       events: timelineEvents,
+      onboardingFunnel,
     });
   } catch (error) {
     console.error('Timeline Error:', error);

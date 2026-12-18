@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireRole } from '@/lib/auth';
 import { db } from '@/db';
-import { creators, tasks, contentCalendar, contentReviews, notifications, revenueEntries, activityLogs } from '@/db/schema';
+import { creators, tasks, contentCalendar, contentReviews, notifications, revenueEntries, activityLogs, chatSessions } from '@/db/schema';
 import { eq, and, gte, lte, count, desc, sql } from 'drizzle-orm';
 import { cacheGet, cacheSet } from '@/lib/cache';
 
@@ -131,6 +131,29 @@ export async function GET(req: NextRequest) {
       });
     }
 
+    // Fan Conversion Funnel (from chatSessions)
+    const totalSessionsRes = await db.select({ value: count() }).from(chatSessions)
+      .where(eq(chatSessions.tenantId, tenantId));
+    const totalSessions = totalSessionsRes[0]?.value || 0;
+
+    const convertedSessionsRes = await db.select({ value: count() }).from(chatSessions)
+      .where(and(eq(chatSessions.tenantId, tenantId), eq(chatSessions.status, 'converted')));
+    const convertedSessions = convertedSessionsRes[0]?.value || 0;
+
+    const revenueSessionsRes = await db.select({ value: count() }).from(chatSessions)
+      .where(and(
+        eq(chatSessions.tenantId, tenantId),
+        eq(chatSessions.status, 'converted'),
+        gte(chatSessions.revenueGenerated, 0)
+      ));
+    const revenueSessions = revenueSessionsRes[0]?.value || 0;
+
+    const fanConversionFunnel = [
+      { name: 'Chat Sessions', value: totalSessions, color: '#8b5cf6' },
+      { name: 'Converted', value: convertedSessions, color: '#3b82f6' },
+      { name: 'Revenue', value: revenueSessions, color: '#10b981' },
+    ];
+
     // Upcoming posts (next 7 days)
     const upcomingPosts = await db.select().from(contentCalendar)
       .where(and(
@@ -177,6 +200,7 @@ export async function GET(req: NextRequest) {
         ],
         creatorGrowth: creatorGrowthData,
         contentPosts: contentData,
+        fanConversionFunnel,
       },
       upcomingPosts,
       priorityTasks,

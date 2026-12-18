@@ -105,6 +105,7 @@ export default function CreatorTimelinePage() {
 
   const [creator, setCreator] = useState<Creator | null>(null);
   const [events, setEvents] = useState<TimelineEvent[]>([]);
+  const [onboardingFunnel, setOnboardingFunnel] = useState<{ name: string; value: number; color: string }[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchTimeline = useCallback(async () => {
@@ -115,6 +116,7 @@ export default function CreatorTimelinePage() {
       const data = await res.json();
       setCreator(data.creator);
       setEvents(data.events || []);
+      setOnboardingFunnel(data.onboardingFunnel || []);
     } catch {
       toast.error('Fehler beim Laden der Timeline');
     } finally {
@@ -193,6 +195,42 @@ export default function CreatorTimelinePage() {
           </div>
         </div>
       </div>
+
+      {/* Onboarding Funnel */}
+      {events.length > 0 && (
+        <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 mb-8">
+          <h2 className="text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-pink-500" />
+            Creator Onboarding Funnel
+          </h2>
+          <div className="flex flex-col items-center space-y-2">
+            {onboardingFunnel.map((stage, index) => {
+              const isCompleted = stage.value > 0;
+              return (
+                <div key={stage.name} className="w-full flex flex-col items-center">
+                  <div
+                    className={`h-10 rounded-lg flex items-center justify-center text-sm font-medium transition-all duration-500 ${
+                      isCompleted ? 'text-white' : 'text-gray-500 border border-dashed border-gray-700'
+                    }`}
+                    style={{
+                      width: `${100 - index * 15}%`,
+                      backgroundColor: isCompleted ? stage.color : 'transparent',
+                      minWidth: '30%',
+                    }}
+                  >
+                    <span className="px-2">
+                      {isCompleted ? '✓' : '○'} {stage.name}
+                    </span>
+                  </div>
+                  {index < onboardingFunnel.length - 1 && (
+                    <div className="text-xs text-gray-600 py-0.5">↓</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Timeline */}
       <div className="bg-gray-950 rounded-xl border border-gray-800 p-4 md:p-6">
