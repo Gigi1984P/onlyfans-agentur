@@ -64,14 +64,72 @@ export async function GET(req: NextRequest) {
       .where(and(eq(notifications.tenantId, tenantId), eq(notifications.read, false)));
     const unreadNotifications = notifRes[0]?.value || 0;
 
-    // Revenue this month (using createdAt since there's no date field)
-    const revenueRes = await db.select({ total: sql`COALESCE(SUM(${revenueEntries.amount}), 0)` })
-      .from(revenueEntries)
-      .where(and(
-        eq(revenueEntries.tenantId, tenantId),
-        gte(revenueEntries.createdAt, monthStart)
-      ));
-    const revenueThisMonth = Number(revenueRes[0]?.total) || 0;
+    // Revenue last 6 months
+    const revenueData = [];
+    for (let i = 5; i >= 0; i--) {
+      const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+      const res = await db.select({ total: sql`COALESCE(SUM(${revenueEntries.amount}), 0)` })
+        .from(revenueEntries)
+        .where(and(
+          eq(revenueEntries.tenantId, tenantId),
+          gte(revenueEntries.createdAt, start),
+          lte(revenueEntries.createdAt, end)
+        ));
+      revenueData.push({
+        month: start.toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+        revenue: Number(res[0]?.total) || 0,
+      });
+    }
+
+    // Task status distribution
+    const taskStatusData = await db.select({
+      status: tasks.status,
+      count: count(),
+    }).from(tasks)
+      .where(eq(tasks.tenantId, tenantId))
+      .groupBy(tasks.status);
+
+    const taskStatusMap: Record<string, number> = { todo: 0, in_progress: 0, done: 0 };
+    taskStatusData.forEach((row) => {
+      if (row.status) {
+        taskStatusMap[row.status] = row.count;
+      }
+    });
+
+    // Creator growth (new creators per month, last 6 months)
+    const creatorGrowthData = [];
+    for (let i = 5; i >= 0; i--) {
+      const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+      const res = await db.select({ value: count() }).from(creators)
+        .where(and(
+          eq(creators.tenantId, tenantId),
+          gte(creators.createdAt, start),
+          lte(creators.createdAt, end)
+        ));
+      creatorGrowthData.push({
+        month: start.toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+        newCreators: res[0]?.value || 0,
+      });
+    }
+
+    // Content posts per month (last 6 months)
+    const contentData = [];
+    for (let i = 5; i >= 0; i--) {
+      const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+      const res = await db.select({ value: count() }).from(contentCalendar)
+        .where(and(
+          eq(contentCalendar.tenantId, tenantId),
+          gte(contentCalendar.scheduledFor, start),
+          lte(contentCalendar.scheduledFor, end)
+        ));
+      contentData.push({
+        month: start.toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+        posts: res[0]?.value || 0,
+      });
+    }
 
     // Upcoming posts (next 7 days)
     const upcomingPosts = await db.select().from(contentCalendar)
@@ -108,7 +166,17 @@ export async function GET(req: NextRequest) {
         postsThisWeek,
         pendingReviews,
         unreadNotifications,
-        revenueThisMonth,
+        revenueThisMonth: revenueData[5]?.revenue || 0,
+      },
+      charts: {
+        revenue: revenueData,
+        taskStatus: [
+          { name: 'Offen', value: taskStatusMap.todo, color: '#f59e0b' },
+          { name: 'In Bearbeitung', value: taskStatusMap.in_progress, color: '#3b82f6' },
+          { name: 'Erledigt', value: taskStatusMap.done, color: '#10b981' },
+        ],
+        creatorGrowth: creatorGrowthData,
+        contentPosts: contentData,
       },
       upcomingPosts,
       priorityTasks,

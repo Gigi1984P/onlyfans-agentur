@@ -5,9 +5,13 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import {
   Users, CheckSquare, CalendarDays, MessageSquare, AlertCircle,
-  Bell, ClipboardCheck, TrendingUp, Activity
+  Bell, ClipboardCheck, TrendingUp, Activity, ArrowUpRight, ArrowDownRight
 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n/provider';
+import {
+  AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
+} from 'recharts';
 
 interface DashboardStats {
   activeCreators: number;
@@ -18,6 +22,13 @@ interface DashboardStats {
   pendingReviews: number;
   unreadNotifications: number;
   revenueThisMonth: number;
+}
+
+interface ChartData {
+  revenue: { month: string; revenue: number }[];
+  taskStatus: { name: string; value: number; color: string }[];
+  creatorGrowth: { month: string; newCreators: number }[];
+  contentPosts: { month: string; posts: number }[];
 }
 
 interface UpcomingPost {
@@ -47,6 +58,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const { t } = useI18n();
   const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [charts, setCharts] = useState<ChartData | null>(null);
   const [upcomingPosts, setUpcomingPosts] = useState<UpcomingPost[]>([]);
   const [priorityTasks, setPriorityTasks] = useState<PriorityTask[]>([]);
   const [recentActivity, setRecentActivity] = useState<ActivityItem[]>([]);
@@ -64,10 +76,11 @@ export default function DashboardPage() {
 
         const { data } = await res.json();
         setStats(data.stats);
+        setCharts(data.charts);
         setUpcomingPosts(data.upcomingPosts || []);
         setPriorityTasks(data.priorityTasks || []);
         setRecentActivity(data.recentActivity || []);
-      } catch (error) {
+      } catch {
         toast.error(t('errors.serverError'));
       } finally {
         setLoading(false);
@@ -109,9 +122,13 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl md:text-3xl font-bold mb-8">{t('dashboard.title')}</h1>
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold">{t('dashboard.title')}</h1>
+        <p className="text-gray-400 mt-1">Übersicht deiner Agentur-Performance</p>
+      </div>
 
-      {/* Stats Grid */}
+      {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <StatCard
           title={t('dashboard.activeCreators')}
@@ -120,6 +137,7 @@ export default function DashboardPage() {
           subLabel="total"
           icon={<Users className="w-5 h-5 text-pink-500" />}
           href="/creators"
+          trend="up"
         />
         <StatCard
           title={t('dashboard.openTasks')}
@@ -128,44 +146,108 @@ export default function DashboardPage() {
           subLabel="high"
           icon={<CheckSquare className="w-5 h-5 text-yellow-500" />}
           href="/tasks"
+          trend="down"
         />
         <StatCard
-          title={t('dashboard.revenueThisMonth')}
+          title="Umsatz"
           value={formatCurrency(stats?.revenueThisMonth ?? 0)}
           icon={<TrendingUp className="w-5 h-5 text-green-500" />}
           href="/revenue"
           isCurrency
+          trend="up"
         />
         <StatCard
-          title={t('dashboard.pendingReviews')}
+          title="Reviews"
           value={stats?.pendingReviews ?? 0}
-          subValue={stats?.unreadNotifications ?? 0}
-          subLabel="unread"
           icon={<ClipboardCheck className="w-5 h-5 text-amber-500" />}
           href="/reviews"
+          trend="up"
         />
       </div>
 
-      {/* Secondary Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-        <MiniStat
-          label={t('dashboard.postsThisWeek')}
-          value={stats?.postsThisWeek ?? 0}
-          icon={<CalendarDays className="w-4 h-4 text-green-400" />}
-        />
-        <MiniStat
-          label={t('dashboard.unreadNotifications')}
-          value={stats?.unreadNotifications ?? 0}
-          icon={<Bell className="w-4 h-4 text-blue-400" />}
-        />
-        <MiniStat
-          label={t('dashboard.totalCreators')}
-          value={stats?.totalCreators ?? 0}
-          icon={<Users className="w-4 h-4 text-pink-400" />}
-        />
+      {/* Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        {/* Revenue Chart */}
+        <ChartCard title="Umsatz (6 Monate)" icon={<TrendingUp className="w-5 h-5 text-green-500" />}>
+          <ResponsiveContainer width="100%" height={250}>
+            <AreaChart data={charts?.revenue}>
+              <defs>
+                <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#ec4899" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#ec4899" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+              <XAxis dataKey="month" stroke="#6b7280" fontSize={12} />
+              <YAxis stroke="#6b7280" fontSize={12} tickFormatter={(v) => `€${v}`} />
+              <Tooltip
+                contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
+                formatter={(value: any) => [formatCurrency(Number(value)), 'Umsatz']}
+              />
+              <Area type="monotone" dataKey="revenue" stroke="#ec4899" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
+            </AreaChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        {/* Content Posts Chart */}
+        <ChartCard title="Content Posts" icon={<CalendarDays className="w-5 h-5 text-blue-500" />}>
+          <ResponsiveContainer width="100%" height={250}>
+            <BarChart data={charts?.contentPosts}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+              <XAxis dataKey="month" stroke="#6b7280" fontSize={12} />
+              <YAxis stroke="#6b7280" fontSize={12} />
+              <Tooltip
+                contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
+                formatter={(value: any) => [value, 'Posts']}
+              />
+              <Bar dataKey="posts" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        {/* Creator Growth Chart */}
+        <ChartCard title="Neue Creator" icon={<Users className="w-5 h-5 text-pink-500" />}>
+          <ResponsiveContainer width="100%" height={250}>
+            <BarChart data={charts?.creatorGrowth}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+              <XAxis dataKey="month" stroke="#6b7280" fontSize={12} />
+              <YAxis stroke="#6b7280" fontSize={12} />
+              <Tooltip
+                contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
+                formatter={(value: any) => [value, 'Neue Creator']}
+              />
+              <Bar dataKey="newCreators" fill="#ec4899" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        {/* Task Status Pie Chart */}
+        <ChartCard title="Task Status" icon={<CheckSquare className="w-5 h-5 text-yellow-500" />}>
+          <ResponsiveContainer width="100%" height={250}>
+            <PieChart>
+              <Pie
+                data={charts?.taskStatus}
+                cx="50%"
+                cy="50%"
+                innerRadius={60}
+                outerRadius={90}
+                paddingAngle={5}
+                dataKey="value"
+              >
+                {charts?.taskStatus.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.color} />
+                ))}
+              </Pie>
+              <Tooltip
+                contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
+              />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        </ChartCard>
       </div>
 
-      {/* Main Content Grid */}
+      {/* Bottom Row: Lists */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Upcoming Posts */}
         <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
@@ -179,11 +261,11 @@ export default function DashboardPage() {
             <div className="space-y-3">
               {upcomingPosts.map((post) => (
                 <div key={post.id} className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
-                  <div>
-                    <p className="font-medium text-sm">{post.title}</p>
+                  <div className="min-w-0">
+                    <p className="font-medium text-sm truncate">{post.title}</p>
                     {post.creator && <p className="text-xs text-gray-400">{post.creator.displayName}</p>}
                   </div>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-400 flex-shrink-0 ml-2">
                     {new Date(post.scheduledFor).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })}
                   </span>
                 </div>
@@ -204,11 +286,11 @@ export default function DashboardPage() {
             <div className="space-y-3">
               {priorityTasks.map((task) => (
                 <div key={task.id} className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
-                  <div>
-                    <p className="font-medium text-sm">{task.title}</p>
+                  <div className="min-w-0">
+                    <p className="font-medium text-sm truncate">{task.title}</p>
                     {task.creator && <p className="text-xs text-gray-400">{task.creator.displayName}</p>}
                   </div>
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${
+                  <span className={`text-xs px-2 py-0.5 rounded-full flex-shrink-0 ml-2 ${
                     task.dueDate && new Date(task.dueDate) < new Date()
                       ? 'bg-red-500/10 text-red-400'
                       : 'bg-gray-700 text-gray-400'
@@ -270,6 +352,7 @@ function StatCard({
   icon,
   href,
   isCurrency,
+  trend,
 }: {
   title: string;
   value: string | number;
@@ -278,12 +361,20 @@ function StatCard({
   icon: React.ReactNode;
   href?: string;
   isCurrency?: boolean;
+  trend?: 'up' | 'down';
 }) {
   const content = (
-    <div className="bg-gray-900 rounded-xl p-5 border border-gray-800 hover:border-gray-700 transition-colors cursor-pointer">
-      <div className="flex items-center gap-3 mb-3">
-        {icon}
-        <p className="text-sm text-gray-400">{title}</p>
+    <div className="bg-gray-900 rounded-xl p-5 border border-gray-800 hover:border-gray-700 transition-colors cursor-pointer group">
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2">
+          {icon}
+          <p className="text-sm text-gray-400">{title}</p>
+        </div>
+        {trend && (
+          <div className={`${trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
+            {trend === 'up' ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
+          </div>
+        )}
       </div>
       <p className="text-2xl font-bold">{value}</p>
       {subValue !== undefined && subLabel && (
@@ -300,22 +391,14 @@ function StatCard({
   return content;
 }
 
-function MiniStat({
-  label,
-  value,
-  icon,
-}: {
-  label: string;
-  value: number;
-  icon: React.ReactNode;
-}) {
+function ChartCard({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="bg-gray-900/50 rounded-xl p-4 border border-gray-800/50 flex items-center gap-3">
-      {icon}
-      <div>
-        <p className="text-lg font-semibold">{value}</p>
-        <p className="text-xs text-gray-400">{label}</p>
-      </div>
+    <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
+      <h3 className="text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+        {icon}
+        {title}
+      </h3>
+      {children}
     </div>
   );
 }
