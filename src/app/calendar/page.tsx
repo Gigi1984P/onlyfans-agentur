@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { toast } from 'sonner';
-import { CalendarDays, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Clock, FileSpreadsheet } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 import { useI18n } from '@/lib/i18n/provider';
+import BulkImportModal from '@/components/import/bulk-import-modal';
 
 // CalendarJS styles
 import '@calendarjs/ce/dist/style.css';
@@ -43,6 +44,7 @@ export default function CalendarPage() {
   const [loading, setLoading] = useState(true);
   const [viewType, setViewType] = useState<'week' | 'day' | 'weekdays'>('week');
   const [currentDate, setCurrentDate] = useState(new Date());
+  const [importModalOpen, setImportModalOpen] = useState(false);
 
   const fetchEvents = useCallback(async () => {
     try {
@@ -254,6 +256,15 @@ export default function CalendarPage() {
           Content Kalender
         </h1>
         <div className="flex items-center gap-2">
+          {canManage && (
+            <button
+              onClick={() => setImportModalOpen(true)}
+              className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm transition-colors flex items-center gap-2"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              Import
+            </button>
+          )}
           <button onClick={navigatePrev} className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 transition-colors">
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -307,6 +318,22 @@ export default function CalendarPage() {
           style={{ minHeight: '500px' }}
         />
       </div>
+
+      <BulkImportModal
+        isOpen={importModalOpen}
+        onClose={() => setImportModalOpen(false)}
+        title="Content importieren"
+        columns={[
+          { key: 'title', label: 'Titel', required: true },
+          { key: 'description', label: 'Beschreibung' },
+          { key: 'scheduledFor', label: 'Datum (YYYY-MM-DD HH:MM)', required: true },
+          { key: 'platform', label: 'Plattform', defaultValue: 'onlyfans' },
+          { key: 'creatorId', label: 'Creator ID', required: true },
+          { key: 'status', label: 'Status', defaultValue: 'idea' },
+        ]}
+        apiEndpoint="/api/calendar/bulk"
+        onSuccess={() => fetchEvents()}
+      />
     </div>
   );
 }

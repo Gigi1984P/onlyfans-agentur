@@ -4,10 +4,11 @@ import { useState, useEffect, useCallback } from 'react';
 import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
-import { Pencil, Trash2, Users, Mail, ExternalLink, Clock } from 'lucide-react';
+import { Pencil, Trash2, Users, Mail, ExternalLink, Clock, FileSpreadsheet } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
 import { Pagination } from '@/components/ui/pagination';
+import BulkImportModal from '@/components/import/bulk-import-modal';
 
 interface Creator {
   id: number;
@@ -42,6 +43,7 @@ export default function CreatorsPage() {
   const confirmDialog = useConfirmDialog();
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const { canManage } = useAuthRole();
+  const [importModalOpen, setImportModalOpen] = useState(false);
 
   const fetchCreators = useCallback(async (pageNum = 1) => {
     try {
@@ -156,13 +158,22 @@ export default function CreatorsPage() {
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
         <h1 className="text-2xl md:text-3xl font-bold">Creator</h1>
         {canManage && (
-          <button
-            onClick={handleCreate}
-            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
-          >
-            <Users className="w-4 h-4" />
-            Creator hinzufügen
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setImportModalOpen(true)}
+              className="bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-sm"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              Importieren
+            </button>
+            <button
+              onClick={handleCreate}
+              className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+            >
+              <Users className="w-4 h-4" />
+              Creator hinzufügen
+            </button>
+          </div>
         )}
       </div>
 
@@ -347,6 +358,20 @@ export default function CreatorsPage() {
         onConfirm={confirmDelete}
         title="Creator löschen"
         message="Bist du sicher, dass du diesen Creator löschen möchtest? Dies kann nicht rückgängig gemacht werden."
+      />
+
+      <BulkImportModal
+        isOpen={importModalOpen}
+        onClose={() => setImportModalOpen(false)}
+        title="Creator importieren"
+        columns={[
+          { key: 'displayName', label: 'Name', required: true },
+          { key: 'onlyfansUsername', label: 'OnlyFans Username' },
+          { key: 'email', label: 'E-Mail' },
+          { key: 'revenueShare', label: 'Revenue Share (%)', defaultValue: 50 },
+        ]}
+        apiEndpoint="/api/creators/bulk"
+        onSuccess={() => fetchCreators(page)}
       />
     </div>
   );
