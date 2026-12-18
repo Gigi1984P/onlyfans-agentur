@@ -76,9 +76,9 @@ export default async function RootLayout({
   const isLoggedIn = !!userId;
 
   return (
-    <ClerkProvider>
-      <html lang="de" className="dark" suppressHydrationWarning>
-        <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white dark:bg-gray-950 dark:text-white`}>
+    <html lang="de" className="dark" suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white dark:bg-gray-950 dark:text-white`}>
+        <ClerkProvider>
           <ThemeProvider>
             <I18nProvider>
               <BrandingProvider>
@@ -93,8 +93,8 @@ export default async function RootLayout({
               </BrandingProvider>
             </I18nProvider>
           </ThemeProvider>
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }
