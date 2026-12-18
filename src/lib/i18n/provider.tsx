@@ -1,15 +1,7 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { dictionaries, Language, Translations } from './dictionaries';
-
-interface I18nContextValue {
-  lang: Language;
-  setLang: (lang: Language) => void;
-  t: (key: string, params?: Record<string, string | number>) => string;
-}
-
-const I18nContext = createContext<I18nContextValue | undefined>(undefined);
 
 function getNestedValue(obj: Translations, path: string): string {
   const keys = path.split('.');
@@ -24,24 +16,8 @@ function getNestedValue(obj: Translations, path: string): string {
   return typeof current === 'string' ? current : path;
 }
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>('de');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const stored = localStorage.getItem('lang') as Language | null;
-    if (stored && (stored === 'de' || stored === 'en')) {
-      setLangState(stored);
-    }
-    setMounted(true);
-  }, []);
-
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    localStorage.setItem('lang', newLang);
-  };
-
-  const t = (key: string, params?: Record<string, string | number>): string => {
+function createTranslator(lang: Language) {
+  return (key: string, params?: Record<string, string | number>): string => {
     const dict = dictionaries[lang];
     let value = getNestedValue(dict, key);
     if (params) {
@@ -51,10 +27,44 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
     return value;
   };
+}
 
-  if (!mounted) {
-    return <div style={{ visibility: 'hidden' }}>{children}</div>;
-  }
+interface I18nContextValue {
+  lang: Language;
+  setLang: (lang: Language) => void;
+  t: (key: string, params?: Record<string, string | number>) => string;
+}
+
+// Default context für SSR (immer verfügbar)
+const defaultContext: I18nContextValue = {
+  lang: 'de',
+  setLang: () => {},
+  t: createTranslator('de'),
+};
+
+const I18nContext = createContext<I18nContextValue>(defaultContext);
+
+export function I18nProvider({ children }: { children: React.ReactNode }) {
+  const [lang, setLangState] = useState<Language>('de');
+
+  useEffect(() => {
+    const stored = localStorage.getItem('lang') as Language | null;
+    if (stored && (stored === 'de' || stored === 'en')) {
+      setLangState(stored);
+    }
+  }, []);
+
+  const setLang = useCallback((newLang: Language) => {
+    setLangState(newLang);
+    localStorage.setItem('lang', newLang);
+  }, []);
+
+  const t = useCallback(
+    (key: string, params?: Record<string, string | number>): string => {
+      return createTranslator(lang)(key, params);
+    },
+    [lang]
+  );
 
   return (
     <I18nContext.Provider value={{ lang, setLang, t }}>
@@ -64,7 +74,5 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useI18n() {
-  const ctx = useContext(I18nContext);
-  if (!ctx) throw new Error('useI18n must be used within I18nProvider');
-  return ctx;
+  return useContext(I18nContext);
 }
