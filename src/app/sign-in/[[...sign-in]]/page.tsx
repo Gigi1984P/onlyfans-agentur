@@ -16,7 +16,10 @@ export default function SignInPage() {
             <p className="text-gray-400">Melde dich an, um fortzufahren</p>
           </div>
           <Suspense fallback={<div className="text-center text-gray-400">Laden...</div>}>
-            <SignIn />
+            <SignIn
+              fallbackRedirectUrl="/dashboard"
+              forceRedirectUrl="/dashboard"
+            />
           </Suspense>
         </div>
       </div>

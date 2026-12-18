@@ -3,15 +3,17 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useUser } from '@clerk/nextjs';
 
 export function PublicHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { isSignedIn } = useUser();
 
   const navLinks = [
     { label: 'Features', href: '/#features' },
     { label: 'Preise', href: '/pricing' },
     { label: 'Demo buchen', href: '/demo' },
-    { label: 'Login', href: '/sign-in' },
+    { label: isSignedIn ? 'Dashboard' : 'Login', href: isSignedIn ? '/dashboard' : '/sign-in' },
   ];
 
   return (
@@ -44,10 +46,10 @@ export function PublicHeader() {
             Demo buchen
           </Link>
           <Link
-            href="/sign-in"
+            href={isSignedIn ? '/dashboard' : '/sign-in'}
             className="text-sm text-gray-400 transition-colors hover:text-white px-3 py-2"
           >
-            Anmelden
+            {isSignedIn ? 'Dashboard' : 'Anmelden'}
           </Link>
         </div>
 
@@ -80,12 +82,14 @@ export function PublicHeader() {
             >
               Demo buchen
             </Link>
-            <Link
-              href="/sign-up"
-              className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 transition-colors text-center"
-            >
-              Kostenlos testen
-            </Link>
+            {!isSignedIn && (
+              <Link
+                href="/sign-up"
+                className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 transition-colors text-center"
+              >
+                Kostenlos testen
+              </Link>
+            )}
           </nav>
         </div>
       )}
