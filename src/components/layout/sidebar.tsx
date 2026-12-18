@@ -59,6 +59,7 @@ export function Sidebar() {
   const { t, lang, setLang } = useI18n();
   const [role, setRole] = useState<Role | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const allNavItems: NavItem[] = [
@@ -101,9 +102,13 @@ export function Sidebar() {
         if (res.ok) {
           const data = await res.json();
           setRole(data.role);
+          setError(null);
+        } else {
+          const text = await res.text();
+          setError(`API-Fehler ${res.status}: ${text}`);
         }
       } catch (error) {
-        // Silently ignore
+        setError('Netzwerkfehler beim Laden der Berechtigungen');
       } finally {
         setLoading(false);
       }
@@ -147,6 +152,29 @@ export function Sidebar() {
           </div>
           <div className="flex-1 p-4">
             <div className="text-gray-500 text-sm">{t('common.loading')}</div>
+          </div>
+        </aside>
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        <MobileHeader />
+        <aside className="hidden md:flex fixed left-0 top-0 h-full w-64 bg-gray-900 border-r border-gray-800 flex-col">
+          <div className="p-6 border-b border-gray-800">
+            <h1 className="text-xl font-bold text-pink-500">{t('app.name')}</h1>
+          </div>
+          <div className="flex-1 p-4">
+            <div className="text-red-400 text-sm mb-2">Berechtigungsfehler</div>
+            <div className="text-gray-500 text-xs">{error}</div>
+            <button
+              onClick={() => window.location.reload()}
+              className="mt-3 text-xs text-pink-500 hover:text-pink-400"
+            >
+              Seite neu laden
+            </button>
           </div>
         </aside>
       </>
