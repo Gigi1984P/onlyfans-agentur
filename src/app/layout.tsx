@@ -5,9 +5,7 @@ import { auth } from "@clerk/nextjs/server";
 import { Sidebar } from "@/components/layout/sidebar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n/provider";
-import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import { BrandingProvider } from "@/components/tenant/branding-provider";
-import { Toaster } from "sonner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -88,8 +86,6 @@ export default async function RootLayout({
                     {children}
                   </main>
                 </div>
-                <Toaster />
-                <RegisterServiceWorker />
               </BrandingProvider>
             </I18nProvider>
           </ThemeProvider>
