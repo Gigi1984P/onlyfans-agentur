@@ -9,7 +9,7 @@ import {
   MessageSquare, Settings, Shield, Menu, X, TrendingUp, Sparkles,
   Brain, FileText, Video, ShieldAlert, Rocket, Mail, Bell,
   DollarSign, Image as ImageIcon, ClipboardCheck, ShieldCheck, Activity,
-  ChevronDown, ChevronsUpDown,
+  ChevronDown, ChevronsUpDown, KanbanSquare,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useI18n } from '@/lib/i18n/provider';
@@ -69,6 +69,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/calendar', label: 'Kalender', icon: Calendar, minRole: 'agency_operator' },
       { href: '/tasks', label: 'Tasks', icon: CheckSquare, minRole: 'agency_operator' },
+      { href: '/tasks/board', label: 'Board', icon: KanbanSquare, minRole: 'agency_operator' },
       { href: '/livestreams', label: 'Livestreams', icon: Video, minRole: 'agency_operator' },
       { href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles, minRole: 'agency_operator' },
     ],
