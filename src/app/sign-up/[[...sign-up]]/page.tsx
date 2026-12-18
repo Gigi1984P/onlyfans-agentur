@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { SignUp } from "@clerk/nextjs";
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
@@ -71,11 +71,13 @@ export default function SignUpPage() {
             </div>
           )}
 
-          <SignUp
-            path="/sign-up"
-            fallbackRedirectUrl={redirectUrl}
-            forceRedirectUrl={redirectUrl}
-          />
+          <Suspense fallback={<div className="text-center text-gray-400">Laden...</div>}>
+            <SignUp
+              path="/sign-up"
+              fallbackRedirectUrl={redirectUrl}
+              forceRedirectUrl={redirectUrl}
+            />
+          </Suspense>
         </div>
       </div>
       <PublicFooter />
