@@ -16,6 +16,7 @@ import {
   Calendar,
   UserCircle,
   ChevronRight,
+  FileText,
 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n/provider';
 import { useAuthRole } from '@/hooks/use-auth-role';
@@ -25,6 +26,32 @@ interface Creator {
   displayName: string;
   onlyfansUsername?: string | null;
 }
+
+interface ChatTemplate {
+  name: string;
+  content: string;
+  category: string;
+}
+
+const DEFAULT_TEMPLATES: ChatTemplate[] = [
+  // Begrüßung
+  { name: 'Warme Begrüßung', content: 'Hey Schönheit! 💕 Danke, dass du mir geschrieben hast! Wie geht es dir heute? 😊', category: 'Begrüßung' },
+  { name: 'VIP-Begrüßung', content: 'Hallo mein Liebling! 👑 So schön, von dir zu hören! Hast du etwas Besonderes erlebt?', category: 'Begrüßung' },
+  // Smalltalk
+  { name: 'Wie war dein Tag?', content: 'Wie war dein Tag heute? Erzähl mir alles! Ich liebe es, von dir zu hören 💕', category: 'Smalltalk' },
+  { name: 'Kompliment zurückgeben', content: 'Du bist immer so süß zu mir! 🥺💕 Das macht meinen Tag jedes Mal besser!', category: 'Smalltalk' },
+  { name: 'Gute Nacht', content: 'Gute Nacht, mein Schatz! 🌙 Träum süß von mir... und denk daran, was wir alles zusammen machen könnten 😏', category: 'Smalltalk' },
+  // Upsell
+  { name: 'PPV Teaser', content: 'Ich habe gerade etwas TOTAL Heißes aufgenommen... 🔥 Wenn du sehen willst, was ich unter diesem Outfit trage, schreib mir "JA" 😏💕', category: 'Upsell' },
+  { name: 'Exklusives Angebot', content: 'Für meine liebsten Fans habe ich gerade ein exklusives Paket zusammengestellt! 📸✨ Willst du als Erster sehen, was ich für dich vorbereitet habe?', category: 'Upsell' },
+  { name: 'Voice Message Upsell', content: 'Ich habe dir gerade eine süße Voice Message hinterlassen... 🎙️💕 Willst du hören, wie ich deinen Namen flüstere?', category: 'Upsell' },
+  // Abschied
+  { name: 'Sanfter Abschied', content: 'Ich muss jetzt leider los, mein Schatz! 💕 Aber ich denke die ganze Zeit an dich... Bis bald! 😘', category: 'Abschied' },
+  { name: 'Auf Wiedersehen mit Teaser', content: 'Ich gehe jetzt für heute, aber morgen habe ich eine Überraschung für dich! 🎁 Bleib gespannt, mein Liebling! 😏', category: 'Abschied' },
+  // Spezial
+  { name: 'Custom Request', content: 'Ich liebe es, wenn du mir sagst, was du dir wünscht! 💕 Erzähl mir deine geheimsten Fantasien und vielleicht erfülle ich dir einen Wunsch... 😏', category: 'Spezial' },
+  { name: 'Poll / Abstimmung', content: 'Hilf mir bei der Entscheidung! 📊 Welches Outfit soll ich als Nächstes tragen? A) Das rote Kleid 🔴 B) Die schwarze Lingerie ⚫ C) Gar nichts 😏', category: 'Spezial' },
+];
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -54,14 +81,30 @@ export default function AiAssistantPage() {
   const [streaming, setStreaming] = useState(false);
   const [copiedId, setCopiedId] = useState<number | null>(null);
 
+  const [showTemplates, setShowTemplates] = useState(false);
+  const [templateFilter, setTemplateFilter] = useState('');
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const templatesPanelRef = useRef<HTMLDivElement>(null);
 
-  // Creator laden
   useEffect(() => {
     fetchCreators();
     loadSessionsFromStorage();
   }, []);
+
+  // Template Panel außerhalb schließen
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (templatesPanelRef.current && !templatesPanelRef.current.contains(event.target as Node)) {
+        setShowTemplates(false);
+      }
+    };
+    if (showTemplates) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [showTemplates]);
 
   // Scroll to bottom
   useEffect(() => {
@@ -255,6 +298,27 @@ export default function AiAssistantPage() {
       setStreaming(false);
     }
   };
+
+  const insertTemplate = (content: string) => {
+    setInput((prev) => {
+      const separator = prev && !prev.endsWith('\n') ? '\n\n' : '';
+      return prev + separator + content;
+    });
+    setShowTemplates(false);
+    textareaRef.current?.focus();
+  };
+
+  const filteredTemplates = DEFAULT_TEMPLATES.filter((t) =>
+    !templateFilter ||
+    t.name.toLowerCase().includes(templateFilter.toLowerCase()) ||
+    t.category.toLowerCase().includes(templateFilter.toLowerCase())
+  );
+
+  const templatesByCategory = filteredTemplates.reduce((acc, t) => {
+    if (!acc[t.category]) acc[t.category] = [];
+    acc[t.category].push(t);
+    return acc;
+  }, {} as Record<string, ChatTemplate[]>);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -533,18 +597,27 @@ export default function AiAssistantPage() {
         </div>
 
         {/* Input */}
-        <div className="p-4 border-t border-gray-800">
+        <div className="p-4 border-t border-gray-800 relative">
           <div className="flex gap-2">
-            <textarea
-              ref={textareaRef}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="Stelle eine Frage..."
-              rows={1}
-              className="flex-1 bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-pink-500 resize-none transition-colors"
-              style={{ minHeight: '44px', maxHeight: '120px' }}
-            />
+            <div className="flex-1 relative">
+              <textarea
+                ref={textareaRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Stelle eine Frage..."
+                rows={1}
+                className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 pr-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-pink-500 resize-none transition-colors"
+                style={{ minHeight: '44px', maxHeight: '120px' }}
+              />
+              <button
+                onClick={() => setShowTemplates(!showTemplates)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-gray-500 hover:text-pink-400 transition-colors"
+                title="Templates"
+              >
+                <FileText className="w-4 h-4" />
+              </button>
+            </div>
             <button
               onClick={handleSend}
               disabled={!input.trim() || loading}
@@ -553,6 +626,63 @@ export default function AiAssistantPage() {
               <Send className="w-4 h-4" />
             </button>
           </div>
+
+          {/* Template Panel */}
+          {showTemplates && (
+            <div
+              ref={templatesPanelRef}
+              className="absolute bottom-full left-0 right-0 mb-2 bg-gray-900 border border-gray-700 rounded-xl shadow-2xl max-h-[400px] overflow-y-auto z-50"
+            >
+              <div className="p-3 border-b border-gray-800 sticky top-0 bg-gray-900 z-10">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-medium flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-pink-500" />
+                    Templates
+                  </span>
+                  <button
+                    onClick={() => setShowTemplates(false)}
+                    className="text-gray-500 hover:text-white text-xs"
+                  >
+                    Schließen
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  placeholder="Templates suchen..."
+                  value={templateFilter}
+                  onChange={(e) => setTemplateFilter(e.target.value)}
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-pink-500"
+                />
+              </div>
+              <div className="p-2">
+                {Object.entries(templatesByCategory).length === 0 ? (
+                  <div className="text-center text-sm text-gray-500 py-4">
+                    Keine Templates gefunden
+                  </div>
+                ) : (
+                  Object.entries(templatesByCategory).map(([category, items]) => (
+                    <div key={category} className="mb-3">
+                      <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-2 py-1">
+                        {category}
+                      </div>
+                      {items.map((template, idx) => (
+                        <button
+                          key={`${category}-${idx}`}
+                          onClick={() => insertTemplate(template.content)}
+                          className="w-full text-left px-2 py-1.5 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition-colors truncate"
+                          title={template.content}
+                        >
+                          <span className="font-medium">{template.name}</span>
+                          <span className="text-gray-500 ml-2">— {template.content.slice(0, 40)}...</span>
+                        </button>
+                      ))}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
           <p className="text-xs text-gray-600 mt-2">
             Enter zum Senden · Shift+Enter für neue Zeile
           </p>
