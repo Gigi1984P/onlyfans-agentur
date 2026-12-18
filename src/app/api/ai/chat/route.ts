@@ -10,15 +10,22 @@ export const dynamic = 'force-dynamic';
 // In-Memory store für Chat-Sessions (produktiv: Redis oder DB)
 const chatSessions = new Map<string, { role: string; content: string; timestamp: number }[]>();
 
-// Cleanup alter Sessions (24h)
-setInterval(() => {
+// Max sessions to prevent memory leak in serverless
+const MAX_SESSIONS = 1000;
+
+function cleanupOldSessions() {
+  if (chatSessions.size < MAX_SESSIONS) return;
   const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+  const keysToDelete: string[] = [];
   for (const [key, messages] of chatSessions.entries()) {
     if (messages.length > 0 && messages[messages.length - 1].timestamp < cutoff) {
-      chatSessions.delete(key);
+      keysToDelete.push(key);
     }
   }
-}, 60 * 60 * 1000);
+  for (const key of keysToDelete.slice(0, keysToDelete.length - 500)) {
+    chatSessions.delete(key);
+  }
+}
 
 function buildSystemPrompt(creator: any): string {
   return `Du bist der KI-Assistent für eine OnlyFans-Agency. Du hilfst bei:
@@ -58,6 +65,7 @@ export async function POST(req: Request) {
     }
 
     // Lade oder erstelle Session
+    cleanupOldSessions();
     const sid = sessionId || `session_${Date.now()}_${Math.random().toString(36).slice(2)}`;
     const history = chatSessions.get(sid) || [];
     
