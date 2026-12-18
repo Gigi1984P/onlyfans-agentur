@@ -1,20 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { SignUp } from "@clerk/nextjs";
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 import { CheckCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 export default function SignUpPage() {
-  const [mounted, setMounted] = useState(false);
   const [redirectUrl, setRedirectUrl] = useState('/onboarding');
   const [checkoutSuccess, setCheckoutSuccess] = useState(false);
   const [planInfo, setPlanInfo] = useState({ plan: '', billing: '', trial: '' });
 
   useEffect(() => {
-    setMounted(true);
-
     const params = new URLSearchParams(window.location.search);
     const plan = params.get('plan');
     const billing = params.get('billing');
@@ -74,13 +71,11 @@ export default function SignUpPage() {
             </div>
           )}
 
-          {mounted && (
-            <SignUp
-              path="/sign-up"
-              fallbackRedirectUrl={redirectUrl}
-              forceRedirectUrl={redirectUrl}
-            />
-          )}
+          <SignUp
+            path="/sign-up"
+            fallbackRedirectUrl={redirectUrl}
+            forceRedirectUrl={redirectUrl}
+          />
         </div>
       </div>
       <PublicFooter />
