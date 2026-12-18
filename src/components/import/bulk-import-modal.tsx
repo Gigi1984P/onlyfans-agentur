@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import { toast } from 'sonner';
-import { Upload, X, FileSpreadsheet, CheckCircle, AlertCircle } from 'lucide-react';
+import { Upload, X, FileSpreadsheet, CheckCircle, AlertCircle, Download, MousePointerClick } from 'lucide-react';
 
 interface ColumnDef {
   key: string;
@@ -43,12 +43,10 @@ export default function BulkImportModal({
 
       try {
         const arrayBuffer = await selectedFile.arrayBuffer();
-        // Dynamischer Import von TabularJS (nur im Browser)
         const { default: tabularjs } = await import('tabularjs');
         const result = await tabularjs(arrayBuffer);
         const json = result.worksheets?.[0]?.data || [];
 
-        // Normalisiere Keys: trim, lowercase, replace spaces
         const normalized = (json || []).map((row: any) => {
           const normalizedRow: Record<string, any> = {};
           for (const [k, v] of Object.entries(row)) {
@@ -58,7 +56,6 @@ export default function BulkImportModal({
           return normalizedRow;
         });
 
-        // Mappe auf erwartete Spalten
         const mapped = normalized.map((row: any) => {
           const mappedRow: Record<string, any> = {};
           for (const col of columns) {
@@ -136,6 +133,36 @@ export default function BulkImportModal({
     }
   }, [file, preview, columns, apiEndpoint, onSuccess]);
 
+  const downloadDemoFile = () => {
+    const headers = columns.map((col) => col.key).join(',');
+    const values = columns
+      .map((col) => {
+        if (col.key === 'displayName') return 'Anna Schmidt';
+        if (col.key === 'onlyfansUsername') return 'anna_of';
+        if (col.key === 'email') return 'anna@example.com';
+        if (col.key === 'revenueShare') return '50';
+        if (col.key === 'title') return 'Sommer-Photoshooting';
+        if (col.key === 'description') return 'Outdoor-Shooting am Strand';
+        if (col.key === 'scheduledFor') return '2026-01-20 18:00';
+        if (col.key === 'platform') return col.defaultValue ?? 'onlyfans';
+        if (col.key === 'creatorId') return '1';
+        if (col.key === 'status') return col.defaultValue ?? 'idea';
+        return col.defaultValue ?? '';
+      })
+      .join(',');
+
+    const csv = [headers, values].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'demo-import.csv';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   const reset = () => {
     setFile(null);
     setPreview([]);
@@ -166,19 +193,41 @@ export default function BulkImportModal({
         <div className="flex-1 overflow-y-auto p-6">
           {/* Upload Zone */}
           {!file && !result && (
-            <div
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={handleDrop}
-              onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-gray-700 rounded-xl p-8 text-center cursor-pointer hover:border-gray-500 transition-colors"
-            >
-              <Upload className="w-10 h-10 text-gray-600 mx-auto mb-3" />
-              <p className="text-sm text-gray-400 mb-1">
-                Datei hierher ziehen oder klicken zum Auswählen
-              </p>
-              <p className="text-xs text-gray-600">
-                Unterstützt: XLSX, CSV, ODS
-              </p>
+            <div className="space-y-6">
+              {/* Buttons */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex-1 bg-pink-600 hover:bg-pink-500 text-white px-6 py-4 rounded-xl transition-colors flex items-center justify-center gap-3 text-base font-medium"
+                >
+                  <Upload className="w-5 h-5" />
+                  Datei auswählen
+                </button>
+                <button
+                  onClick={downloadDemoFile}
+                  className="flex-1 bg-gray-800 hover:bg-gray-700 text-gray-300 px-6 py-4 rounded-xl transition-colors flex items-center justify-center gap-3 text-base font-medium border border-gray-700"
+                >
+                  <Download className="w-5 h-5" />
+                  Demo-Datei laden
+                </button>
+              </div>
+
+              {/* Drag & Drop Zone */}
+              <div
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={handleDrop}
+                onClick={() => fileInputRef.current?.click()}
+                className="border-2 border-dashed border-gray-700 rounded-xl p-8 text-center cursor-pointer hover:border-gray-500 transition-colors"
+              >
+                <MousePointerClick className="w-8 h-8 text-gray-600 mx-auto mb-3" />
+                <p className="text-sm text-gray-400 mb-1">
+                  Oder Datei hierher ziehen
+                </p>
+                <p className="text-xs text-gray-600">
+                  Unterstützt: XLSX, CSV, ODS
+                </p>
+              </div>
+
               <input
                 ref={fileInputRef}
                 type="file"
