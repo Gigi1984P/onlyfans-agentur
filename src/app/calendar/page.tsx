@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import { toast } from 'sonner';
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, FileSpreadsheet } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
@@ -9,6 +10,9 @@ import BulkImportModal from '@/components/import/bulk-import-modal';
 
 // CalendarJS styles
 import '@calendarjs/ce/dist/style.css';
+
+// Lazy-load CalendarJS (client-only, no SSR)
+const loadCalendarJS = () => import('@calendarjs/ce');
 
 interface CalendarEvent {
   id: number;
@@ -28,12 +32,6 @@ const PLATFORM_COLORS: Record<string, string> = {
   twitter: '#3b82f6',
   tiktok: '#06b6d4',
 };
-
-declare global {
-  interface Window {
-    calendarjs: any;
-  }
-}
 
 export default function CalendarPage() {
   const { t } = useI18n();
@@ -63,23 +61,24 @@ export default function CalendarPage() {
     }
   }, [currentDate]);
 
-  // Load calendarjs script
+  // Load CalendarJS
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (window.calendarjs) {
-      initSchedule();
-      return;
-    }
 
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@calendarjs/ce/dist/index.min.js';
-    script.onload = () => initSchedule();
-    script.onerror = () => toast.error('CalendarJS konnte nicht geladen werden');
-    document.head.appendChild(script);
-
-    return () => {
-      document.head.removeChild(script);
+    let cancelled = false;
+    const loadCalendar = async () => {
+      try {
+        const calendarjs = await loadCalendarJS();
+        if (cancelled) return;
+        initSchedule(calendarjs);
+      } catch (err) {
+        console.error('CalendarJS load error:', err);
+        toast.error('CalendarJS konnte nicht geladen werden');
+      }
     };
+
+    loadCalendar();
+    return () => { cancelled = true; };
   }, []);
 
   // Re-init when events or viewType changes
@@ -88,14 +87,12 @@ export default function CalendarPage() {
     updateScheduleData();
   }, [events, viewType]);
 
-  const initSchedule = () => {
-    if (!containerRef.current || !window.calendarjs) return;
-
-    const { Schedule } = window.calendarjs;
+  const initSchedule = (calendarjs: any) => {
+    if (!containerRef.current || !calendarjs?.Schedule) return;
 
     const scheduleData = eventsToScheduleData(events);
 
-    scheduleRef.current = Schedule(containerRef.current, {
+    scheduleRef.current = calendarjs.Schedule(containerRef.current, {
       type: viewType,
       value: formatDateISO(currentDate),
       data: scheduleData,
@@ -117,7 +114,6 @@ export default function CalendarPage() {
         handleDeleteFromSchedule(evt);
       },
       ondblclick: (self: any, evt: any) => {
-        // Show event details
         toast.info(`${evt.title}: ${evt.description || 'Keine Beschreibung'}`);
       },
     });
@@ -137,7 +133,7 @@ export default function CalendarPage() {
       const d = new Date(event.scheduledFor);
       const dateStr = formatDateISO(d);
       const startStr = formatTimeHM(d);
-      const endDate = new Date(d.getTime() + 60 * 60 * 1000); // +1h default
+      const endDate = new Date(d.getTime() + 60 * 60 * 1000);
       const endStr = formatTimeHM(endDate);
 
       return {
@@ -242,7 +238,6 @@ export default function CalendarPage() {
     }
   };
 
-  // Initial load
   useEffect(() => {
     fetchEvents();
   }, [fetchEvents]);
