@@ -906,3 +906,11 @@ export const activityLogs = pgTable('activity_logs', {
 export const activityLogsRelations = relations(activityLogs, ({ one }) => ({
   tenant: one(tenants, { fields: [activityLogs.tenantId], references: [tenants.id] }),
 }));
+
+// 50. System Settings (Wartungsmodus, globale Config)
+export const systemSettings = pgTable('system_settings', {
+  id: serial('id').primaryKey(),
+  key: varchar('key', { length: 255 }).notNull().unique(),
+  value: text('value').notNull().default(''),
+  updatedAt: timestamp('updated_at').defaultNow(),
+});

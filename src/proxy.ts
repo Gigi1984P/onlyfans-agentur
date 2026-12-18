@@ -31,6 +31,7 @@ const isPublicRoute = createRouteMatcher([
   '/api/tenant/resolve',
   '/api/webhooks/stripe',
   '/api/checkout/guest',
+  '/api/system/settings',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
