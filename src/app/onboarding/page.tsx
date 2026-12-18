@@ -66,28 +66,6 @@ export default function OnboardingPage() {
   const [teamEmail, setTeamEmail] = useState('');
   const [teamRole, setTeamRole] = useState('agency_manager');
 
-  // Prüfe ob User bereits einen Tenant hat → direkt zum Dashboard
-  useEffect(() => {
-    if (!isLoaded || !user) return;
-    
-    const checkExistingTenant = async () => {
-      try {
-        const res = await fetch('/api/me');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.tenantId) {
-            // User hat bereits einen Tenant → Dashboard
-            router.push('/dashboard');
-          }
-        }
-      } catch {
-        // Ignorieren – User bleibt auf Onboarding
-      }
-    };
-    
-    checkExistingTenant();
-  }, [isLoaded, user, router]);
-
   if (!isLoaded) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-950">
