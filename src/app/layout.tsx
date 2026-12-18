@@ -7,7 +7,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import { BrandingProvider } from "@/components/tenant/branding-provider";
-import { ClerkScriptInjector } from "@/components/clerk-script-injector";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -80,7 +79,6 @@ export default async function RootLayout({
     <html lang="de" className="dark" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white dark:bg-gray-950 dark:text-white`}>
         <ClerkProvider>
-          <ClerkScriptInjector />
           <ThemeProvider>
             <I18nProvider>
               <BrandingProvider>
