@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Modal, useModal } from '@/components/ui/modal';
 import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
-import { Pencil, Trash2, Users, Mail, ExternalLink } from 'lucide-react';
+import { Pencil, Trash2, Users, Mail, ExternalLink, Clock } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
 
 import { Pagination } from '@/components/ui/pagination';
@@ -211,6 +211,13 @@ export default function CreatorsPage() {
                       )}
                       {canManage && (
                         <>
+                          <a
+                            href={`/creators/${creator.id}/timeline`}
+                            className="p-2 hover:bg-pink-500/10 rounded-lg text-gray-400 hover:text-pink-400 transition-colors"
+                            title="Timeline"
+                          >
+                            <Clock className="w-4 h-4" />
+                          </a>
                           <button
                             onClick={() => handleEdit(creator)}
                             className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
