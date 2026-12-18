@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { useI18n } from '@/lib/i18n/provider';
-import { MessageSquare, Plus, Search, Trash2, Edit3, X, Filter } from 'lucide-react';
+import { useAuthRole } from '@/hooks/use-auth-role';
+import { MessageSquare, Plus, Search, Trash2, Edit3, X, Filter, Sparkles, Copy, Check } from 'lucide-react';
 import Link from 'next/link';
 
 interface ChatSession {
@@ -61,6 +62,15 @@ export default function ChatSessionsPage() {
     startedAt: '',
     endedAt: '',
   });
+
+  // AI Autopilot State
+  const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [aiSession, setAiSession] = useState<ChatSession | null>(null);
+  const [fanMessage, setFanMessage] = useState('');
+  const [creatorContext, setCreatorContext] = useState('');
+  const [aiTone, setAiTone] = useState('flirty');
+  const [aiSuggestions, setAiSuggestions] = useState<any[]>([]);
+  const [aiLoading, setAiLoading] = useState(false);
 
   useEffect(() => {
     fetchCreators();
@@ -196,6 +206,46 @@ export default function ChatSessionsPage() {
     }
   };
 
+  const openAiModal = (session: ChatSession) => {
+    setAiSession(session);
+    setFanMessage('');
+    setCreatorContext('');
+    setAiTone('flirty');
+    setAiSuggestions([]);
+    setAiModalOpen(true);
+  };
+
+  const generateAiReply = async () => {
+    if (!fanMessage.trim()) {
+      toast.error('Bitte die Fan-Nachricht eingeben');
+      return;
+    }
+    setAiLoading(true);
+    try {
+      const res = await fetch('/api/ai/chat-suggestions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fanMessage,
+          creatorContext: creatorContext || aiSession?.creatorName || 'Influencer Creator',
+          tone: aiTone,
+        }),
+      });
+      if (!res.ok) throw new Error('Failed');
+      const data = await res.json();
+      setAiSuggestions(data.suggestions || []);
+    } catch {
+      toast.error('Fehler bei der AI-Generierung');
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  const copySuggestion = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success('In Zwischenablage kopiert');
+  };
+
   const operators = [...new Map(sessions.map((s) => [s.operatorId, { id: s.operatorId, name: s.operatorName || s.operatorEmail }])).values()];
 
   return (
@@ -306,6 +356,13 @@ export default function ChatSessionsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-2">
+                        <button
+                          onClick={() => openAiModal(s)}
+                          className="p-1.5 text-gray-400 hover:text-pink-400 hover:bg-pink-500/10 rounded transition-colors"
+                          title="AI Autopilot"
+                        >
+                          <Sparkles className="w-4 h-4" />
+                        </button>
                         <button
                           onClick={() => openEditModal(s)}
                           className="p-1.5 text-gray-400 hover:text-blue-400 hover:bg-blue-500/10 rounded transition-colors"
@@ -476,6 +533,115 @@ export default function ChatSessionsPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* AI Autopilot Modal */}
+      {aiModalOpen && aiSession && (
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+          <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h2 className="text-lg font-semibold flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-pink-500" />
+                  AI Autopilot
+                </h2>
+                <p className="text-sm text-gray-400">
+                  Fan: {aiSession.fanIdentifier} · Creator: {aiSession.creatorName || `Creator #${aiSession.creatorId}`}
+                </p>
+              </div>
+              <button
+                onClick={() => setAiModalOpen(false)}
+                className="p-1 text-gray-400 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Nachricht des Fans</label>
+                <textarea
+                  value={fanMessage}
+                  onChange={(e) => setFanMessage(e.target.value)}
+                  placeholder="Füge die Nachricht des Fans hier ein..."
+                  rows={3}
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm resize-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Creator Kontext</label>
+                  <input
+                    type="text"
+                    value={creatorContext}
+                    onChange={(e) => setCreatorContext(e.target.value)}
+                    placeholder="z.B. Playful, Cosplay Creator"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Tonfall</label>
+                  <select
+                    value={aiTone}
+                    onChange={(e) => setAiTone(e.target.value)}
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
+                  >
+                    <option value="flirty">Flirty & Spielerisch</option>
+                    <option value="friendly">Freundlich & Warm</option>
+                    <option value="professional">Professionell</option>
+                    <option value="dominant">Dominant & Teasing</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                onClick={generateAiReply}
+                disabled={aiLoading || !fanMessage.trim()}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-pink-500 hover:bg-pink-600 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors"
+              >
+                <Sparkles className="w-4 h-4" />
+                {aiLoading ? 'Generiere...' : 'Antwort-Vorschläge generieren'}
+              </button>
+
+              {aiSuggestions.length > 0 && (
+                <div className="space-y-3 mt-4">
+                  <p className="text-sm font-medium text-gray-300">Vorschläge:</p>
+                  {aiSuggestions.map((suggestion, i) => (
+                    <div
+                      key={i}
+                      className="bg-gray-800 rounded-lg border border-gray-700 p-3 hover:border-gray-600 transition-colors"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-sm text-gray-200 flex-1">{suggestion.text}</p>
+                        <button
+                          onClick={() => copySuggestion(suggestion.text)}
+                          className="p-1.5 text-gray-500 hover:text-white hover:bg-gray-700 rounded transition-colors flex-shrink-0"
+                          title="Kopieren"
+                        >
+                          <Copy className="w-4 h-4" />
+                        </button>
+                      </div>
+                      <div className="flex items-center gap-2 mt-2">
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${
+                          suggestion.conversionProbability === 'high'
+                            ? 'bg-green-500/10 text-green-400'
+                            : suggestion.conversionProbability === 'medium'
+                            ? 'bg-yellow-500/10 text-yellow-400'
+                            : 'bg-gray-500/10 text-gray-400'
+                        }`}>
+                          Conversion: {suggestion.conversionProbability}
+                        </span>
+                        <span className="text-[10px] text-gray-500">
+                          Ton: {suggestion.tone}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
