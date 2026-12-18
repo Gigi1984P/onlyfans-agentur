@@ -76,7 +76,7 @@ export default async function RootLayout({
   const isLoggedIn = !!userId;
 
   return (
-    <ClerkProvider>
+    <ClerkProvider dynamic>
       <html lang="de" className="dark" suppressHydrationWarning>
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white dark:bg-gray-950 dark:text-white`}>
           <ThemeProvider>
