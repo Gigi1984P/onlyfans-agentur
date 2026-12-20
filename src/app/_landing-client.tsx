@@ -9,6 +9,7 @@ import {
   User, Gift, Calendar, CreditCard,
 } from 'lucide-react';
 import { CookieBanner } from '@/components/landing/cookie-banner';
+import { useI18n } from '@/lib/i18n/provider';
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
@@ -74,21 +75,23 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 }
 
 export default function LandingClient() {
+  const { t } = useI18n();
+
   const features = [
-    { icon: CalendarDays, title: 'Content Kalender', description: 'Plane Posts für alle Creator mit Drag & Drop. Monats-, Wochen- und Listenansicht.', stat: '30h', statLabel: 'Zeitersparnis/Woche', color: 'text-pink-400', bg: 'bg-pink-500/10' },
-    { icon: Users, title: 'Team-Management', description: 'Weise Aufgaben an Chat-Operator zu. Rollenbasierte Berechtigungen für alle Rollen.', stat: '4', statLabel: 'Berechtigungsstufen', color: 'text-blue-400', bg: 'bg-blue-500/10' },
-    { icon: MessageSquare, title: 'Chat Templates', description: 'Wiederverwendbare Nachrichten-Vorlagen für schnellere Antworten. Personalisiert pro Creator.', stat: '3x', statLabel: 'schnellerer Chat', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
-    { icon: BarChart3, title: 'Creator Analytics', description: 'Echtzeit-Charts für Subscribers, Earnings, Messages und New Fans.', stat: '±3%', statLabel: 'Forecast-Genauigkeit', color: 'text-amber-400', bg: 'bg-amber-500/10' },
-    { icon: Shield, title: 'Multitenancy', description: 'Jede Agentur sieht nur ihre Daten. Sichere Tenant-Isolation auf Datenbank-Ebene.', stat: '100%', statLabel: 'DSGVO-konform', color: 'text-violet-400', bg: 'bg-violet-500/10' },
-    { icon: Zap, title: 'Schneller Workflow', description: 'Von der Content-Idee bis zur Veröffentlichung in Minuten statt Stunden.', stat: '80%', statLabel: 'weniger Overhead', color: 'text-rose-400', bg: 'bg-rose-500/10' },
-    { icon: Globe, title: 'White-Label', description: 'Bringe deine eigene Domain und dein Branding mit. Deine Creator sehen dein Logo.', stat: '1', statLabel: 'eigene Domain', color: 'text-cyan-400', bg: 'bg-cyan-500/10' },
-    { icon: Heart, title: 'Creator Portal', description: 'Creator können ihre Einnahmen, Payouts und Verträge selbst einsehen – per Magic-Link.', stat: '24/7', statLabel: 'Self-Service', color: 'text-orange-400', bg: 'bg-orange-500/10' },
+    { icon: CalendarDays, title: t('landing.featureCalendarTitle'), description: t('landing.featureCalendarDesc'), stat: '30h', statLabel: t('landing.featureCalendarStat'), color: 'text-pink-400', bg: 'bg-pink-500/10' },
+    { icon: Users, title: t('landing.featureTeamTitle'), description: t('landing.featureTeamDesc'), stat: '4', statLabel: t('landing.featureTeamStat'), color: 'text-blue-400', bg: 'bg-blue-500/10' },
+    { icon: MessageSquare, title: t('landing.featureChatTitle'), description: t('landing.featureChatDesc'), stat: '3x', statLabel: t('landing.featureChatStat'), color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+    { icon: BarChart3, title: t('landing.featureAnalyticsTitle'), description: t('landing.featureAnalyticsDesc'), stat: '±3%', statLabel: t('landing.featureAnalyticsStat'), color: 'text-amber-400', bg: 'bg-amber-500/10' },
+    { icon: Shield, title: t('landing.featureMultitenancyTitle'), description: t('landing.featureMultitenancyDesc'), stat: '100%', statLabel: t('landing.featureMultitenancyStat'), color: 'text-violet-400', bg: 'bg-violet-500/10' },
+    { icon: Zap, title: t('landing.featureWorkflowTitle'), description: t('landing.featureWorkflowDesc'), stat: '80%', statLabel: t('landing.featureWorkflowStat'), color: 'text-rose-400', bg: 'bg-rose-500/10' },
+    { icon: Globe, title: t('landing.featureWhiteLabelTitle'), description: t('landing.featureWhiteLabelDesc'), stat: '1', statLabel: t('landing.featureWhiteLabelStat'), color: 'text-cyan-400', bg: 'bg-cyan-500/10' },
+    { icon: Heart, title: t('landing.featurePortalTitle'), description: t('landing.featurePortalDesc'), stat: '24/7', statLabel: t('landing.featurePortalStat'), color: 'text-orange-400', bg: 'bg-orange-500/10' },
   ];
 
   const testimonials = [
-    { quote: 'Durch die Software konnten wir von 3 auf 12 Creator skalieren – ohne zusätzliches Personal.', author: 'Lisa M.', role: 'Agency Owner, Berlin', metric: '4x', metricLabel: 'Skalierung', initials: 'LM' },
-    { quote: 'Der Content-Kalender hat unseren Workflow komplett verändert. Nichts geht mehr verloren.', author: 'Mark S.', role: 'Agency Manager, Hamburg', metric: '30h', metricLabel: 'Zeitersparnis/Woche', initials: 'MS' },
-    { quote: 'Die Analytics geben uns endlich den Überblick, den wir brauchen. Datengetriebene Entscheidungen.', author: 'Sophie K.', role: 'Operations Lead, München', metric: '25%', metricLabel: 'Umsatzsteigerung', initials: 'SK' },
+    { quote: t('landing.testimonial1Quote'), author: 'Lisa M.', role: t('landing.testimonial1Role'), metric: '4x', metricLabel: t('landing.testimonial1Metric'), initials: 'LM' },
+    { quote: t('landing.testimonial2Quote'), author: 'Mark S.', role: t('landing.testimonial2Role'), metric: '30h', metricLabel: t('landing.testimonial2Metric'), initials: 'MS' },
+    { quote: t('landing.testimonial3Quote'), author: 'Sophie K.', role: t('landing.testimonial3Role'), metric: '25%', metricLabel: t('landing.testimonial3Metric'), initials: 'SK' },
   ];
 
   const pricingPlans = [
@@ -98,17 +101,17 @@ export default function LandingClient() {
   ];
 
   const stats = [
-    { value: 50, suffix: '+', label: 'Agenturen vertrauen uns' },
-    { value: 1200, suffix: '+', label: 'Creator verwaltet' },
-    { value: 99.9, suffix: '%', label: 'Uptime Garantie' },
-    { value: 14, suffix: ' Tage', label: 'Kostenlose Testphase' },
+    { value: 50, suffix: '+', label: t('landing.statAgencies') },
+    { value: 1200, suffix: '+', label: t('landing.statManagedCreators') },
+    { value: 99.9, suffix: '%', label: t('landing.statUptime') },
+    { value: 14, suffix: ' Tage', label: t('landing.statTrial') },
   ];
 
   const steps = [
-    { step: '01', title: 'Agentur erstellen', desc: 'In 2 Minuten deine Agentur anlegen und Team einladen.', icon: Globe },
-    { step: '02', title: 'Creator hinzufügen', desc: 'Alle Creator importieren und Revenue-Share festlegen.', icon: Users },
-    { step: '03', title: 'Content planen', desc: 'Im Kalender Posts planen und Team-Mitglieder zuweisen.', icon: CalendarDays },
-    { step: '04', title: 'Wachsen', desc: 'Mit Analytics Performance tracken und skalieren.', icon: TrendingUp },
+    { step: '01', title: t('landing.step1Title'), desc: t('landing.step1Desc'), icon: Globe },
+    { step: '02', title: t('landing.step2Title'), desc: t('landing.step2Desc'), icon: Users },
+    { step: '03', title: t('landing.step3Title'), desc: t('landing.step3Desc'), icon: CalendarDays },
+    { step: '04', title: t('landing.step4Title'), desc: t('landing.step4Desc'), icon: TrendingUp },
   ];
 
   const revenueData = [
@@ -127,23 +130,23 @@ export default function LandingClient() {
   ];
 
   const creatorComparison = [
-    { name: 'Ohne Software', management: 85, content: 60, chat: 45, analytics: 30 },
-    { name: 'Mit unserer Software', management: 95, content: 92, chat: 88, analytics: 90 },
+    { name: t('landing.comparisonWithout'), management: 85, content: 60, chat: 45, analytics: 30 },
+    { name: t('landing.comparisonWith'), management: 95, content: 92, chat: 88, analytics: 90 },
   ];
 
   const pipelineData = [
-    { name: 'Idee', value: 45, color: '#ec4899' },
-    { name: 'Aufnahme', value: 32, color: '#8b5cf6' },
-    { name: 'Bearbeitung', value: 18, color: '#3b82f6' },
-    { name: 'Veröffentlicht', value: 28, color: '#10b981' },
+    { name: t('landing.pipelineIdea'), value: 45, color: '#ec4899' },
+    { name: t('landing.pipelineRecording'), value: 32, color: '#8b5cf6' },
+    { name: t('landing.pipelineEditing'), value: 18, color: '#3b82f6' },
+    { name: t('landing.pipelinePublished'), value: 28, color: '#10b981' },
   ];
   const faqs = [
-    { q: 'Wie funktioniert die 14-tägige Testphase?', a: 'Du kannst alle Features der Professional-Version 14 Tage lang kostenlos nutzen. Keine Kreditkarte erforderlich. Nach der Testphase entscheidest du, ob du upgraden möchtest.' },
-    { q: 'Kann ich jederzeit upgraden oder downgraden?', a: 'Ja, du kannst jederzeit zwischen den Tarifen wechseln. Änderungen werden zum nächsten Abrechnungszyklus wirksam.' },
-    { q: 'Wie sicher sind meine Daten?', a: 'Wir nutzen PostgreSQL mit Row Level Security (RLS). Jede Agentur sieht nur ihre eigenen Daten. Alle Verbindungen sind SSL-verschlüsselt.' },
-    { q: 'Gibt es eine API?', a: 'Ja, die Enterprise-Version enthält einen vollständigen API-Zugang. Dokumentation findest du unter docs/API.md.' },
-    { q: 'Wie kann ich mein Team einladen?', a: 'Als Agency-Admin kannst du per E-Mail Manager und Operator einladen. Sie erhalten einen sicheren Einladungslink.' },
-    { q: 'Was passiert, wenn ich kündige?', a: 'Du kannst jederzeit kündigen. Deine Daten bleiben 30 Tage lang gespeichert, damit du sie exportieren kannst.' },
+    { q: t('landing.faqTrial'), a: t('landing.faqTrialAnswer') },
+    { q: t('landing.faqUpgrade'), a: t('landing.faqUpgradeAnswer') },
+    { q: t('landing.faqSecurity'), a: t('landing.faqSecurityAnswer') },
+    { q: t('landing.faqApi'), a: t('landing.faqApiAnswer') },
+    { q: t('landing.faqTeam'), a: t('landing.faqTeamAnswer') },
+    { q: t('landing.faqCancel'), a: t('landing.faqCancelAnswer') },
   ];
 
   const [landingBillingCycle, setLandingBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
@@ -162,25 +165,24 @@ export default function LandingClient() {
           <div className="mx-auto max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-8 animate-pulse">
               <Sparkles className="h-4 w-4" />
-              Die komplette SaaS-Lösung für Influencer-Agenturen
+              {t('landing.heroBadge')}
             </div>
 
             <div className="mb-6">
               <Link href="/for-creators" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-pink-400 transition-colors bg-gray-900/60 border border-gray-800 hover:border-pink-500/30 rounded-full px-4 py-1.5">
                 <User className="h-3.5 w-3.5" />
-                Einzelner Creator? Hier entlang →
+                {t('landing.heroCreatorLink')}
               </Link>
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-              Skaliere deine Influencer-Agentur
+              {t('landing.heroTitle1')}
               <br />
-              <span className="text-pink-500">auf 10x Creator</span>
+              <span className="text-pink-500">{t('landing.heroTitle2')}</span>
             </h1>
 
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Content-Planung, Chat-Management, Team-Koordination und Analytics – <span className="text-white font-medium">ohne zusätzliches Personal.</span>
-              Agenturen steigern ihre Effizienz um 80%.
+              {t('landing.heroSubtitle')}
             </p>
 
             <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -194,7 +196,7 @@ export default function LandingClient() {
                 className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40"
               >
                 <CalendarDays className="h-5 w-5" />
-                Demo buchen
+                {t('landing.heroCTADemo')}
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -202,7 +204,7 @@ export default function LandingClient() {
                 className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
               >
                 <Play className="h-5 w-5" />
-                14 Tage kostenlos testen
+                {t('landing.heroCTATrial')}
               </Link>
             </div>
 
