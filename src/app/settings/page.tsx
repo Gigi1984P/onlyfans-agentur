@@ -48,7 +48,7 @@ export default function SettingsPage() {
   useEffect(() => {
     if (checkoutSuccess) {
       toast.success(t('settings.paymentSuccess'));
-      // URL bereinigen
+      // Clear URL
       window.history.replaceState({}, '', '/settings');
     }
   }, [checkoutSuccess]);
@@ -103,7 +103,7 @@ export default function SettingsPage() {
         a.download = `${type}.csv`;
         a.click();
         window.URL.revokeObjectURL(url);
-        toast.success(`${type}.csv heruntergeladen`);
+        toast.success(`${type}.csv ${t('settings.exportDownloaded')}`);
       } else {
         const data = await res.json();
         const blob = new Blob([JSON.stringify(data.data, null, 2)], { type: 'application/json' });
@@ -113,7 +113,7 @@ export default function SettingsPage() {
         a.download = `${type}.json`;
         a.click();
         window.URL.revokeObjectURL(url);
-        toast.success(`${type}.json heruntergeladen`);
+        toast.success(`${type}.json ${t('settings.exportDownloaded')}`);
       }
     } catch (error: any) {
       toast.error(error.message || t('errors.exportError'));
@@ -213,7 +213,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-gray-400">Laden...</div>
+        <div className="text-gray-400">{t('common.loading')}</div>
       </div>
     );
   }
@@ -242,17 +242,17 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl md:text-3xl font-bold mb-8">Einstellungen</h1>
+      <h1 className="text-2xl md:text-3xl font-bold mb-8">{t('settings.title')}</h1>
 
       <div className="space-y-6 max-w-2xl">
         <form onSubmit={handleSubmit} className="bg-gray-900 rounded-xl border border-gray-800 p-6">
           <div className="flex items-center gap-2 mb-4">
             <Settings className="w-5 h-5 text-pink-500" />
-            <h2 className="text-lg font-semibold">Agentur-Profil</h2>
+            <h2 className="text-lg font-semibold">{t('settings.agencyProfile')}</h2>
           </div>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1">Agentur-Name</label>
+              <label className="block text-sm font-medium text-gray-400 mb-1">{t('settings.agencyNameLabel')}</label>
               <input
                 name="name"
                 defaultValue={tenant?.name || ''}
@@ -261,7 +261,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1">Slug (URL-Identifikator)</label>
+              <label className="block text-sm font-medium text-gray-400 mb-1">{t('settings.slugLabel')}</label>
               <input
                 name="slug"
                 defaultValue={tenant?.slug || ''}
@@ -282,14 +282,14 @@ export default function SettingsPage() {
         <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
           <div className="flex items-center gap-2 mb-4">
             <CreditCard className="w-5 h-5 text-pink-500" />
-            <h2 className="text-lg font-semibold">Aktueller Tarif</h2>
+            <h2 className="text-lg font-semibold">{t('settings.currentPlan')}</h2>
           </div>
           <div className="flex items-center justify-between mb-4">
             <div>
               <p className="font-medium">{currentPlan?.name || t('common.trial')}</p>
               {tenant?.trialEndsAt && tenant.subscriptionStatus === 'trial' && (
                 <p className="text-sm text-gray-400">
-                  {t('settings.trialEnds')}: {new Date(tenant.trialEndsAt).toLocaleDateString('de-DE')}
+                  {t('settings.trialEnds')}: {new Date(tenant.trialEndsAt).toLocaleDateString()}
                 </p>
               )}
             </div>
@@ -302,7 +302,7 @@ export default function SettingsPage() {
             <div className="mt-4 p-4 bg-gray-950 rounded-lg border border-gray-800">
               <div className="flex items-center gap-2 mb-2">
                 <Zap className="w-4 h-4 text-pink-500" />
-                <p className="font-medium text-sm">Upgrade deinen Tarif</p>
+                <p className="font-medium text-sm">{t('settings.upgradePlan')}</p>
               </div>
               <div className="space-y-2">
                 {plans.filter(p => p.slug !== 'trial').map((plan) => (
@@ -312,7 +312,7 @@ export default function SettingsPage() {
                       <p className="text-xs text-gray-400">{plan.description}</p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-medium">{(plan.priceMonthly / 100).toFixed(0)}€/Mo</span>
+                      <span className="text-sm font-medium">{(plan.priceMonthly / 100).toFixed(0)}{t('settings.perMonth')}</span>
                       <button
                         onClick={() => handleUpgrade(plan.slug)}
                         disabled={checkoutLoading === plan.slug}
@@ -320,7 +320,7 @@ export default function SettingsPage() {
                       >
                         {checkoutLoading === plan.slug ? t('common.loading') : (
                           <>
-                            Upgrade
+                            {t('settings.upgrade')}
                             <ArrowRight className="w-3 h-3" />
                           </>
                         )}
@@ -333,11 +333,11 @@ export default function SettingsPage() {
           )}
         </div>
 
-        {/* Team-Verwaltung */}
+        {/* Team Management */}
         <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
           <div className="flex items-center gap-2 mb-4">
             <Users className="w-5 h-5 text-pink-500" />
-            <h2 className="text-lg font-semibold">Team-Einladungen</h2>
+            <h2 className="text-lg font-semibold">{t('settings.teamInvites')}</h2>
           </div>
 
           <form onSubmit={handleInvite} className="space-y-3 mb-4">
@@ -347,7 +347,7 @@ export default function SettingsPage() {
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                   <input
                     type="email"
-                    placeholder="E-Mail-Adresse"
+                    placeholder={t('settings.emailPlaceholder')}
                     value={inviteEmail}
                     onChange={(e) => setInviteEmail(e.target.value)}
                     required
@@ -376,7 +376,7 @@ export default function SettingsPage() {
 
           <div className="space-y-2">
             {invites.length === 0 ? (
-              <p className="text-sm text-gray-500">Keine ausstehenden Einladungen.</p>
+              <p className="text-sm text-gray-500">{t('settings.noInvites')}</p>
             ) : (
               invites.map((invite) => (
                 <div key={invite.id} className="flex items-center justify-between p-2 bg-gray-950 rounded-lg border border-gray-800">
@@ -385,7 +385,7 @@ export default function SettingsPage() {
                     <div>
                       <p className="text-sm font-medium">{invite.email}</p>
                       <p className="text-xs text-gray-400">
-                        {getRoleLabel(invite.role)} – valid until {new Date(invite.expiresAt).toLocaleDateString('de-DE')}
+                        {getRoleLabel(invite.role)} – valid until {new Date(invite.expiresAt).toLocaleDateString()}
                       </p>
                     </div>
                   </div>
@@ -411,8 +411,8 @@ export default function SettingsPage() {
             <div className="flex items-center gap-3">
               <Shield className="w-5 h-5 text-pink-500" />
               <div>
-                <h2 className="text-lg font-semibold">Sicherheit</h2>
-                <p className="text-sm text-gray-400">Zwei-Faktor-Authentifizierung verwalten</p>
+                <h2 className="text-lg font-semibold">{t('settings.security')}</h2>
+                <p className="text-sm text-gray-400">{t('settings.securityDesc')}</p>
               </div>
             </div>
             <ArrowRight className="w-5 h-5 text-gray-500" />
@@ -423,7 +423,7 @@ export default function SettingsPage() {
         <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
           <div className="flex items-center gap-2 mb-4">
             <Download className="w-5 h-5 text-pink-500" />
-            <h2 className="text-lg font-semibold">Daten-Export</h2>
+            <h2 className="text-lg font-semibold">{t('settings.dataExport')}</h2>
           </div>
           <p className="text-sm text-gray-400 mb-4">{t('settings.dataExport')}</p>
           <div className="space-y-2">

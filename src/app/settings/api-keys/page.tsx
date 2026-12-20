@@ -170,10 +170,10 @@ console.log(data.data);`}</pre>
           <div className="bg-gray-950 rounded-lg p-4">
             <p className="text-xs font-medium text-gray-400 mb-2">{t('common.availablePermissions')}</p>
             <div className="grid grid-cols-2 gap-2 text-sm">
-              <div className="text-gray-300"><code>creators:read</code> – Creator-Daten</div>
+              <div className="text-gray-300"><code>creators:read</code> – {t('settings.creatorsData')}</div>
               <div className="text-gray-300"><code>analytics:read</code> – Analytics/Stats</div>
-              <div className="text-gray-300"><code>calendar:read</code> – Content-Kalender</div>
-              <div className="text-gray-300"><code>full:read</code> – Alle lesenden Endpunkte</div>
+              <div className="text-gray-300"><code>calendar:read</code> – {t('settings.contentCalendar')}</div>
+              <div className="text-gray-300"><code>full:read</code> – {t('settings.allReadEndpoints')}</div>
             </div>
           </div>
 
