@@ -42,9 +42,9 @@ export function PublicHeader() {
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
           <button
-            onClick={() => setLang(lang === 'de' ? 'en' : 'de')}
+            onClick={() => setLang(lang === 'de' ? 'en' : lang === 'en' ? 'it' : 'de')}
             className="flex items-center gap-1.5 rounded-lg border border-gray-700 px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 transition-colors"
-            title={lang === 'de' ? 'Switch to English' : 'Zu Deutsch wechseln'}
+            title={lang === 'de' ? 'Switch to English' : lang === 'en' ? 'Passa all\'italiano' : 'Zu Deutsch wechseln'}
           >
             <Globe className="w-4 h-4" />
             <span className="uppercase">{lang}</span>

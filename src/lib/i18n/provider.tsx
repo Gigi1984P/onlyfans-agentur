@@ -48,7 +48,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('lang') as Language | null;
-      if (stored && (stored === 'de' || stored === 'en')) return stored;
+      if (stored && (stored === 'de' || stored === 'en' || stored === 'it')) return stored;
     }
     return 'de';
   });
