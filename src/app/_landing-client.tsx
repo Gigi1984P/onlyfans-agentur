@@ -95,9 +95,9 @@ export default function LandingClient() {
   ];
 
   const pricingPlans = [
-    { slug: 'creator', name: 'Creator', priceMonthly: 1900, description: 'Für Einzel-Creator, die professionell starten wollen.', features: ['1 Creator', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Basis Analytics', '5 GB Speicher', 'E-Mail Support'], highlighted: false },
-    { slug: 'growth', name: 'Growth', priceMonthly: 4900, description: 'Für wachsende Agenturen. Alle Features, die du brauchst.', features: ['Bis 5 Creator', '3 Team-Mitglieder', '25 GB Speicher', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Analytics Dashboard', 'E-Mail Support'], highlighted: true },
-    { slug: 'agency', name: 'Agency', priceMonthly: 9900, description: 'Für etablierte Agenturen mit mehreren Creator.', features: ['Bis 15 Creator', '10 Team-Mitglieder', '100 GB Speicher', 'Content-Kalender', 'Analytics Dashboard', 'API-Zugang', 'Priority Support', 'Contract Management'], highlighted: false },
+    { slug: 'creator', name: 'Creator', priceMonthly: 1900, description: t('landing.pricingCreator'), features: [t('landing.pricingFeature1'), t('landing.featureCalendar'), t('nav.tasks'), t('landing.featureTemplates'), 'Basis Analytics', t('landing.pricingFeatureStorage5'), 'E-Mail Support'], highlighted: false },
+    { slug: 'growth', name: 'Growth', priceMonthly: 4900, description: t('landing.pricingGrowth'), features: [t('landing.pricingFeature5'), t('landing.pricingFeatureTeam3'), t('landing.pricingFeatureStorage25'), t('landing.featureCalendar'), t('nav.tasks'), t('landing.featureTemplates'), 'Analytics Dashboard', 'E-Mail Support'], highlighted: true },
+    { slug: 'agency', name: 'Agency', priceMonthly: 9900, description: t('landing.pricingAgency'), features: [t('landing.pricingFeature15'), t('landing.pricingFeatureTeam10'), t('landing.pricingFeatureStorage100'), t('landing.featureCalendar'), 'Analytics Dashboard', t('landing.pricingFeatureAPI'), t('landing.pricingFeaturePriority'), t('landing.pricingFeatureContract')], highlighted: false },
   ];
 
   const stats = [
@@ -117,16 +117,16 @@ export default function LandingClient() {
   const revenueData = [
     { month: 'Jan', revenue: 12000 },
     { month: 'Feb', revenue: 18500 },
-    { month: 'Mär', revenue: 24000 },
+    { month: 'Mar', revenue: 24000 },
     { month: 'Apr', revenue: 32000 },
-    { month: 'Mai', revenue: 41000 },
+    { month: 'May', revenue: 41000 },
     { month: 'Jun', revenue: 48000 },
     { month: 'Jul', revenue: 52000 },
     { month: 'Aug', revenue: 61000 },
     { month: 'Sep', revenue: 58000 },
-    { month: 'Okt', revenue: 72000 },
+    { month: 'Oct', revenue: 72000 },
     { month: 'Nov', revenue: 85000 },
-    { month: 'Dez', revenue: 98000 },
+    { month: 'Dec', revenue: 98000 },
   ];
 
   const creatorComparison = [
@@ -186,7 +186,7 @@ export default function LandingClient() {
             </p>
 
             <div className="flex flex-wrap justify-center gap-3 mb-6">
-              {['✅ Keine Kreditkarte', '✅ 14 Tage gratis', '✅ Setup in 2 Minuten'].map((badge) => (
+              {[t('landing.heroBadge1'), t('landing.heroBadge2'), t('landing.heroBadge3')].map((badge) => (
                 <span key={badge} className="text-sm text-gray-400 bg-gray-900/80 border border-gray-800 rounded-full px-4 py-1.5">{badge}</span>
               ))}
             </div>
@@ -230,7 +230,7 @@ export default function LandingClient() {
                   {/* Sidebar */}
                   <div className="col-span-1 space-y-3">
                     <div className="h-8 w-32 rounded-md bg-pink-500/20 mb-4" />
-                    {['Dashboard', 'Creator', 'Kalender', 'Tasks', 'Templates'].map((_, i) => (
+                    {[t('landing.mockupSidebarDashboard'), t('landing.mockupSidebarCreator'), t('landing.mockupSidebarCalendar'), t('landing.mockupSidebarTasks'), t('landing.mockupSidebarTemplates')].map((_, i) => (
                       <div key={i} className={`h-8 rounded-md ${i === 0 ? 'bg-pink-500/20' : 'bg-gray-800'}`} />
                     ))}
                   </div>
@@ -240,7 +240,7 @@ export default function LandingClient() {
                     <div className="grid grid-cols-3 gap-3">
                       {['12 Creator', '€45.2k', '98.5%'].map((label, i) => (
                         <div key={i} className="rounded-lg border border-gray-800 bg-gray-900 p-4">
-                          <div className="text-xs text-gray-500 mb-1">{['Aktive Creator', 'Monatsumsatz', 'Fan-Retention'][i]}</div>
+                          <div className="text-xs text-gray-500 mb-1">{[t('landing.mockupStatActiveCreators'), t('landing.mockupStatMonthlyRevenue'), t('landing.mockupStatFanRetention')][i]}</div>
                           <div className="text-xl font-bold text-white">{label}</div>
                         </div>
                       ))}
@@ -256,7 +256,7 @@ export default function LandingClient() {
                     {/* Calendar preview */}
                     <div className="rounded-lg border border-gray-800 bg-gray-900 p-4">
                       <div className="grid grid-cols-7 gap-1 text-center text-xs">
-                        {['Mo','Di','Mi','Do','Fr','Sa','So'].map(d => <div key={d} className="text-gray-500 py-1">{d}</div>)}
+                        {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => <div key={d} className="text-gray-500 py-1">{d}</div>)}
                         {Array.from({length: 28}, (_, i) => (
                           <div key={i} className={`aspect-square rounded flex items-center justify-center ${[3,7,12,15,18,22,25].includes(i) ? 'bg-pink-500/20 text-pink-400' : 'text-gray-600'}`}>
                             {i + 1}
@@ -296,23 +296,23 @@ export default function LandingClient() {
           <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-gray-500">
             <div className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-green-500" />
-              <span>DSGVO-konform</span>
+              {t('landing.trustGDPR')}
             </div>
             <div className="flex items-center gap-2">
               <Lock className="h-5 w-5 text-green-500" />
-              <span>SSL-verschlüsselt</span>
+              {t('landing.trustSSL')}
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-green-500" />
-              <span>99.9% Uptime</span>
+              {t('landing.trustUptime')}
             </div>
             <div className="flex items-center gap-2">
               <Zap className="h-5 w-5 text-green-500" />
-              <span>Setup in 2 Minuten</span>
+              {t('landing.trustSetup')}
             </div>
             <div className="flex items-center gap-2">
               <Check className="h-5 w-5 text-green-500" />
-              <span>Keine Kreditkarte</span>
+              {t('landing.trustNoCard')}
             </div>
           </div>
         </div>
@@ -324,11 +324,11 @@ export default function LandingClient() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
               <Clock className="h-4 w-4" />
-              In 4 Schritten zur skalierten Agency
+              {t('landing.sectionStepsBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">So funktioniert's</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('landing.sectionStepsTitle')}</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              Von der Anmeldung bis zum ersten Post – in weniger als 10 Minuten.
+              {t('landing.sectionStepsSubtitle')}
             </p>
           </div>
 
@@ -360,9 +360,9 @@ export default function LandingClient() {
       <section id="features" className="relative py-24 border-t border-gray-800/60">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Alles, was deine Agency braucht</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('landing.sectionFeaturesTitle')}</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              Von der Content-Idee bis zur Analyse – alle Tools für den erfolgreichen Influencer-Betrieb.
+              {t('landing.sectionFeaturesSubtitle')}
             </p>
           </div>
 
@@ -392,16 +392,16 @@ export default function LandingClient() {
       {/* ── FEATURES CTA ── */}
       <section className="py-16 px-6 border-t border-gray-800/60">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Möchtest du mehr erfahren?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">{t('landing.sectionFeaturesCTATitle')}</h2>
           <p className="text-gray-400 mb-6">
-            Wir zeigen dir in 30 Minuten, wie du mit Zylerio Zeit sparst und deine Einnahmen steigerst.
+            {t('landing.sectionFeaturesCTASubtitle')}
           </p>
           <Link
             href="/demo"
             className="inline-flex items-center gap-2 rounded-lg bg-pink-500 px-6 py-3 text-white font-medium hover:bg-pink-600 transition-colors"
           >
             <CalendarDays className="h-5 w-5" />
-            Jetzt Demo buchen
+            {t('landing.sectionFeaturesCTAButton')}
           </Link>
         </div>
       </section>
@@ -412,11 +412,11 @@ export default function LandingClient() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
               <BarChart3 className="h-4 w-4" />
-              Live-Dashboard Preview
+              {t('landing.sectionChartsBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Deine Zahlen, auf einen Blick</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('landing.sectionChartsTitle')}</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              Echtzeit-Analytics die dir helfen, datenbasierte Entscheidungen zu treffen.
+              {t('landing.sectionChartsSubtitle')}
             </p>
           </div>
 
@@ -425,13 +425,13 @@ export default function LandingClient() {
             <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <p className="text-sm text-gray-400">Jährlicher Revenue</p>
+                  <p className="text-sm text-gray-400">{t('landing.chartYearlyRevenue')}</p>
                   <p className="text-2xl font-bold">€{revenueData[revenueData.length - 1].revenue.toLocaleString('de-DE')}</p>
                   <p className="text-xs text-green-400 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3" /> +715% im letzten Jahr
+                    <TrendingUp className="h-3 w-3" /> {t('landing.chartGrowth')}
                   </p>
                 </div>
-                <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Live</span>
+                <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">{t('landing.chartLive')}</span>
               </div>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
@@ -458,8 +458,8 @@ export default function LandingClient() {
             {/* Comparison Bar Chart */}
             <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
               <div className="mb-6">
-                <p className="text-sm text-gray-400">Effizienz-Vergleich</p>
-                <p className="text-lg font-bold">Mit vs. Ohne Software</p>
+                <p className="text-sm text-gray-400">{t('landing.chartEfficiency')}</p>
+                <p className="text-lg font-bold">{t('landing.chartVs')}</p>
               </div>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
@@ -471,10 +471,10 @@ export default function LandingClient() {
                       contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
                     />
                     <Legend />
-                    <Bar dataKey="management" name="Management" fill="#ec4899" radius={[0, 4, 4, 0]} />
-                    <Bar dataKey="content" name="Content" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
-                    <Bar dataKey="chat" name="Chat" fill="#3b82f6" radius={[0, 4, 4, 0]} />
-                    <Bar dataKey="analytics" name="Analytics" fill="#10b981" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="management" name={t('landing.chartLegendManagement')} fill="#ec4899" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="content" name={t('landing.chartLegendContent')} fill="#8b5cf6" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="chat" name={t('landing.chartLegendChat')} fill="#3b82f6" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="analytics" name={t('landing.chartLegendAnalytics')} fill="#10b981" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -484,8 +484,8 @@ export default function LandingClient() {
             <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 lg:col-span-2">
               <div className="grid md:grid-cols-2 gap-6 items-center">
                 <div>
-                  <p className="text-sm text-gray-400 mb-2">Content Pipeline</p>
-                  <p className="text-lg font-bold mb-4">123 Posts in Produktion</p>
+                  <p className="text-sm text-gray-400 mb-2">{t('landing.chartContentPipeline')}</p>
+                  <p className="text-lg font-bold mb-4">{t('landing.chartPostsInProduction')}</p>
                   <div className="space-y-3">
                     {pipelineData.map((item) => (
                       <div key={item.name} className="flex items-center gap-3">
@@ -537,11 +537,11 @@ export default function LandingClient() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
               <Heart className="h-4 w-4" />
-              Erfolgsgeschichten
+              {t('landing.sectionTestimonialsBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Agenturen vertrauen uns</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('landing.sectionTestimonialsTitle')}</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              Seit dem Launch haben wir Dutzende Agenturen beim Wachstum unterstützt.
+              {t('landing.sectionTestimonialsSubtitle')}
             </p>
           </div>
 
@@ -581,11 +581,11 @@ export default function LandingClient() {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-sm font-medium mb-6">
               <Zap className="w-4 h-4" />
-              Transparente Preise
+              {t('landing.sectionPricingBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Wähle deinen Plan</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('landing.sectionPricingTitle')}</h2>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-              Starte kostenlos und skaliere mit deinem Wachstum. Keine versteckten Kosten, keine Überraschungen.
+              {t('landing.sectionPricingSubtitle')}
             </p>
           </div>
 
@@ -600,7 +600,7 @@ export default function LandingClient() {
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                Monatlich
+                {t('landing.billingMonthly')}
               </button>
               <button
                 onClick={() => setLandingBillingCycle('yearly')}
@@ -611,8 +611,8 @@ export default function LandingClient() {
                 }`}
               >
                 <Calendar className="w-3.5 h-3.5" />
-                Jährlich
-                <span className="text-[10px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded">2 Monate gratis</span>
+                {t('landing.billingYearly')}
+                <span className="text-[10px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded">{t('landing.billingFreeMonths')}</span>
               </button>
             </div>
           </div>
@@ -640,7 +640,7 @@ export default function LandingClient() {
                 >
                   {plan.highlighted && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-pink-500 text-white text-xs font-semibold rounded-full">
-                      Beliebt
+                      {t('landing.pricingPopular')}
                     </div>
                   )}
 
@@ -651,7 +651,7 @@ export default function LandingClient() {
 
                   <div className="mb-2">
                     <span className="text-4xl font-bold">€{(displayPrice / 100).toFixed(2).replace('.', ',')}</span>
-                    <span className="text-gray-400">{isMonthly ? '/Monat' : '/Jahr'}</span>
+                    <span className="text-gray-400">{isMonthly ? t('landing.pricingPerMonth') : t('landing.pricingPerYear')}</span>
                   </div>
 
                   {!isMonthly && (
@@ -663,7 +663,7 @@ export default function LandingClient() {
                   <div className="flex items-center gap-2 mb-6">
                     <span className="text-sm text-gray-500 line-through">€{(originalPrice / 100).toFixed(2).replace('.', ',')}</span>
                     <span className="text-xs bg-green-500/10 text-green-400 px-2 py-0.5 rounded-full">
-                      Du sparst €{(savings / 100).toFixed(2).replace('.', ',')}
+                      {t('landing.pricingYouSave')} €{(savings / 100).toFixed(2).replace('.', ',')}
                     </span>
                   </div>
 
@@ -685,7 +685,7 @@ export default function LandingClient() {
                           : 'border-gray-700 text-gray-300 hover:bg-gray-800'
                       }`}
                     >
-                      14 Tage gratis testen
+                      {t('landing.pricingTrialCTA')}
                     </Link>
 
                     <Link
@@ -697,7 +697,7 @@ export default function LandingClient() {
                       }`}
                     >
                       <CreditCard className="w-4 h-4" />
-                      Sofort kaufen
+                      {t('landing.pricingBuyNow')}
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
@@ -707,7 +707,7 @@ export default function LandingClient() {
           </div>
           <div className="mt-8 text-center">
             <Link href="/pricing" className="text-pink-400 hover:text-pink-300 transition-colors inline-flex items-center gap-2">
-              Alle Preisoptionen ansehen
+              {t('landing.pricingViewAll')}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -718,9 +718,9 @@ export default function LandingClient() {
       <section className="py-24 border-t border-gray-800/60">
         <div className="mx-auto max-w-3xl px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Häufig gestellte Fragen</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('landing.sectionFAQTitle')}</h2>
             <p className="text-gray-400">
-              Alles, was du wissen musst, bevor du loslegst.
+              {t('landing.sectionFAQSubtitle')}
             </p>
           </div>
           <div className="space-y-4">
@@ -735,11 +735,11 @@ export default function LandingClient() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-6">
             <CalendarDays className="h-4 w-4" />
-            Persönliche Beratung
+            {t('landing.sectionCTABadge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Noch Fragen?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t('landing.sectionCTATitle')}</h2>
           <p className="text-lg text-gray-400 mb-8 max-w-xl mx-auto">
-            Buche eine kostenlose 30-minütige Demo. Wir zeigen dir alle Features live und beantworten deine Fragen.
+            {t('landing.sectionCTASubtitle')}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
@@ -747,14 +747,14 @@ export default function LandingClient() {
               className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40"
             >
               <CalendarDays className="h-5 w-5" />
-              Demo buchen
+              {t('landing.sectionCTAButtonDemo')}
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               href="/sign-up"
               className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
             >
-              14 Tage kostenlos testen
+              {t('landing.sectionCTAButtonTrial')}
             </Link>
           </div>
         </div>
@@ -768,6 +768,7 @@ export default function LandingClient() {
 }
 
 function ExitIntentModal() {
+  const { t } = useI18n();
   const [show, setShow] = useState(false);
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -806,16 +807,16 @@ function ExitIntentModal() {
         {!submitted ? (
           <>
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-3 py-1 text-xs text-pink-400 mb-4">
-              🎁 Exklusives Angebot
+              🎁 {t('landing.exitModalBadge')}
             </div>
-            <h3 className="text-2xl font-bold mb-2">Warte! Nicht ohne deinen kostenlosen Guide</h3>
+            <h3 className="text-2xl font-bold mb-2">{t('landing.exitModalTitle')}</h3>
             <p className="text-gray-400 text-sm mb-6">
-              Hol dir den "Influencer Agency Starter Guide" mit Checklisten, Templates und Revenue-Strategien – gratis per E-Mail.
+              {t('landing.exitModalSubtitle')}
             </p>
             <form onSubmit={handleSubmit} className="flex gap-2">
               <input
                 type="email"
-                placeholder="deine@email.de"
+                placeholder={t('landing.exitModalPlaceholder')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -825,16 +826,16 @@ function ExitIntentModal() {
                 type="submit"
                 className="bg-pink-500 hover:bg-pink-600 text-white rounded-lg px-5 py-2.5 text-sm font-medium whitespace-nowrap"
               >
-                Guide senden
+                {t('landing.exitModalSubmit')}
               </button>
             </form>
-            <p className="text-xs text-gray-500 mt-4">Kein Spam. Jederzeit abmeldbar.</p>
+            <p className="text-xs text-gray-500 mt-4">{t('landing.exitModalPrivacy')}</p>
           </>
         ) : (
           <div className="py-4">
             <div className="text-4xl mb-3">✅</div>
-            <h3 className="text-xl font-bold mb-2">Guide ist unterwegs!</h3>
-            <p className="text-gray-400 text-sm">Prüfe deinen Posteingang (und Spam-Ordner).</p>
+            <h3 className="text-xl font-bold mb-2">{t('landing.exitModalSuccess')}</h3>
+            <p className="text-gray-400 text-sm">{t('landing.exitModalCheckInbox')}</p>
           </div>
         )}
       </div>
@@ -843,6 +844,7 @@ function ExitIntentModal() {
 }
 
 function StickyCtaBar() {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -863,8 +865,8 @@ function StickyCtaBar() {
         <div className="mx-auto max-w-7xl flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="hidden sm:block">
-              <p className="text-sm font-medium">Starte jetzt deine 14-tägige Testphase</p>
-              <p className="text-xs text-gray-400">Keine Kreditkarte erforderlich · Jederzeit kündbar</p>
+              <p className="text-sm font-medium">{t('landing.stickyCTATitle')}</p>
+              <p className="text-xs text-gray-400">{t('landing.stickyCTASubtitle')}</p>
             </div>
           </div>
           <Link
