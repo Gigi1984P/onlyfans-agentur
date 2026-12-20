@@ -103,22 +103,10 @@ export default function DashboardPage() {
     new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(val);
 
   const getActivityLabel = (action: string) => {
-    const labels: Record<string, string> = {
-      created_task: 'Aufgabe erstellt',
-      updated_task: 'Aufgabe aktualisiert',
-      deleted_task: 'Aufgabe gelöscht',
-      added_creator: 'Creator hinzugefügt',
-      updated_creator: 'Creator aktualisiert',
-      deleted_creator: 'Creator gelöscht',
-      created_calendar_event: 'Kalendereintrag erstellt',
-      updated_calendar_event: 'Kalendereintrag aktualisiert',
-      deleted_calendar_event: 'Kalendereintrag gelöscht',
-      requested_review: 'Review angefordert',
-      review_approved: 'Review genehmigt',
-      review_rejected: 'Review abgelehnt',
-      uploaded_media: 'Medium hochgeladen',
-    };
-    return labels[action] || action;
+    const key = `dashboard.activity.${action}`;
+    const translated = t(key as any);
+    if (translated !== key) return translated;
+    return action;
   };
 
   return (
@@ -126,7 +114,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl md:text-3xl font-bold">{t('dashboard.title')}</h1>
-        <p className="text-gray-400 mt-1">Übersicht deiner Agentur-Performance</p>
+        <p className="text-gray-400 mt-1">{t('dashboard.subtitle')}</p>
       </div>
 
       {/* Stats Cards */}
@@ -150,7 +138,7 @@ export default function DashboardPage() {
           trend="down"
         />
         <StatCard
-          title="Umsatz"
+          title={t('dashboard.revenue')}
           value={formatCurrency(stats?.revenueThisMonth ?? 0)}
           icon={<TrendingUp className="w-5 h-5 text-green-500" />}
           href="/revenue"
@@ -158,7 +146,7 @@ export default function DashboardPage() {
           trend="up"
         />
         <StatCard
-          title="Reviews"
+          title={t('dashboard.reviews')}
           value={stats?.pendingReviews ?? 0}
           icon={<ClipboardCheck className="w-5 h-5 text-amber-500" />}
           href="/reviews"
@@ -169,7 +157,7 @@ export default function DashboardPage() {
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Revenue Chart */}
-        <ChartCard title="Umsatz (6 Monate)" icon={<TrendingUp className="w-5 h-5 text-green-500" />}>
+        <ChartCard title={t('dashboard.revenue6m')} icon={<TrendingUp className="w-5 h-5 text-green-500" />}>
           <ResponsiveContainer width="100%" height={250}>
             <AreaChart data={charts?.revenue}>
               <defs>
@@ -183,7 +171,7 @@ export default function DashboardPage() {
               <YAxis stroke="#6b7280" fontSize={12} tickFormatter={(v) => `€${v}`} />
               <Tooltip
                 contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
-                formatter={(value: any) => [formatCurrency(Number(value)), 'Umsatz']}
+                formatter={(value: any) => [formatCurrency(Number(value)), t('dashboard.revenue')]}
               />
               <Area type="monotone" dataKey="revenue" stroke="#ec4899" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
             </AreaChart>
@@ -191,7 +179,7 @@ export default function DashboardPage() {
         </ChartCard>
 
         {/* Content Posts Chart */}
-        <ChartCard title="Content Posts" icon={<CalendarDays className="w-5 h-5 text-blue-500" />}>
+        <ChartCard title={t('dashboard.contentPosts')} icon={<CalendarDays className="w-5 h-5 text-blue-500" />}>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={charts?.contentPosts}>
               <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
@@ -199,7 +187,7 @@ export default function DashboardPage() {
               <YAxis stroke="#6b7280" fontSize={12} />
               <Tooltip
                 contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
-                formatter={(value: any) => [value, 'Posts']}
+                formatter={(value: any) => [value, t('dashboard.contentPosts')]}
               />
               <Bar dataKey="posts" fill="#3b82f6" radius={[4, 4, 0, 0]} />
             </BarChart>
@@ -207,7 +195,7 @@ export default function DashboardPage() {
         </ChartCard>
 
         {/* Creator Growth Chart */}
-        <ChartCard title="Neue Creator" icon={<Users className="w-5 h-5 text-pink-500" />}>
+        <ChartCard title={t('dashboard.newCreators')} icon={<Users className="w-5 h-5 text-pink-500" />}>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={charts?.creatorGrowth}>
               <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
@@ -215,7 +203,7 @@ export default function DashboardPage() {
               <YAxis stroke="#6b7280" fontSize={12} />
               <Tooltip
                 contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
-                formatter={(value: any) => [value, 'Neue Creator']}
+                formatter={(value: any) => [value, t('dashboard.newCreators')]}
               />
               <Bar dataKey="newCreators" fill="#ec4899" radius={[4, 4, 0, 0]} />
             </BarChart>
@@ -223,7 +211,7 @@ export default function DashboardPage() {
         </ChartCard>
 
         {/* Task Status Pie Chart */}
-        <ChartCard title="Task Status" icon={<CheckSquare className="w-5 h-5 text-yellow-500" />}>
+        <ChartCard title={t('dashboard.taskStatus')} icon={<CheckSquare className="w-5 h-5 text-yellow-500" />}>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie

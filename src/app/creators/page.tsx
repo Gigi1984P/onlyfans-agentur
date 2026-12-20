@@ -6,6 +6,7 @@ import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog'
 import { toast } from 'sonner';
 import { Pencil, Trash2, Users, Mail, ExternalLink, Clock, FileSpreadsheet } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
+import { useI18n } from '@/lib/i18n/provider';
 
 import { Pagination } from '@/components/ui/pagination';
 import BulkImportModal from '@/components/import/bulk-import-modal';
@@ -34,6 +35,7 @@ interface PaginatedCreators {
 }
 
 export default function CreatorsPage() {
+  const { t } = useI18n();
   const [creators, setCreators] = useState<Creator[]>([]);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState<PaginatedCreators['pagination'] | null>(null);
@@ -55,7 +57,7 @@ export default function CreatorsPage() {
       setPagination(data.pagination);
       setPage(pageNum);
     } catch (error) {
-      toast.error('Fehler beim Laden der Creator');
+      toast.error(t('errors.loadCreators'));
     } finally {
       setLoading(false);
     }
@@ -91,9 +93,9 @@ export default function CreatorsPage() {
       const data = await res.json();
       const fullUrl = `${window.location.origin}${data.url}`;
       await navigator.clipboard.writeText(fullUrl);
-      toast.success('Portal-Link kopiert!');
+      toast.success(t('creators.portalLinkCopied'));
     } catch {
-      toast.error('Fehler beim Generieren');
+      toast.error(t('errors.generateError'));
     }
   };
 
@@ -102,10 +104,10 @@ export default function CreatorsPage() {
     try {
       const res = await fetch(`/api/creators?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
-      toast.success('Creator gelöscht');
+      toast.success(t('creators.deleted'));
       fetchCreators(page);
     } catch (error) {
-      toast.error('Fehler beim Löschen');
+      toast.error(t('errors.deleteError'));
     }
   };
 
@@ -137,18 +139,18 @@ export default function CreatorsPage() {
       });
 
       if (!res.ok) throw new Error('Failed to save');
-      toast.success(editingCreator ? 'Creator aktualisiert' : 'Creator erstellt');
+      toast.success(editingCreator ? t('creators.updated') : t('creators.created'));
       modal.close();
       fetchCreators(page);
     } catch (error) {
-      toast.error('Fehler beim Speichern');
+      toast.error(t('errors.saveError'));
     }
   };
 
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-gray-400">Laden...</div>
+        <div className="text-gray-400">{t('common.loading')}</div>
       </div>
     );
   }
@@ -156,7 +158,7 @@ export default function CreatorsPage() {
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
-        <h1 className="text-2xl md:text-3xl font-bold">Creator</h1>
+        <h1 className="text-2xl md:text-3xl font-bold">{t('creators.title')}</h1>
         {canManage && (
           <div className="flex gap-2">
             <button
@@ -164,14 +166,14 @@ export default function CreatorsPage() {
               className="bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-sm"
             >
               <FileSpreadsheet className="w-4 h-4" />
-              Importieren
+              {t('creators.import')}
             </button>
             <button
               onClick={handleCreate}
               className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
             >
               <Users className="w-4 h-4" />
-              Creator hinzufügen
+              {t('creators.add')}
             </button>
           </div>
         )}
@@ -182,19 +184,19 @@ export default function CreatorsPage() {
           <table className="w-full min-w-[600px]">
           <thead className="bg-gray-800">
             <tr>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Influencer</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">E-Mail</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Revenue Share</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Status</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Aktionen</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('creators.displayName')}</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('creators.onlyfansUsername')}</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('common.email')}</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('creators.revenueShare')}</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('common.status')}</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('common.actions')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800">
             {creators.length === 0 ? (
               <tr>
                 <td className="px-6 py-4 text-gray-400" colSpan={6}>
-                  Noch keine Creator vorhanden.
+                  {t('creators.noCreators')}
                 </td>
               </tr>
             ) : (
@@ -206,7 +208,7 @@ export default function CreatorsPage() {
                   <td className="px-6 py-4 text-gray-400">{creator.revenueShare}%</td>
                   <td className="px-6 py-4">
                     <span className={`px-2 py-1 rounded-full text-xs ${creator.isActive ? 'bg-green-500/10 text-green-500' : 'bg-gray-700 text-gray-400'}`}>
-                      {creator.isActive ? 'Aktiv' : 'Inaktiv'}
+                      {creator.isActive ? t('common.active') : t('common.inactive')}
                     </span>
                   </td>
                   <td className="px-6 py-4">
@@ -215,7 +217,7 @@ export default function CreatorsPage() {
                         <a
                           href={`/email?to=${encodeURIComponent(creator.email)}&subject=Betreff&template=support`}
                           className="p-2 hover:bg-blue-500/10 rounded-lg text-gray-400 hover:text-blue-400 transition-colors"
-                          title="E-Mail senden"
+                          title={t('creators.emailSend')}
                         >
                           <Mail className="w-4 h-4" />
                         </a>
@@ -225,14 +227,14 @@ export default function CreatorsPage() {
                           <a
                             href={`/creators/${creator.id}/timeline`}
                             className="p-2 hover:bg-pink-500/10 rounded-lg text-gray-400 hover:text-pink-400 transition-colors"
-                            title="Timeline"
+                            title={t('creators.timeline')}
                           >
                             <Clock className="w-4 h-4" />
                           </a>
                           <button
                             onClick={() => handleEdit(creator)}
                             className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 hover:text-white transition-colors"
-                            title="Bearbeiten"
+                            title={t('common.edit')}
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -246,7 +248,7 @@ export default function CreatorsPage() {
                           <button
                             onClick={() => handleDelete(creator.id)}
                             className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
-                            title="Löschen"
+                            title={t('common.delete')}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -356,8 +358,8 @@ export default function CreatorsPage() {
         isOpen={confirmDialog.isOpen}
         onClose={confirmDialog.close}
         onConfirm={confirmDelete}
-        title="Creator löschen"
-        message="Bist du sicher, dass du diesen Creator löschen möchtest? Dies kann nicht rückgängig gemacht werden."
+        title={t('common.delete')}
+        message={t('creators.deleteConfirm')}
       />
 
       <BulkImportModal

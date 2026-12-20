@@ -6,6 +6,7 @@ import { ConfirmDialog, useConfirmDialog } from '@/components/ui/confirm-dialog'
 import { toast } from 'sonner';
 import { Pencil, Trash2, CheckSquare, CheckCircle2 } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
+import { useI18n } from '@/lib/i18n/provider';
 
 import { Pagination } from '@/components/ui/pagination';
 
@@ -36,6 +37,7 @@ interface PaginatedTasks {
 }
 
 export default function TasksPage() {
+  const { t } = useI18n();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState<PaginatedTasks['pagination'] | null>(null);
@@ -58,7 +60,7 @@ export default function TasksPage() {
       setPagination(data.pagination);
       setPage(pageNum);
     } catch (error) {
-      toast.error('Fehler beim Laden der Aufgaben');
+      toast.error(t('errors.loadTasks'));
     } finally {
       setLoading(false);
     }
@@ -100,10 +102,10 @@ export default function TasksPage() {
     try {
       const res = await fetch(`/api/tasks?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
-      toast.success('Aufgabe gelöscht');
+      toast.success(t('tasks.deleted'));
       fetchTasks(page);
     } catch (error) {
-      toast.error('Fehler beim Löschen');
+      toast.error(t('errors.deleteError'));
     }
   };
 
@@ -120,10 +122,10 @@ export default function TasksPage() {
         body: JSON.stringify({ id: task.id, status: newStatus, completedAt: newStatus === 'done' ? new Date() : null }),
       });
       if (!res.ok) throw new Error('Failed to update');
-      toast.success(newStatus === 'done' ? 'Aufgabe erledigt' : 'Aufgabe reaktiviert');
+      toast.success(newStatus === 'done' ? t('tasks.completed') : t('tasks.reactivated'));
       fetchTasks(page);
     } catch (error) {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('errors.updateError'));
     }
   };
 
@@ -164,11 +166,11 @@ export default function TasksPage() {
       });
 
       if (!res.ok) throw new Error('Failed to save');
-      toast.success(editingTask ? 'Aufgabe aktualisiert' : 'Aufgabe erstellt');
+      toast.success(editingTask ? t('tasks.updated') : t('tasks.created'));
       modal.close();
       fetchTasks(page);
     } catch (error) {
-      toast.error('Fehler beim Speichern');
+      toast.error(t('errors.saveError'));
     }
   };
 
@@ -184,7 +186,7 @@ export default function TasksPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-gray-400">Laden...</div>
+        <div className="text-gray-400">{t('common.loading')}</div>
       </div>
     );
   }
@@ -192,14 +194,14 @@ export default function TasksPage() {
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
-        <h1 className="text-2xl md:text-3xl font-bold">Aufgaben</h1>
+        <h1 className="text-2xl md:text-3xl font-bold">{t('tasks.title')}</h1>
         {canManage && (
           <button
             onClick={handleCreate}
             className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
           >
             <CheckSquare className="w-4 h-4" />
-            Aufgabe erstellen
+            {t('tasks.add')}
           </button>
         )}
       </div>
@@ -207,7 +209,7 @@ export default function TasksPage() {
       <div className="space-y-3">
         {tasks.length === 0 ? (
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-8 text-center text-gray-400">
-            Noch keine Aufgaben vorhanden.
+            {t('tasks.noTasks')}
           </div>
         ) : (
           tasks.map((task) => (
@@ -232,7 +234,7 @@ export default function TasksPage() {
                       {task.title}
                     </p>
                     <span className={`px-2 py-0.5 rounded-full text-xs ${getPriorityColor(task.priority)}`}>
-                      {task.priority === 'high' ? 'Hoch' : task.priority === 'medium' ? 'Mittel' : 'Niedrig'}
+                      {task.priority === 'high' ? t('tasks.high') : task.priority === 'medium' ? t('tasks.medium') : t('tasks.low')}
                     </span>
                   </div>
                   {task.description && (
@@ -289,13 +291,13 @@ export default function TasksPage() {
           editingTask
             ? role === 'agency_operator'
               ? 'Status / Zuweisung ändern'
-              : 'Aufgabe bearbeiten'
-            : 'Aufgabe erstellen'
+              : t('tasks.edit')
+            : t('tasks.add')
         }
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Titel * </label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">{t('tasks.titleField')} *</label>
             <input
               name="title"
               defaultValue={editingTask?.title || ''}
@@ -305,7 +307,7 @@ export default function TasksPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Beschreibung</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">{t('tasks.description')}</label>
             <textarea
               name="description"
               rows={3}
@@ -316,20 +318,20 @@ export default function TasksPage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1">Priorität</label>
+              <label className="block text-sm font-medium text-gray-400 mb-1">{t('tasks.priority')}</label>
               <select
                 name="priority"
                 defaultValue={editingTask?.priority || 'medium'}
                 disabled={!canManage}
                 className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <option value="low">Niedrig</option>
-                <option value="medium">Mittel</option>
-                <option value="high">Hoch</option>
+                <option value="low">{t('tasks.low')}</option>
+                <option value="medium">{t('tasks.medium')}</option>
+                <option value="high">{t('tasks.high')}</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1">Fällig bis</label>
+              <label className="block text-sm font-medium text-gray-400 mb-1">{t('tasks.dueDate')}</label>
               <input
                 name="dueDate"
                 type="date"
@@ -347,14 +349,14 @@ export default function TasksPage() {
                 defaultValue={editingTask?.status || 'todo'}
                 className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
               >
-                <option value="todo">Offen</option>
-                <option value="in_progress">In Bearbeitung</option>
-                <option value="done">Erledigt</option>
-                <option value="cancelled">Abgebrochen</option>
+                <option value="todo">{t('tasks.todo')}</option>
+                <option value="in_progress">{t('tasks.inProgress')}</option>
+                <option value="done">{t('tasks.done')}</option>
+                <option value="cancelled">{t('common.cancelled')}</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1">Zugewiesen an</label>
+              <label className="block text-sm font-medium text-gray-400 mb-1">{t('tasks.assignedTo')}</label>
               <select
                 name="assignedTo"
                 defaultValue={editingTask?.assignedTo || ''}
