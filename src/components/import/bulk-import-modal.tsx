@@ -124,7 +124,7 @@ export default function BulkImportModal({
       if (!res.ok) throw new Error(data.error || 'Import fehlgeschlagen');
 
       setResult({ imported: data.imported, errors: data.errors });
-      toast.success(`${data.imported} Einträge importiert`);
+      toast.success(`${data.imported} entries imported`);
       if (onSuccess) onSuccess();
     } catch (err: any) {
       toast.error(err.message || 'Import fehlgeschlagen');
@@ -221,10 +221,10 @@ export default function BulkImportModal({
               >
                 <MousePointerClick className="w-8 h-8 text-gray-600 mx-auto mb-3" />
                 <p className="text-sm text-gray-400 mb-1">
-                  Oder Datei hierher ziehen
+                  Or drag file here
                 </p>
                 <p className="text-xs text-gray-600">
-                  Unterstützt: XLSX, CSV, ODS
+                  Supported: XLSX, CSV, ODS
                 </p>
               </div>
 
@@ -313,7 +313,7 @@ export default function BulkImportModal({
                 </div>
               ) : (
                 <div className="text-center py-8 text-red-400">
-                  Keine Daten gefunden – prüfe die Spaltennamen
+                  No data found – check column names
                 </div>
               )}
             </div>
@@ -371,7 +371,7 @@ export default function BulkImportModal({
                 disabled={!file || preview.length === 0 || importing}
                 className="px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm transition-colors flex items-center gap-2"
               >
-                {importing ? 'Importiere...' : 'Importieren'}
+                {importing ? 'Importing...' : 'Import'}
               </button>
             </>
           )}

@@ -92,7 +92,7 @@ export function GlobalSearch() {
         className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-800/50 border border-gray-700/50 text-gray-400 text-sm hover:bg-gray-800 hover:text-gray-200 transition-colors"
       >
         <Search className="w-3.5 h-3.5" />
-        <span>Suchen...</span>
+        <span>Search...</span>
         <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-gray-700 text-xs text-gray-500">⌘K</kbd>
       </button>
     );
@@ -109,7 +109,7 @@ export function GlobalSearch() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Suche nach Creators, Tasks, Content..."
+            placeholder="Search for creators, tasks, content..."
             className="flex-1 bg-transparent text-white placeholder-gray-500 outline-none text-sm"
           />
           {loading && <Loader2 className="w-4 h-4 text-gray-400 animate-spin" />}
@@ -122,11 +122,11 @@ export function GlobalSearch() {
         <div className="max-h-[60vh] overflow-y-auto">
           {query.length < 2 ? (
             <div className="px-4 py-8 text-center text-gray-500 text-sm">
-              Tippe mindestens 2 Zeichen...
+              Type at least 2 characters...
             </div>
           ) : results.length === 0 && !loading ? (
             <div className="px-4 py-8 text-center text-gray-500 text-sm">
-              Keine Ergebnisse für „{query}“
+              No results for „{query}“
             </div>
           ) : (
             <div className="py-2">
@@ -159,11 +159,11 @@ export function GlobalSearch() {
         {/* Footer */}
         <div className="flex items-center justify-between px-4 py-2 border-t border-gray-800 text-xs text-gray-500">
           <div className="flex gap-3">
-            <span>↑↓ Navigation</span>
-            <span>↵ Öffnen</span>
-            <span>Esc Schließen</span>
+            <span>↑↓ Navigate</span>
+            <span>↵ Open</span>
+            <span>Esc Close</span>
           </div>
-          {results.length > 0 && <span>{results.length} Ergebnisse</span>}
+          {results.length > 0 && <span>{results.length} results</span>}
         </div>
       </div>
     </div>

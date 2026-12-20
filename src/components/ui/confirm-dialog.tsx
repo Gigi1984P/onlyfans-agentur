@@ -24,13 +24,13 @@ export function ConfirmDialog({ isOpen, onClose, onConfirm, title, message }: Co
             onClick={onClose}
             className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
           >
-            Abbrechen
+            Cancel
           </button>
           <button
             onClick={() => { onConfirm(); onClose(); }}
             className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition-colors"
           >
-            Löschen
+            Delete
           </button>
         </div>
       </div>

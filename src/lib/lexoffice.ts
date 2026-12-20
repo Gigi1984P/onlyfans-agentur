@@ -16,7 +16,7 @@ export function isConfigured(): boolean {
 }
 
 async function lexofficeFetch(endpoint: string, options: RequestInit = {}) {
-  if (!API_KEY) throw new Error('LEXOFFICE_API_KEY fehlt');
+  if (!API_KEY) throw new Error('LEXOFFICE_API_KEY missing');
 
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     ...options,
@@ -73,7 +73,7 @@ export async function createContact(args: {
     version: 0,
     roles: { customer: {} },
     person: {
-      salutation: 'Herr/Frau',
+      salutation: 'Mr./Ms.',
       firstName,
       lastName,
     },
@@ -128,7 +128,7 @@ export async function createVoucher(args: CreateVoucherArgs): Promise<LexofficeV
         type: 'custom',
         name: args.description,
         quantity: 1,
-        unitName: 'Stück',
+        unitName: 'piece',
         unitPrice: {
           currency: 'EUR',
           netAmount: net.toFixed(2),

@@ -13,11 +13,11 @@ export interface EmailPayload {
 
 function emailLayout(content: string, previewText?: string): string {
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Influencer-Agentur</title>
+  <title>Influencer Agency</title>
   <style>
     body { margin: 0; padding: 0; background-color: #0f0f0f; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     .wrapper { max-width: 600px; margin: 0 auto; background-color: #111; }
@@ -42,15 +42,15 @@ function emailLayout(content: string, previewText?: string): string {
   ${previewText ? `<div style="display:none;font-size:1px;color:#0f0f0f;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">${previewText}</div>` : ''}
   <div class="wrapper">
     <div class="header">
-      <h1>Influencer<span>-Agentur</span></h1>
+      <h1>Influencer<span> Agency</span></h1>
     </div>
     <div class="content">
       ${content}
     </div>
     <div class="footer">
-      <p>Influencer-Agentur by Gianluigi Plantone</p>
-      <p>Rauhe Hardt 1c, 58642 Iserlohn, Deutschland</p>
-      <p style="margin-top: 12px;"><a href="https://zylerio.com">Website besuchen</a> · <a href="mailto:info@gianluigi-plantone.de">Support</a></p>
+      <p>Influencer Agency by Gianluigi Plantone</p>
+      <p>Rauhe Hardt 1c, 58642 Iserlohn, Germany</p>
+      <p style="margin-top: 12px;"><a href="https://zylerio.com">Visit Website</a> · <a href="mailto:info@gianluigi-plantone.de">Support</a></p>
     </div>
   </div>
 </body>
@@ -91,26 +91,26 @@ export async function sendTrialReminderEmail(
   daysLeft: number,
   trialEndsAt: Date
 ): Promise<{ success: boolean; error?: string }> {
-  const formattedDate = trialEndsAt.toLocaleDateString('de-DE', {
+  const formattedDate = trialEndsAt.toLocaleDateString('en-US', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   });
 
   const html = emailLayout(`
-    <p>Hallo <strong>${tenantName}</strong>,</p>
-    <p>Dein Trial-Zugang für die Influencer-Agentur Software endet in <span class="highlight">${daysLeft} Tagen</span> (${formattedDate}).</p>
+    <p>Hello <strong>${tenantName}</strong>,</p>
+    <p>Your trial access for the Influencer Agency Software ends in <span class="highlight">${daysLeft} days</span> (${formattedDate}).</p>
     <div class="box">
-      <p style="margin:0;font-size:14px;color:#999;">Nach dem Trial verlierst du den Zugriff auf deine Daten, es sei denn, du upgradest rechtzeitig.</p>
+      <p style="margin:0;font-size:14px;color:#999;">After the trial you will lose access to your data unless you upgrade in time.</p>
     </div>
-    <p>Um keinen Zugriff zu verlieren, upgrade jetzt auf einen Paid-Plan:</p>
-    <p><a href="${process.env.APP_URL}/settings" class="btn">Jetzt upgraden</a></p>
-    <p style="margin-top:24px;font-size:14px;color:#666;">Bei Fragen antworte einfach auf diese E-Mail oder kontaktiere uns unter <a href="mailto:info@gianluigi-plantone.de">info@gianluigi-plantone.de</a>.</p>
-  `, `Dein Trial endet in ${daysLeft} Tagen`);
+    <p>To avoid losing access, upgrade to a paid plan now:</p>
+    <p><a href="${process.env.APP_URL}/settings" class="btn">Upgrade Now</a></p>
+    <p style="margin-top:24px;font-size:14px;color:#666;">For questions, simply reply to this email or contact us at <a href="mailto:info@gianluigi-plantone.de">info@gianluigi-plantone.de</a>.</p>
+  `, `Your trial ends in ${daysLeft} days`);
 
   return sendEmail({
     to,
-    subject: `Dein Trial endet in ${daysLeft} Tagen – Influencer-Agentur`,
+    subject: `Your trial ends in ${daysLeft} days – Influencer-Agentur`,
     html,
   });
 }
@@ -120,18 +120,18 @@ export async function sendTrialExpiredEmail(
   tenantName: string
 ): Promise<{ success: boolean; error?: string }> {
   const html = emailLayout(`
-    <p>Hallo <strong>${tenantName}</strong>,</p>
-    <p>Dein Trial-Zugang ist abgelaufen. Keine Sorge – <span class="highlight">deine Daten bleiben 30 Tage erhalten</span>.</p>
+    <p>Hello <strong>${tenantName}</strong>,</p>
+    <p>Your trial access has expired. No worries – <span class="highlight">your data will be kept for 30 days</span>.</p>
     <div class="box">
-      <p style="margin:0;font-size:14px;color:#999;">Reaktiviere deinen Account jetzt, um nahtlos weiterzuarbeiten.</p>
+      <p style="margin:0;font-size:14px;color:#999;">Reactivate your account now to continue seamlessly.</p>
     </div>
-    <p><a href="${process.env.APP_URL}/settings" class="btn">Account reaktivieren</a></p>
-    <p style="margin-top:24px;font-size:14px;color:#666;">Bei Fragen antworte einfach auf diese E-Mail.</p>
-  `, 'Dein Trial ist abgelaufen');
+    <p><a href="${process.env.APP_URL}/settings" class="btn">Reactivate Account</a></p>
+    <p style="margin-top:24px;font-size:14px;color:#666;">For questions, simply reply to this email.</p>
+  `, 'Your trial has expired');
 
   return sendEmail({
     to,
-    subject: 'Dein Trial ist abgelaufen – Influencer-Agentur',
+    subject: 'Your trial has expired – Influencer-Agentur',
     html,
   });
 }
@@ -141,18 +141,18 @@ export async function sendPaymentFailedEmail(
   tenantName: string
 ): Promise<{ success: boolean; error?: string }> {
   const html = emailLayout(`
-    <p>Hallo <strong>${tenantName}</strong>,</p>
-    <p>Die Zahlung für dein Abonnement konnte <span class="highlight">nicht abgebucht werden</span>.</p>
+    <p>Hello <strong>${tenantName}</strong>,</p>
+    <p>The payment for your subscription could <span class="highlight">not be processed</span>.</p>
     <div class="box">
-      <p style="margin:0;font-size:14px;color:#999;">Bitte aktualisiere deine Zahlungsmethode innerhalb von 3 Tagen, um einen Datenverlust zu vermeiden.</p>
+      <p style="margin:0;font-size:14px;color:#999;">Please update your payment method within 3 days to avoid data loss.</p>
     </div>
-    <p><a href="${process.env.APP_URL}/settings" class="btn">Zahlungsmethode aktualisieren</a></p>
-    <p style="margin-top:24px;font-size:14px;color:#666;">Bei Fragen antworte einfach auf diese E-Mail.</p>
-  `, 'Zahlung fehlgeschlagen');
+    <p><a href="${process.env.APP_URL}/settings" class="btn">Update Payment Method</a></p>
+    <p style="margin-top:24px;font-size:14px;color:#666;">For questions, simply reply to this email.</p>
+  `, 'Payment Failed');
 
   return sendEmail({
     to,
-    subject: 'Zahlung fehlgeschlagen – Influencer-Agentur',
+    subject: 'Payment Failed – Influencer-Agentur',
     html,
   });
 }

@@ -32,7 +32,7 @@ async function getAccessToken(): Promise<string> {
     ? Buffer.from(process.env.DOCUSIGN_PRIVATE_KEY, 'base64').toString('utf-8')
     : undefined;
 
-  if (!privateKey) throw new Error('DOCUSIGN_PRIVATE_KEY fehlt');
+  if (!privateKey) throw new Error('DOCUSIGN_PRIVATE_KEY missing');
 
   // JWT Assertion erstellen
   const now = Math.floor(Date.now() / 1000);
@@ -197,8 +197,8 @@ export async function sendEnvelope(args: SendContractArgs): Promise<{ envelopeId
 }
 
 function generateContractHtml(args: SendContractArgs): string {
-  const start = args.startDate ? args.startDate.toLocaleDateString('de-DE') : 'sofort';
-  const end = args.endDate ? args.endDate.toLocaleDateString('de-DE') : 'unbefristet';
+  const start = args.startDate ? args.startDate.toLocaleDateString('en-US') : 'immediate';
+  const end = args.endDate ? args.endDate.toLocaleDateString('en-US') : 'indefinite';
   const guarantee = (args.monthlyGuarantee / 100).toFixed(2);
 
   return `<!DOCTYPE html>
@@ -209,19 +209,19 @@ function generateContractHtml(args: SendContractArgs): string {
   <p><strong>Agentur:</strong> ${args.agencyName}</p>
   <p><strong>Creator:</strong> ${args.creatorName} (${args.creatorEmail})</p>
   <hr/>
-  <h2>1. Leistungsumfang</h2>
-  <p>Die Agentur übernimmt Management, Content-Planung und Chat-Betreuung für den Creator.</p>
-  <h2>2. Vergütung</h2>
-  <p>Revenue-Share: <strong>${args.revenueSharePercent}%</strong> für die Agentur.</p>
-  <p>Monatliche Garantie: <strong>${guarantee} €</strong></p>
-  <h2>3. Laufzeit</h2>
-  <p>Beginn: ${start} – Ende: ${end}</p>
-  <h2>4. Kündigung</h2>
-  <p>Beide Parteien können den Vertrag mit einer Frist von 30 Tagen schriftlich kündigen.</p>
+  <h2>1. Scope of Services</h2>
+  <p>The agency takes over management, content planning and chat support for the creator.</p>
+  <h2>2. Compensation</h2>
+  <p>Revenue Share: <strong>${args.revenueSharePercent}%</strong> für die Agentur.</p>
+  <p>Monthly Guarantee: <strong>${guarantee} €</strong></p>
+  <h2>3. Term</h2>
+  <p>Start: ${start} – End: ${end}</p>
+  <h2>4. Termination</h2>
+  <p>Both parties may terminate the contract with 30 days written notice.</p>
   <hr/>
-  <p>Unterschrift Creator:</p>
+  <p>Creator Signature:</p>
   <p style="margin-top:40px;">##CREATOR_SIGNATURE##</p>
-  <p>Datum: ##DATE_SIGNED##</p>
+  <p>Date: ##DATE_SIGNED##</p>
 </body>
 </html>`;
 }
