@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Users, Search, Tag, Euro, MessageSquare, Edit3, Save, X } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface FanProfile {
   id: number;
@@ -21,6 +22,7 @@ interface FanProfile {
 }
 
 export default function FanCrmPage() {
+  const { t } = useI18n();
   const [profiles, setProfiles] = useState<FanProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -42,7 +44,7 @@ export default function FanCrmPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setProfiles(data.profiles || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.loadError')); }
     finally { setLoading(false); }
   };
 
@@ -61,15 +63,15 @@ export default function FanCrmPage() {
       });
       setEditingId(null);
       fetchProfiles();
-      toast.success('Gespeichert');
-    } catch { toast.error('Fehler beim Speichern'); }
+      toast.success(t('common.saved'));
+    } catch { toast.error(t('errors.saveError')); }
   };
 
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Users className="w-6 h-6 text-pink-500" /> Fan CRM
+          <Users className="w-6 h-6 text-pink-500" /> {t('fans.title')}
         </h1>
       </div>
 

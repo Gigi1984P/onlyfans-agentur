@@ -72,7 +72,7 @@ export default function AnalyticsPage() {
       const result = await res.json();
       setCreators(result.data || []);
     } catch {
-      toast.error('Fehler beim Laden der Creator');
+      toast.error(t('errors.loadCreators'));
     }
   };
 
@@ -87,7 +87,7 @@ export default function AnalyticsPage() {
       setPreviousTotals(result.previousTotals || null);
       setCreatorBreakdown(result.creatorBreakdown || []);
     } catch {
-      toast.error('Fehler beim Laden der Analytics');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -180,9 +180,9 @@ export default function AnalyticsPage() {
     <div>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Creator Analytics</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('analytics.creatorAnalytics')}</h1>
           <p className="text-sm text-gray-400 mt-1">
-            Vergleich mit Vorperiode ({days} Tage)
+            {t('analytics.comparison')} ({days} {t('analytics.days')})
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -191,7 +191,7 @@ export default function AnalyticsPage() {
             onChange={(e) => setSelectedCreator(e.target.value)}
             className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-white text-sm"
           >
-            <option value="">Alle Creator</option>
+            <option value="">{t('analytics.selectCreator')}</option>
             {creators.map((c) => (
               <option key={c.id} value={c.id}>{c.displayName}</option>
             ))}
@@ -201,9 +201,9 @@ export default function AnalyticsPage() {
             onChange={(e) => setDays(Number(e.target.value))}
             className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-white text-sm"
           >
-            <option value={7}>7 Tage</option>
-            <option value={30}>30 Tage</option>
-            <option value={90}>90 Tage</option>
+            <option value={7}>7 {t('analytics.days')}</option>
+            <option value={30}>30 {t('analytics.days')}</option>
+            <option value={90}>90 {t('analytics.days')}</option>
           </select>
           <button
             onClick={exportCSV}
@@ -252,7 +252,7 @@ export default function AnalyticsPage() {
 
       {data.length === 0 ? (
         <div className="bg-gray-900 rounded-xl border border-gray-800 p-8 text-center text-gray-400">
-          Keine Analytics-Daten für den gewählten Zeitraum vorhanden.
+          {t('analytics.noData')}
         </div>
       ) : (
         <div className="space-y-8">
@@ -304,7 +304,7 @@ export default function AnalyticsPage() {
           {!selectedCreator && earningsByCreator.length > 0 && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
-                <h2 className="text-lg font-semibold mb-4">Earnings by Creator (€)</h2>
+                <h2 className="text-lg font-semibold mb-4">{t('analytics.earningsByCreator')} (€)</h2>
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={earningsByCreator} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" stroke="#374151" horizontal={false} />
@@ -317,7 +317,7 @@ export default function AnalyticsPage() {
               </div>
 
               <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
-                <h2 className="text-lg font-semibold mb-4">Subscribers by Creator</h2>
+                <h2 className="text-lg font-semibold mb-4">{t('analytics.subscribersByCreator')}</h2>
                 <ResponsiveContainer width="100%" height={300}>
                   <PieChart>
                     <Pie
