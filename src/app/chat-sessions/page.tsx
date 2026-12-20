@@ -107,7 +107,7 @@ export default function ChatSessionsPage() {
       setSessions(data.data || []);
       setPagination(data.pagination);
     } catch {
-      toast.error('Fehler beim Laden der Chat-Sessions');
+      toast.error(t('errors.chatSessionLoad'));
     } finally {
       setLoading(false);
     }
@@ -167,7 +167,7 @@ export default function ChatSessionsPage() {
           body: JSON.stringify({ id: editingSession.id, ...payload }),
         });
         if (!res.ok) throw new Error('Failed');
-        toast.success('Session aktualisiert');
+        toast.success(t('common.saved'));
       } else {
         const res = await fetch('/api/chat-sessions', {
           method: 'POST',
@@ -175,13 +175,13 @@ export default function ChatSessionsPage() {
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error('Failed');
-        toast.success('Session erstellt');
+        toast.success(t('common.created'));
       }
 
       setShowModal(false);
       fetchSessions();
     } catch {
-      toast.error('Fehler beim Speichern');
+      toast.error(t('errors.chatSessionSave'));
     }
   };
 
@@ -190,10 +190,10 @@ export default function ChatSessionsPage() {
     try {
       const res = await fetch(`/api/chat-sessions?id=${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed');
-      toast.success('Session gelöscht');
+      toast.success(t('common.deleted'));
       fetchSessions();
     } catch {
-      toast.error('Fehler beim Löschen');
+      toast.error(t('errors.chatSessionDelete'));
     }
   };
 
@@ -217,7 +217,7 @@ export default function ChatSessionsPage() {
 
   const generateAiReply = async () => {
     if (!fanMessage.trim()) {
-      toast.error('Bitte die Fan-Nachricht eingeben');
+      toast.error(t('errors.enterMessage'));
       return;
     }
     setAiLoading(true);
@@ -235,7 +235,7 @@ export default function ChatSessionsPage() {
       const data = await res.json();
       setAiSuggestions(data.suggestions || []);
     } catch {
-      toast.error('Fehler bei der AI-Generierung');
+      toast.error(t('errors.aiGenerate'));
     } finally {
       setAiLoading(false);
     }
@@ -243,7 +243,7 @@ export default function ChatSessionsPage() {
 
   const copySuggestion = (text: string) => {
     navigator.clipboard.writeText(text);
-    toast.success('In Zwischenablage kopiert');
+    toast.success(t('errors.clipboardCopy'));
   };
 
   const operators = [...new Map(sessions.map((s) => [s.operatorId, { id: s.operatorId, name: s.operatorName || s.operatorEmail }])).values()];
@@ -418,7 +418,7 @@ export default function ChatSessionsPage() {
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold">
-                {editingSession ? 'Session bearbeiten' : 'Neue Chat-Session'}
+                {editingSession ? t('aiAssistant.editSession') : t('aiAssistant.newSession')}
               </h2>
               <button
                 onClick={() => setShowModal(false)}
@@ -529,7 +529,7 @@ export default function ChatSessionsPage() {
                   type="submit"
                   className="w-full py-2.5 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
                 >
-                  {editingSession ? 'Speichern' : 'Erstellen'}
+                  {editingSession ? t('common.save') : t('common.create')}
                 </button>
               </div>
             </form>
@@ -602,7 +602,7 @@ export default function ChatSessionsPage() {
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-pink-500 hover:bg-pink-600 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors"
               >
                 <Sparkles className="w-4 h-4" />
-                {aiLoading ? 'Generiere...' : 'Antwort-Vorschläge generieren'}
+                {aiLoading ? t('aiAssistant.generate') : t('aiAssistant.generateSuggestions')}
               </button>
 
               {aiSuggestions.length > 0 && (

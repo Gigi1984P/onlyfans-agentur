@@ -4,10 +4,12 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Gift, Check, TrendingUp, Users, DollarSign, ArrowRight, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
 export default function PartnerPage() {
+  const { t } = useI18n();
   const [form, setForm] = useState({ name: '', email: '', website: '', audience: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -25,13 +27,13 @@ export default function PartnerPage() {
 
       if (res.ok) {
         setSubmitted(true);
-        toast.success('Bewerbung eingegangen!');
+        toast.success(t('partner.applicationReceived'));
       } else {
         const data = await res.json();
-        toast.error(data.error || 'Fehler');
+        toast.error(data.error || t('errors.genericError'));
       }
     } catch {
-      toast.error('Fehler beim Senden');
+      toast.error(t('errors.partnerApply'));
     } finally {
       setSubmitting(false);
     }
@@ -74,9 +76,9 @@ export default function PartnerPage() {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: Users, step: '01', title: 'Bewirb dich', desc: 'Fülle das Formular aus. Wir prüfen deine Bewerbung innerhalb von 24 Stunden.' },
-              { icon: Gift, step: '02', title: 'Teile deinen Link', desc: 'Erhalte einen persönlichen Referral-Link. Teile ihn mit Agenturen und Creator in deinem Netzwerk.' },
-              { icon: DollarSign, step: '03', title: 'Verdiene', desc: 'Für jede geworbene Agentur, die kostenpflichtig wird, erhältst du 20% des MRR – lebenslang.' },
+              { icon: Users, step: '01', title: t('partner.step1Title'), desc: t('partner.step1Desc') },
+              { icon: Gift, step: '02', title: t('partner.step2Title'), desc: t('partner.step2Desc') },
+              { icon: DollarSign, step: '03', title: t('partner.step3Title'), desc: t('partner.step3Desc') },
             ].map((s) => (
               <div key={s.step} className="text-center">
                 <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-900 border border-gray-800 text-pink-400 mb-4">
@@ -96,10 +98,10 @@ export default function PartnerPage() {
         <div className="mx-auto max-w-4xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: '20%', label: 'Provision' },
-              { value: '€49', label: 'Min. MRR pro Ref.' },
-              { value: '14 Tage', label: 'Cookie-Laufzeit' },
-              { value: '24h', label: 'Prüfung' },
+              { value: '20%', label: t('partner.provision') },
+              { value: '€49', label: t('partner.minMrr') },
+              { value: '14 Tage', label: t('partner.cookieDuration') },
+              { value: '24h', label: t('partner.reviewDuration') },
             ].map((s) => (
               <div key={s.label}>
                 <div className="text-2xl font-bold text-pink-400 mb-1">{s.value}</div>
@@ -168,7 +170,7 @@ export default function PartnerPage() {
                   className="w-full flex items-center justify-center gap-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white font-medium px-4 py-3 transition-colors disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {submitting ? 'Wird gesendet...' : 'Bewerbung absenden'}
+                  {submitting ? t('partner.sending') : t('partner.apply')}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </form>

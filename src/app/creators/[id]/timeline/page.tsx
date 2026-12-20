@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import {
   ArrowLeft,
   UserPlus,
@@ -17,7 +18,6 @@ import {
   Image as ImageIcon,
   MessageCircle,
 } from 'lucide-react';
-import { useI18n } from '@/lib/i18n/provider';
 
 interface Creator {
   id: number;
@@ -118,7 +118,7 @@ export default function CreatorTimelinePage() {
       setEvents(data.events || []);
       setOnboardingFunnel(data.onboardingFunnel || []);
     } catch {
-      toast.error('Fehler beim Laden der Timeline');
+      toast.error(t('errors.timelineLoad'));
     } finally {
       setLoading(false);
     }

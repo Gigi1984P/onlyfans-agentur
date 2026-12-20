@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import { Video, Plus, Calendar, Clock, Radio, CheckCircle } from 'lucide-react';
 
 interface Livestream {
@@ -17,6 +18,7 @@ interface Livestream {
 }
 
 export default function LivestreamsPage() {
+  const { t } = useI18n();
   const [streams, setStreams] = useState<Livestream[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -38,7 +40,7 @@ export default function LivestreamsPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setStreams(data.streams || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.livestreamLoad')); }
     finally { setLoading(false); }
   };
 
@@ -56,7 +58,7 @@ export default function LivestreamsPage() {
       });
       setShowModal(false);
       fetchStreams();
-    } catch { toast.error('Fehler beim Erstellen'); }
+    } catch { toast.error(t('errors.livestreamCreate')); }
   };
 
   const platformColors: Record<string, string> = {

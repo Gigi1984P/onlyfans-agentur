@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import { CheckSquare, CalendarDays, AlertCircle } from 'lucide-react';
 
 interface Task {
@@ -16,6 +17,7 @@ interface Task {
 }
 
 export default function CreatorTasksPage() {
+  const { t } = useI18n();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -27,7 +29,7 @@ export default function CreatorTasksPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setTasks(data.data || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.loadTasks')); }
     finally { setLoading(false); }
   };
 
@@ -40,7 +42,7 @@ export default function CreatorTasksPage() {
         body: JSON.stringify({ id, status: newStatus }),
       });
       fetchTasks();
-    } catch { toast.error('Fehler'); }
+    } catch { toast.error(t('errors.updateError')); }
   };
 
   const priorityColors: Record<string, string> = {

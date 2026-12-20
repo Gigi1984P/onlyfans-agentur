@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import { Mail, Plus, Play, Pause, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface SequenceStep {
@@ -24,7 +25,8 @@ interface Sequence {
   steps: SequenceStep[];
 }
 
-export default function DmSequencesPage() {
+export default function DMSequencesPage() {
+  const { t } = useI18n();
   const [sequences, setSequences] = useState<Sequence[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -39,7 +41,7 @@ export default function DmSequencesPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setSequences(data.sequences || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.dmSequenceLoad')); }
     finally { setLoading(false); }
   };
 
@@ -52,7 +54,7 @@ export default function DmSequencesPage() {
         body: JSON.stringify({ id, status: next }),
       });
       fetchSequences();
-    } catch { toast.error('Fehler'); }
+    } catch { toast.error(t('errors.updateError')); }
   };
 
   const createSequence = async (e: React.FormEvent) => {
@@ -66,7 +68,7 @@ export default function DmSequencesPage() {
       setShowModal(false);
       setNewSequence({ name: '', triggerType: 'new_subscriber', steps: [{ delayHours: 0, messageTemplate: '', condition: '' }] });
       fetchSequences();
-    } catch { toast.error('Fehler beim Erstellen'); }
+    } catch { toast.error(t('errors.dmSequenceCreate')); }
   };
 
   const addStep = () => {

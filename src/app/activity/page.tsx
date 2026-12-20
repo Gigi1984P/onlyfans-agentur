@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Activity, User, Calendar, CheckSquare, Image } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface ActivityItem {
   id: number;
@@ -14,6 +15,7 @@ interface ActivityItem {
 }
 
 export default function ActivityPage() {
+  const { t } = useI18n();
   const [items, setItems] = useState<ActivityItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -30,7 +32,7 @@ export default function ActivityPage() {
         setItems(data.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -73,7 +75,7 @@ export default function ActivityPage() {
                 </div>
                 <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-4">
                   <p className="text-sm text-white">
-                    <span className="font-medium">{item.userName || 'Unbekannt'}</span>{' '}
+                    <span className="font-medium">{item.userName || t('common.unknown')}</span>{' '}
                     {getActionLabel(item.action)}
                     {item.targetName && (
                       <span className="text-pink-400">: {item.targetName}</span>

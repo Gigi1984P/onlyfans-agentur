@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import { Rocket, CheckCircle, Circle, ChevronRight, UserPlus } from 'lucide-react';
 
 interface Onboarding {
@@ -27,6 +28,7 @@ const STEPS = [
 ];
 
 export default function CreatorOnboardingPage() {
+  const { t } = useI18n();
   const [onboardings, setOnboardings] = useState<Onboarding[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedOnboarding, setSelectedOnboarding] = useState<Onboarding | null>(null);
@@ -41,7 +43,7 @@ export default function CreatorOnboardingPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setOnboardings(data.onboardings || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.loadError')); }
     finally { setLoading(false); }
   };
 
@@ -56,7 +58,7 @@ export default function CreatorOnboardingPage() {
       if (!res.ok) {
         const data = await res.json();
         if (data.error === 'Onboarding existiert bereits') {
-          toast.info('Onboarding existiert bereits');
+          toast.info(t('errors.onboardingExists'));
         } else {
           throw new Error('Failed');
         }
@@ -64,7 +66,7 @@ export default function CreatorOnboardingPage() {
       setShowNewModal(false);
       setNewCreatorId('');
       fetchOnboardings();
-    } catch { toast.error('Fehler beim Erstellen'); }
+    } catch { toast.error(t('errors.saveError')); }
   };
 
   const toggleStep = async (onboardingId: number, stepId: number, current: Record<string, boolean>, stepData: Record<string, any>) => {
@@ -84,7 +86,7 @@ export default function CreatorOnboardingPage() {
         }),
       });
       fetchOnboardings();
-    } catch { toast.error('Fehler beim Speichern'); }
+    } catch { toast.error(t('errors.saveError')); }
   };
 
   return (

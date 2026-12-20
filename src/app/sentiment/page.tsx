@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import { Brain, TrendingUp, AlertTriangle, Crown, User } from 'lucide-react';
 
 interface FanScore {
@@ -15,6 +16,7 @@ interface FanScore {
 }
 
 export default function SentimentPage() {
+  const { t } = useI18n();
   const [scores, setScores] = useState<FanScore[]>([]);
   const [loading, setLoading] = useState(true);
   const [analyzing, setAnalyzing] = useState(false);
@@ -27,7 +29,7 @@ export default function SentimentPage() {
       const data = await res.json();
       setScores(data.scores || []);
       toast.success(`${data.analyzed} Fans analysiert`);
-    } catch { toast.error('Fehler bei der Analyse'); }
+    } catch { toast.error(t('errors.sentimentAnalysis')); }
     finally { setAnalyzing(false); setLoading(false); }
   };
 
@@ -51,7 +53,7 @@ export default function SentimentPage() {
           disabled={analyzing}
           className="px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm disabled:opacity-50"
         >
-          {analyzing ? 'Analysiere...' : 'Neu analysieren'}
+          {analyzing ? t('common.analyzing') : t('common.reanalyze')}
         </button>
       </div>
 

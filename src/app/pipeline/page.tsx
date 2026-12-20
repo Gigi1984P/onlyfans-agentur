@@ -91,7 +91,7 @@ export default function PipelinePage() {
       const data = await res.json();
       setItems(data.data || []);
     } catch {
-      toast.error('Fehler beim Laden der Pipeline');
+      toast.error(t('errors.pipelineLoad'));
     } finally {
       setLoading(false);
     }
@@ -108,19 +108,19 @@ export default function PipelinePage() {
       toast.success(`Status geändert zu "${newStatus}"`);
       fetchItems();
     } catch {
-      toast.error('Fehler beim Status-Wechsel');
+      toast.error(t('errors.pipelineStatusChange'));
     }
   };
 
   const handleDelete = async (id: number) => {
-    if (!confirm('Bist du sicher?')) return;
+    if (!confirm(t('common.deleteConfirm'))) return;
     try {
       const res = await fetch(`/api/pipeline?id=${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed');
-      toast.success('Eintrag gelöscht');
+      toast.success(t('common.deleted'));
       fetchItems();
     } catch {
-      toast.error('Fehler beim Löschen');
+      toast.error(t('errors.deleteError'));
     }
   };
 
@@ -140,12 +140,12 @@ export default function PipelinePage() {
         }),
       });
       if (!res.ok) throw new Error('Failed');
-      toast.success('Content-Idee erstellt');
+      toast.success(t('common.created'));
       setShowModal(false);
       setFormData({ creatorId: '', title: '', description: '', scheduledFor: '', platform: 'onlyfans', status: 'idea' });
       fetchItems();
     } catch {
-      toast.error('Fehler beim Erstellen');
+      toast.error(t('errors.pipelineCreate'));
     }
   };
 
