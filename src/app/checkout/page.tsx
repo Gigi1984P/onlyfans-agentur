@@ -31,7 +31,7 @@ function CheckoutForm() {
   }> = {
     creator: {
       name: 'Creator',
-      tagline: 'Für Einzel-Creator, die professionell starten wollen',
+      tagline: 'For solo creators who want to start professionally',
       priceMonthly: 1900,
       priceYearly: 19000,
       features: [
@@ -45,7 +45,7 @@ function CheckoutForm() {
     },
     growth: {
       name: 'Growth',
-      tagline: 'Für wachsende Agenturen. Alle Features, die du brauchst.',
+      tagline: 'For growing agencies. All features you need.',
       priceMonthly: 4900,
       priceYearly: 49000,
       features: [
@@ -61,7 +61,7 @@ function CheckoutForm() {
     },
     agency: {
       name: 'Agency',
-      tagline: 'Für etablierte Agenturen mit mehreren Creator-Teams.',
+      tagline: 'For established agencies with multiple creator teams.',
       priceMonthly: 9900,
       priceYearly: 99000,
       features: [
@@ -294,8 +294,8 @@ function CheckoutForm() {
                   <Calendar className="w-4 h-4 text-green-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-300">14 Tage Geld-zurück-Garantie</p>
-                  <p className="text-xs text-gray-500">Nicht zufrieden? Volle Rückerstattung ohne Fragen.</p>
+                  <p className="text-sm font-medium text-gray-300">{t('common.moneyBack')}</p>
+                  <p className="text-xs text-gray-500">{t('common.moneyBackDesc')}</p>
                 </div>
               </div>
 

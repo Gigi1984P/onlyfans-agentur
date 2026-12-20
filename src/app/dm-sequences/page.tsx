@@ -198,7 +198,7 @@ export default function DMSequencesPage() {
                 ))}
               </div>
 
-              <button type="button" onClick={addStep} className="text-sm text-pink-400 hover:text-pink-300">+ Weiteren Step hinzufügen</button>
+              <button type="button" onClick={addStep} className="text-sm text-pink-400 hover:text-pink-300">{t('common.addStep')}</button>
 
               <div className="flex gap-2 pt-2">
                 <button type="submit" className="flex-1 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Erstellen</button>

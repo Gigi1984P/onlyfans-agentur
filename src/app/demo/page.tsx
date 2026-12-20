@@ -108,7 +108,7 @@ export default function DemoPage() {
             </div>
             <h1 className="text-3xl font-bold mb-2">{t('common.personalDemo')}</h1>
             <p className="text-gray-400">
-              Buche einen 30-minütigen Termin. Wir zeigen dir die Software live.
+              {t('common.bookDemo30Min')}
             </p>
           </div>
 
@@ -232,12 +232,12 @@ export default function DemoPage() {
                     className="text-sm text-gray-400 hover:text-white flex items-center gap-1"
                   >
                     <ArrowLeft className="w-4 h-4" />
-                    Zurück
+                    {t('common.back')}
                   </button>
                 </div>
 
                 <p className="text-sm text-gray-400 mb-4">
-                  Wähle einen Termin für deine persönliche Demo (30 Minuten, kostenlos):
+                  Choose a slot for your personal demo (30 minutes, free):
                 </p>
 
                 <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
@@ -271,7 +271,7 @@ export default function DemoPage() {
                 <div className="pt-4 border-t border-gray-800">
                   {selectedSlot && (
                     <div className="mb-4 p-3 rounded-lg bg-pink-500/10 border border-pink-500/20 text-sm">
-                      <span className="text-pink-400 font-medium">Ausgewählt:</span>{' '}
+                      <span className="text-pink-400 font-medium">{t('common.selected')}:</span>{' '}
                       {selectedSlot.weekday}, {selectedSlot.label} um {selectedSlot.time} Uhr
                     </div>
                   )}
@@ -299,7 +299,7 @@ export default function DemoPage() {
                 </div>
                 <h2 className="text-2xl font-bold mb-3">{t('common.demoConfirmed')}</h2>
                 <p className="text-gray-400 mb-6">
-                  Wir haben dir eine Bestätigung an <strong className="text-white">{form.email}</strong> geschickt.
+                  We have sent a confirmation to <strong className="text-white">{form.email}</strong>.
                 </p>
                 {selectedSlot && (
                   <div className="bg-gray-800/50 rounded-xl border border-gray-700 p-5 mb-6 text-left">

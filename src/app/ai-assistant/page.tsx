@@ -424,14 +424,14 @@ export default function AiAssistantPage() {
             className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm transition-colors"
           >
             <MessageSquare className="w-4 h-4" />
-            Neues Gespräch
+            {t('common.newConversation')}
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-2 space-y-1">
           {sessions.length === 0 ? (
             <div className="text-center text-sm text-gray-500 py-8">
-              Noch keine Gespräche
+              {t('common.noConversations')}
             </div>
           ) : (
             sessions.map((session) => (
@@ -500,7 +500,7 @@ export default function AiAssistantPage() {
               <Bot className="w-12 h-12 mb-4 opacity-30" />
               <p className="text-lg font-medium mb-2">Willkommen beim KI-Assistenten</p>
               <p className="text-sm text-center max-w-md">
-                Stelle Fragen zu Content-Strategie, Chat-Templates, Analytics oder wähle einen Creator für personalisierte Antworten.
+                {t('common.askQuestions')}
               </p>
               <div className="flex flex-wrap gap-2 mt-6 justify-center">
                 {[
@@ -643,7 +643,7 @@ export default function AiAssistantPage() {
                     onClick={() => setShowTemplates(false)}
                     className="text-gray-500 hover:text-white text-xs"
                   >
-                    Schließen
+                    {t('common.close')}
                   </button>
                 </div>
                 <input
@@ -684,7 +684,7 @@ export default function AiAssistantPage() {
           )}
 
           <p className="text-xs text-gray-600 mt-2">
-            Enter zum Senden · Shift+Enter für neue Zeile
+            {t('common.enterToSend')}
           </p>
         </div>
       </div>

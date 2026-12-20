@@ -390,7 +390,7 @@ export default function ChatSessionsPage() {
         {pagination.totalPages > 1 && (
           <div className="flex items-center justify-between px-4 py-3 border-t border-gray-800">
             <div className="text-sm text-gray-400">
-              Seite {pagination.page} von {pagination.totalPages} ({pagination.total} Einträge)
+              Page {pagination.page} of {pagination.totalPages} ({pagination.total} entries)
             </div>
             <div className="flex gap-2">
               <button

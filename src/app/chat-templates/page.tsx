@@ -49,51 +49,51 @@ interface PaginatedTemplates {
 function getDefaultTemplateCategories(t: (key: string) => string) {
   return {
     begruessung: {
-      label: 'Begrüßung',
+      label: t('aiAssistant.categoryGreeting'),
       color: '#10b981',
       templates: [
         {
-          name: 'Warme Begrüßung',
+          name: t('aiAssistant.templateGreetingWarm'),
           content: t('chatMessages.greetingWarm'),
         },
         {
-          name: 'VIP-Begrüßung',
+          name: t('aiAssistant.templateGreetingVIP'),
           content: t('chatMessages.greetingVIP'),
         },
         {
-          name: 'Cute Begrüßung',
+          name: t('aiAssistant.templateGreetingWarm'),
           content: t('chatMessages.greetingCute'),
         },
       ],
     },
     smalltalk: {
-      label: 'Smalltalk',
+      label: t('aiAssistant.categorySmalltalk'),
       color: '#8b5cf6',
       templates: [
         {
-          name: 'Tagesablauf',
+          name: 'Daily routine',
           content: t('chatMessages.smalltalkDay'),
         },
         {
-          name: 'Kompliment zurückgeben',
+          name: 'Return compliment',
           content: t('chatMessages.smalltalkCompliment'),
         },
         {
-          name: 'Wochenende',
+          name: 'Weekend',
           content: t('chatMessages.smalltalkWeekend'),
         },
         {
-          name: 'Guten Morgen',
+          name: 'Good morning',
           content: t('chatMessages.smalltalkGoodMorning'),
         },
         {
-          name: 'Gute Nacht',
+          name: 'Good night',
           content: t('chatMessages.smalltalkGoodnight'),
         },
       ],
     },
     upsell: {
-      label: 'Upsell & PPV',
+      label: t('aiAssistant.categoryUpsell'),
       color: '#ec4899',
       templates: [
         {
@@ -101,7 +101,7 @@ function getDefaultTemplateCategories(t: (key: string) => string) {
           content: t('chatMessages.upsellPPV'),
         },
         {
-          name: 'Exklusives Angebot',
+          name: t('aiAssistant.templateUpsellExclusive'),
           content: t('chatMessages.upsellExclusive'),
         },
         {
@@ -113,53 +113,53 @@ function getDefaultTemplateCategories(t: (key: string) => string) {
           content: t('chatMessages.upsellVoice'),
         },
         {
-          name: 'Fan-Vertrag',
+          name: 'Fan contract',
           content: t('chatMessages.upsellContract'),
         },
       ],
     },
     special: {
-      label: 'Besondere Anlässe',
+      label: t('aiAssistant.categorySpecial'),
       color: '#f59e0b',
       templates: [
         {
-          name: 'Geburtstag',
+          name: 'Birthday',
           content: t('chatMessages.specialBirthday'),
         },
         {
-          name: 'Feiertage',
+          name: 'Holidays',
           content: t('chatMessages.specialHoliday'),
         },
         {
-          name: 'Custom / Wunsch',
+          name: 'Custom / Wish',
           content: t('chatMessages.specialCustom'),
         },
         {
-          name: 'Poll / Abstimmung',
+          name: 'Poll / Vote',
           content: t('chatMessages.specialPoll'),
         },
       ],
     },
     farewell: {
-      label: 'Verabschiedung',
+      label: t('aiAssistant.categoryFarewell'),
       color: '#6366f1',
       templates: [
         {
-          name: 'Sanfter Abschied',
+          name: 'Soft farewell',
           content: t('chatMessages.farewellSoft'),
         },
         {
-          name: 'Teaser für Morgen',
+          name: 'Teaser for tomorrow',
           content: t('chatMessages.farewellTeaser'),
         },
       ],
     },
     legal: {
-      label: 'Rechtlich',
+      label: 'Legal',
       color: '#6b7280',
       templates: [
         {
-          name: 'Copyright-Hinweis',
+          name: 'Copyright notice',
           content: t('chatMessages.copyrightNotice'),
         },
       ],

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     url: "https://zylerio.com",
     siteName: "Zylerio",
     title: "Zylerio – Influencer Management Plattform",
-    description: "Die All-in-One Management Plattform für Influencer-Agenturen.",
+    description: "The all-in-one management platform for influencer agencies.",
     images: [{
       url: "/og-image.png",
       width: 1200,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Zylerio",
-    description: "Die All-in-One Management Plattform für Influencer-Agenturen.",
+    description: "The all-in-one management platform for influencer agencies.",
     creator: "@gianluigi_",
   },
   robots: {

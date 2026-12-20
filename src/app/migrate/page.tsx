@@ -50,7 +50,7 @@ export default function MigratePage() {
     } catch (err: any) {
       setResult({
         status: '❌ Netzwerkfehler',
-        html: `<span class="log-err">${err.message}</span><br><br>Tipp: Prüfe ob der Migration-Endpoint erreichbar ist.`,
+        html: `<span class="log-err">${err.message}</span><br><br>${t('common.checkMigrationEndpoint')}`,
         type: 'err'
       });
     } finally {

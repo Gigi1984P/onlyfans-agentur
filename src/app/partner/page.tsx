@@ -182,7 +182,7 @@ export default function PartnerPage() {
               </div>
               <h2 className="text-2xl font-bold mb-2">Bewerbung eingegangen!</h2>
               <p className="text-gray-400 mb-6">
-                Wir prüfen deine Bewerbung und melden uns innerhalb von 24 Stunden bei dir.
+                {t('common.applicationReview')}
               </p>
               <Link
                 href="/"

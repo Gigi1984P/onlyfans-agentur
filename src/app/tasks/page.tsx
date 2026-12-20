@@ -262,7 +262,7 @@ export default function TasksPage() {
                     <button
                       onClick={() => handleDelete(task.id)}
                       className="p-2 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
-                      title="Löschen"
+                      title={t('common.delete')}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

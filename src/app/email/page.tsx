@@ -611,7 +611,7 @@ export default function EmailPage() {
                           // Für Standard-Templates: Dialog mit Variablen-Eingabe
                           const vars: Record<string, string> = {};
                           for (const v of tmpl.variables) {
-                            const val = prompt(`Wert für {{${v}}}:`);
+                            const val = prompt(`Value for {{${v}}}:`);
                             if (val === null) return;
                             vars[v] = val;
                           }
@@ -691,7 +691,7 @@ export default function EmailPage() {
               </div>
 
               <div className="rounded-lg border border-gray-700 bg-gray-900/30 p-4 space-y-3">
-                <h4 className="text-sm font-medium">Step hinzufügen</h4>
+                <h4 className="text-sm font-medium">{t('common.addStep')}</h4>
                 <div className="grid grid-cols-3 gap-3">
                   <input
                     type="number"
@@ -714,7 +714,7 @@ export default function EmailPage() {
                   >
                     <option value="always">Immer</option>
                     <option value="if_no_reply">Wenn keine Antwort</option>
-                    <option value="if_not_opened">Wenn nicht geöffnet</option>
+                    <option value="if_not_opened">{t('common.notOpened')}</option>
                   </select>
                 </div>
                 <input
@@ -773,7 +773,7 @@ export default function EmailPage() {
                       if (tmpl.id < 0 && tmpl.variables?.length) {
                         const vars: Record<string, string> = {};
                         for (const v of tmpl.variables) {
-                          const val = prompt(`Wert für {{${v}}}:`);
+                          const val = prompt(`Value for {{${v}}}:`);
                           if (val === null) { e.target.value = ''; return; }
                           vars[v] = val;
                         }
@@ -786,7 +786,7 @@ export default function EmailPage() {
                     }}
                     className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white"
                   >
-                    <option value="">📄 Vorlage wählen...</option>
+                    <option value="">📄 {t('common.pleaseSelect')}</option>
                     {combineTemplates(templates).map((tmpl) => (
                       <option key={tmpl.id} value={tmpl.id}>{tmpl.name}</option>
                     ))}

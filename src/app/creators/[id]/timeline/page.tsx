@@ -91,8 +91,8 @@ function groupByMonth(events: TimelineEvent[]): Record<string, TimelineEvent[]> 
 function monthLabel(key: string): string {
   const [year, month] = key.split('-');
   const monthNames = [
-    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
-    'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
   ];
   return `${monthNames[Number(month) - 1]} ${year}`;
 }

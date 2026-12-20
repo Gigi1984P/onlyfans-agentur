@@ -312,6 +312,7 @@ function PipelineCard({
   onMove: (id: number, status: string) => void;
   onDelete: (id: number) => void;
 }) {
+  const { t } = useI18n();
   const transitions = statusTransitions[item.status] || [];
   const [showActions, setShowActions] = useState(false);
 
@@ -336,7 +337,7 @@ function PipelineCard({
           <button
             onClick={() => onDelete(item.id)}
             className="text-gray-500 hover:text-red-400 transition-colors"
-            title="Löschen"
+            title={t('common.delete')}
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
