@@ -13,7 +13,7 @@ export interface CurrentUser {
   name: string | null;
   role: Role;
   tenantId: number | null;
-  tenant: any;
+  tenant: unknown;
 }
 
 export async function getCurrentUser(): Promise<CurrentUser | null> {

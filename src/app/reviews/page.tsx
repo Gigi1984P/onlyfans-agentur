@@ -31,11 +31,6 @@ export default function ReviewsPage() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({ title: '', description: '', creatorId: '' });
 
-  useEffect(() => {
-    fetchReviews();
-    fetchCreators();
-  }, [filter]);
-
   const fetchReviews = async () => {
     setLoading(true);
     try {
@@ -59,9 +54,14 @@ export default function ReviewsPage() {
         setCreators(data.data || []);
       }
     } catch {
-      // silent
+      toast.error('Fehler beim Laden der Creator');
     }
   };
+
+  useEffect(() => {
+    fetchReviews();
+    fetchCreators();
+  }, [filter]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

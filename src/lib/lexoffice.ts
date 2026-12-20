@@ -45,19 +45,19 @@ export interface LexofficeContact {
     customer?: { number?: number };
     vendor?: { number?: number };
   };
-  company?: { name: string; contactPersons?: any[] };
+  company?: { name: string; contactPersons?: unknown[] };
   person?: { salutation?: string; firstName: string; lastName: string };
-  addresses?: any;
-  emailAddresses?: any;
-  phoneNumbers?: any;
+  addresses?: unknown;
+  emailAddresses?: unknown;
+  phoneNumbers?: unknown;
 }
 
 export async function findContactByEmail(email: string): Promise<LexofficeContact | null> {
   // Lexoffice hat keine direkte E-Mail-Suche; wir listen alle und filtern
   const data = await lexofficeFetch('/contacts?page=0&size=100');
   const contacts = data.content || [];
-  return contacts.find((c: any) =>
-    c.emailAddresses?.find((e: any) => e.emailAddress?.toLowerCase() === email.toLowerCase())
+  return contacts.find((c: { emailAddresses?: { emailAddress?: string }[] }) =>
+    c.emailAddresses?.find((e: { emailAddress?: string }) => e.emailAddress?.toLowerCase() === email.toLowerCase())
   ) || null;
 }
 
@@ -99,7 +99,11 @@ export interface CreateVoucherArgs {
   type: 'income' | 'expense';
 }
 
-export async function createVoucher(args: CreateVoucherArgs): Promise<any> {
+export interface LexofficeVoucher {
+  id: string;
+}
+
+export async function createVoucher(args: CreateVoucherArgs): Promise<LexofficeVoucher> {
   // Zuerst Kontakt finden oder anlegen
   let contact = await findContactByEmail(args.creatorEmail);
   if (!contact) {
@@ -146,5 +150,5 @@ export async function createVoucher(args: CreateVoucherArgs): Promise<any> {
     body: JSON.stringify(voucherBody),
   });
 
-  return data;
+  return data as LexofficeVoucher;
 }

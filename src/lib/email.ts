@@ -63,7 +63,7 @@ export async function sendEmail(payload: EmailPayload): Promise<{ success: boole
   }
 
   try {
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: payload.to,
       subject: payload.subject,

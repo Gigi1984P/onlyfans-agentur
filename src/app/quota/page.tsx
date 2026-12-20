@@ -21,10 +21,6 @@ export default function QuotaPage() {
   const [usage, setUsage] = useState<Usage | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchQuota();
-  }, []);
-
   const fetchQuota = async () => {
     setLoading(true);
     try {
@@ -40,6 +36,10 @@ export default function QuotaPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchQuota();
+  }, []);
 
   const getPercent = (used: number, max: number) => {
     if (!max) return 0;

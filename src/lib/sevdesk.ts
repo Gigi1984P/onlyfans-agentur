@@ -12,6 +12,12 @@
 const BASE_URL = 'https://my.sevdesk.de/api/v1';
 const API_KEY = process.env.SEVDESK_API_KEY;
 
+export interface SevdeskVoucher {
+  id: string;
+  voucherNumber?: string;
+  objectName?: string;
+}
+
 export function isConfigured(): boolean {
   return !!API_KEY;
 }
@@ -87,7 +93,7 @@ export interface CreateVoucherArgs {
   type: 'income' | 'expense';
 }
 
-export async function createVoucher(args: CreateVoucherArgs): Promise<any> {
+export async function createVoucher(args: CreateVoucherArgs): Promise<SevdeskVoucher> {
   // Zuerst Kontakt finden oder anlegen
   let contact = await findContactByEmail(args.creatorEmail);
   if (!contact) {
@@ -126,7 +132,7 @@ export async function createVoucher(args: CreateVoucherArgs): Promise<any> {
     body: JSON.stringify(voucherBody),
   });
 
-  return data.objects;
+  return data.objects as SevdeskVoucher;
 }
 
 // ─── Rechnungen (Invoice) ────────────────────────────
@@ -137,7 +143,7 @@ export async function createInvoice(args: {
   amount: number; // in Cent
   description: string;
   date: string;
-}): Promise<any> {
+}): Promise<SevdeskVoucher> {
   let contact = await findContactByEmail(args.creatorEmail);
   if (!contact) {
     contact = await createContact({
@@ -172,5 +178,5 @@ export async function createInvoice(args: {
     body: JSON.stringify(invoiceBody),
   });
 
-  return data.objects;
+  return data.objects as SevdeskVoucher;
 }

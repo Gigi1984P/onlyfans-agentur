@@ -3,7 +3,7 @@ dotenv.config({ path: '.env.local' });
 import postgres from 'postgres';
 import { createClient } from '@supabase/supabase-js';
 import { execSync } from 'child_process';
-import { readdirSync, statSync, unlinkSync, writeFileSync, mkdirSync, readFileSync } from 'fs';
+import { statSync, unlinkSync, writeFileSync, mkdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
 const BACKUP_DIR = '/opt/data/backups/zylerio';

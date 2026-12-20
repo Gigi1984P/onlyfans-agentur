@@ -65,14 +65,6 @@ export default function AnalyticsPage() {
   const [previousTotals, setPreviousTotals] = useState<PreviousTotals | null>(null);
   const [creatorBreakdown, setCreatorBreakdown] = useState<CreatorBreakdown[]>([]);
 
-  useEffect(() => {
-    fetchCreators();
-  }, []);
-
-  useEffect(() => {
-    fetchAnalytics();
-  }, [selectedCreator, days]);
-
   const fetchCreators = async () => {
     try {
       const res = await fetch('/api/creators');
@@ -100,6 +92,14 @@ export default function AnalyticsPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchCreators();
+  }, []);
+
+  useEffect(() => {
+    fetchAnalytics();
+  }, [selectedCreator, days]);
 
   const chartData = useMemo(() => {
     return data.map((item) => ({

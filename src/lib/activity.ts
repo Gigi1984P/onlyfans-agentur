@@ -7,14 +7,14 @@ interface ActivityPayload {
   targetType: string;
   targetId?: number;
   targetName?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 interface AuditPayload {
   action: string;
   entityType: string;
   entityId?: number;
-  details?: Record<string, any>;
+  details?: Record<string, unknown>;
   ipAddress?: string;
 }
 
@@ -39,7 +39,7 @@ export async function logActivity(tenantId: number, payload: ActivityPayload) {
       targetId: payload.targetId || null,
       targetName: payload.targetName || null,
       metadata: payload.metadata || {},
-    } as any);
+    });
   } catch {
     // Silent fail - logging should not break the main flow
   }
@@ -63,7 +63,7 @@ export async function logAudit(tenantId: number, payload: AuditPayload) {
       entityId: payload.entityId || null,
       details: payload.details || {},
       ipAddress: payload.ipAddress || null,
-    } as any);
+    });
   } catch {
     // Silent fail
   }
@@ -79,7 +79,7 @@ export async function createNotification(tenantId: number, payload: Notification
       message: payload.message,
       link: payload.link || null,
       read: false,
-    } as any);
+    });
   } catch {
     // Silent fail
   }

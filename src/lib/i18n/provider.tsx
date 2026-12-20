@@ -1,11 +1,11 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback } from 'react';
 import { dictionaries, Language, Translations } from './dictionaries';
 
 function getNestedValue(obj: Translations, path: string): string {
   const keys = path.split('.');
-  let current: any = obj;
+  let current: Translations | string | undefined = obj;
   for (const key of keys) {
     if (current && typeof current === 'object' && key in current) {
       current = current[key];
@@ -45,14 +45,13 @@ const defaultContext: I18nContextValue = {
 const I18nContext = createContext<I18nContextValue>(defaultContext);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>('de');
-
-  useEffect(() => {
-    const stored = localStorage.getItem('lang') as Language | null;
-    if (stored && (stored === 'de' || stored === 'en')) {
-      setLangState(stored);
+  const [lang, setLangState] = useState<Language>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('lang') as Language | null;
+      if (stored && (stored === 'de' || stored === 'en')) return stored;
     }
-  }, []);
+    return 'de';
+  });
 
   const setLang = useCallback((newLang: Language) => {
     setLangState(newLang);

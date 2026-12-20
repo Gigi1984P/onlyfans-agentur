@@ -18,7 +18,7 @@ vi.mock('@clerk/nextjs/server', () => ({
   auth: vi.fn(() => Promise.resolve({ userId: null })),
 }));
 
-import { hasMinimumRole, ROLE_HIERARCHY, type Role } from '../lib/auth';
+import { hasMinimumRole, ROLE_HIERARCHY } from '../lib/auth';
 
 describe('hasMinimumRole', () => {
   it('allows saas_admin to access all roles', () => {
