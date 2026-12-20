@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Settings, CreditCard, ArrowRight, Zap, Users, Mail, Trash2, UserPlus, Download, FileJson, FileSpreadsheet, Shield } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Tenant {
   id: number;
@@ -31,6 +32,7 @@ interface Invite {
 }
 
 export default function SettingsPage() {
+  const { t } = useI18n();
   const [tenant, setTenant] = useState<Tenant | null>(null);
   const [plans, setPlans] = useState<Plan[]>([]);
   const [invites, setInvites] = useState<Invite[]>([]);
@@ -45,7 +47,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     if (checkoutSuccess) {
-      toast.success('Zahlung erfolgreich! Dein Tarif wurde aktualisiert.');
+      toast.success(t('settings.paymentSuccess'));
       // URL bereinigen
       window.history.replaceState({}, '', '/settings');
     }
@@ -78,7 +80,7 @@ export default function SettingsPage() {
           setInvites(invitesData.invites);
         }
       } catch (error) {
-        toast.error('Fehler beim Laden der Einstellungen');
+        toast.error(t('errors.loadError'));
       } finally {
         setLoading(false);
       }
@@ -91,7 +93,7 @@ export default function SettingsPage() {
       const res = await fetch(`/api/export?type=${type}&format=${format}`);
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.error || 'Export fehlgeschlagen');
+        throw new Error(data.error || t('errors.exportError'));
       }
       if (format === 'csv') {
         const blob = await res.blob();
@@ -114,7 +116,7 @@ export default function SettingsPage() {
         toast.success(`${type}.json heruntergeladen`);
       }
     } catch (error: any) {
-      toast.error(error.message || 'Fehler beim Export');
+      toast.error(error.message || t('errors.exportError'));
     }
   };
 
@@ -129,16 +131,16 @@ export default function SettingsPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Checkout fehlgeschlagen');
+        throw new Error(data.error || t('errors.checkoutError'));
       }
 
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;
       } else {
-        throw new Error('Keine Checkout-URL erhalten');
+        throw new Error(t('errors.checkoutError'));
       }
     } catch (error: any) {
-      toast.error(error.message || 'Fehler beim Starten des Checkouts');
+      toast.error(error.message || t('errors.checkoutError'));
     } finally {
       setCheckoutLoading(null);
     }
@@ -156,9 +158,9 @@ export default function SettingsPage() {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('Failed to save');
-      toast.success('Einstellungen gespeichert');
+      toast.success(t('common.saved'));
     } catch (error) {
-      toast.error('Fehler beim Speichern');
+      toast.error(t('errors.saveError'));
     } finally {
       setSaving(false);
     }
@@ -167,7 +169,7 @@ export default function SettingsPage() {
   const handleInvite = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inviteEmail.trim() || !inviteEmail.includes('@')) {
-      toast.error('Bitte eine gültige E-Mail eingeben');
+      toast.error(t('errors.invalidEmail'));
       return;
     }
     setInviteLoading(true);
@@ -178,12 +180,12 @@ export default function SettingsPage() {
         body: JSON.stringify({ email: inviteEmail.trim(), role: inviteRole }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Einladung fehlgeschlagen');
-      toast.success('Einladung gesendet');
+      if (!res.ok) throw new Error(data.error || t('errors.inviteError'));
+      toast.success(t('settings.invited'));
       setInviteEmail('');
       setInvites(prev => [...prev, data.invite]);
     } catch (error: any) {
-      toast.error(error.message || 'Fehler beim Senden der Einladung');
+      toast.error(error.message || t('errors.inviteError'));
     } finally {
       setInviteLoading(false);
     }
@@ -192,18 +194,18 @@ export default function SettingsPage() {
   const handleDeleteInvite = async (id: number) => {
     try {
       const res = await fetch(`/api/invites?id=${id}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error('Löschen fehlgeschlagen');
-      toast.success('Einladung zurückgezogen');
+      if (!res.ok) throw new Error(t('errors.deleteError'));
+      toast.success(t('common.deleted'));
       setInvites(prev => prev.filter(i => i.id !== id));
     } catch (error: any) {
-      toast.error(error.message || 'Fehler beim Löschen');
+      toast.error(error.message || t('errors.deleteError'));
     }
   };
 
   const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'agency_manager': return 'Manager';
-      case 'agency_operator': return 'Operator';
+      case 'agency_manager': return t('roles.manager');
+      case 'agency_operator': return t('roles.operator');
       default: return role;
     }
   };
@@ -218,10 +220,10 @@ export default function SettingsPage() {
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'active': return 'Aktiv';
-      case 'trial': return 'Trial';
-      case 'past_due': return 'Zahlung überfällig';
-      case 'cancelled': return 'Gekündigt';
+      case 'active': return t('common.active');
+      case 'trial': return t('common.trial');
+      case 'past_due': return t('common.pastDue');
+      case 'cancelled': return t('common.cancelled');
       default: return status;
     }
   };
@@ -272,7 +274,7 @@ export default function SettingsPage() {
               disabled={saving}
               className="px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-colors disabled:opacity-50"
             >
-              {saving ? 'Speichern...' : 'Speichern'}
+              {saving ? t('common.saving') : t('common.save')}
             </button>
           </div>
         </form>
@@ -284,10 +286,10 @@ export default function SettingsPage() {
           </div>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="font-medium">{currentPlan?.name || 'Trial'}</p>
+              <p className="font-medium">{currentPlan?.name || t('common.trial')}</p>
               {tenant?.trialEndsAt && tenant.subscriptionStatus === 'trial' && (
                 <p className="text-sm text-gray-400">
-                  Trial endet: {new Date(tenant.trialEndsAt).toLocaleDateString('de-DE')}
+                  {t('settings.trialEnds')}: {new Date(tenant.trialEndsAt).toLocaleDateString('de-DE')}
                 </p>
               )}
             </div>
@@ -316,7 +318,7 @@ export default function SettingsPage() {
                         disabled={checkoutLoading === plan.slug}
                         className="text-xs px-3 py-1 bg-pink-500/10 text-pink-500 rounded hover:bg-pink-500/20 transition-colors flex items-center gap-1 disabled:opacity-50"
                       >
-                        {checkoutLoading === plan.slug ? 'Laden...' : (
+                        {checkoutLoading === plan.slug ? t('common.loading') : (
                           <>
                             Upgrade
                             <ArrowRight className="w-3 h-3" />
@@ -367,7 +369,7 @@ export default function SettingsPage() {
                 className="px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-colors disabled:opacity-50 flex items-center gap-1"
               >
                 <UserPlus className="w-4 h-4" />
-                {inviteLoading ? '...' : 'Einladen'}
+                {inviteLoading ? '...' : t('settings.invite')}
               </button>
             </div>
           </form>
@@ -423,14 +425,14 @@ export default function SettingsPage() {
             <Download className="w-5 h-5 text-pink-500" />
             <h2 className="text-lg font-semibold">Daten-Export</h2>
           </div>
-          <p className="text-sm text-gray-400 mb-4">Lade deine Agentur-Daten als CSV oder JSON herunter.</p>
+          <p className="text-sm text-gray-400 mb-4">{t('settings.dataExport')}</p>
           <div className="space-y-2">
             {[
-              { key: 'creators', label: 'Creator' },
-              { key: 'tasks', label: 'Tasks' },
-              { key: 'calendar', label: 'Content-Kalender' },
-              { key: 'templates', label: 'Chat-Templates' },
-              { key: 'analytics', label: 'Analytics' },
+              { key: 'creators', label: t('nav.creators') },
+              { key: 'tasks', label: t('nav.tasks') },
+              { key: 'calendar', label: t('nav.calendar') },
+              { key: 'templates', label: t('nav.chatTemplates') },
+              { key: 'analytics', label: t('nav.analytics') },
             ].map((item) => (
               <div key={item.key} className="flex items-center justify-between p-2 bg-gray-950 rounded-lg border border-gray-800">
                 <span className="text-sm">{item.label}</span>

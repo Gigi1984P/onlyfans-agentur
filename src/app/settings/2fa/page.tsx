@@ -5,9 +5,11 @@ import { useAuth } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Shield, ArrowLeft, Loader2, KeyRound, Copy, Check, RefreshCw } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 import Link from 'next/link';
 
 export default function TwoFactorSettingsPage() {
+  const { t } = useI18n();
   const { isLoaded, isSignedIn } = useAuth();
   const router = useRouter();
   const [enabled, setEnabled] = useState(false);
@@ -35,7 +37,7 @@ export default function TwoFactorSettingsPage() {
         setLoading(false);
       })
       .catch(() => {
-        toast.error('Fehler beim Laden');
+        toast.error(t('errors.loadError'));
         setLoading(false);
       });
   }, [isLoaded, isSignedIn, router]);
@@ -57,12 +59,12 @@ export default function TwoFactorSettingsPage() {
           setBackupCodes([]);
           setShowCodes(false);
         }
-        toast.success(enabled ? '2FA deaktiviert' : '2FA aktiviert');
+        toast.success(enabled ? t('auth.twoFactorDisabled') : t('auth.twoFactorEnabled'));
       } else {
-        toast.error('Fehler beim Aktualisieren');
+        toast.error(t('errors.updateError'));
       }
     } catch {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('errors.updateError'));
     } finally {
       setSaving(false);
     }
@@ -77,12 +79,12 @@ export default function TwoFactorSettingsPage() {
         setBackupCodes(data.codes);
         setHasCodes(true);
         setShowCodes(true);
-        toast.success('Backup-Codes generiert. Speichere sie sicher ab!');
+        toast.success(t('common.saved'));
       } else {
-        toast.error('Fehler beim Generieren');
+        toast.error(t('errors.generateError'));
       }
     } catch {
-      toast.error('Fehler beim Generieren');
+      toast.error(t('errors.generateError'));
     } finally {
       setSaving(false);
     }
@@ -122,7 +124,7 @@ export default function TwoFactorSettingsPage() {
             className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            Zurück zu Einstellungen
+            {t('nav.settings')}
           </Link>
         </div>
 
@@ -130,16 +132,16 @@ export default function TwoFactorSettingsPage() {
           <div className="flex items-center gap-3 mb-6">
             <Shield className="h-6 w-6 text-pink-500" />
             <div>
-              <h1 className="text-xl font-bold text-white">Zwei-Faktor-Authentifizierung</h1>
-              <p className="text-sm text-gray-400">Schütze deinen Account mit E-Mail-Codes</p>
+              <h1 className="text-xl font-bold text-white">{t('auth.twoFactorTitle')}</h1>
+              <p className="text-sm text-gray-400">{t('auth.twoFactorDesc')}</p>
             </div>
           </div>
 
           <div className="flex items-center justify-between rounded-lg border border-gray-800 bg-gray-950 p-4">
             <div>
-              <p className="font-medium text-white">E-Mail-basierte 2FA</p>
+              <p className="font-medium text-white">{t('auth.twoFactorTitle')}</p>
               <p className="text-sm text-gray-400">
-                Bei jedem Login wird ein 6-stelliger Code an deine E-Mail gesendet.
+                {t('auth.twoFactorDesc')}
               </p>
             </div>
             <button
@@ -174,8 +176,8 @@ export default function TwoFactorSettingsPage() {
                   <p className="font-medium text-white">Backup-Codes</p>
                   <p className="text-sm text-gray-400">
                     {hasCodes
-                      ? 'Backup-Codes sind eingerichtet.'
-                      : 'Generiere Backup-Codes für den Fall, dass du keinen Zugriff auf deine E-Mail hast.'}
+                      ? t('common.saved')
+                      : t('auth.backupCodesDesc')}
                   </p>
                 </div>
               </div>
@@ -187,14 +189,14 @@ export default function TwoFactorSettingsPage() {
                   className="flex items-center gap-2 px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-500 text-white transition-colors disabled:opacity-50"
                 >
                   <RefreshCw className={`h-4 w-4 ${saving ? 'animate-spin' : ''}`} />
-                  {hasCodes ? 'Neue Backup-Codes generieren' : 'Backup-Codes generieren'}
+                  {hasCodes ? t('auth.generateNewCodes') : t('auth.generateNewCodes')}
                 </button>
               )}
 
               {showCodes && (
                 <div className="space-y-4">
                   <div className="rounded-lg border border-yellow-500/20 bg-yellow-500/10 p-4">
-                    <p className="text-sm text-yellow-200 font-medium">⚠️ Speichere diese Codes sicher ab. Du siehst sie nur einmal!</p>
+                    <p className="text-sm text-yellow-200 font-medium">{t('auth.backupCodesDesc')}</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
