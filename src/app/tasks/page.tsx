@@ -244,7 +244,7 @@ export default function TasksPage() {
                     {task.creator && <span>Creator: {task.creator.displayName}</span>}
                     {task.dueDate && (
                       <span className={new Date(task.dueDate) < new Date() && task.status !== 'done' ? 'text-red-400' : ''}>
-                        Fällig: {new Date(task.dueDate).toLocaleDateString('de-DE')}
+                        Due: {new Date(task.dueDate).toLocaleDateString('de-DE')}
                       </span>
                     )}
                     {task.assignedUser?.name && <span>Zugewiesen: {task.assignedUser.name}</span>}
@@ -290,7 +290,7 @@ export default function TasksPage() {
         title={
           editingTask
             ? role === 'agency_operator'
-              ? 'Status / Zuweisung ändern'
+              ? t('common.changeStatus')
               : t('tasks.edit')
             : t('tasks.add')
         }
@@ -392,8 +392,8 @@ export default function TasksPage() {
         isOpen={confirmDialog.isOpen}
         onClose={confirmDialog.close}
         onConfirm={confirmDelete}
-        title="Aufgabe löschen"
-        message="Bist du sicher, dass du diese Aufgabe löschen möchtest?"
+        title={t('common.deleteTask')}
+        message={t('common.deleteTaskConfirm')}
       />
     </div>
   );

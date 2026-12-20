@@ -119,7 +119,7 @@ export default function SuperAdminPage() {
         <Shield className="w-8 h-8 text-pink-500" />
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">Superadmin</h1>
-          <p className="text-gray-400">Plattform-Übersicht</p>
+          <p className="text-gray-400">{t('common.platformOverview')}</p>
         </div>
       </div>
 

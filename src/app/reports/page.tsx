@@ -53,7 +53,7 @@ export default function ReportsPage() {
         body: JSON.stringify({ type }),
       });
       if (!res.ok) throw new Error('Failed');
-      toast.success(`${type === 'weekly' ? 'Wöchentlicher' : 'Monatlicher'} Report generiert`);
+      toast.success(`${type === 'weekly' ? t('common.weeklyReport') : t('common.monthlyReport')} Report generiert`);
       fetchData();
     } catch { toast.error(t('errors.generateError')); }
   };
@@ -95,8 +95,8 @@ export default function ReportsPage() {
           <FileText className="w-6 h-6 text-pink-500" /> Reports &amp; Analytics
         </h1>
         <div className="flex gap-2">
-          <button onClick={() => generateReport('weekly')} className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm transition-colors">Wöchentlich generieren</button>
-          <button onClick={() => generateReport('monthly')} className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors">Monatlich generieren</button>
+          <button onClick={() => generateReport('weekly')} className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm transition-colors">Weekly generieren</button>
+          <button onClick={() => generateReport('monthly')} className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors">Monthly generieren</button>
         </div>
       </div>
 
@@ -203,7 +203,7 @@ export default function ReportsPage() {
             {reports.length === 0 && (
               <tr>
                 <td colSpan={4} className="px-4 py-8 text-center text-gray-500">
-                  Noch keine Reports generiert. Klicke oben auf „Wöchentlich“ oder „Monatlich“.
+                  No reports generated yet. Click \"Weekly\" or \"Monthly\" above.
                 </td>
               </tr>
             )}

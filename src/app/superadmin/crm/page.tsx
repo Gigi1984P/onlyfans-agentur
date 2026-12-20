@@ -50,7 +50,7 @@ const subscriptionConfig: Record<string, { label: string; color: string }> = {
   active: { label: 'Aktiv', color: 'text-green-400' },
   trial: { label: 'Testphase', color: 'text-blue-400' },
   past_due: { label: 'Zahlung offen', color: 'text-amber-400' },
-  cancelled: { label: 'Gekündigt', color: 'text-red-400' },
+  cancelled: { label: 'Cancelled', color: 'text-red-400' },
 };
 const activityIcons: Record<string, any> = {
   status_change: Flag, note_added: MessageSquare, mrr_updated: DollarSign,
@@ -267,7 +267,7 @@ export default function CRMPage() {
           ...selectedCustomer,
           customerNotes: [data.note, ...(selectedCustomer.customerNotes || [])],
           activities: [
-            { id: Date.now(), type: 'note_added', description: 'Notiz hinzugefügt', metadata: {}, createdAt: new Date().toISOString() },
+            { id: Date.now(), type: 'note_added', description: t('common.noteAdded'), metadata: {}, createdAt: new Date().toISOString() },
             ...(selectedCustomer.activities || []),
           ],
         });
@@ -454,7 +454,7 @@ export default function CRMPage() {
             </div>
           </div>
           <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
-            <h3 className="text-sm font-semibold text-gray-300 mb-4">Übersicht</h3>
+            <h3 className="text-sm font-semibold text-gray-300 mb-4">{t('common.overview')}</h3>
             <div className="space-y-3">
               {statusDistribution.map((s, i) => (
                 <div key={s.name} className="flex items-center justify-between">
@@ -507,7 +507,7 @@ export default function CRMPage() {
                     { key: 'crmStatus', label: 'Status' },
                     { key: 'mrr', label: 'MRR' },
                     { key: 'churnRisk', label: 'Churn-Risiko' },
-                    { key: 'updatedAt', label: 'Letzte Aktivität' },
+                    { key: 'updatedAt', label: t('common.lastActivity') },
                   ].map((col) => (
                     <th
                       key={col.key}
@@ -654,7 +654,7 @@ export default function CRMPage() {
                     <Link
                       href={`/superadmin?tenant=${selectedCustomer.id}`}
                       className="p-1.5 rounded-lg hover:bg-gray-800 text-gray-400 shrink-0"
-                      title="Im Admin-Panel öffnen"
+                      title={t('common.openInAdmin')}
                     >
                       <ExternalLink className="h-4 w-4" />
                     </Link>
@@ -893,7 +893,7 @@ export default function CRMPage() {
                     )}
                     {selectedCustomer.nextBillingAt && (
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Nächste Abrechnung</span>
+                        <span className="text-gray-500">{t('common.nextBilling')}</span>
                         <span>{new Date(selectedCustomer.nextBillingAt).toLocaleDateString('de-DE')}</span>
                       </div>
                     )}
@@ -1003,7 +1003,7 @@ export default function CRMPage() {
                   </h3>
                   <div className="space-y-3">
                     {(!selectedCustomer.activities || selectedCustomer.activities.length === 0) ? (
-                      <p className="text-sm text-gray-500 italic">Keine Aktivitäten.</p>
+                      <p className="text-sm text-gray-500 italic">{t('common.noActivitiesYet')}</p>
                     ) : (
                       selectedCustomer.activities.map((act) => {
                         const Icon = activityIcons[act.type] || Activity;

@@ -37,7 +37,7 @@ export default function NotFoundPage() {
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white font-medium transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              Zurück
+              {t('common.back')}
             </button>
           </div>
         </div>

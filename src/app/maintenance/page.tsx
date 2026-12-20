@@ -1,6 +1,10 @@
+'use client';
+
 import { Construction, Clock, MessageCircle } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 export default function MaintenancePage() {
+  const { t } = useI18n();
   return (
     <div className="min-h-screen bg-gray-950 flex flex-col items-center justify-center px-4 text-center">
       <div className="mb-8">
@@ -9,7 +13,7 @@ export default function MaintenancePage() {
           Wartungsarbeiten
         </h1>
         <p className="text-lg text-gray-400 max-w-md mx-auto mb-8">
-          Wir führen gerade Wartungsarbeiten durch. Bitte versuche es später wieder.
+          {t('common.maintenanceMessage')}
         </p>
       </div>
 
@@ -20,7 +24,7 @@ export default function MaintenancePage() {
         </div>
         <p className="text-gray-400 text-sm">
           Unsere Wartungsarbeiten sind in der Regel innerhalb weniger Stunden abgeschlossen.
-          Schau gerne später wieder vorbei!
+          {t('common.checkBackLater')}
         </p>
       </div>
 

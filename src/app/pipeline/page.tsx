@@ -105,7 +105,7 @@ export default function PipelinePage() {
         body: JSON.stringify({ id, status: newStatus }),
       });
       if (!res.ok) throw new Error('Failed');
-      toast.success(`Status geändert zu "${newStatus}"`);
+      toast.success(`${t('common.statusChanged')} "${newStatus}"`);
       fetchItems();
     } catch {
       toast.error(t('errors.pipelineStatusChange'));
@@ -193,7 +193,7 @@ export default function PipelinePage() {
               </div>
               <div className={`flex-1 border-x border-b ${col.color} rounded-b-lg p-3 space-y-3 min-h-[300px]`}>
                 {colItems.length === 0 ? (
-                  <div className="text-center text-gray-500 text-xs py-8">Keine Einträge</div>
+                  <div className="text-center text-gray-500 text-xs py-8">{t('common.noEntries')}</div>
                 ) : (
                   colItems.map((item) => (
                     <PipelineCard
@@ -229,7 +229,7 @@ export default function PipelinePage() {
                   required
                   className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
                 >
-                  <option value="">Creator auswählen...</option>
+                  <option value="">{t('common.selectCreator')}</option>
                   {creators.map((c) => (
                     <option key={c.id} value={c.id}>{c.displayName}</option>
                   ))}
@@ -284,7 +284,7 @@ export default function PipelinePage() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Geplant für</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('common.plannedFor')}</label>
                 <input
                   type="datetime-local"
                   value={formData.scheduledFor}

@@ -155,13 +155,13 @@ export default function PartnerPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Wie möchtest du werben? (optional)</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.howToPromote')}</label>
                   <textarea
                     value={form.audience}
                     onChange={(e) => setForm({ ...form, audience: e.target.value })}
                     rows={3}
                     className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white text-sm focus:border-pink-500 focus:outline-none"
-                    placeholder="Blog, YouTube, Instagram, persönliches Netzwerk..."
+                    placeholder={t('common.promotePlaceholder')}
                   />
                 </div>
                 <button
@@ -188,7 +188,7 @@ export default function PartnerPage() {
                 href="/"
                 className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-6 py-3 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
               >
-                Zurück zur Startseite
+                {t('common.backToHome')}
               </Link>
             </div>
           )}

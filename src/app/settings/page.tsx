@@ -385,14 +385,14 @@ export default function SettingsPage() {
                     <div>
                       <p className="text-sm font-medium">{invite.email}</p>
                       <p className="text-xs text-gray-400">
-                        {getRoleLabel(invite.role)} – gültig bis {new Date(invite.expiresAt).toLocaleDateString('de-DE')}
+                        {getRoleLabel(invite.role)} – valid until {new Date(invite.expiresAt).toLocaleDateString('de-DE')}
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={() => handleDeleteInvite(invite.id)}
                     className="p-1.5 text-gray-500 hover:text-red-400 transition-colors"
-                    title="Einladung zurückziehen"
+                    title={t('common.withdrawInvite')}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

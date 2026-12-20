@@ -102,7 +102,7 @@ export default function OperatorStatsPage() {
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">Operator Performance</h1>
-          <p className="text-sm text-gray-400 mt-1">Chat-Performance pro Operator im Überblick.</p>
+          <p className="text-sm text-gray-400 mt-1">Chat performance per operator at a glance.</p>
         </div>
         <div className="flex gap-2">
           <select
@@ -135,7 +135,7 @@ export default function OperatorStatsPage() {
 
       {operators.length === 0 ? (
         <div className="bg-gray-900 rounded-xl border border-gray-800 p-8 text-center text-gray-400">
-          Keine Chat-Sessions für den gewählten Zeitraum vorhanden.
+          {t('common.noChatSessionsForPeriod')}
           <br />
           <Link href="/chat-sessions" className="text-pink-500 hover:underline mt-2 inline-block">
             Neue Session erstellen →
@@ -146,7 +146,7 @@ export default function OperatorStatsPage() {
           {/* Operator Table */}
           <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
             <div className="p-6 border-b border-gray-800">
-              <h2 className="text-lg font-semibold">Operator Übersicht</h2>
+              <h2 className="text-lg font-semibold">{t('common.operatorOverview')}</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -214,7 +214,7 @@ export default function OperatorStatsPage() {
           {/* Daily Trend Chart */}
           {dailyTrend.length > 0 && (
             <div className="bg-gray-900 rounded-xl border border-gray-800 p-6">
-              <h2 className="text-lg font-semibold mb-4">Tägliche Entwicklung</h2>
+              <h2 className="text-lg font-semibold mb-4">{t('common.dailyDevelopment')}</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div>
                   <h3 className="text-sm text-gray-400 mb-2">Sessions pro Tag</h3>

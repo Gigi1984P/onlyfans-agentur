@@ -269,7 +269,7 @@ export default function DashboardPage() {
             </div>
           ) : (
             <div className="flex items-center justify-center h-[250px] text-gray-500 text-sm">
-              Keine Chat-Session-Daten verfügbar
+              {t('common.noDataAvailable')}
             </div>
           )}
         </ChartCard>

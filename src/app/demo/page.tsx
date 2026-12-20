@@ -6,6 +6,7 @@ import { CalendarDays, Send, Check, ArrowLeft, ChevronRight, Phone, Mail, User, 
 import Link from 'next/link';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
+import { useI18n } from '@/lib/i18n/provider';
 
 type Step = 'contact' | 'calendar' | 'confirm';
 
@@ -37,6 +38,7 @@ function generateSlots(): TimeSlot[] {
 }
 
 export default function DemoPage() {
+  const { t } = useI18n();
   const [step, setStep] = useState<Step>('contact');
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
@@ -88,8 +90,8 @@ export default function DemoPage() {
 
   const steps = [
     { id: 'contact', label: 'Kontaktdaten', icon: User },
-    { id: 'calendar', label: 'Termin wählen', icon: CalendarDays },
-    { id: 'confirm', label: 'Bestätigung', icon: Check },
+    { id: 'calendar', label: t('common.selectDate'), icon: CalendarDays },
+    { id: 'confirm', label: t('common.confirmation'), icon: Check },
   ];
   const currentIndex = steps.findIndex((s) => s.id === step);
 
@@ -104,7 +106,7 @@ export default function DemoPage() {
               <CalendarDays className="w-4 h-4" />
               Demo buchen
             </div>
-            <h1 className="text-3xl font-bold mb-2">Persönliche Demo</h1>
+            <h1 className="text-3xl font-bold mb-2">{t('common.personalDemo')}</h1>
             <p className="text-gray-400">
               Buche einen 30-minütigen Termin. Wir zeigen dir die Software live.
             </p>
@@ -189,7 +191,7 @@ export default function DemoPage() {
                     onChange={(e) => setForm({ ...form, creators: e.target.value })}
                     className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2.5 text-white focus:border-pink-500 focus:outline-none"
                   >
-                    <option value="">Bitte wählen...</option>
+                    <option value="">{t('common.pleaseSelect')}</option>
                     <option value="1-3">1–3 Creator</option>
                     <option value="4-10">4–10 Creator</option>
                     <option value="10+">10+ Creator</option>
@@ -203,7 +205,7 @@ export default function DemoPage() {
                     <textarea
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Was möchtest du besonders sehen?"
+                      placeholder={t('common.whatToSee')}
                       className="w-full bg-gray-950 border border-gray-800 rounded-lg pl-10 pr-4 py-2.5 text-white focus:border-pink-500 focus:outline-none min-h-[80px]"
                     />
                   </div>
@@ -295,7 +297,7 @@ export default function DemoPage() {
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-500/10 text-green-400 mb-6">
                   <Check className="w-8 h-8" />
                 </div>
-                <h2 className="text-2xl font-bold mb-3">Demo-Termin bestätigt!</h2>
+                <h2 className="text-2xl font-bold mb-3">{t('common.demoConfirmed')}</h2>
                 <p className="text-gray-400 mb-6">
                   Wir haben dir eine Bestätigung an <strong className="text-white">{form.email}</strong> geschickt.
                 </p>

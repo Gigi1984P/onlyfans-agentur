@@ -109,7 +109,7 @@ export default function WhiteLabelPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loadingDots')}</div>
       ) : tenants.length === 0 ? (
         <div className="text-center py-12 text-gray-500">Keine Agenturen vorhanden.</div>
       ) : (

@@ -87,14 +87,14 @@ export default function TasksBoardPage() {
 
   const handleDelete = useCallback(
     async (id: number) => {
-      if (!confirm('Eintrag wirklich löschen?')) return;
+      if (!confirm(t('common.deleteConfirm'))) return;
       try {
         const res = await fetch(`/api/pipeline?id=${id}`, { method: 'DELETE' });
         if (!res.ok) throw new Error('Failed');
-        toast.success('Eintrag gelöscht');
+        toast.success(t('common.entryDeleted'));
         setItems((prev) => prev.filter((item) => item.id !== id));
       } catch {
-        toast.error('Fehler beim Löschen');
+        toast.error(t('common.deleteError'));
       }
     },
     [],
@@ -151,7 +151,7 @@ export default function TasksBoardPage() {
         </h1>
         {canManage && (
           <button
-            onClick={() => toast.info('Neuer Eintrag – kommt im nächsten Update')}
+            onClick={() => toast.info(t('common.newEntryComing'))}
             className="px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm transition-colors flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />

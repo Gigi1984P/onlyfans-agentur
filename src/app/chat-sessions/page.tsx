@@ -373,7 +373,7 @@ export default function ChatSessionsPage() {
                         <button
                           onClick={() => handleDelete(s.id)}
                           className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded transition-colors"
-                          title="Löschen"
+                          title={t('common.delete')}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -398,7 +398,7 @@ export default function ChatSessionsPage() {
                 disabled={pagination.page <= 1}
                 className="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm disabled:opacity-50 transition-colors"
               >
-                Zurück
+                {t('common.back')}
               </button>
               <button
                 onClick={() => setPagination(p => ({ ...p, page: Math.min(p.totalPages, p.page + 1) }))}
@@ -437,7 +437,7 @@ export default function ChatSessionsPage() {
                   required
                   className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
                 >
-                  <option value="">Creator auswählen...</option>
+                  <option value="">{t('common.selectCreator')}</option>
                   {creators.map((c) => (
                     <option key={c.id} value={c.id}>{c.displayName}</option>
                   ))}
@@ -564,7 +564,7 @@ export default function ChatSessionsPage() {
                 <textarea
                   value={fanMessage}
                   onChange={(e) => setFanMessage(e.target.value)}
-                  placeholder="Füge die Nachricht des Fans hier ein..."
+                  placeholder={t('common.pasteFanMessage')}
                   rows={3}
                   className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm resize-none"
                 />
@@ -607,7 +607,7 @@ export default function ChatSessionsPage() {
 
               {aiSuggestions.length > 0 && (
                 <div className="space-y-3 mt-4">
-                  <p className="text-sm font-medium text-gray-300">Vorschläge:</p>
+                  <p className="text-sm font-medium text-gray-300">{t('common.suggestions')}</p>
                   {aiSuggestions.map((suggestion, i) => (
                     <div
                       key={i}

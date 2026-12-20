@@ -485,7 +485,7 @@ export default function AiAssistantPage() {
               onChange={(e) => setSelectedCreator(e.target.value ? Number(e.target.value) : null)}
               className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500"
             >
-              <option value="">Kein Creator ausgewählt</option>
+              <option value="">{t('common.noCreatorSelected')}</option>
               {creators.map((c) => (
                 <option key={c.id} value={c.id}>{c.displayName}</option>
               ))}

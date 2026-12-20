@@ -209,7 +209,7 @@ export default function ContractsPage() {
                 <input type="number" placeholder="Revenue Share %" value={formData.revenueSharePercent} onChange={(e) => setFormData({ ...formData, revenueSharePercent: e.target.value })} className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm" />
                 <input type="number" placeholder="Monatliche Garantie (€)" value={formData.monthlyGuarantee} onChange={(e) => setFormData({ ...formData, monthlyGuarantee: e.target.value })} className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm" />
               </div>
-              <input type="number" placeholder="Kündigungsfrist (Tage)" value={formData.terminationNoticeDays} onChange={(e) => setFormData({ ...formData, terminationNoticeDays: e.target.value })} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm" />
+              <input type="number" placeholder={t('common.terminationNotice')} value={formData.terminationNoticeDays} onChange={(e) => setFormData({ ...formData, terminationNoticeDays: e.target.value })} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm" />
               <div className="flex gap-2 pt-2">
                 <button type="submit" className="flex-1 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Erstellen</button>
                 <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">Abbrechen</button>

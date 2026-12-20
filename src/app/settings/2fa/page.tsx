@@ -162,7 +162,7 @@ export default function TwoFactorSettingsPage() {
           {enabled && (
             <div className="mt-4 rounded-lg border border-pink-500/20 bg-pink-500/10 p-4">
               <p className="text-sm text-pink-200">
-                ✅ 2FA ist aktiv. Bei deinem nächsten Login wird ein Code an deine E-Mail gesendet.
+                {t('common._2faActive')}
               </p>
             </div>
           )}
@@ -230,7 +230,7 @@ export default function TwoFactorSettingsPage() {
                       }}
                       className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors text-sm"
                     >
-                      Schließen
+                      {t('common.close')}
                     </button>
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export default function TwoFactorSettingsPage() {
           {!enabled && (
             <div className="mt-4 rounded-lg border border-gray-800 bg-gray-950 p-4">
               <p className="text-sm text-gray-400">
-                ⚠️ 2FA ist deaktiviert. Dein Account ist weniger geschützt.
+                {t('common._2faInactive')}
               </p>
             </div>
           )}

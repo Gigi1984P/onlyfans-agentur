@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Shield, AlertTriangle, CheckCircle, XCircle, Loader2 } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface ComplianceCheck {
   id: number;
@@ -17,6 +18,7 @@ interface ComplianceCheck {
 }
 
 export default function CompliancePage() {
+  const { t } = useI18n();
   const [checks, setChecks] = useState<ComplianceCheck[]>([]);
   const [loading, setLoading] = useState(true);
   const [analyzing, setAnalyzing] = useState(false);
@@ -73,7 +75,7 @@ export default function CompliancePage() {
           <Shield className="w-6 h-6 text-pink-500" /> Compliance Checker
         </h1>
         <button onClick={() => setShowModal(true)} className="flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm">
-          <AlertTriangle className="w-4 h-4" /> Content prüfen
+          <AlertTriangle className="w-4 h-4" /> {t('common.verifyContent')}
         </button>
       </div>
 
@@ -122,7 +124,7 @@ export default function CompliancePage() {
       {showModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-md">
-            <h2 className="text-lg font-semibold mb-4">Content prüfen</h2>
+            <h2 className="text-lg font-semibold mb-4">{t('common.verifyContent')}</h2>
             <form onSubmit={runCheck} className="space-y-4">
               <select
                 value={newCheck.contentType}
@@ -135,7 +137,7 @@ export default function CompliancePage() {
                 <option value="media">Media / Bild</option>
               </select>
               <textarea
-                placeholder="Text der geprüft werden soll..."
+                placeholder={t('common.checkContent')}
                 value={newCheck.contentText}
                 onChange={(e) => setNewCheck({ ...newCheck, contentText: e.target.value })}
                 rows={4}
@@ -150,7 +152,7 @@ export default function CompliancePage() {
               />
               <button type="submit" disabled={analyzing} className="w-full py-2 bg-pink-500 hover:bg-pink-600 disabled:opacity-50 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2">
                 {analyzing && <Loader2 className="w-4 h-4 animate-spin" />}
-                {analyzing ? 'Analysiere...' : 'Prüfen'}
+                {analyzing ? t('common.analyzingDots') : t('common.checking')}
               </button>
               <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">Abbrechen</button>
             </form>

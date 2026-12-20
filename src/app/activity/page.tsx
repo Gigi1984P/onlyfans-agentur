@@ -41,8 +41,8 @@ export default function ActivityPage() {
   const getActionLabel = (action: string) => {
     const labels: Record<string, string> = {
       created_task: 'hat eine Aufgabe erstellt',
-      published_post: 'hat einen Post veröffentlicht',
-      added_creator: 'hat einen Creator hinzugefügt',
+      published_post: t('activity.publishedPost'),
+      added_creator: t('activity.addedCreator'),
       updated_task: 'hat eine Aufgabe aktualisiert',
     };
     return labels[action] || action;
@@ -55,15 +55,15 @@ export default function ActivityPage() {
           <Activity className="w-6 h-6 text-teal-500" />
         </div>
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Team Aktivitäten</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('activity.title')}</h1>
           <p className="text-sm text-gray-400">Was macht dein Team gerade?</p>
         </div>
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loadingDots')}</div>
       ) : items.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">Noch keine Aktivitäten.</div>
+        <div className="text-center py-12 text-gray-500">{t('common.noActivities')}</div>
       ) : (
         <div className="relative">
           <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-800" />

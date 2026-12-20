@@ -5,8 +5,10 @@ import { SignUp } from "@clerk/nextjs";
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 import { CheckCircle } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 export default function SignUpPage() {
+  const { t } = useI18n();
   const [redirectUrl, setRedirectUrl] = useState('/onboarding');
   const [checkoutSuccess, setCheckoutSuccess] = useState(false);
   const [planInfo, setPlanInfo] = useState({ plan: '', billing: '', trial: '' });
@@ -63,7 +65,7 @@ export default function SignUpPage() {
                 <div className="text-sm">
                   <p className="text-green-400 font-medium">Zahlung erfolgreich! ✅</p>
                   <p className="text-gray-400">
-                    Dein {planNames[planInfo.plan] || planInfo.plan}-Plan ({planInfo.billing === 'yearly' ? 'Jährlich' : 'Monatlich'}) ist aktiv.
+                    Dein {planNames[planInfo.plan] || planInfo.plan}-Plan ({planInfo.billing === 'yearly' ? t('common.yearlyBilling') : t('common.monthly')}) ist aktiv.
                     Erstelle jetzt dein Konto, um loszulegen.
                   </p>
                 </div>

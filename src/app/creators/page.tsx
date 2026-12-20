@@ -277,7 +277,7 @@ export default function CreatorsPage() {
       <Modal
         isOpen={modal.isOpen}
         onClose={modal.close}
-        title={editingCreator ? 'Creator bearbeiten' : 'Creator hinzufügen'}
+        title={editingCreator ? t('common.editCreator') : t('common.addCreator')}
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

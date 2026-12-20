@@ -152,7 +152,7 @@ export default function DMSequencesPage() {
               >
                 <option value="new_subscriber">Neuer Subscriber</option>
                 <option value="first_message">Erste Nachricht</option>
-                <option value="inactivity">Inaktivität</option>
+                <option value="inactivity">{t('common.inactivity')}</option>
               </select>
 
               <div className="space-y-3 max-h-64 overflow-y-auto">

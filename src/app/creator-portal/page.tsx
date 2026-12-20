@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { DollarSign, TrendingUp, Wallet, FileText, AlertCircle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface CreatorData {
   creator: {
@@ -46,6 +47,7 @@ interface CreatorData {
 }
 
 function CreatorPortalContent() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const token = searchParams.get('t');
   const [data, setData] = useState<CreatorData | null>(null);
@@ -152,7 +154,7 @@ function CreatorPortalContent() {
           <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-4">
             <div className="flex items-center gap-2 mb-2">
               <FileText className="h-5 w-5 text-purple-400" />
-              <span className="text-sm text-gray-400">Verträge</span>
+              <span className="text-sm text-gray-400">{t('common.contracts')}</span>
             </div>
             <p className="text-xl font-bold">{contracts.length}</p>
           </div>
@@ -161,10 +163,10 @@ function CreatorPortalContent() {
         {/* Tabs */}
         <div className="flex gap-2 mb-6 border-b border-gray-800 pb-1">
           {[
-            { key: 'overview', label: 'Übersicht' },
+            { key: 'overview', label: t('common.overview') },
             { key: 'revenue', label: 'Umsatz' },
             { key: 'payouts', label: 'Auszahlungen' },
-            { key: 'contracts', label: 'Verträge' },
+            { key: 'contracts', label: t('common.contracts') },
           ].map((tab) => (
             <button
               key={tab.key}
@@ -184,7 +186,7 @@ function CreatorPortalContent() {
         {activeTab === 'overview' && (
           <div className="space-y-6">
             <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
-              <h3 className="text-lg font-semibold mb-4">Letzte Umsätze</h3>
+              <h3 className="text-lg font-semibold mb-4">{t('common.lastRevenues')}</h3>
               {revenue.length === 0 ? (
                 <p className="text-gray-500">Keine Umsatzdaten vorhanden.</p>
               ) : (
@@ -269,9 +271,9 @@ function CreatorPortalContent() {
 
         {activeTab === 'contracts' && (
           <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
-            <h3 className="text-lg font-semibold mb-4">Verträge</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('common.contracts')}</h3>
             {contracts.length === 0 ? (
-              <p className="text-gray-500">Keine Verträge vorhanden.</p>
+              <p className="text-gray-500">{t('common.noContracts')}</p>
             ) : (
               <div className="space-y-2">
                 {contracts.map((c) => (
@@ -302,7 +304,7 @@ function CreatorPortalContent() {
         )}
 
         <div className="mt-8 pt-6 border-t border-gray-800 text-center text-xs text-gray-600">
-          <p>Erstellt mit Zylerio SaaS · Nur für autorisierte Creator</p>
+          <p>{t('common.createdWith')}</p>
         </div>
       </div>
     </div>

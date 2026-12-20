@@ -131,7 +131,7 @@ function CheckoutForm() {
           <div className="flex items-center justify-center gap-2 text-sm">
             <div className="flex items-center gap-2 text-gray-500">
               <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-500/20 text-green-400 text-xs font-bold">✓</div>
-              <span>Tarif wählen</span>
+              <span>{t('common.choosePlan')}</span>
             </div>
             <div className="w-8 h-px bg-gray-700" />
             <div className="flex items-center gap-2 text-white">
@@ -153,7 +153,7 @@ function CheckoutForm() {
           className="mb-8 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-300 transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
-          Zurück zur Übersicht
+          {t('common.backToOverview')}
         </button>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
@@ -190,7 +190,7 @@ function CheckoutForm() {
                 )}
                 {!isYearly && (
                   <div className="mt-1 text-sm text-gray-500">
-                    Jährlich: €{(monthlyEquivalent / 100).toFixed(2).replace('.', ',')}/Monat (
+                    Yearly: €{(monthlyEquivalent / 100).toFixed(2)}/month (
                     <span className="text-green-400">2 Monate gratis</span>)
                   </div>
                 )}
@@ -314,7 +314,7 @@ function CheckoutForm() {
                   <Lock className="w-4 h-4 text-purple-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-300">Jederzeit kündbar</p>
+                  <p className="text-sm font-medium text-gray-300">{t('common.cancelAnytime')}</p>
                   <p className="text-xs text-gray-500">Keine Mindestlaufzeit. Keine versteckten Kosten.</p>
                 </div>
               </div>

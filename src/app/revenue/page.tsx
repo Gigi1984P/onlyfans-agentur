@@ -88,7 +88,7 @@ export default function RevenuePage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Fehler');
-      toast.success(data.message || 'Nach Sevdesk übertragen');
+      toast.success(data.message || t('common.sevdeskTransfer'));
       fetchData();
     } catch (e: any) {
       toast.error(e.message || 'Sevdesk-Fehler');
@@ -104,7 +104,7 @@ export default function RevenuePage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Fehler');
-      toast.success(data.message || 'Nach Lexoffice übertragen');
+      toast.success(data.message || t('common.lexofficeTransfer'));
       fetchData();
     } catch (e: any) {
       toast.error(e.message || 'Lexoffice-Fehler');

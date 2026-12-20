@@ -7,7 +7,7 @@ import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 import { useI18n } from '@/lib/i18n/provider';
 
-const DIRECT_DISCOUNT = 0.20; // 20% Rabatt für Direktkauf
+const DIRECT_DISCOUNT = 0.20; // 20% discount for direct purchase
 
 function formatPrice(cents: number) {
   return (cents / 100).toFixed(2).replace('.', ',');
@@ -203,14 +203,14 @@ export default function PricingPage() {
                 <h3 className="text-xl font-semibold mb-3">{t('landing.freeTrialTitle')}</h3>
                 <p className="text-gray-400">
                   Teste alle Features der Growth-Version 14 Tage lang. Keine Kreditkarte erforderlich.
-                  Du entscheidest erst danach, ob du upgraden möchtest.
+                  You decide afterwards whether you want to upgrade.
                 </p>
               </div>
               <div>
                 <h3 className="text-xl font-semibold mb-3">{t('landing.directPurchaseTitle')}</h3>
                 <p className="text-gray-400">
-                  Entscheide dich direkt für einen Plan und erhalte sofort 20% Rabatt.
-                  Bei Jahreszahlung sparst du zusätzlich 2 Monate — effektiv bis zu 33% günstiger.
+                  Choose a plan directly and get 20% discount immediately.
+                  With annual payment you save an additional 2 months — effectively up to 33% cheaper.
                 </p>
               </div>
             </div>

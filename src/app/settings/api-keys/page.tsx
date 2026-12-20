@@ -142,7 +142,7 @@ export default function ApiKeysPage() {
           <h2 className="text-lg font-semibold">REST API Dokumentation</h2>
         </div>
         <p className="text-sm text-gray-400 mb-4">
-          Nutze deine API Keys für externe Integrationen (Zapier, Make, n8n, eigene Scripts).
+          {t('common.apiKeysDesc')}
           Alle Endpunkte erwarten einen <code className="bg-gray-800 px-1 py-0.5 rounded text-xs">Authorization: Bearer &lt;token&gt;</code> Header.
         </p>
 
@@ -168,7 +168,7 @@ console.log(data.data);`}</pre>
           </div>
 
           <div className="bg-gray-950 rounded-lg p-4">
-            <p className="text-xs font-medium text-gray-400 mb-2">Verfügbare Permissions</p>
+            <p className="text-xs font-medium text-gray-400 mb-2">{t('common.availablePermissions')}</p>
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div className="text-gray-300"><code>creators:read</code> – Creator-Daten</div>
               <div className="text-gray-300"><code>analytics:read</code> – Analytics/Stats</div>
@@ -178,7 +178,7 @@ console.log(data.data);`}</pre>
           </div>
 
           <div className="bg-gray-950 rounded-lg p-4">
-            <p className="text-xs font-medium text-gray-400 mb-2">Verfügbare Endpunkte</p>
+            <p className="text-xs font-medium text-gray-400 mb-2">{t('common.availableEndpoints')}</p>
             <div className="space-y-1 text-sm">
               <div className="flex items-center gap-2">
                 <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-mono">GET</span>

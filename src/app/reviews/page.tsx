@@ -158,9 +158,9 @@ export default function ReviewsPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loadingDots')}</div>
       ) : reviews.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">Keine Reviews vorhanden.</div>
+        <div className="text-center py-12 text-gray-500">{t('common.noReviews')}</div>
       ) : (
         <div className="space-y-3">
           {reviews.map((r) => (
@@ -238,7 +238,7 @@ export default function ReviewsPage() {
                   onChange={(e) => setForm({ ...form, creatorId: e.target.value })}
                   className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm"
                 >
-                  <option value="">Bitte wählen...</option>
+                  <option value="">{t('common.pleaseSelect')}</option>
                   {creators.map((c) => (
                     <option key={c.id} value={c.id}>{c.displayName}</option>
                   ))}

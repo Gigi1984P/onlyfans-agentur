@@ -73,7 +73,7 @@ export default function Verify2FAPage() {
 
       if (res.ok) {
         document.cookie = '2fa-verified=true; path=/; max-age=86400';
-        toast.success('2FA bestätigt');
+        toast.success(t('auth._2faVerified'));
         router.push('/dashboard');
       } else {
         const data = await res.json();

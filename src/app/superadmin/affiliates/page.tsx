@@ -142,7 +142,7 @@ export default function AffiliateApplicationsPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loadingDots')}</div>
       ) : applications.length === 0 ? (
         <div className="text-center py-16 border border-dashed border-gray-800 rounded-xl">
           <Users className="h-10 w-10 text-gray-600 mx-auto mb-4" />

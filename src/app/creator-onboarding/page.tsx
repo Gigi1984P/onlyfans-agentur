@@ -107,7 +107,7 @@ export default function CreatorOnboardingPage() {
               <p className="text-lg font-semibold">Onboarding #{selectedOnboarding.id}</p>
               <p className="text-sm text-gray-400">Creator ID: {selectedOnboarding.creatorId} · Status: <span className={selectedOnboarding.status === 'completed' ? 'text-green-500' : 'text-yellow-500'}>{selectedOnboarding.status}</span></p>
             </div>
-            <button onClick={() => setSelectedOnboarding(null)} className="text-gray-400 hover:text-white text-sm">← Zurück zur Liste</button>
+            <button onClick={() => setSelectedOnboarding(null)} className="text-gray-400 hover:text-white text-sm">← {t('common.back')}</button>
           </div>
 
           <div className="space-y-4">

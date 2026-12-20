@@ -46,7 +46,7 @@ interface Sequence {
 const tabs = [
   { key: 'inbox', label: 'Posteingang', icon: Inbox },
   { key: 'sent', label: 'Gesendet', icon: Send },
-  { key: 'drafts', label: 'Entwürfe', icon: FileText },
+  { key: 'drafts', label: 'Drafts', icon: FileText },
   { key: 'templates', label: 'Vorlagen', icon: LayoutTemplate },
   { key: 'sequences', label: 'Follow-ups', icon: GitBranch },
   { key: 'accounts', label: 'Konten', icon: Settings },
@@ -375,7 +375,7 @@ export default function EmailPage() {
           )}
           {activeTab === 'accounts' && (
             <button onClick={() => setShowAccountForm(true)} className="text-sm text-pink-400 hover:text-pink-300 flex items-center gap-1">
-              <Plus className="h-4 w-4" /> Konto hinzufügen
+              <Plus className="h-4 w-4" /> Add account
             </button>
           )}
           {activeTab === 'templates' && (
@@ -440,7 +440,7 @@ export default function EmailPage() {
                               {email.direction === 'outbound' && (
                                 <span
                                   className={`h-2 w-2 rounded-full ${email.openCount ? 'bg-green-500' : 'bg-gray-600'}`}
-                                  title={email.openCount ? 'Geöffnet' : 'Nicht geöffnet'}
+                                  title={email.openCount ? t('common.opened') : t('common.notOpened')}
                                 />
                               )}
                               <span className={`text-xs rounded-full px-2 py-0.5 ${
@@ -492,7 +492,7 @@ export default function EmailPage() {
                 <div className="flex flex-wrap items-center gap-4 text-sm border-b border-gray-800 pb-4">
                   <div className="flex items-center gap-2 text-gray-300">
                     <Eye className="h-4 w-4 text-gray-400" />
-                    <span>{selectedEmail.openCount || 0} Öffnungen</span>
+                    <span>{selectedEmail.openCount || 0} Opens</span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-300">
                     <ExternalLink className="h-4 w-4 text-gray-400" />
@@ -500,14 +500,14 @@ export default function EmailPage() {
                   </div>
                   {(selectedEmail.openCount || 0) > 0 && (
                     <span className="flex items-center gap-1 text-xs text-green-400">
-                      <span className="h-2 w-2 rounded-full bg-green-500" /> Geöffnet
+                      <span className="h-2 w-2 rounded-full bg-green-500" /> Opened
                     </span>
                   )}
                 </div>
               )}
               {selectedEmail.attachments && selectedEmail.attachments.length > 0 && (
                 <div className="border-b border-gray-800 pb-4">
-                  <div className="text-sm text-gray-400 mb-2">Anhänge:</div>
+                  <div className="text-sm text-gray-400 mb-2">Attachments:</div>
                   <div className="flex flex-wrap gap-2">
                     {selectedEmail.attachments.map((att, idx) => (
                       <a
@@ -884,7 +884,7 @@ export default function EmailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="w-full max-w-lg bg-gray-950 border border-gray-700 rounded-xl overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800">
-              <h3 className="text-lg font-bold">E-Mail-Konto hinzufügen</h3>
+              <h3 className="text-lg font-bold">E-Mail-Add account</h3>
               <button onClick={() => setShowAccountForm(false)} className="p-2 rounded-lg hover:bg-gray-800 text-gray-400">
                 <X className="h-5 w-5" />
               </button>

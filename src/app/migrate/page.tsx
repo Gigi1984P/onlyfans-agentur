@@ -17,7 +17,7 @@ export default function MigratePage() {
     }
 
     setLoading(true);
-    setResult({ status: '⏳ Läuft...', html: 'Verbinde mit Supabase...', type: 'warn' });
+    setResult({ status: '⏳ ' + t('common.loadingDots'), html: t('common.connectSupabase'), type: 'warn' });
 
     try {
       const res = await fetch(`/api/admin/migrate?token=${encodeURIComponent(secret.trim())}`, {
@@ -36,7 +36,7 @@ export default function MigratePage() {
         });
       } else if (data.status && data.status.includes('⚠️')) {
         setResult({
-          status: 'ℹ️ Bereits vollständig',
+          status: 'ℹ️ ' + t('common.alreadyComplete'),
           html: formatSuccess(data),
           type: 'ok'
         });
@@ -81,7 +81,7 @@ export default function MigratePage() {
     }
 
     if (data.healthCheck) {
-      html += `<br>🔗 <a href="${data.healthCheck}" target="_blank" style="color:#60a5fa">Health-Check öffnen</a>`;
+      html += `<br>🔗 <a href="${data.healthCheck}" target="_blank" style="color:#60a5fa">{t('common.openHealthCheck')}</a>`;
     }
 
     return html;
@@ -118,7 +118,7 @@ export default function MigratePage() {
         .migrate-log-ok{color:#4ade80}
         .migrate-log-err{color:#f87171}
         .migrate-log-info{color:#60a5fa}
-        @keyframes spin{to{transform:rotate(360deg)}}
+        @keyframes spin{to{transform:rotate(360deg)}
         .migrate-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;margin-right:8px;vertical-align:middle}
         .migrate-badge{display:inline-block;padding:4px 12px;border-radius:6px;font-size:0.75rem;font-weight:600;margin-bottom:15px}
         .migrate-badge.ok{background:rgba(34,197,94,0.15);color:#4ade80}
@@ -156,7 +156,7 @@ export default function MigratePage() {
             {loading ? (
               <>
                 <span className="migrate-spinner"></span>
-                Migration läuft...
+                {t('common.migrationRunning')}
               </>
             ) : 'Migration starten'}
           </button>

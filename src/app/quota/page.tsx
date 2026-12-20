@@ -61,9 +61,9 @@ export default function QuotaPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loadingDots')}</div>
       ) : !plan || !usage ? (
-        <div className="text-center py-12 text-gray-500">Daten nicht verfügbar.</div>
+        <div className="text-center py-12 text-gray-500">{t('common.noData')}</div>
       ) : (
         <div className="space-y-6">
           {[
