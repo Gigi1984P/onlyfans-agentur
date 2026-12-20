@@ -14,6 +14,7 @@ import {
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useI18n } from '@/lib/i18n/provider';
 import { NotificationBell } from '@/components/notifications/notification-bell';
+import { GlobalSearch } from '@/components/search/global-search';
 
 type Role = 'saas_admin' | 'agency_admin' | 'agency_manager' | 'agency_operator';
 
@@ -327,6 +328,9 @@ export function Sidebar() {
             <X className="w-5 h-5" />
           </button>
         </div>
+        <div className="px-3 py-2 border-b border-gray-800">
+          <GlobalSearch />
+        </div>
         {renderNavContent()}
       </aside>
 
@@ -334,6 +338,9 @@ export function Sidebar() {
         <div className="p-4 border-b border-gray-800 flex-shrink-0">
           <h1 className="text-xl font-bold text-pink-500">{t('app.name')}</h1>
           <p className="text-xs text-gray-500 mt-1">{t('app.tagline')}</p>
+        </div>
+        <div className="px-3 py-2 border-b border-gray-800">
+          <GlobalSearch />
         </div>
         {renderNavContent()}
       </aside>

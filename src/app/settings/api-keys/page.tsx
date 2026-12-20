@@ -133,6 +133,66 @@ export default function ApiKeysPage() {
         </table>
       </div>
 
+      {/* API Dokumentation */}
+      <div className="mt-8 rounded-xl border border-gray-800 bg-gray-900/30 p-6">
+        <div className="flex items-center gap-2 mb-4">
+          <Key className="w-5 h-5 text-pink-500" />
+          <h2 className="text-lg font-semibold">REST API Dokumentation</h2>
+        </div>
+        <p className="text-sm text-gray-400 mb-4">
+          Nutze deine API Keys für externe Integrationen (Zapier, Make, n8n, eigene Scripts).
+          Alle Endpunkte erwarten einen <code className="bg-gray-800 px-1 py-0.5 rounded text-xs">Authorization: Bearer &lt;token&gt;</code> Header.
+        </p>
+
+        <div className="space-y-4">
+          <div className="bg-gray-950 rounded-lg p-4">
+            <p className="text-xs font-medium text-gray-400 mb-2">Base URL</p>
+            <code className="text-sm font-mono text-emerald-400">{typeof window !== 'undefined' ? window.location.origin : ''}/api/public</code>
+          </div>
+
+          <div className="bg-gray-950 rounded-lg p-4">
+            <p className="text-xs font-medium text-gray-400 mb-2">Beispiel: Alle Creator abrufen</p>
+            <pre className="text-sm font-mono text-gray-300 overflow-auto">{`curl -H "Authorization: Bearer DEIN_API_KEY" \\
+  "${typeof window !== 'undefined' ? window.location.origin : 'https://zylerio.com'}/api/public/creators?limit=50"`}</pre>
+          </div>
+
+          <div className="bg-gray-950 rounded-lg p-4">
+            <p className="text-xs font-medium text-gray-400 mb-2">JavaScript / Fetch</p>
+            <pre className="text-sm font-mono text-gray-300 overflow-auto">{`const res = await fetch('/api/public/creators', {
+  headers: { 'Authorization': 'Bearer DEIN_API_KEY' }
+});
+const data = await res.json();
+console.log(data.data);`}</pre>
+          </div>
+
+          <div className="bg-gray-950 rounded-lg p-4">
+            <p className="text-xs font-medium text-gray-400 mb-2">Verfügbare Permissions</p>
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              <div className="text-gray-300"><code>creators:read</code> – Creator-Daten</div>
+              <div className="text-gray-300"><code>analytics:read</code> – Analytics/Stats</div>
+              <div className="text-gray-300"><code>calendar:read</code> – Content-Kalender</div>
+              <div className="text-gray-300"><code>full:read</code> – Alle lesenden Endpunkte</div>
+            </div>
+          </div>
+
+          <div className="bg-gray-950 rounded-lg p-4">
+            <p className="text-xs font-medium text-gray-400 mb-2">Verfügbare Endpunkte</p>
+            <div className="space-y-1 text-sm">
+              <div className="flex items-center gap-2">
+                <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-mono">GET</span>
+                <span className="font-mono text-gray-300">/api/public/creators</span>
+                <span className="text-gray-500">– Liste aller Creator</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-mono">GET</span>
+                <span className="font-mono text-gray-300">/api/public/creators?limit=25&offset=0</span>
+                <span className="text-gray-500">– Mit Pagination</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {showModal && !newKey && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-md">

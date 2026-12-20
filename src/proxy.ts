@@ -31,6 +31,7 @@ const isPublicRoute = createRouteMatcher([
   '/api/webhooks/stripe',
   '/api/checkout/guest',
   '/api/system/settings',
+  '/api/public/(.*)',
   '/manifest.json',
   '/sw.js',
 ]);

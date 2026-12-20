@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireRole } from '@/lib/auth';
 import { db } from '@/db';
 import { auditLogs } from '@/db/schema';
-import { eq, desc, and, gte, lte } from 'drizzle-orm';
+import { eq, desc, and, gte, lte, sql } from 'drizzle-orm';
 
 // GET /api/audit-logs
 export async function GET(req: NextRequest) {
@@ -19,25 +19,28 @@ export async function GET(req: NextRequest) {
     const entityType = searchParams.get('entityType');
     const startDate = searchParams.get('start');
     const endDate = searchParams.get('end');
+    const limit = Math.min(parseInt(searchParams.get('limit') || '25', 10), 100);
+    const offset = parseInt(searchParams.get('offset') || '0', 10);
 
-    let where = eq(auditLogs.tenantId, tenantId);
-    if (action) {
-      where = and(where, eq(auditLogs.action, action)) as any;
-    }
-    if (entityType) {
-      where = and(where, eq(auditLogs.entityType, entityType)) as any;
-    }
-    if (startDate && endDate) {
-      where = and(where, gte(auditLogs.createdAt, new Date(startDate)), lte(auditLogs.createdAt, new Date(endDate))) as any;
-    }
+    const conditions: any[] = [eq(auditLogs.tenantId, tenantId)];
+    if (action) conditions.push(eq(auditLogs.action, action));
+    if (entityType) conditions.push(eq(auditLogs.entityType, entityType));
+    if (startDate) conditions.push(gte(auditLogs.createdAt, new Date(startDate)));
+    if (endDate) conditions.push(lte(auditLogs.createdAt, new Date(endDate)));
 
-    const items = await db.query.auditLogs.findMany({
-      where,
-      orderBy: [desc(auditLogs.createdAt)],
-      limit: 500,
-    });
+    const where = conditions.length > 1 ? and(...conditions) : conditions[0];
 
-    return NextResponse.json({ data: items });
+    const [items, countResult] = await Promise.all([
+      db.query.auditLogs.findMany({
+        where,
+        orderBy: [desc(auditLogs.createdAt)],
+        limit,
+        offset,
+      }),
+      db.select({ count: sql<number>`count(*)` }).from(auditLogs).where(where),
+    ]);
+
+    return NextResponse.json({ data: items, total: Number(countResult[0]?.count || 0) });
   } catch (error) {
     console.error('Audit logs GET error:', error);
     return NextResponse.json({ error: 'Internal error' }, { status: 500 });
@@ -59,14 +62,14 @@ export async function POST(req: NextRequest) {
 
     const res = await db.insert(auditLogs).values({
       tenantId,
-      userId: user.id,
+      userId: String(user.id),
       action,
       entityType,
-      ...(user.email ? { userEmail: user.email } : {}),
-      ...(entityId ? { entityId } : {}),
-      ...(details ? { details } : {}),
-      ...(ipAddress ? { ipAddress } : {}),
-    } as any).returning();
+      userEmail: user.email || null,
+      entityId: entityId || null,
+      details: details || {},
+      ipAddress: ipAddress || null,
+    }).returning();
 
     return NextResponse.json({ data: res[0] });
   } catch (error) {
