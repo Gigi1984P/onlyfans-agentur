@@ -139,7 +139,7 @@ export default function ApiKeysPage() {
       <div className="mt-8 rounded-xl border border-gray-800 bg-gray-900/30 p-6">
         <div className="flex items-center gap-2 mb-4">
           <Key className="w-5 h-5 text-pink-500" />
-          <h2 className="text-lg font-semibold">REST API Dokumentation</h2>
+          <h2 className="text-lg font-semibold">{t('apiKeys.restApiDocs')}</h2>
         </div>
         <p className="text-sm text-gray-400 mb-4">
           {t('common.apiKeysDesc')}
@@ -148,18 +148,18 @@ export default function ApiKeysPage() {
 
         <div className="space-y-4">
           <div className="bg-gray-950 rounded-lg p-4">
-            <p className="text-xs font-medium text-gray-400 mb-2">Base URL</p>
+            <p className="text-xs font-medium text-gray-400 mb-2">{t('apiKeys.baseUrl')}</p>
             <code className="text-sm font-mono text-emerald-400">{typeof window !== 'undefined' ? window.location.origin : ''}/api/public</code>
           </div>
 
           <div className="bg-gray-950 rounded-lg p-4">
-            <p className="text-xs font-medium text-gray-400 mb-2">Beispiel: Alle Creator abrufen</p>
+            <p className="text-xs font-medium text-gray-400 mb-2">{t('apiKeys.example')}</p>
             <pre className="text-sm font-mono text-gray-300 overflow-auto">{`curl -H "Authorization: Bearer DEIN_API_KEY" \\
   "${typeof window !== 'undefined' ? window.location.origin : 'https://zylerio.com'}/api/public/creators?limit=50"`}</pre>
           </div>
 
           <div className="bg-gray-950 rounded-lg p-4">
-            <p className="text-xs font-medium text-gray-400 mb-2">JavaScript / Fetch</p>
+            <p className="text-xs font-medium text-gray-400 mb-2">{t('apiKeys.jsFetch')}</p>
             <pre className="text-sm font-mono text-gray-300 overflow-auto">{`const res = await fetch('/api/public/creators', {
   headers: { 'Authorization': 'Bearer DEIN_API_KEY' }
 });
@@ -198,7 +198,7 @@ console.log(data.data);`}</pre>
       {showModal && !newKey && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-md">
-            <h2 className="text-lg font-semibold mb-4">Neuer API Key</h2>
+            <h2 className="text-lg font-semibold mb-4">{t('apiKeys.newApiKey')}</h2>
             <form onSubmit={createKey} className="space-y-4">
               <input
                 type="text"
