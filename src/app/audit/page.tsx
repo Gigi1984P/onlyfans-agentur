@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ShieldCheck, Filter, ChevronLeft, ChevronRight, Eye, Calendar, X } from 'lucide-react';
+import { ShieldCheck, ChevronLeft, ChevronRight, Eye, Calendar, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface AuditLog {
   id: number;
@@ -17,15 +18,6 @@ interface AuditLog {
 }
 
 const PAGE_SIZE = 25;
-const ACTION_LABELS: Record<string, string> = {
-  create: 'Erstellt',
-  update: 'Aktualisiert',
-  delete: 'Gelöscht',
-  login: 'Login',
-  logout: 'Logout',
-  export: 'Export',
-  invite: 'Eingeladen',
-};
 
 const ACTION_COLORS: Record<string, string> = {
   create: 'bg-green-500/10 text-green-400',
@@ -38,9 +30,9 @@ const ACTION_COLORS: Record<string, string> = {
 };
 
 export default function AuditPage() {
+  const { t } = useI18n();
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [filter, setFilter] = useState('');
-  const [entityFilter, setEntityFilter] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [loading, setLoading] = useState(true);
@@ -53,7 +45,6 @@ export default function AuditPage() {
     params.set('limit', String(PAGE_SIZE));
     params.set('offset', String((page - 1) * PAGE_SIZE));
     if (filter) params.set('action', filter);
-    if (entityFilter) params.set('entityType', entityFilter);
     if (startDate) params.set('start', startDate);
     if (endDate) params.set('end', endDate);
     return params.toString();
@@ -69,7 +60,7 @@ export default function AuditPage() {
         setTotal(data.total || 0);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -77,9 +68,10 @@ export default function AuditPage() {
 
   useEffect(() => {
     fetchLogs();
-  }, [filter, entityFilter, startDate, endDate, page]);
+  }, [filter, startDate, endDate, page]);
 
   const totalPages = Math.ceil(total / PAGE_SIZE);
+  const actionLabel = (action: string) => t(`audit.actions.${action}`) || action;
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -89,22 +81,21 @@ export default function AuditPage() {
             <ShieldCheck className="w-6 h-6 text-blue-500" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">Audit Log</h1>
-            <p className="text-sm text-gray-400">Nachvollziehbarkeit aller Aktionen · {total} Einträge</p>
+            <h1 className="text-2xl md:text-3xl font-bold">{t('audit.title')}</h1>
+            <p className="text-sm text-gray-400">{t('audit.subtitle')} · {total} {t('audit.results')}</p>
           </div>
         </div>
       </div>
 
-      {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-6">
         <div className="flex gap-2">
           {[
-            { key: '', label: 'Alle' },
-            { key: 'create', label: 'Erstellt' },
-            { key: 'update', label: 'Aktualisiert' },
-            { key: 'delete', label: 'Gelöscht' },
-            { key: 'login', label: 'Login' },
-            { key: 'export', label: 'Export' },
+            { key: '', label: t('common.all') },
+            { key: 'create', label: t('audit.actions.create') },
+            { key: 'update', label: t('audit.actions.update') },
+            { key: 'delete', label: t('audit.actions.delete') },
+            { key: 'login', label: t('audit.actions.login') },
+            { key: 'export', label: t('audit.actions.export') },
           ].map((f) => (
             <button
               key={f.key}
@@ -134,9 +125,9 @@ export default function AuditPage() {
               className="bg-transparent text-sm text-gray-300 outline-none"
             />
           </div>
-          {(filter || entityFilter || startDate || endDate) && (
+          {(filter || startDate || endDate) && (
             <button
-              onClick={() => { setFilter(''); setEntityFilter(''); setStartDate(''); setEndDate(''); setPage(1); }}
+              onClick={() => { setFilter(''); setStartDate(''); setEndDate(''); setPage(1); }}
               className="p-1.5 text-gray-400 hover:text-white"
             >
               <X className="w-4 h-4" />
@@ -146,20 +137,20 @@ export default function AuditPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loading')}</div>
       ) : logs.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">Keine Audit-Logs vorhanden.</div>
+        <div className="text-center py-12 text-gray-500">{t('audit.noLogs')}</div>
       ) : (
         <>
           <div className="rounded-xl border border-gray-800 bg-gray-900/30 overflow-hidden">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-800">
-                  <th className="text-left px-4 py-3 text-gray-400 font-medium w-28">Aktion</th>
-                  <th className="text-left px-4 py-3 text-gray-400 font-medium">Entity</th>
-                  <th className="text-left px-4 py-3 text-gray-400 font-medium">User</th>
-                  <th className="text-left px-4 py-3 text-gray-400 font-medium">IP</th>
-                  <th className="text-left px-4 py-3 text-gray-400 font-medium">Zeit</th>
+                  <th className="text-left px-4 py-3 text-gray-400 font-medium w-28">{t('audit.action')}</th>
+                  <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('audit.entity')}</th>
+                  <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('audit.user')}</th>
+                  <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('audit.ipAddress')}</th>
+                  <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('audit.timestamp')}</th>
                   <th className="text-right px-4 py-3 text-gray-400 font-medium w-16"></th>
                 </tr>
               </thead>
@@ -168,7 +159,7 @@ export default function AuditPage() {
                   <tr key={log.id} className="border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors">
                     <td className="px-4 py-3">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${ACTION_COLORS[log.action] || 'bg-gray-500/10 text-gray-400'}`}>
-                        {ACTION_LABELS[log.action] || log.action}
+                        {actionLabel(log.action)}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-gray-400">
@@ -192,11 +183,10 @@ export default function AuditPage() {
             </table>
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between mt-4 px-2">
               <p className="text-sm text-gray-500">
-                Seite {page} von {totalPages} · {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} von {total}
+                {t('audit.page')} {page} {t('audit.of')} {totalPages} · {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} {t('common.of').toLowerCase()} {total}
               </p>
               <div className="flex gap-2">
                 <button
@@ -219,26 +209,25 @@ export default function AuditPage() {
         </>
       )}
 
-      {/* Detail Drawer */}
       {selectedLog && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4" onClick={() => setSelectedLog(null)}>
           <div className="w-full max-w-lg rounded-2xl border border-gray-700 bg-gray-900 shadow-2xl p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold">Audit Log Details</h2>
+              <h2 className="text-lg font-semibold">{t('audit.details')}</h2>
               <button onClick={() => setSelectedLog(null)} className="p-1 rounded-lg hover:bg-gray-800">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between"><span className="text-gray-400">ID</span><span className="font-mono">#{selectedLog.id}</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Aktion</span><span>{ACTION_LABELS[selectedLog.action] || selectedLog.action}</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Entity</span><span>{selectedLog.entityType} {selectedLog.entityId ? `#${selectedLog.entityId}` : ''}</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">User</span><span>{selectedLog.userEmail || selectedLog.userId}</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">IP-Adresse</span><span className="font-mono">{selectedLog.ipAddress || '–'}</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Zeitstempel</span><span>{new Date(selectedLog.createdAt).toLocaleString('de-DE')}</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">{t('audit.action')}</span><span>{actionLabel(selectedLog.action)}</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">{t('audit.entity')}</span><span>{selectedLog.entityType} {selectedLog.entityId ? `#${selectedLog.entityId}` : ''}</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">{t('audit.user')}</span><span>{selectedLog.userEmail || selectedLog.userId}</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">{t('audit.ipAddress')}</span><span className="font-mono">{selectedLog.ipAddress || '–'}</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">{t('audit.timestamp')}</span><span>{new Date(selectedLog.createdAt).toLocaleString('de-DE')}</span></div>
               {selectedLog.details !== null && selectedLog.details !== undefined && (
                 <div>
-                  <span className="text-gray-400 block mb-1">Details (JSON)</span>
+                  <span className="text-gray-400 block mb-1">{t('audit.details')} (JSON)</span>
                   <pre className="bg-gray-950 rounded-lg p-3 text-xs font-mono text-gray-300 overflow-auto max-h-60">
                     {JSON.stringify(selectedLog.details, null, 2)}
                   </pre>

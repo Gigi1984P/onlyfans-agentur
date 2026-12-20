@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Search, Users, CheckSquare, Calendar, FileText, Loader2 } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface SearchResult {
   type: string;
@@ -22,6 +23,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 };
 
 export default function SearchPage() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(initialQuery);
@@ -73,8 +75,8 @@ export default function SearchPage() {
           <Search className="w-6 h-6 text-pink-500" />
         </div>
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Suche</h1>
-          <p className="text-sm text-gray-400">Durchsuche Creators, Tasks, Content und Templates</p>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('search.title')}</h1>
+          <p className="text-sm text-gray-400">{t('search.subtitle')}</p>
         </div>
       </div>
 
@@ -85,7 +87,7 @@ export default function SearchPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Suche nach Creators, Tasks, Content..."
+            placeholder={t('search.placeholder')}
             className="w-full bg-gray-800 border border-gray-700 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-500 outline-none focus:border-pink-500/50 focus:ring-1 focus:ring-pink-500/20"
             autoFocus
           />
@@ -94,11 +96,11 @@ export default function SearchPage() {
       </form>
 
       {query.length < 2 ? (
-        <div className="text-center py-12 text-gray-500">Tippe mindestens 2 Zeichen, um zu suchen.</div>
+        <div className="text-center py-12 text-gray-500">{t('search.minChars')}</div>
       ) : loading ? (
-        <div className="text-center py-12 text-gray-500">Suche läuft...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loading')}</div>
       ) : results.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">Keine Ergebnisse für „{query}“.</div>
+        <div className="text-center py-12 text-gray-500">{t('search.noResults')} „{query}“.</div>
       ) : (
         <div className="space-y-6">
           {Object.entries(grouped).map(([type, items]) => (

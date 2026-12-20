@@ -44,75 +44,75 @@ function hasAccess(userRole: Role, requiredRole: Role): boolean {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    label: 'Übersicht',
+    label: 'nav.dashboard',
     icon: LayoutDashboard,
     items: [
-      { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, minRole: 'agency_operator' },
-      { href: '/analytics', label: 'Analytics', icon: TrendingUp, minRole: 'agency_operator' },
-      { href: '/activity', label: 'Aktivität', icon: Activity, minRole: 'agency_operator' },
+      { href: '/dashboard', label: 'nav.dashboard', icon: LayoutDashboard, minRole: 'agency_operator' },
+      { href: '/analytics', label: 'nav.analytics', icon: TrendingUp, minRole: 'agency_operator' },
+      { href: '/activity', label: 'nav.activity', icon: Activity, minRole: 'agency_operator' },
     ],
   },
   {
-    label: 'Creator',
+    label: 'nav.creators',
     icon: Users,
     items: [
-      { href: '/creators', label: 'Creator', icon: Users, minRole: 'agency_operator' },
-      { href: '/fans', label: 'Fans', icon: Users, minRole: 'agency_operator' },
-      { href: '/pipeline', label: 'Pipeline', icon: CalendarDays, minRole: 'agency_operator' },
-      { href: '/media', label: 'Medien', icon: ImageIcon, minRole: 'agency_operator' },
-      { href: '/reviews', label: 'Reviews', icon: ClipboardCheck, minRole: 'agency_operator' },
-      { href: '/creator-onboarding', label: 'Onboarding', icon: Rocket, minRole: 'agency_manager' },
+      { href: '/creators', label: 'nav.creators', icon: Users, minRole: 'agency_operator' },
+      { href: '/fans', label: 'nav.fans', icon: Users, minRole: 'agency_operator' },
+      { href: '/pipeline', label: 'nav.pipeline', icon: CalendarDays, minRole: 'agency_operator' },
+      { href: '/media', label: 'nav.media', icon: ImageIcon, minRole: 'agency_operator' },
+      { href: '/reviews', label: 'nav.reviews', icon: ClipboardCheck, minRole: 'agency_operator' },
+      { href: '/creator-onboarding', label: 'nav.creatorOnboarding', icon: Rocket, minRole: 'agency_manager' },
     ],
   },
   {
-    label: 'Content',
+    label: 'nav.calendar',
     icon: Calendar,
     items: [
-      { href: '/calendar', label: 'Kalender', icon: Calendar, minRole: 'agency_operator' },
-      { href: '/tasks', label: 'Tasks', icon: CheckSquare, minRole: 'agency_operator' },
-      { href: '/tasks/board', label: 'Board', icon: KanbanSquare, minRole: 'agency_operator' },
-      { href: '/livestreams', label: 'Livestreams', icon: Video, minRole: 'agency_operator' },
-      { href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles, minRole: 'agency_operator' },
+      { href: '/calendar', label: 'nav.calendar', icon: Calendar, minRole: 'agency_operator' },
+      { href: '/tasks', label: 'nav.tasks', icon: CheckSquare, minRole: 'agency_operator' },
+      { href: '/tasks/board', label: 'tasks.board', icon: KanbanSquare, minRole: 'agency_operator' },
+      { href: '/livestreams', label: 'nav.livestreams', icon: Video, minRole: 'agency_operator' },
+      { href: '/ai-assistant', label: 'nav.aiAssistant', icon: Sparkles, minRole: 'agency_operator' },
     ],
   },
   {
-    label: 'Kommunikation',
+    label: 'email.title',
     icon: MessageSquare,
     items: [
-      { href: '/chat-sessions', label: 'Chat', icon: MessageSquare, minRole: 'agency_operator' },
-      { href: '/dm-sequences', label: 'DM Sequenzen', icon: MessageSquare, minRole: 'agency_manager' },
-      { href: '/chat-templates', label: 'Templates', icon: FileText, minRole: 'agency_operator' },
-      { href: '/email', label: 'E-Mail', icon: Mail, minRole: 'agency_operator' },
-      { href: '/sentiment', label: 'Sentiment', icon: Brain, minRole: 'agency_manager' },
+      { href: '/chat-sessions', label: 'chatSessions.title', icon: MessageSquare, minRole: 'agency_operator' },
+      { href: '/dm-sequences', label: 'nav.dmSequences', icon: MessageSquare, minRole: 'agency_manager' },
+      { href: '/chat-templates', label: 'nav.chatTemplates', icon: FileText, minRole: 'agency_operator' },
+      { href: '/email', label: 'nav.email', icon: Mail, minRole: 'agency_operator' },
+      { href: '/sentiment', label: 'nav.sentiment', icon: Brain, minRole: 'agency_manager' },
     ],
   },
   {
-    label: 'Finanzen',
+    label: 'revenue.title',
     icon: DollarSign,
     items: [
-      { href: '/revenue', label: 'Einnahmen', icon: DollarSign, minRole: 'agency_manager' },
-      { href: '/reports', label: 'Berichte', icon: FileText, minRole: 'agency_manager' },
-      { href: '/contracts', label: 'Verträge', icon: FileText, minRole: 'agency_manager' },
+      { href: '/revenue', label: 'revenue.title', icon: DollarSign, minRole: 'agency_manager' },
+      { href: '/reports', label: 'nav.reports', icon: FileText, minRole: 'agency_manager' },
+      { href: '/contracts', label: 'nav.contracts', icon: FileText, minRole: 'agency_manager' },
     ],
   },
   {
-    label: 'Verwaltung',
+    label: 'settings.title',
     icon: Settings,
     items: [
-      { href: '/operators', label: 'Team', icon: Users, minRole: 'agency_manager' },
-      { href: '/compliance', label: 'Compliance', icon: ShieldAlert, minRole: 'agency_manager' },
-      { href: '/audit', label: 'Audit', icon: ShieldCheck, minRole: 'agency_admin' },
-      { href: '/settings', label: 'Einstellungen', icon: Settings, minRole: 'agency_admin' },
+      { href: '/operators', label: 'operators.title', icon: Users, minRole: 'agency_manager' },
+      { href: '/compliance', label: 'nav.compliance', icon: ShieldAlert, minRole: 'agency_manager' },
+      { href: '/audit', label: 'nav.audit', icon: ShieldCheck, minRole: 'agency_admin' },
+      { href: '/settings', label: 'nav.settings', icon: Settings, minRole: 'agency_admin' },
     ],
   },
   {
-    label: 'Superadmin',
+    label: 'nav.superadmin',
     icon: Shield,
     items: [
-      { href: '/superadmin', label: 'Superadmin', icon: Shield, minRole: 'saas_admin' },
-      { href: '/superadmin/crm', label: 'CRM', icon: Users, minRole: 'saas_admin' },
-      { href: '/superadmin/white-label', label: 'White-Label', icon: ImageIcon, minRole: 'saas_admin' },
-      { href: '/superadmin/affiliates', label: 'Affiliates', icon: Users, minRole: 'saas_admin' },
+      { href: '/superadmin', label: 'nav.superadmin', icon: Shield, minRole: 'saas_admin' },
+      { href: '/superadmin/crm', label: 'nav.crm', icon: Users, minRole: 'saas_admin' },
+      { href: '/superadmin/white-label', label: 'nav.whiteLabel', icon: ImageIcon, minRole: 'saas_admin' },
+      { href: '/superadmin/affiliates', label: 'nav.affiliateApplications', icon: Users, minRole: 'saas_admin' },
     ],
   },
 ];
@@ -137,13 +137,13 @@ export function Sidebar() {
           setRole(data.role);
           setError(null);
         } else if (res.status === 401) {
-          setError('Nicht authentifiziert. Bitte neu anmelden.');
+          setError(t('errors.unauthorized') + '. ' + t('auth.loginPrompt'));
         } else {
           const text = await res.text();
-          setError(`API-Fehler ${res.status}: ${text}`);
+          setError(`${t('errors.serverError')} ${res.status}: ${text}`);
         }
       } catch {
-        setError('Netzwerkfehler beim Laden der Berechtigungen');
+        setError(t('errors.genericError'));
       } finally {
         setLoading(false);
       }
@@ -241,7 +241,7 @@ export function Sidebar() {
                 }`}
               >
                 <GroupIcon className="w-4 h-4" />
-                <span className="flex-1 text-left">{group.label}</span>
+                <span className="flex-1 text-left">{t(group.label)}</span>
                 <ChevronDown
                   className={`w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
                 />
@@ -264,7 +264,7 @@ export function Sidebar() {
                         }`}
                       >
                         <Icon className="w-4 h-4 flex-shrink-0" />
-                        <span className="truncate">{item.label}</span>
+                        <span className="truncate">{t(item.label)}</span>
                       </Link>
                     );
                   })}
