@@ -110,27 +110,27 @@ export default function OperatorStatsPage() {
             onChange={(e) => setDays(Number(e.target.value))}
             className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-white text-sm"
           >
-            <option value={7}>7 Tage</option>
-            <option value={30}>30 Tage</option>
-            <option value={90}>90 Tage</option>
+            <option value={7}>{t('operators.days7')}</option>
+            <option value={30}>{t('operators.days30')}</option>
+            <option value={90}>{t('operators.days90')}</option>
           </select>
           <Link
             href="/chat-sessions"
             className="flex items-center gap-2 px-3 py-2 bg-pink-500/10 hover:bg-pink-500/20 text-pink-500 rounded-lg text-sm transition-colors border border-pink-500/20"
           >
             <MessageSquare className="w-4 h-4" />
-            Sessions verwalten
+            {t('operators.manageSessions')}
           </Link>
         </div>
       </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-        <StatCard icon={<Users className="w-5 h-5 text-pink-500" />} label="Gesamt-Sessions" value={totals.sessions} />
-        <StatCard icon={<MessageSquare className="w-5 h-5 text-blue-500" />} label="Gesamt-Messages" value={totals.messages} />
-        <StatCard icon={<DollarSign className="w-5 h-5 text-green-500" />} label="Revenue (€)" value={`${(totals.revenue / 100).toFixed(2)}`} />
-        <StatCard icon={<Timer className="w-5 h-5 text-yellow-500" />} label="Ø Response-Zeit" value={`${avgResponseTime}s`} />
-        <StatCard icon={<Target className="w-5 h-5 text-purple-500" />} label="Conversion Rate" value={`${totalConversionRate}%`} />
+        <StatCard icon={<Users className="w-5 h-5 text-pink-500" />} label={t('operators.totalSessions')} value={totals.sessions} />
+        <StatCard icon={<MessageSquare className="w-5 h-5 text-blue-500" />} label={t('operators.totalMessagesLabel')} value={totals.messages} />
+        <StatCard icon={<DollarSign className="w-5 h-5 text-green-500" />} label={t('operators.revenueLabel')} value={`${(totals.revenue / 100).toFixed(2)}`} />
+        <StatCard icon={<Timer className="w-5 h-5 text-yellow-500" />} label={t('operators.responseTimeLabel')} value={`${avgResponseTime}s`} />
+        <StatCard icon={<Target className="w-5 h-5 text-purple-500" />} label={t('operators.conversionRate')} value={`${totalConversionRate}%`} />
       </div>
 
       {operators.length === 0 ? (
@@ -138,7 +138,7 @@ export default function OperatorStatsPage() {
           {t('common.noChatSessionsForPeriod')}
           <br />
           <Link href="/chat-sessions" className="text-pink-500 hover:underline mt-2 inline-block">
-            Neue Session erstellen →
+            {t('operators.newSession')} →
           </Link>
         </div>
       ) : (
@@ -152,13 +152,13 @@ export default function OperatorStatsPage() {
               <table className="w-full text-sm">
                 <thead className="bg-gray-800/50">
                   <tr>
-                    <th className="text-left px-4 py-3 text-gray-400 font-medium">Operator</th>
-                    <th className="text-right px-4 py-3 text-gray-400 font-medium">Sessions</th>
-                    <th className="text-right px-4 py-3 text-gray-400 font-medium">Messages</th>
-                    <th className="text-right px-4 py-3 text-gray-400 font-medium">Revenue</th>
-                    <th className="text-right px-4 py-3 text-gray-400 font-medium">Response-Zeit</th>
-                    <th className="text-right px-4 py-3 text-gray-400 font-medium">Conversion</th>
-                    <th className="text-left px-4 py-3 text-gray-400 font-medium">Aktionen</th>
+                    <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('operators.operator')}</th>
+                    <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('operators.sessions')}</th>
+                    <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('operators.messages')}</th>
+                    <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('operators.revenue')}</th>
+                    <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('operators.responseTime')}</th>
+                    <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('operators.conversion')}</th>
+                    <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('operators.actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-800">
@@ -171,8 +171,8 @@ export default function OperatorStatsPage() {
                           <div className="font-medium">{op.operatorName || op.operatorEmail}</div>
                           <div className="text-xs text-gray-500">{op.operatorEmail}</div>
                         </td>
-                        <td className="px-4 py-3 text-right">{op.totalSessions.toLocaleString('de-DE')}</td>
-                        <td className="px-4 py-3 text-right">{op.totalMessages.toLocaleString('de-DE')}</td>
+                        <td className="px-4 py-3 text-right">{op.totalSessions.toLocaleString()}</td>
+                        <td className="px-4 py-3 text-right">{op.totalMessages.toLocaleString()}</td>
                         <td className="px-4 py-3 text-right">€{(op.totalRevenue / 100).toFixed(2)}</td>
                         <td className="px-4 py-3 text-right">{op.avgResponseTime}s</td>
                         <td className="px-4 py-3 text-right">
@@ -183,7 +183,7 @@ export default function OperatorStatsPage() {
                         <td className="px-4 py-3">
                           <button
                             className="text-gray-400 hover:text-white transition-colors"
-                            title="Details"
+                            title={t('operators.details')}
                           >
                             <TrendingUp className="w-4 h-4" />
                           </button>
@@ -217,7 +217,7 @@ export default function OperatorStatsPage() {
               <h2 className="text-lg font-semibold mb-4">{t('common.dailyDevelopment')}</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="text-sm text-gray-400 mb-2">Sessions pro Tag</h3>
+                  <h3 className="text-sm text-gray-400 mb-2">{t('operators.sessionsPerDay')}</h3>
                   <ResponsiveContainer width="100%" height={250}>
                     <BarChart data={dailyTrend}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
@@ -229,7 +229,7 @@ export default function OperatorStatsPage() {
                   </ResponsiveContainer>
                 </div>
                 <div>
-                  <h3 className="text-sm text-gray-400 mb-2">Revenue pro Tag (€)</h3>
+                  <h3 className="text-sm text-gray-400 mb-2">{t('operators.revenuePerDay')}</h3>
                   <ResponsiveContainer width="100%" height={250}>
                     <LineChart data={dailyTrend}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
@@ -268,7 +268,7 @@ function CustomTooltip({ active, payload, label }: any) {
       <p className="text-sm font-medium mb-1">{label}</p>
       {payload.map((p: any, i: number) => (
         <p key={i} className="text-xs" style={{ color: p.color }}>
-          {p.name}: {typeof p.value === 'number' ? p.value.toLocaleString('de-DE') : p.value}
+          {p.name}: {typeof p.value === 'number' ? p.value.toLocaleString() : p.value}
         </p>
       ))}
     </div>
