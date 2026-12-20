@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { DollarSign, TrendingUp, Calendar, Plus, CheckCircle, Clock } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface RevenueEntry {
   id: number;
@@ -36,6 +37,7 @@ interface Payout {
 }
 
 export default function RevenuePage() {
+  const { t } = useI18n();
   const [tab, setTab] = useState<'revenue' | 'payouts'>('revenue');
   const [revenue, setRevenue] = useState<RevenueEntry[]>([]);
   const [payouts, setPayouts] = useState<Payout[]>([]);
@@ -68,7 +70,7 @@ export default function RevenuePage() {
         setCreators(cData.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -117,8 +119,8 @@ export default function RevenuePage() {
             <DollarSign className="w-6 h-6 text-green-500" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">Revenue & Payouts</h1>
-            <p className="text-sm text-gray-400">Einnahmen und Creator-Auszahlungen verwalten</p>
+            <h1 className="text-2xl md:text-3xl font-bold">{t('revenue.title')}</h1>
+            <p className="text-sm text-gray-400">{t('revenue.subtitle')}</p>
           </div>
         </div>
         <button
@@ -126,21 +128,21 @@ export default function RevenuePage() {
           className="flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
         >
           <Plus className="h-4 w-4" />
-          Neuer Eintrag
+          {t('revenue.addRevenue')}
         </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-5">
-          <p className="text-sm text-gray-400">Gesamteinnahmen</p>
+          <p className="text-sm text-gray-400">{t('revenue.totalRevenue')}</p>
           <p className="text-2xl font-bold text-green-400">€{(totalRevenue / 100).toFixed(2)}</p>
         </div>
         <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-5">
-          <p className="text-sm text-gray-400">Ausstehende Payouts</p>
+          <p className="text-sm text-gray-400">{t('revenue.pendingPayouts')}</p>
           <p className="text-2xl font-bold text-amber-400">€{(totalPending / 100).toFixed(2)}</p>
         </div>
         <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-5">
-          <p className="text-sm text-gray-400">Creator</p>
+          <p className="text-sm text-gray-400">{t('creators.title')}</p>
           <p className="text-2xl font-bold text-white">{creators.length}</p>
         </div>
       </div>
@@ -152,7 +154,7 @@ export default function RevenuePage() {
             tab === 'revenue' ? 'bg-pink-500/10 text-pink-400 border border-pink-500/20' : 'text-gray-400 hover:text-white'
           }`}
         >
-          Einnahmen
+          {t('revenue.title')}
         </button>
         <button
           onClick={() => setTab('payouts')}
@@ -160,7 +162,7 @@ export default function RevenuePage() {
             tab === 'payouts' ? 'bg-pink-500/10 text-pink-400 border border-pink-500/20' : 'text-gray-400 hover:text-white'
           }`}
         >
-          Payouts
+          {t('revenue.totalPayouts')}
         </button>
       </div>
 
@@ -170,9 +172,9 @@ export default function RevenuePage() {
             <thead>
               <tr className="border-b border-gray-800">
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Creator</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Betrag</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Quelle</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Zeitraum</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('revenue.amount')}</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('revenue.source')}</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('revenue.period')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Datum</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Sevdesk</th>
               </tr>

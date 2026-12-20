@@ -47,6 +47,7 @@ export const de: Translations = {
   common: {
     loading: 'Laden...',
     save: 'Speichern',
+    saving: 'Speichert...',
     cancel: 'Abbrechen',
     create: 'Erstellen',
     delete: 'Löschen',
@@ -330,6 +331,7 @@ export const de: Translations = {
     approve: 'Approve',
     reject: 'Reject',
     feedback: 'Feedback',
+    requested: 'Review angefordert',
     noReviews: 'Keine Reviews vorhanden.',
   },
   audit: {
@@ -551,6 +553,8 @@ export const de: Translations = {
     serverError: 'Server-Fehler',
     validationError: 'Validierungsfehler',
     loadError: 'Fehler beim Laden',
+    loadReviews: 'Fehler beim Laden der Reviews',
+    requestError: 'Fehler beim Anfordern',
     loadCreators: 'Fehler beim Laden der Creator',
     loadTasks: 'Fehler beim Laden der Aufgaben',
     generateError: 'Fehler beim Generieren',
@@ -617,6 +621,7 @@ export const en: Translations = {
   common: {
     loading: 'Loading...',
     save: 'Save',
+    saving: 'Saving...',
     cancel: 'Cancel',
     create: 'Create',
     delete: 'Delete',

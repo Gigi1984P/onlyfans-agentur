@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { ClipboardCheck, CheckCircle, XCircle, Clock, Plus, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Review {
   id: number;
@@ -23,6 +24,7 @@ interface Creator {
 }
 
 export default function ReviewsPage() {
+  const { t } = useI18n();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [creators, setCreators] = useState<Creator[]>([]);
   const [filter, setFilter] = useState<'' | 'pending' | 'approved' | 'rejected'>('');
@@ -40,7 +42,7 @@ export default function ReviewsPage() {
         setReviews(data.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -54,7 +56,7 @@ export default function ReviewsPage() {
         setCreators(data.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden der Creator');
+      toast.error(t('errors.loadCreators'));
     }
   };
 
@@ -77,15 +79,15 @@ export default function ReviewsPage() {
         }),
       });
       if (res.ok) {
-        toast.success('Review angefordert');
+        toast.success(t('reviews.requested'));
         setShowModal(false);
         setForm({ title: '', description: '', creatorId: '' });
         fetchReviews();
       } else {
-        toast.error('Fehler beim Anfordern');
+        toast.error(t('errors.requestError'));
       }
     } catch {
-      toast.error('Fehler beim Anfordern');
+      toast.error(t('errors.requestError'));
     } finally {
       setSaving(false);
     }
@@ -123,8 +125,8 @@ export default function ReviewsPage() {
             <ClipboardCheck className="w-6 h-6 text-amber-500" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">Content Reviews</h1>
-            <p className="text-sm text-gray-400">Content-Workflow: Pending → Approved → Published</p>
+            <h1 className="text-2xl md:text-3xl font-bold">{t('reviews.title')}</h1>
+            <p className="text-sm text-gray-400">{t('reviews.subtitle')}</p>
           </div>
         </div>
         <button
@@ -138,10 +140,10 @@ export default function ReviewsPage() {
 
       <div className="flex gap-2 mb-6">
         {[
-          { key: '', label: 'Alle' },
-          { key: 'pending', label: 'Pending' },
-          { key: 'approved', label: 'Approved' },
-          { key: 'rejected', label: 'Rejected' },
+          { key: '', label: t('common.all') },
+          { key: 'pending', label: t('reviews.statusPending') },
+          { key: 'approved', label: t('reviews.statusApproved') },
+          { key: 'rejected', label: t('reviews.statusRejected') },
         ].map((f) => (
           <button
             key={f.key}
@@ -220,7 +222,7 @@ export default function ReviewsPage() {
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Titel</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('reviews.reviewTitle')}</label>
                 <input
                   type="text"
                   value={form.title}
@@ -243,7 +245,7 @@ export default function ReviewsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Beschreibung</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('reviews.reviewDescription')}</label>
                 <textarea
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -263,7 +265,7 @@ export default function ReviewsPage() {
                   disabled={saving}
                   className="px-4 py-2 rounded-lg text-sm bg-pink-500 hover:bg-pink-600 text-white font-medium transition-colors disabled:opacity-50"
                 >
-                  {saving ? 'Speichert...' : 'Anfordern'}
+                  {saving ? t('common.saving') : t('reviews.requestReview')}
                 </button>
               </div>
             </form>
