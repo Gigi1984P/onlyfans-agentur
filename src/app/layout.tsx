@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "Zylerio – Influencer Management Plattform",
     template: "%s | Zylerio",
   },
-  description: "Verwalte Creator, plane Content, koordiniere Chat-Operator und behalte den Überblick über Einnahmen. Die All-in-One SaaS für Influencer-Management-Agenturen.",
+  description: "Manage creators, plan content, coordinate chat operators and keep track of revenue. The all-in-one SaaS for influencer management agencies.",
   keywords: ["Influencer Management", "Creator Management", "SaaS", "Content Kalender", "Revenue Tracking", "Chat Operator"],
   authors: [{ name: "Gianluigi Plantone", url: "https://gianluigi-plantone.de" }],
   creator: "Gianluigi Plantone",

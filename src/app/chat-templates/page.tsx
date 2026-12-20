@@ -46,124 +46,126 @@ interface PaginatedTemplates {
 }
 
 // Vordefinierte Standard-Templates
-const DEFAULT_TEMPLATE_CATEGORIES = {
-  begruessung: {
-    label: 'Begrüßung',
-    color: '#10b981',
-    templates: [
-      {
-        name: 'Warme Begrüßung',
-        content: 'Hey Schönheit! 💕 Danke, dass du mir geschrieben hast! Wie geht es dir heute? 😊',
-      },
-      {
-        name: 'VIP-Begrüßung',
-        content: 'Hallo mein Liebling! 👑 So schön, von dir zu hören! Hast du etwas Besonderes erlebt?',
-      },
-      {
-        name: 'Cute Begrüßung',
-        content: 'Heiiii! 🥰 Ich freue mich so, dass du da bist! Was macht mein Lieblingsfan gerade?',
-      },
-    ],
-  },
-  smalltalk: {
-    label: 'Smalltalk',
-    color: '#3b82f6',
-    templates: [
-      {
-        name: 'Wie war dein Tag?',
-        content: 'Wie war dein Tag heute? Erzähl mir alles! Ich liebe es, von dir zu hören 💕',
-      },
-      {
-        name: 'Kompliment zurückgeben',
-        content: 'Du bist immer so süß zu mir! 🥺💕 Das macht meinen Tag jedes Mal besser!',
-      },
-      {
-        name: 'Nach Wochenende fragen',
-        content: 'Hast du schon Pläne für das Wochenende? 😏 Ich überlege mir gerade etwas Besonderes...',
-      },
-      {
-        name: 'Guten Morgen',
-        content: 'Guten Morgen, mein Liebling! ☀️ Ich hoffe, du träumst heute Nacht von mir...',
-      },
-      {
-        name: 'Gute Nacht',
-        content: 'Gute Nacht, mein Schatz! 🌙 Träum süß von mir... und denk daran, was wir alles zusammen machen könnten 😏',
-      },
-    ],
-  },
-  upsell: {
-    label: 'Upsell & PPV',
-    color: '#ec4899',
-    templates: [
-      {
-        name: 'PPV Teaser',
-        content: 'Ich habe gerade etwas TOTAL Heißes aufgenommen... 🔥 Wenn du sehen willst, was ich unter diesem Outfit trage, schreib mir "JA" 😏💕',
-      },
-      {
-        name: 'Exklusives Angebot',
-        content: 'Für meine liebsten Fans habe ich gerade ein exklusives Paket zusammengestellt! 📸✨ Willst du als Erster sehen, was ich für dich vorbereitet habe?',
-      },
-      {
-        name: 'Behind the Scenes',
-        content: 'Du willst wissen, wie das Shooting wirklich ablief? 🎬 Ich habe ein paar ungeschönte Behind-the-Scenes-Clips... Interesse? 👀',
-      },
-      {
-        name: 'Voice Message Upsell',
-        content: 'Ich habe dir gerade eine süße Voice Message hinterlassen... 🎙️💕 Willst du hören, wie ich deinen Namen flüstere?',
-      },
-    ],
-  },
-  vertraege: {
-    label: 'Verträge & Compliance',
-    color: '#f59e0b',
-    templates: [
-      {
-        name: 'Vertrag vorschlagen',
-        content: 'Ich würde gerne etwas Langfristiges mit dir aufbauen! 💕 Hast du Interesse an einem exklusiven Fan-Vertrag mit besonderen Vorteilen?',
-      },
-      {
-        name: 'Compliance-Hinweis',
-        content: 'Bitte beachte: Alle Inhalte sind urheberrechtlich geschützt. Das Teilen oder Weiterverbreiten ist strengstens untersagt und wird rechtlich verfolgt.',
-      },
-    ],
-  },
-  abschied: {
-    label: 'Abschied',
-    color: '#8b5cf6',
-    templates: [
-      {
-        name: 'Sanfter Abschied',
-        content: 'Ich muss jetzt leider los, mein Schatz! 💕 Aber ich denke die ganze Zeit an dich... Bis bald! 😘',
-      },
-      {
-        name: 'Auf Wiedersehen mit Teaser',
-        content: 'Ich gehe jetzt für heute, aber morgen habe ich eine Überraschung für dich! 🎁 Bleib gespannt, mein Liebling! 😏',
-      },
-    ],
-  },
-  spezial: {
-    label: 'Spezial',
-    color: '#06b6d4',
-    templates: [
-      {
-        name: 'Geburtstagsgruß',
-        content: 'Alles Liebe zum Geburtstag, mein Schatz! 🎉🎂 An deinem besonderen Tag habe ich etwas ganz Besonderes für dich vorbereitet... schau in deine DMs! 💕',
-      },
-      {
-        name: 'Feiertags-Special',
-        content: 'Frohe Weihnachten / Frohe Ostern / Happy Valentine! 🎄💘 Zu diesem besonderen Anlass gibt es bei mir ein exklusives Special nur für dich!',
-      },
-      {
-        name: 'Custom Request',
-        content: 'Ich liebe es, wenn du mir sagst, was du dir wünscht! 💕 Erzähl mir deine geheimsten Fantasien und vielleicht erfülle ich dir einen Wunsch... 😏',
-      },
-      {
-        name: 'Poll / Abstimmung',
-        content: 'Hilf mir bei der Entscheidung! 📊 Welches Outfit soll ich als Nächstes tragen? A) Das rote Kleid 🔴 B) Die schwarze Lingerie ⚫ C) Gar nichts 😏',
-      },
-    ],
-  },
-};
+function getDefaultTemplateCategories(t: (key: string) => string) {
+  return {
+    begruessung: {
+      label: 'Begrüßung',
+      color: '#10b981',
+      templates: [
+        {
+          name: 'Warme Begrüßung',
+          content: t('chatMessages.greetingWarm'),
+        },
+        {
+          name: 'VIP-Begrüßung',
+          content: t('chatMessages.greetingVIP'),
+        },
+        {
+          name: 'Cute Begrüßung',
+          content: t('chatMessages.greetingCute'),
+        },
+      ],
+    },
+    smalltalk: {
+      label: 'Smalltalk',
+      color: '#8b5cf6',
+      templates: [
+        {
+          name: 'Tagesablauf',
+          content: t('chatMessages.smalltalkDay'),
+        },
+        {
+          name: 'Kompliment zurückgeben',
+          content: t('chatMessages.smalltalkCompliment'),
+        },
+        {
+          name: 'Wochenende',
+          content: t('chatMessages.smalltalkWeekend'),
+        },
+        {
+          name: 'Guten Morgen',
+          content: t('chatMessages.smalltalkGoodMorning'),
+        },
+        {
+          name: 'Gute Nacht',
+          content: t('chatMessages.smalltalkGoodnight'),
+        },
+      ],
+    },
+    upsell: {
+      label: 'Upsell & PPV',
+      color: '#ec4899',
+      templates: [
+        {
+          name: 'PPV Teaser',
+          content: t('chatMessages.upsellPPV'),
+        },
+        {
+          name: 'Exklusives Angebot',
+          content: t('chatMessages.upsellExclusive'),
+        },
+        {
+          name: 'Behind the Scenes',
+          content: t('chatMessages.upsellBehindScenes'),
+        },
+        {
+          name: 'Voice Message',
+          content: t('chatMessages.upsellVoice'),
+        },
+        {
+          name: 'Fan-Vertrag',
+          content: t('chatMessages.upsellContract'),
+        },
+      ],
+    },
+    special: {
+      label: 'Besondere Anlässe',
+      color: '#f59e0b',
+      templates: [
+        {
+          name: 'Geburtstag',
+          content: t('chatMessages.specialBirthday'),
+        },
+        {
+          name: 'Feiertage',
+          content: t('chatMessages.specialHoliday'),
+        },
+        {
+          name: 'Custom / Wunsch',
+          content: t('chatMessages.specialCustom'),
+        },
+        {
+          name: 'Poll / Abstimmung',
+          content: t('chatMessages.specialPoll'),
+        },
+      ],
+    },
+    farewell: {
+      label: 'Verabschiedung',
+      color: '#6366f1',
+      templates: [
+        {
+          name: 'Sanfter Abschied',
+          content: t('chatMessages.farewellSoft'),
+        },
+        {
+          name: 'Teaser für Morgen',
+          content: t('chatMessages.farewellTeaser'),
+        },
+      ],
+    },
+    legal: {
+      label: 'Rechtlich',
+      color: '#6b7280',
+      templates: [
+        {
+          name: 'Copyright-Hinweis',
+          content: t('chatMessages.copyrightNotice'),
+        },
+      ],
+    },
+  };
+}
 
 export default function ChatTemplatesPage() {
   const { t } = useI18n();
@@ -175,7 +177,7 @@ export default function ChatTemplatesPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
-    new Set(Object.keys(DEFAULT_TEMPLATE_CATEGORIES))
+    new Set(Object.keys(getDefaultTemplateCategories(t)))
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -297,7 +299,7 @@ export default function ChatTemplatesPage() {
 
   const allCategories = Array.from(
     new Set([
-      ...Object.keys(DEFAULT_TEMPLATE_CATEGORIES),
+      ...Object.keys(getDefaultTemplateCategories(t)),
       ...templates.map((t) => t.category).filter((c): c is string => !!c),
     ])
   );
@@ -356,11 +358,11 @@ export default function ChatTemplatesPage() {
           <FileText className="w-5 h-5 text-pink-500" />
           Standard-Templates
           <span className="text-sm text-gray-500 font-normal">
-            ({Object.values(DEFAULT_TEMPLATE_CATEGORIES).reduce((acc, cat) => acc + cat.templates.length, 0)} Templates)
+            ({Object.values(getDefaultTemplateCategories(t)).reduce((acc, cat) => acc + cat.templates.length, 0)} Templates)
           </span>
         </h2>
         <div className="space-y-3">
-          {Object.entries(DEFAULT_TEMPLATE_CATEGORIES).map(([key, category]) => (
+          {Object.entries(getDefaultTemplateCategories(t)).map(([key, category]) => (
             <div key={key} className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
               <button
                 onClick={() => toggleCategory(key)}
@@ -540,7 +542,7 @@ export default function ChatTemplatesPage() {
               className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
             >
               <option value="">{t('chatTemplates.noCategory')}</option>
-              {Object.entries(DEFAULT_TEMPLATE_CATEGORIES).map(([key, cat]) => (
+              {Object.entries(getDefaultTemplateCategories(t)).map(([key, cat]) => (
                 <option key={key} value={cat.label}>
                   {cat.label}
                 </option>
