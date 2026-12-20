@@ -310,7 +310,7 @@ export default function ChatTemplatesPage() {
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">{t('chatTemplates.title')}</h1>
-          <p className="text-gray-400 mt-1">Vorgefertigte Antworten für schnelles Chatten</p>
+          <p className="text-gray-400 mt-1">Pre-made replies for fast chatting</p>
         </div>
         {canManage && (
           <button
@@ -479,7 +479,7 @@ export default function ChatTemplatesPage() {
                         <button
                           onClick={() => handleDelete(template.id)}
                           className="p-1.5 hover:bg-red-500/10 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
-                          title="Löschen"
+                          title={t('common.delete')}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -592,8 +592,8 @@ export default function ChatTemplatesPage() {
         isOpen={confirmDialog.isOpen}
         onClose={confirmDialog.close}
         onConfirm={confirmDelete}
-        title="Template löschen"
-        message="Bist du sicher, dass du dieses Template löschen möchtest?"
+        title={t('common.delete')}
+        message={t('common.deleteConfirm')}
       />
     </div>
   );

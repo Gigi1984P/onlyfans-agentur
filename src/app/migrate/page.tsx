@@ -148,7 +148,7 @@ export default function MigratePage() {
             <label className="migrate-label">Modus</label>
             <select className="migrate-select" value={mode} onChange={(e) => setMode(e.target.value)}>
               <option value="safe">Safe Mode – nur fehlende Tabellen erstellen</option>
-              <option value="reset">⚠️ Reset Mode – DROP + CREATE (alles löschen)</option>
+              <option value="reset">⚠️ Reset Mode – DROP + CREATE (delete everything)</option>
             </select>
           </div>
 

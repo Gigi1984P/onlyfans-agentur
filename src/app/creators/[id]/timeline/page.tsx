@@ -57,7 +57,7 @@ const TYPE_LABELS: Record<string, string> = {
   contract_created: 'Vertrag',
   payout_paid: 'Auszahlung',
   payout_created: 'Auszahlung',
-  activity: 'Aktivität',
+  activity: 'Activity',
 };
 
 function formatDate(dateStr: string): string {

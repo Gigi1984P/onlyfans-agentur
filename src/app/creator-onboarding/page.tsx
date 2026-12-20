@@ -21,10 +21,10 @@ const STEPS = [
   { id: 1, title: 'Vertrag unterschreiben', description: 'Creator-Vertrag hochladen und digital signieren' },
   { id: 2, title: 'Profil-Fotos', description: 'Mindestens 5 Profil- und Content-Fotos hochladen' },
   { id: 3, title: 'Bio & Branding', description: 'OF-Bio, Linktree, Social-Media-Links einrichten' },
-  { id: 4, title: 'Preisgestaltung', description: 'Abonnement-Preise, PPV, Tip-Menü konfigurieren' },
+  { id: 4, title: 'Pricing', description: 'Configure subscription prices, PPV, tip menu' },
   { id: 5, title: 'Content-Plan', description: 'Erste Woche Content im Kalender planen' },
   { id: 6, title: 'Chat-Training', description: 'Mit dem Operator durch die ersten DMs gehen' },
-  { id: 7, title: 'Go Live!', description: 'Account wird veröffentlicht und promotet' },
+  { id: 7, title: 'Go Live!', description: 'Account will be published and promoted' },
 ];
 
 export default function CreatorOnboardingPage() {
