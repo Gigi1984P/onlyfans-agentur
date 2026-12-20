@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Home, ArrowLeft } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
@@ -10,6 +11,7 @@ export const metadata = {
 };
 
 export default function NotFoundPage() {
+  const { t } = useI18n();
   return (
     <>
       <PublicHeader />
@@ -18,9 +20,9 @@ export default function NotFoundPage() {
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-pink-500/10 text-pink-400 mb-8">
             <span className="text-4xl font-bold">404</span>
           </div>
-          <h1 className="text-3xl font-bold mb-4">Seite nicht gefunden</h1>
+          <h1 className="text-3xl font-bold mb-4">{t('errors.notFound')}</h1>
           <p className="text-gray-400 mb-8">
-            Die gesuchte Seite existiert nicht oder wurde verschoben.
+            {t('errors.notFoundDesc')}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link

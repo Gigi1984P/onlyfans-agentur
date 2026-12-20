@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { useI18n } from '@/lib/i18n/provider';
 
 export default function MigratePage() {
+  const { t } = useI18n();
   const [secret, setSecret] = useState('onlyfans-migrate-2024');
   const [mode, setMode] = useState('safe');
   const [loading, setLoading] = useState(false);
@@ -10,7 +12,7 @@ export default function MigratePage() {
 
   async function runMigration() {
     if (!secret.trim()) {
-      alert('Bitte gib das Migration Secret ein!');
+      alert(t('errors.secretRequired'));
       return;
     }
 
