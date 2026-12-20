@@ -15,6 +15,7 @@ import {
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 import { CookieBanner } from '@/components/landing/cookie-banner';
+import { useI18n } from '@/lib/i18n/provider';
 
 function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -59,6 +60,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 }
 
 export default function CreatorLandingPage() {
+  const { t } = useI18n();
   const revenueData = [
     { month: 'Jan', ohne: 1200, mit: 1200 },
     { month: 'Feb', ohne: 1400, mit: 2100 },
@@ -69,12 +71,12 @@ export default function CreatorLandingPage() {
   ];
 
   const radarData = [
-    { subject: 'Content', A: 90, B: 60 },
-    { subject: 'Chat', A: 85, B: 45 },
-    { subject: 'Analytics', A: 95, B: 30 },
-    { subject: 'Planung', A: 88, B: 50 },
-    { subject: 'Branding', A: 92, B: 55 },
-    { subject: 'Growth', A: 87, B: 40 },
+    { subject: t('landing.radarContent'), A: 90, B: 60 },
+    { subject: t('landing.radarChat'), A: 85, B: 45 },
+    { subject: t('landing.radarAnalytics'), A: 95, B: 30 },
+    { subject: t('landing.radarPlanning'), A: 88, B: 50 },
+    { subject: t('landing.radarBranding'), A: 92, B: 55 },
+    { subject: t('landing.radarGrowth'), A: 87, B: 40 },
   ];
 
   const testimonials = [
@@ -84,21 +86,21 @@ export default function CreatorLandingPage() {
   ];
 
   const features = [
-    { icon: CalendarDays, title: 'Smart Content Kalender', desc: 'Plane deine Posts Wochen im Voraus. Optimierte Posting-Zeiten für maximale Reichweite.', stat: '3x', statLabel: 'mehr Engagement', color: 'text-pink-400', bg: 'bg-pink-500/10' },
-    { icon: MessageSquare, title: 'Chat Templates', desc: 'Wiederverwendbare Nachrichten für schnellere Antworten. Personalisiert mit Variablen.', stat: '2h', statLabel: 'Zeitersparnis/Tag', color: 'text-blue-400', bg: 'bg-blue-500/10' },
-    { icon: BarChart3, title: 'Persönliche Analytics', desc: 'Verstehe deine Fans: Peak-Zeiten, Top-Content, Earnings pro Post.', stat: '+180%', statLabel: 'Wachstum', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
-    { icon: Sparkles, title: 'KI-Content-Ideen', desc: 'Laufend frische Ideen von der KI. Nie wieder "Was soll ich posten?"', stat: '∞', statLabel: 'neue Ideen', color: 'text-amber-400', bg: 'bg-amber-500/10' },
-    { icon: Shield, title: 'DSGVO-konform', desc: 'Deine Daten gehören dir. Kein Zugriff durch Dritte.', stat: '100%', statLabel: 'Datensicherheit', color: 'text-violet-400', bg: 'bg-violet-500/10' },
-    { icon: Zap, title: 'Schneller Workflow', desc: 'Von der Idee bis zum Post in 5 Minuten. Alles an einem Ort.', stat: '80%', statLabel: 'weniger Overhead', color: 'text-rose-400', bg: 'bg-rose-500/10' },
+    { icon: CalendarDays, title: t('landing.featureCalendar'), desc: 'Plane deine Posts Wochen im Voraus. Optimierte Posting-Zeiten für maximale Reichweite.', stat: '3x', statLabel: 'mehr Engagement', color: 'text-pink-400', bg: 'bg-pink-500/10' },
+    { icon: MessageSquare, title: t('landing.featureTemplates'), desc: 'Wiederverwendbare Nachrichten für schnellere Antworten. Personalisiert mit Variablen.', stat: '2h', statLabel: 'Zeitersparnis/Tag', color: 'text-blue-400', bg: 'bg-blue-500/10' },
+    { icon: BarChart3, title: t('landing.featureAnalytics'), desc: 'Verstehe deine Fans: Peak-Zeiten, Top-Content, Earnings pro Post.', stat: '+180%', statLabel: 'Wachstum', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+    { icon: Sparkles, title: t('landing.featureAI'), desc: 'Laufend frische Ideen von der KI. Nie wieder "Was soll ich posten?"', stat: '∞', statLabel: 'neue Ideen', color: 'text-amber-400', bg: 'bg-amber-500/10' },
+    { icon: Shield, title: t('landing.featureGDPR'), desc: 'Deine Daten gehören dir. Kein Zugriff durch Dritte.', stat: '100%', statLabel: 'Datensicherheit', color: 'text-violet-400', bg: 'bg-violet-500/10' },
+    { icon: Zap, title: t('landing.featureWorkflow'), desc: 'Von der Idee bis zum Post in 5 Minuten. Alles an einem Ort.', stat: '80%', statLabel: 'weniger Overhead', color: 'text-rose-400', bg: 'bg-rose-500/10' },
   ];
 
   const faqs = [
-    { q: 'Wie funktioniert die 14-tägige Testphase?', a: 'Du kannst alle Features 14 Tage lang kostenlos nutzen. Keine Kreditkarte erforderlich. Nach der Testphase entscheidest du, ob du upgraden möchtest.' },
-    { q: 'Ist das wirklich nur für einen Creator gedacht?', a: 'Ja! Der Creator-Tarif ist speziell für Solo-Creator entwickelt. Du bekommst alle Tools, die du brauchst – ohne unnötige Team-Features.' },
-    { q: 'Kann ich später zu einer Agentur upgraden?', a: 'Natürlich! Wenn du wächst und mehrere Creator verwalten willst, kannst du jederzeit auf den Growth- oder Agency-Tarif upgraden.' },
-    { q: 'Wie sicher sind meine Daten?', a: 'Wir nutzen PostgreSQL mit Row Level Security (RLS). Deine Daten sind SSL-verschlüsselt und gehören nur dir.' },
-    { q: 'Gibt es eine Kündigungsfrist?', a: 'Nein, du kannst monatlich kündigen. Keine Verpflichtungen, keine versteckten Kosten.' },
-    { q: 'Was passiert nach der Testphase?', a: 'Du entscheidest: Entweder du wählst den Creator-Tarif für €19/Monat oder du kündigst kostenlos.' },
+    { q: t('landing.faqTrial'), a: 'Du kannst alle Features 14 Tage lang kostenlos nutzen. Keine Kreditkarte erforderlich. Nach der Testphase entscheidest du, ob du upgraden möchtest.' },
+    { q: t('landing.faqSolo'), a: 'Ja! Der Creator-Tarif ist speziell für Solo-Creator entwickelt. Du bekommst alle Tools, die du brauchst – ohne unnötige Team-Features.' },
+    { q: t('landing.faqUpgrade'), a: 'Natürlich! Wenn du wächst und mehrere Creator verwalten willst, kannst du jederzeit auf den Growth- oder Agency-Tarif upgraden.' },
+    { q: t('landing.faqSecurity'), a: 'Wir nutzen PostgreSQL mit Row Level Security (RLS). Deine Daten sind SSL-verschlüsselt und gehören nur dir.' },
+    { q: t('landing.faqCancel'), a: 'Nein, du kannst monatlich kündigen. Keine Verpflichtungen, keine versteckten Kosten.' },
+    { q: t('landing.faqAfterTrial'), a: 'Du entscheidest: Entweder du wählst den Creator-Tarif für €19/Monat oder du kündigst kostenlos.' },
   ];
 
   return (
@@ -202,10 +204,10 @@ export default function CreatorLandingPage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: 850, suffix: '+', label: 'Solo-Creator' },
+              { value: 850, suffix: '+', label: t('landing.statCreators') },
               { value: 240, suffix: '%', label: 'Ø Umsatzsteigerung' },
               { value: 3.2, suffix: 'x', label: 'mehr Engagement' },
-              { value: 2, suffix: 'h/Tag', label: 'Zeitersparnis' },
+              { value: 2, suffix: 'h/Tag', label: t('landing.statTimeSave') },
             ].map((s) => (
               <div key={s.label}>
                 <div className="text-3xl font-bold text-white mb-2">

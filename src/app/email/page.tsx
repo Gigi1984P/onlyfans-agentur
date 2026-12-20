@@ -42,79 +42,6 @@ interface Sequence {
 }
 
 // ── Default Email Templates (hardcoded, shown immediately) ──
-const DEFAULT_EMAIL_TEMPLATES: Template[] = [
-  {
-    id: -1,
-    name: 'Creator Onboarding',
-    subject: 'Willkommen bei Zylerio 🚀',
-    bodyText: `Hallo {{creatorName}},\n\nwillkommen in unserer Agency! 🎉\n\nWir freuen uns, dich an Bord zu haben. Hier ist dein Onboarding-Paket:\n\n📋 Nächste Schritte:\n1. Vertrag unterschreiben\n2. Profil-Setup vervollständigen\n3. Erste Content-Ideen besprechen\n\n📅 Erstes Meeting: {{meetingDate}}\n👤 Dein Account Manager: {{managerName}}\n\nBei Fragen erreichst du uns jederzeit.\n\nLiebe Grüße,\nDein Zylerio Team`,
-    bodyHtml: null,
-    category: 'onboarding',
-    variables: ['creatorName', 'meetingDate', 'managerName'],
-  },
-  {
-    id: -2,
-    name: 'Content Approval Request',
-    subject: 'Content Review für {{creatorName}}',
-    bodyText: `Hallo Team,\n\nder neue Content von {{creatorName}} steht zur Freigabe bereit.\n\n📝 Details:\n- Plattform: {{platform}}\n- Typ: {{contentType}}\n- Geplant für: {{scheduledDate}}\n\nBitte bis {{deadline}} reviewen und freigeben oder mit Kommentar ablehnen.\n\nLink zum Review-Portal: {{reviewLink}}\n\nDanke!`,
-    bodyHtml: null,
-    category: 'workflow',
-    variables: ['creatorName', 'platform', 'contentType', 'scheduledDate', 'deadline', 'reviewLink'],
-  },
-  {
-    id: -3,
-    name: 'Payout Notification',
-    subject: 'Deine Auszahlung ist unterwegs 💰',
-    bodyText: `Hallo {{creatorName}},\n\ndeine monatliche Auszahlung wurde verarbeitet!\n\n💰 Betrag: €{{amount}}\n📅 Zeitraum: {{period}}\n🏦 Auszahlungsart: {{payoutMethod}}\n\nDie Überweisung erfolgt in 3-5 Werktagen.\n\nBei Fragen melde dich bei {{managerName}}.\n\nLiebe Grüße,\nDein Zylerio Team`,
-    bodyHtml: null,
-    category: 'finance',
-    variables: ['creatorName', 'amount', 'period', 'payoutMethod', 'managerName'],
-  },
-  {
-    id: -4,
-    name: 'Weekly Performance Report',
-    subject: 'Deine Weekly Stats 📊',
-    bodyText: `Hey {{creatorName}},\n\nhier sind deine Zahlen der Woche:\n\n📊 Performance:\n- Neue Fans: {{newFans}}\n- Messages gesendet: {{messagesSent}}\n- Einnahmen: €{{revenue}}\n- Conversion Rate: {{conversionRate}}%\n\n🚀 Tipp: {{weeklyTip}}\n\nWeiter so! 🙌\n\nDein Zylerio Team`,
-    bodyHtml: null,
-    category: 'analytics',
-    variables: ['creatorName', 'newFans', 'messagesSent', 'revenue', 'conversionRate', 'weeklyTip'],
-  },
-  {
-    id: -5,
-    name: 'Content Reminder',
-    subject: 'Erinnerung: Content für morgen 🗓️',
-    bodyText: `Hallo {{creatorName}},\n\nnur als freundliche Erinnerung: Morgen ist Content-Upload fällig!\n\n📅 Fällig: {{dueDate}}\n📝 Geplant: {{contentTitle}}\n📱 Plattform: {{platform}}\n\nBitte stelle sicher, dass der Content bis spätestens 22:00 Uhr im System ist.\n\nBei Fragen melde dich bei {{managerName}}.\n\nLiebe Grüße,\nDein Zylerio Team`,
-    bodyHtml: null,
-    category: 'reminder',
-    variables: ['creatorName', 'dueDate', 'contentTitle', 'platform', 'managerName'],
-  },
-  {
-    id: -6,
-    name: 'Partnership Proposal',
-    subject: 'Kooperationsanfrage: {{brandName}} 🤝',
-    bodyText: `Hallo {{creatorName}},\n\nwir haben eine spannende Kooperationsanfrage für dich erhalten!\n\n🏢 Brand: {{brandName}}\n💰 Angebot: €{{offerAmount}}\n📅 Laufzeit: {{duration}}\n📝 Brief: {{campaignBrief}}\n\nInteressiert? Antworte uns einfach auf diese Mail.\n\nLiebe Grüße,\nDein Zylerio Team`,
-    bodyHtml: null,
-    category: 'partnership',
-    variables: ['creatorName', 'brandName', 'offerAmount', 'duration', 'campaignBrief'],
-  },
-];
-
-function combineTemplates(dbTemplates: Template[]): Template[] {
-  const dbNames = new Set(dbTemplates.map((t) => t.name));
-  const filteredDefaults = DEFAULT_EMAIL_TEMPLATES.filter((t) => !dbNames.has(t.name));
-  return [...filteredDefaults, ...dbTemplates];
-}
-
-function fillTemplate(template: Template, vars: Record<string, string>): { subject: string; body: string } {
-  let subject = template.subject;
-  let body = template.bodyText || '';
-  for (const [key, value] of Object.entries(vars)) {
-    const regex = new RegExp(`{{${key}}}`, 'g');
-    subject = subject.replace(regex, value);
-    body = body.replace(regex, value);
-  }
-  return { subject, body };
-}
 
 const tabs = [
   { key: 'inbox', label: 'Posteingang', icon: Inbox },
@@ -136,6 +63,80 @@ function formatDate(dateStr: string | null) {
 
 export default function EmailPage() {
   const { t } = useI18n();
+  const DEFAULT_EMAIL_TEMPLATES: Template[] = [
+    {
+      id: -1,
+      name: t('aiAssistant.templateOnboardingName'),
+      subject: t('aiAssistant.templateOnboardingSubject'),
+      bodyText: `Hallo {{creatorName}},\n\nwillkommen in unserer Agency! 🎉\n\nWir freuen uns, dich an Bord zu haben. Hier ist dein Onboarding-Paket:\n\n📋 Nächste Schritte:\n1. Vertrag unterschreiben\n2. Profil-Setup vervollständigen\n3. Erste Content-Ideen besprechen\n\n📅 Erstes Meeting: {{meetingDate}}\n👤 Dein Account Manager: {{managerName}}\n\nBei Fragen erreichst du uns jederzeit.\n\nLiebe Grüße,\nDein Zylerio Team`,
+      bodyHtml: null,
+      category: 'onboarding',
+      variables: ['creatorName', 'meetingDate', 'managerName'],
+    },
+    {
+      id: -2,
+      name: t('aiAssistant.templateContentReviewName'),
+      subject: t('aiAssistant.templateContentReviewSubject'),
+      bodyText: `Hallo Team,\n\nder neue Content von {{creatorName}} steht zur Freigabe bereit.\n\n📝 Details:\n- Plattform: {{platform}}\n- Typ: {{contentType}}\n- Geplant für: {{scheduledDate}}\n\nBitte bis {{deadline}} reviewen und freigeben oder mit Kommentar ablehnen.\n\nLink zum Review-Portal: {{reviewLink}}\n\nDanke!`,
+      bodyHtml: null,
+      category: 'workflow',
+      variables: ['creatorName', 'platform', 'contentType', 'scheduledDate', 'deadline', 'reviewLink'],
+    },
+    {
+      id: -3,
+      name: t('aiAssistant.templatePayoutName'),
+      subject: t('aiAssistant.templatePayoutSubject'),
+      bodyText: `Hallo {{creatorName}},\n\ndeine monatliche Auszahlung wurde verarbeitet!\n\n💰 Betrag: €{{amount}}\n📅 Zeitraum: {{period}}\n🏦 Auszahlungsart: {{payoutMethod}}\n\nDie Überweisung erfolgt in 3-5 Werktagen.\n\nBei Fragen melde dich bei {{managerName}}.\n\nLiebe Grüße,\nDein Zylerio Team`,
+      bodyHtml: null,
+      category: 'finance',
+      variables: ['creatorName', 'amount', 'period', 'payoutMethod', 'managerName'],
+    },
+    {
+      id: -4,
+      name: t('aiAssistant.templateWeeklyStatsName'),
+      subject: t('aiAssistant.templateWeeklyStatsSubject'),
+      bodyText: `Hey {{creatorName}},\n\nhier sind deine Zahlen der Woche:\n\n📊 Performance:\n- Neue Fans: {{newFans}}\n- Messages gesendet: {{messagesSent}}\n- Einnahmen: €{{revenue}}\n- Conversion Rate: {{conversionRate}}%\n\n🚀 Tipp: {{weeklyTip}}\n\nWeiter so! 🙌\n\nDein Zylerio Team`,
+      bodyHtml: null,
+      category: 'analytics',
+      variables: ['creatorName', 'newFans', 'messagesSent', 'revenue', 'conversionRate', 'weeklyTip'],
+    },
+    {
+      id: -5,
+      name: t('aiAssistant.templateReminderName'),
+      subject: t('aiAssistant.templateReminderSubject'),
+      bodyText: `Hallo {{creatorName}},\n\nnur als freundliche Erinnerung: Morgen ist Content-Upload fällig!\n\n📅 Fällig: {{dueDate}}\n📝 Geplant: {{contentTitle}}\n📱 Plattform: {{platform}}\n\nBitte stelle sicher, dass der Content bis spätestens 22:00 Uhr im System ist.\n\nBei Fragen melde dich bei {{managerName}}.\n\nLiebe Grüße,\nDein Zylerio Team`,
+      bodyHtml: null,
+      category: 'reminder',
+      variables: ['creatorName', 'dueDate', 'contentTitle', 'platform', 'managerName'],
+    },
+    {
+      id: -6,
+      name: t('aiAssistant.templatePartnershipName'),
+      subject: t('aiAssistant.templatePartnershipSubject'),
+      bodyText: `Hallo {{creatorName}},\n\nwir haben eine spannende Kooperationsanfrage für dich erhalten!\n\n🏢 Brand: {{brandName}}\n💰 Angebot: €{{offerAmount}}\n📅 Laufzeit: {{duration}}\n📝 Brief: {{campaignBrief}}\n\nInteressiert? Antworte uns einfach auf diese Mail.\n\nLiebe Grüße,\nDein Zylerio Team`,
+      bodyHtml: null,
+      category: 'partnership',
+      variables: ['creatorName', 'brandName', 'offerAmount', 'duration', 'campaignBrief'],
+    },
+  ];
+
+  function combineTemplates(dbTemplates: Template[]): Template[] {
+    const dbNames = new Set(dbTemplates.map((t) => t.name));
+    const filteredDefaults = DEFAULT_EMAIL_TEMPLATES.filter((t) => !dbNames.has(t.name));
+    return [...filteredDefaults, ...dbTemplates];
+  }
+
+  function fillTemplate(template: Template, vars: Record<string, string>): { subject: string; body: string } {
+    let subject = template.subject;
+    let body = template.bodyText || '';
+    for (const [key, value] of Object.entries(vars)) {
+      const regex = new RegExp(`{{${key}}}`, 'g');
+      subject = subject.replace(regex, value);
+      body = body.replace(regex, value);
+    }
+    return { subject, body };
+  }
+
   const searchParams = useSearchParams();
   const urlTo = searchParams.get('to') || '';
   const urlSubject = searchParams.get('subject') || '';

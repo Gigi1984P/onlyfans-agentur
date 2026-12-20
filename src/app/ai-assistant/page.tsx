@@ -33,26 +33,6 @@ interface ChatTemplate {
   category: string;
 }
 
-const DEFAULT_TEMPLATES: ChatTemplate[] = [
-  // Begrüßung
-  { name: 'Warme Begrüßung', content: 'Hey Schönheit! 💕 Danke, dass du mir geschrieben hast! Wie geht es dir heute? 😊', category: 'Begrüßung' },
-  { name: 'VIP-Begrüßung', content: 'Hallo mein Liebling! 👑 So schön, von dir zu hören! Hast du etwas Besonderes erlebt?', category: 'Begrüßung' },
-  // Smalltalk
-  { name: 'Wie war dein Tag?', content: 'Wie war dein Tag heute? Erzähl mir alles! Ich liebe es, von dir zu hören 💕', category: 'Smalltalk' },
-  { name: 'Kompliment zurückgeben', content: 'Du bist immer so süß zu mir! 🥺💕 Das macht meinen Tag jedes Mal besser!', category: 'Smalltalk' },
-  { name: 'Gute Nacht', content: 'Gute Nacht, mein Schatz! 🌙 Träum süß von mir... und denk daran, was wir alles zusammen machen könnten 😏', category: 'Smalltalk' },
-  // Upsell
-  { name: 'PPV Teaser', content: 'Ich habe gerade etwas TOTAL Heißes aufgenommen... 🔥 Wenn du sehen willst, was ich unter diesem Outfit trage, schreib mir "JA" 😏💕', category: 'Upsell' },
-  { name: 'Exklusives Angebot', content: 'Für meine liebsten Fans habe ich gerade ein exklusives Paket zusammengestellt! 📸✨ Willst du als Erster sehen, was ich für dich vorbereitet habe?', category: 'Upsell' },
-  { name: 'Voice Message Upsell', content: 'Ich habe dir gerade eine süße Voice Message hinterlassen... 🎙️💕 Willst du hören, wie ich deinen Namen flüstere?', category: 'Upsell' },
-  // Abschied
-  { name: 'Sanfter Abschied', content: 'Ich muss jetzt leider los, mein Schatz! 💕 Aber ich denke die ganze Zeit an dich... Bis bald! 😘', category: 'Abschied' },
-  { name: 'Auf Wiedersehen mit Teaser', content: 'Ich gehe jetzt für heute, aber morgen habe ich eine Überraschung für dich! 🎁 Bleib gespannt, mein Liebling! 😏', category: 'Abschied' },
-  // Spezial
-  { name: 'Custom Request', content: 'Ich liebe es, wenn du mir sagst, was du dir wünscht! 💕 Erzähl mir deine geheimsten Fantasien und vielleicht erfülle ich dir einen Wunsch... 😏', category: 'Spezial' },
-  { name: 'Poll / Abstimmung', content: 'Hilf mir bei der Entscheidung! 📊 Welches Outfit soll ich als Nächstes tragen? A) Das rote Kleid 🔴 B) Die schwarze Lingerie ⚫ C) Gar nichts 😏', category: 'Spezial' },
-];
-
 interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
@@ -75,6 +55,26 @@ export default function AiAssistantPage() {
   const [selectedCreator, setSelectedCreator] = useState<number | null>(null);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeSession, setActiveSession] = useState<string | null>(null);
+
+  const DEFAULT_TEMPLATES: ChatTemplate[] = [
+    // Begrüßung
+    { name: t('aiAssistant.templateGreetingWarm'), content: 'Hey Schönheit! 💕 Danke, dass du mir geschrieben hast! Wie geht es dir heute? 😊', category: t('aiAssistant.categoryGreeting') },
+    { name: t('aiAssistant.templateGreetingVIP'), content: 'Hallo mein Liebling! 👑 So schön, von dir zu hören! Hast du etwas Besonderes erlebt?', category: t('aiAssistant.categoryGreeting') },
+    // Smalltalk
+    { name: t('aiAssistant.templateSmalltalkDay'), content: 'Wie war dein Tag heute? Erzähl mir alles! Ich liebe es, von dir zu hören 💕', category: t('aiAssistant.categorySmalltalk') },
+    { name: t('aiAssistant.templateSmalltalkCompliment'), content: 'Du bist immer so süß zu mir! 🥺💕 Das macht meinen Tag jedes Mal besser!', category: t('aiAssistant.categorySmalltalk') },
+    { name: t('aiAssistant.templateSmalltalkGoodnight'), content: 'Gute Nacht, mein Schatz! 🌙 Träum süß von mir... und denk daran, was wir alles zusammen machen könnten 😏', category: t('aiAssistant.categorySmalltalk') },
+    // Upsell
+    { name: t('aiAssistant.templateUpsellPPV'), content: 'Ich habe gerade etwas TOTAL Heißes aufgenommen... 🔥 Wenn du sehen willst, was ich unter diesem Outfit trage, schreib mir "JA" 😏💕', category: t('aiAssistant.categoryUpsell') },
+    { name: t('aiAssistant.templateUpsellExclusive'), content: 'Für meine liebsten Fans habe ich gerade ein exklusives Paket zusammengestellt! 📸✨ Willst du als Erster sehen, was ich für dich vorbereitet habe?', category: t('aiAssistant.categoryUpsell') },
+    { name: t('aiAssistant.templateUpsellVoice'), content: 'Ich habe dir gerade eine süße Voice Message hinterlassen... 🎙️💕 Willst du hören, wie ich deinen Namen flüstere?', category: t('aiAssistant.categoryUpsell') },
+    // Abschied
+    { name: t('aiAssistant.templateFarewellSoft'), content: 'Ich muss jetzt leider los, mein Schatz! 💕 Aber ich denke die ganze Zeit an dich... Bis bald! 😘', category: t('aiAssistant.categoryFarewell') },
+    { name: t('aiAssistant.templateFarewellTeaser'), content: 'Ich gehe jetzt für heute, aber morgen habe ich eine Überraschung für dich! 🎁 Bleib gespannt, mein Liebling! 😏', category: t('aiAssistant.categoryFarewell') },
+    // Spezial
+    { name: t('aiAssistant.templateSpecialCustom'), content: 'Ich liebe es, wenn du mir sagst, was du dir wünscht! 💕 Erzähl mir deine geheimsten Fantasien und vielleicht erfülle ich dir einen Wunsch... 😏', category: t('aiAssistant.categorySpecial') },
+    { name: t('aiAssistant.templateSpecialPoll'), content: 'Hilf mir bei der Entscheidung! 📊 Welches Outfit soll ich als Nächstes tragen? A) Das rote Kleid 🔴 B) Die schwarze Lingerie ⚫ C) Gar nichts 😏', category: t('aiAssistant.categorySpecial') },
+  ];
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
