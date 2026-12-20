@@ -145,9 +145,9 @@ export default function TasksBoardPage() {
     <div>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4">
-        <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           <KanbanSquare className="w-6 h-6 text-pink-500" />
-          Content Pipeline
+          {t('common.contentPipeline')}
         </h1>
         {canManage && (
           <button
@@ -155,7 +155,7 @@ export default function TasksBoardPage() {
             className="px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm transition-colors flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
-            Neuer Eintrag
+            {t('common.newEntry')}
           </button>
         )}
       </div>
@@ -186,7 +186,7 @@ export default function TasksBoardPage() {
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-64 text-gray-500">
             <TrendingUp className="w-12 h-12 mb-4 opacity-30" />
-            <p className="text-lg font-medium">Pipeline ist leer</p>
+            <p className="text-lg font-medium">{t('common.pipelineEmpty')}</p>
             <p className="text-sm mt-1">Erstelle deinen ersten Content-Eintrag im Kalender.</p>
           </div>
         ) : (
@@ -253,7 +253,7 @@ export default function TasksBoardPage() {
                         <div className="flex items-center justify-between text-xs text-gray-500">
                           <span className="flex items-center gap-1">
                             <UsersIcon className="w-3 h-3" />
-                            {item.creatorName || 'Unbekannt'}
+                            {item.creatorName || t('common.notAssigned')}
                           </span>
                           <span className="text-[10px] uppercase tracking-wider text-gray-600">
                             #{item.id}
@@ -262,7 +262,7 @@ export default function TasksBoardPage() {
                       </div>
                     ))}
                     {colItems.length === 0 && (
-                      <div className="text-center text-gray-600 text-sm py-8 italic">Leer</div>
+                      <div className="text-center text-gray-600 text-sm py-8 italic">{t('common.empty')}</div>
                     )}
                   </div>
                 </div>

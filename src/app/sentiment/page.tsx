@@ -46,7 +46,7 @@ export default function SentimentPage() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Brain className="w-6 h-6 text-pink-500" /> Sentiment Analysis
+          <Brain className="w-6 h-6 text-pink-500" /> {t('common.sentimentAnalysis')}
         </h1>
         <button
           onClick={analyze}
@@ -69,10 +69,10 @@ export default function SentimentPage() {
           <thead className="bg-gray-800/50">
             <tr>
               <th className="text-left px-4 py-3 text-gray-400">{t('common.fan')}</th>
-              <th className="text-right px-4 py-3 text-gray-400">Spend</th>
-              <th className="text-right px-4 py-3 text-gray-400">Engagement</th>
-              <th className="text-right px-4 py-3 text-gray-400">Sentiment</th>
-              <th className="text-left px-4 py-3 text-gray-400">Risk</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.spend')}</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.engagement')}</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.sentiment')}</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.risk')}</th>
               <th className="text-left px-4 py-3 text-gray-400">{t('common.tags')}</th>
             </tr>
           </thead>

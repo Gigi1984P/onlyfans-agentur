@@ -55,8 +55,8 @@ export default function QuotaPage() {
           <Gauge className="w-6 h-6 text-cyan-500" />
         </div>
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Usage Quota</h1>
-          <p className="text-sm text-gray-400">Deine aktuelle Nutzung vs. Limits</p>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('common.usageQuota')}</h1>
+          <p className="text-sm text-gray-400">{t('common.currentUsage')}</p>
         </div>
       </div>
 
@@ -86,19 +86,19 @@ export default function QuotaPage() {
                 />
               </div>
               {getPercent(item.used, item.max) >= 90 && (
-                <p className="text-xs text-amber-400 mt-2">⚠️ Limit fast erreicht</p>
+                <p className="text-xs text-amber-400 mt-2">⚠️ {t('common.limitAlmostReached')}</p>
               )}
             </div>
           ))}
 
           <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-5 text-center">
-            <p className="text-gray-400 mb-3">Brauchst du mehr Limits?</p>
+            <p className="text-gray-400 mb-3">{t('common.needMoreLimits')}</p>
             <a
               href="/settings"
               className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
             >
               <Zap className="h-4 w-4" />
-              Upgrade Plan
+              {t('common.upgradePlan')}
             </a>
           </div>
         </div>

@@ -499,7 +499,7 @@ export default function EmailPage() {
                   </div>
                   {(selectedEmail.openCount || 0) > 0 && (
                     <span className="flex items-center gap-1 text-xs text-green-400">
-                      <span className="h-2 w-2 rounded-full bg-green-500" /> Opened
+                      <span className="h-2 w-2 rounded-full bg-green-500" /> {t('common.opened')}
                     </span>
                   )}
                 </div>

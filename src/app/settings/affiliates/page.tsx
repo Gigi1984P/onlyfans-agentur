@@ -51,7 +51,7 @@ export default function AffiliatesPage() {
 
   const copyLink = (code: string) => {
     navigator.clipboard.writeText(`${window.location.origin}/sign-up?ref=${code}`);
-    toast.success('Link kopiert');
+    toast.success(t('common.linkCopied'));
   };
 
   return (
@@ -75,10 +75,10 @@ export default function AffiliatesPage() {
         <table className="w-full text-sm">
           <thead className="bg-gray-800/50">
             <tr>
-              <th className="text-left px-4 py-3 text-gray-400">Code</th>
-              <th className="text-left px-4 py-3 text-gray-400">Provision</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.code')}</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.commission')}</th>
               <th className="text-left px-4 py-3 text-gray-400">{t('common.status')}</th>
-              <th className="text-right px-4 py-3 text-gray-400">Link</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.link')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800">
@@ -93,7 +93,7 @@ export default function AffiliatesPage() {
                 </td>
                 <td className="px-4 py-3 text-right">
                   <button onClick={() => copyLink(a.code)} className="text-gray-400 hover:text-white flex items-center gap-1 ml-auto">
-                    <Copy className="w-4 h-4" /> Kopieren
+                    <Copy className="w-4 h-4" /> {t('common.copy')}
                   </button>
                 </td>
               </tr>

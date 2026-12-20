@@ -92,11 +92,11 @@ export default function ReportsPage() {
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <FileText className="w-6 h-6 text-pink-500" /> Reports &amp; Analytics
+          <FileText className="w-6 h-6 text-pink-500" /> {t('common.reportsAndAnalytics')}
         </h1>
         <div className="flex gap-2">
-          <button onClick={() => generateReport('weekly')} className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm transition-colors">Weekly generieren</button>
-          <button onClick={() => generateReport('monthly')} className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors">Monthly generieren</button>
+          <button onClick={() => generateReport('weekly')} className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm transition-colors">{t('common.generateWeekly')}</button>
+          <button onClick={() => generateReport('monthly')} className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors">{t('common.generateMonthly')}</button>
         </div>
       </div>
 
@@ -176,15 +176,15 @@ export default function ReportsPage() {
       {/* Reports Table */}
       <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
         <div className="px-4 py-3 border-b border-gray-800">
-          <h2 className="font-semibold text-gray-300">Generierte Reports</h2>
+          <h2 className="font-semibold text-gray-300">{t('common.generatedReports')}</h2>
         </div>
         <table className="w-full text-sm">
           <thead className="bg-gray-800/50">
             <tr>
-              <th className="text-left px-4 py-3 text-gray-400">Typ</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.type')}</th>
               <th className="text-left px-4 py-3 text-gray-400">{t('common.status')}</th>
-              <th className="text-right px-4 py-3 text-gray-400">Zeitraum</th>
-              <th className="text-right px-4 py-3 text-gray-400">Erstellt</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.period')}</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.created')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800">

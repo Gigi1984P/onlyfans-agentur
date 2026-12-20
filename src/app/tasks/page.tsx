@@ -363,7 +363,7 @@ export default function TasksPage() {
                 disabled={!canManage && role !== 'agency_operator'}
                 className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <option value="">Nicht zugewiesen</option>
+                <option value="">{t('common.notAssigned')}</option>
                 {teamMembers.map((member) => (
                   <option key={member.id} value={member.id}>{member.name || 'Unbekannt'}</option>
                 ))}

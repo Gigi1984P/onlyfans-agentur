@@ -143,7 +143,7 @@ export default function ApiKeysPage() {
         </div>
         <p className="text-sm text-gray-400 mb-4">
           {t('common.apiKeysDesc')}
-          Alle Endpunkte erwarten einen <code className="bg-gray-800 px-1 py-0.5 rounded text-xs">Authorization: Bearer &lt;token&gt;</code> Header.
+          {t('apiKeys.apiDocsDesc')}
         </p>
 
         <div className="space-y-4">
@@ -171,7 +171,7 @@ console.log(data.data);`}</pre>
             <p className="text-xs font-medium text-gray-400 mb-2">{t('common.availablePermissions')}</p>
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div className="text-gray-300"><code>creators:read</code> – {t('settings.creatorsData')}</div>
-              <div className="text-gray-300"><code>analytics:read</code> – Analytics/Stats</div>
+              <div className="text-gray-300"><code>analytics:read</code> – {t('apiKeys.analyticsStats')}</div>
               <div className="text-gray-300"><code>calendar:read</code> – {t('settings.contentCalendar')}</div>
               <div className="text-gray-300"><code>full:read</code> – {t('settings.allReadEndpoints')}</div>
             </div>
@@ -183,12 +183,12 @@ console.log(data.data);`}</pre>
               <div className="flex items-center gap-2">
                 <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-mono">GET</span>
                 <span className="font-mono text-gray-300">/api/public/creators</span>
-                <span className="text-gray-500">– Liste aller Creator</span>
+                <span className="text-gray-500">– {t('apiKeys.allCreators')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-mono">GET</span>
                 <span className="font-mono text-gray-300">/api/public/creators?limit=25&offset=0</span>
-                <span className="text-gray-500">– Mit Pagination</span>
+                <span className="text-gray-500">– {t('apiKeys.withPagination')}</span>
               </div>
             </div>
           </div>
@@ -213,10 +213,10 @@ console.log(data.data);`}</pre>
                 onChange={(e) => setFormData({ ...formData, permissions: [e.target.value] })}
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
               >
-                <option value="creators:read">Creators lesen</option>
-                <option value="analytics:read">Analytics lesen</option>
-                <option value="calendar:read">Calendar lesen</option>
-                <option value="full:read">Alles lesen</option>
+                <option value="creators:read">{t('apiKeys.readCreators')}</option>
+                <option value="analytics:read">{t('apiKeys.readAnalytics')}</option>
+                <option value="calendar:read">{t('apiKeys.readCalendar')}</option>
+                <option value="full:read">{t('apiKeys.readAll')}</option>
               </select>
               <button type="submit" className="w-full py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">{t('common.create')}</button>
               <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">{t('common.cancel')}</button>

@@ -246,9 +246,9 @@ export default function CalendarPage() {
     <div>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4">
-        <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           <CalendarDays className="w-6 h-6 text-pink-500" />
-          Content Kalender
+          {t('common.contentCalendar')}
         </h1>
         <div className="flex items-center gap-2">
           {canManage && (
@@ -256,7 +256,7 @@ export default function CalendarPage() {
               onClick={() => setImportModalOpen(true)}
               className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm transition-colors flex items-center gap-2"
             >
-              <FileSpreadsheet className="w-4 h-4" />
+              <FileSpreadsheet className="w-4 h-4" /> {t('common.import')}
               Import
             </button>
           )}
@@ -281,7 +281,7 @@ export default function CalendarPage() {
           </button>
           <button onClick={navigateToday} className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm transition-colors flex items-center gap-2">
             <Clock className="w-4 h-4" />
-            Heute
+            {t('common.today')}
           </button>
           <button onClick={navigateNext} className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 transition-colors">
             <ChevronRight className="w-5 h-5" />

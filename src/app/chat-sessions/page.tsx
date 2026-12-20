@@ -252,8 +252,8 @@ export default function ChatSessionsPage() {
     <div>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Chat Sessions</h1>
-          <p className="text-sm text-gray-400 mt-1">Verwalte alle Chat-Sessions und Performance-Daten.</p>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('common.chatSessions')}</h1>
+          <p className="text-sm text-gray-400 mt-1">{t('common.chatSessionsDesc')}</p>
         </div>
         <div className="flex gap-2">
           <Link
@@ -261,14 +261,14 @@ export default function ChatSessionsPage() {
             className="flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg text-sm transition-colors"
           >
             <Filter className="w-4 h-4" />
-            Performance
+            {t('common.performance')}
           </Link>
           <button
             onClick={openCreateModal}
             className="flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
           >
             <Plus className="w-4 h-4" />
-            Neue Session
+            {t('common.newSession')}
           </button>
         </div>
       </div>
@@ -281,7 +281,7 @@ export default function ChatSessionsPage() {
             onChange={(e) => { setFilterCreator(e.target.value); setPagination(p => ({ ...p, page: 1 })); }}
             className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
           >
-            <option value="">Alle Creator</option>
+            <option value="">{t('common.allCreators')}</option>
             {creators.map((c) => (
               <option key={c.id} value={c.id}>{c.displayName}</option>
             ))}
@@ -301,10 +301,10 @@ export default function ChatSessionsPage() {
             onChange={(e) => { setFilterDays(e.target.value); setPagination(p => ({ ...p, page: 1 })); }}
             className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
           >
-            <option value="">Alle Zeiten</option>
-            <option value="7">Letzte 7 Tage</option>
-            <option value="30">Letzte 30 Tage</option>
-            <option value="90">Letzte 90 Tage</option>
+            <option value="">{t('common.allTimes')}</option>
+            <option value="7">{t('common.last7Days')}</option>
+            <option value="30">{t('common.last30Days')}</option>
+            <option value="90">{t('common.last90Days')}</option>
           </select>
         </div>
       </div>
@@ -320,8 +320,8 @@ export default function ChatSessionsPage() {
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.operator')}</th>
                 <th className="text-center px-4 py-3 text-gray-400 font-medium">{t('common.status')}</th>
                 <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('common.messages')}</th>
-                <th className="text-right px-4 py-3 text-gray-400 font-medium">Revenue</th>
-                <th className="text-right px-4 py-3 text-gray-400 font-medium">Response</th>
+                <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('common.revenue')}</th>
+                <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('common.response')}</th>
                 <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('common.actions')}</th>
               </tr>
             </thead>
@@ -333,7 +333,7 @@ export default function ChatSessionsPage() {
               ) : sessions.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-4 py-8 text-center text-gray-400">
-                    Keine Chat-Sessions gefunden.
+                    {t('common.noChatSessionsFound')}
                   </td>
                 </tr>
               ) : (
@@ -359,7 +359,7 @@ export default function ChatSessionsPage() {
                         <button
                           onClick={() => openAiModal(s)}
                           className="p-1.5 text-gray-400 hover:text-pink-400 hover:bg-pink-500/10 rounded transition-colors"
-                          title="AI Autopilot"
+                          title={t('common.aiAutopilot')}
                         >
                           <Sparkles className="w-4 h-4" />
                         </button>
@@ -445,7 +445,7 @@ export default function ChatSessionsPage() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Fan-Identifier *</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('common.fanIdentifier')} *</label>
                 <input
                   type="text"
                   value={formData.fanIdentifier}
@@ -483,7 +483,7 @@ export default function ChatSessionsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Revenue (€)</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.revenueEuro')}</label>
                   <input
                     type="number"
                     step="0.01"
@@ -493,7 +493,7 @@ export default function ChatSessionsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Ø Response-Zeit (s)</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.avgResponseTime')}</label>
                   <input
                     type="number"
                     value={formData.avgResponseTime}
@@ -514,7 +514,7 @@ export default function ChatSessionsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Beendet</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.ended')}</label>
                   <input
                     type="datetime-local"
                     value={formData.endedAt}
@@ -544,7 +544,7 @@ export default function ChatSessionsPage() {
               <div>
                 <h2 className="text-lg font-semibold flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-pink-500" />
-                  AI Autopilot
+                  {t('common.aiAutopilot')}
                 </h2>
                 <p className="text-sm text-gray-400">
                   Fan: {aiSession.fanIdentifier} · Creator: {aiSession.creatorName || `Creator #${aiSession.creatorId}`}
@@ -560,7 +560,7 @@ export default function ChatSessionsPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Nachricht des Fans</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('common.fanMessage')}</label>
                 <textarea
                   value={fanMessage}
                   onChange={(e) => setFanMessage(e.target.value)}
@@ -572,7 +572,7 @@ export default function ChatSessionsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Creator Kontext</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.creatorContext')}</label>
                   <input
                     type="text"
                     value={creatorContext}
@@ -582,16 +582,16 @@ export default function ChatSessionsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Tonfall</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.tone')}</label>
                   <select
                     value={aiTone}
                     onChange={(e) => setAiTone(e.target.value)}
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
                   >
-                    <option value="flirty">Flirty & Spielerisch</option>
-                    <option value="friendly">Freundlich & Warm</option>
-                    <option value="professional">Professionell</option>
-                    <option value="dominant">Dominant & Teasing</option>
+                    <option value="flirty">{t('common.flirtyPlayful')}</option>
+                    <option value="friendly">{t('common.friendlyWarm')}</option>
+                    <option value="professional">{t('common.professional')}</option>
+                    <option value="dominant">{t('common.dominantTeasing')}</option>
                   </select>
                 </div>
               </div>
