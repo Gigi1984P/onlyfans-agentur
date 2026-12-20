@@ -2,18 +2,20 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
 import { useUser } from '@clerk/nextjs';
+import { useI18n } from '@/lib/i18n/provider';
 
 export function PublicHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isSignedIn } = useUser();
+  const { t, lang, setLang } = useI18n();
 
   const navLinks = [
-    { label: 'Features', href: '/#features' },
-    { label: 'Preise', href: '/pricing' },
-    { label: 'Demo buchen', href: '/demo' },
-    { label: isSignedIn ? 'Dashboard' : 'Login', href: isSignedIn ? '/dashboard' : '/sign-in' },
+    { label: t('landing.navFeatures'), href: '/#features' },
+    { label: t('landing.navPricing'), href: '/pricing' },
+    { label: t('landing.navDemo'), href: '/demo' },
+    { label: isSignedIn ? t('landing.navDashboard') : t('landing.navLogin'), href: isSignedIn ? '/dashboard' : '/sign-in' },
   ];
 
   return (
@@ -39,17 +41,25 @@ export function PublicHeader() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
+          <button
+            onClick={() => setLang(lang === 'de' ? 'en' : 'de')}
+            className="flex items-center gap-1.5 rounded-lg border border-gray-700 px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 transition-colors"
+            title={lang === 'de' ? 'Switch to English' : 'Zu Deutsch wechseln'}
+          >
+            <Globe className="w-4 h-4" />
+            <span className="uppercase">{lang}</span>
+          </button>
           <Link
             href="/demo"
             className="rounded-lg bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 transition-colors"
           >
-            Demo buchen
+            {t('landing.navDemo')}
           </Link>
           <Link
             href={isSignedIn ? '/dashboard' : '/sign-in'}
             className="text-sm text-gray-400 transition-colors hover:text-white px-3 py-2"
           >
-            {isSignedIn ? 'Dashboard' : 'Anmelden'}
+            {isSignedIn ? t('landing.navDashboard') : t('landing.navLogin')}
           </Link>
         </div>
 
@@ -80,16 +90,23 @@ export function PublicHeader() {
               href="/demo"
               className="rounded-lg bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 transition-colors text-center mt-2"
             >
-              Demo buchen
+              {t('landing.navDemo')}
             </Link>
             {!isSignedIn && (
               <Link
                 href="/sign-up"
                 className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 transition-colors text-center"
               >
-                Kostenlos testen
+                {t('landing.navFreeTrial')}
               </Link>
             )}
+            <button
+              onClick={() => setLang(lang === 'de' ? 'en' : 'de')}
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-gray-700 px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 transition-colors"
+            >
+              <Globe className="w-4 h-4" />
+              <span className="uppercase">{lang}</span>
+            </button>
           </nav>
         </div>
       )}
