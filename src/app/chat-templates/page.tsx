@@ -19,6 +19,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { useAuthRole } from '@/hooks/use-auth-role';
+import { useI18n } from '@/lib/i18n/provider';
 import { Pagination } from '@/components/ui/pagination';
 
 interface ChatTemplate {
@@ -165,6 +166,7 @@ const DEFAULT_TEMPLATE_CATEGORIES = {
 };
 
 export default function ChatTemplatesPage() {
+  const { t } = useI18n();
   const [templates, setTemplates] = useState<ChatTemplate[]>([]);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState<PaginatedTemplates['pagination'] | null>(null);
@@ -192,7 +194,7 @@ export default function ChatTemplatesPage() {
       setPagination(data.pagination);
       setPage(pageNum);
     } catch {
-      toast.error('Fehler beim Laden der Templates');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -222,10 +224,10 @@ export default function ChatTemplatesPage() {
     try {
       const res = await fetch(`/api/chat-templates?id=${deletingId}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete');
-      toast.success('Template gelöscht');
+      toast.success(t('chatTemplates.deleted'));
       fetchTemplates(page);
     } catch {
-      toast.error('Fehler beim Löschen');
+      toast.error(t('errors.deleteError'));
     }
   };
 
@@ -235,7 +237,7 @@ export default function ChatTemplatesPage() {
 
   const handleCopy = (content: string, id?: string) => {
     navigator.clipboard.writeText(content);
-    toast.success('In Zwischenablage kopiert');
+    toast.success(t('chatTemplates.copied'));
     if (id) {
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 2000);
@@ -285,7 +287,7 @@ export default function ChatTemplatesPage() {
       });
 
       if (!res.ok) throw new Error('Failed to save');
-      toast.success(editingTemplate ? 'Template aktualisiert' : 'Template erstellt');
+      toast.success(editingTemplate ? t('chatTemplates.updated') : t('chatTemplates.created'));
       modal.close();
       fetchTemplates(page);
     } catch {
@@ -305,7 +307,7 @@ export default function ChatTemplatesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Chat Templates</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('chatTemplates.title')}</h1>
           <p className="text-gray-400 mt-1">Vorgefertigte Antworten für schnelles Chatten</p>
         </div>
         {canManage && (
@@ -338,7 +340,7 @@ export default function ChatTemplatesPage() {
             onChange={(e) => setActiveCategory(e.target.value || null)}
             className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2.5 text-white focus:border-pink-500 focus:outline-none"
           >
-            <option value="">Alle Kategorien</option>
+            <option value="">{t('chatTemplates.allCategories')}</option>
             {allCategories.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}
@@ -531,13 +533,13 @@ export default function ChatTemplatesPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Kategorie</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">{t('chatTemplates.category')}</label>
             <select
               name="category"
               defaultValue={editingTemplate?.category || ''}
               className="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-white focus:border-pink-500 focus:outline-none"
             >
-              <option value="">Keine Kategorie</option>
+              <option value="">{t('chatTemplates.noCategory')}</option>
               {Object.entries(DEFAULT_TEMPLATE_CATEGORIES).map(([key, cat]) => (
                 <option key={key} value={cat.label}>
                   {cat.label}
@@ -547,7 +549,7 @@ export default function ChatTemplatesPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Inhalt *</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">{t('chatTemplates.content')} *</label>
             <textarea
               name="content"
               rows={6}

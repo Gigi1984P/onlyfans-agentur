@@ -55,7 +55,7 @@ export default function CalendarPage() {
       const data = await res.json();
       setEvents(data.data || []);
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -73,7 +73,7 @@ export default function CalendarPage() {
         initSchedule(calendarjs);
       } catch (err) {
         console.error('CalendarJS load error:', err);
-        toast.error('CalendarJS konnte nicht geladen werden');
+        toast.error(t('errors.loadError'));
       }
     };
 
@@ -114,7 +114,7 @@ export default function CalendarPage() {
         handleDeleteFromSchedule(evt);
       },
       ondblclick: (self: any, evt: any) => {
-        toast.info(`${evt.title}: ${evt.description || 'Keine Beschreibung'}`);
+        toast.info(`${evt.title}: ${evt.description || t('calendar.noDescription')}`);
       },
     });
 
@@ -168,7 +168,7 @@ export default function CalendarPage() {
         }),
       });
       if (!res.ok) throw new Error('Failed');
-      toast.success('Event erstellt');
+      toast.success(t('calendar.eventCreated'));
       fetchEvents();
     } catch {
       toast.error('Fehler beim Erstellen');
@@ -188,7 +188,7 @@ export default function CalendarPage() {
         }),
       });
       if (!res.ok) throw new Error('Failed');
-      toast.success('Event aktualisiert');
+      toast.success(t('calendar.eventUpdated'));
       fetchEvents();
     } catch {
       toast.error('Fehler beim Aktualisieren');
@@ -199,10 +199,10 @@ export default function CalendarPage() {
     try {
       const res = await fetch(`/api/calendar?id=${evt.guid}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed');
-      toast.success('Event gelöscht');
+      toast.success(t('calendar.eventDeleted'));
       fetchEvents();
     } catch {
-      toast.error('Fehler beim Löschen');
+      toast.error(t('errors.deleteError'));
     }
   };
 
@@ -301,7 +301,7 @@ export default function CalendarPage() {
                 : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700'
             }`}
           >
-            {type === 'week' ? 'Woche' : type === 'day' ? 'Tag' : 'Werktage'}
+            {type === 'week' ? t('calendar.week') : type === 'day' ? t('calendar.day') : t('calendar.weekdays')}
           </button>
         ))}
       </div>
@@ -335,12 +335,12 @@ export default function CalendarPage() {
         onClose={() => setImportModalOpen(false)}
         title="Content importieren"
         columns={[
-          { key: 'title', label: 'Titel', required: true },
-          { key: 'description', label: 'Beschreibung' },
-          { key: 'scheduledFor', label: 'Datum (YYYY-MM-DD HH:MM)', required: true },
-          { key: 'platform', label: 'Plattform', defaultValue: 'onlyfans' },
+          { key: 'title', label: t('tasks.titleField'), required: true },
+          { key: 'description', label: t('tasks.description') },
+          { key: 'scheduledFor', label: t('calendar.dateTime'), required: true },
+          { key: 'platform', label: t('calendar.platform'), defaultValue: 'onlyfans' },
           { key: 'creatorId', label: 'Creator ID', required: true },
-          { key: 'status', label: 'Status', defaultValue: 'idea' },
+          { key: 'status', label: t('common.status'), defaultValue: 'idea' },
         ]}
         apiEndpoint="/api/calendar/bulk"
         onSuccess={() => fetchEvents()}

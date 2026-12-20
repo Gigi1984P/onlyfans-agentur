@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Key, Plus, Trash2, Copy, Check } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface ApiKey {
   id: number;
@@ -16,6 +17,7 @@ interface ApiKey {
 }
 
 export default function ApiKeysPage() {
+  const { t } = useI18n();
   const [apiKeys, setApiKeys] = useState<ApiKey[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -31,7 +33,7 @@ export default function ApiKeysPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setApiKeys(data.apiKeys || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.loadError')); }
     finally { setLoading(false); }
   };
 
@@ -46,7 +48,7 @@ export default function ApiKeysPage() {
       const data = await res.json();
       setNewKey(data.apiKey.key);
       fetchKeys();
-    } catch { toast.error('Fehler beim Erstellen'); }
+    } catch { toast.error(t('errors.saveError')); }
   };
 
   const toggleKey = async (id: number, isActive: boolean) => {
@@ -57,15 +59,15 @@ export default function ApiKeysPage() {
         body: JSON.stringify({ id, isActive: !isActive }),
       });
       fetchKeys();
-    } catch { toast.error('Fehler'); }
+    } catch { toast.error(t('errors.updateError')); }
   };
 
   const deleteKey = async (id: number) => {
-    if (!confirm('Löschen?')) return;
+    if (!confirm(t('apiKeys.deleteConfirm'))) return;
     try {
       await fetch(`/api/api-keys?id=${id}`, { method: 'DELETE' });
       fetchKeys();
-    } catch { toast.error('Fehler beim Löschen'); }
+    } catch { toast.error(t('errors.deleteError')); }
   };
 
   const copyKey = (key: string) => {
@@ -78,16 +80,16 @@ export default function ApiKeysPage() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Key className="w-6 h-6 text-pink-500" /> API Keys
+          <Key className="w-6 h-6 text-pink-500" /> {t('apiKeys.title')}
         </h1>
         <button onClick={() => { setShowModal(true); setNewKey(''); }} className="flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm">
-          <Plus className="w-4 h-4" /> Neuer Key
+          <Plus className="w-4 h-4" /> {t('apiKeys.newKey')}
         </button>
       </div>
 
       {newKey && (
         <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4 mb-6">
-          <p className="text-sm text-green-400 mb-2">✅ API Key erstellt. Kopiere ihn jetzt – er wird nicht mehr angezeigt!</p>
+          <p className="text-sm text-green-400 mb-2">✅ {t('apiKeys.keyCreated')}</p>
           <div className="flex items-center gap-2 bg-gray-800 rounded-lg px-3 py-2">
             <code className="text-sm font-mono flex-1">{newKey}</code>
             <button onClick={() => copyKey(newKey)} className="p-1.5 text-gray-400 hover:text-white">
@@ -101,11 +103,11 @@ export default function ApiKeysPage() {
         <table className="w-full text-sm">
           <thead className="bg-gray-800/50">
             <tr>
-              <th className="text-left px-4 py-3 text-gray-400">Name</th>
-              <th className="text-left px-4 py-3 text-gray-400">Key</th>
-              <th className="text-left px-4 py-3 text-gray-400">Berechtigungen</th>
-              <th className="text-left px-4 py-3 text-gray-400">Status</th>
-              <th className="text-right px-4 py-3 text-gray-400">Aktionen</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('apiKeys.name')}</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('apiKeys.key')}</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('apiKeys.permissions')}</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.status')}</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.actions')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800">
@@ -119,7 +121,7 @@ export default function ApiKeysPage() {
                     onClick={() => toggleKey(k.id, k.isActive)}
                     className={`text-xs px-2 py-1 rounded-full ${k.isActive ? 'bg-green-500/10 text-green-500' : 'bg-gray-700 text-gray-400'}`}
                   >
-                    {k.isActive ? 'Aktiv' : 'Inaktiv'}
+                    {k.isActive ? t('common.active') : t('common.inactive')}
                   </button>
                 </td>
                 <td className="px-4 py-3 text-right">
