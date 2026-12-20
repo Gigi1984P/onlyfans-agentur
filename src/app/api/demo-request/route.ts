@@ -53,8 +53,8 @@ export async function POST(req: NextRequest) {
       await resend.emails.send({
         from: 'Zylerio <noreply@zylerio.de>',
         to: email,
-        subject: scheduledAt ? 'Dein Demo-Termin ist bestätigt' : 'Deine Demo-Anfrage bei Zylerio',
-        html: `<!DOCTYPE html><html><head><style>body{font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;}h2{color:#ec4899;}.box{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin:20px 0;}</style></head><body><h2>Hallo ${name},</h2><p>vielen Dank für deine Demo-Anfrage.</p>${scheduledAt ? `<div class="box"><p style="margin:0;font-weight:600;">Dein Termin ist bestätigt:</p><p style="margin:8px 0 0;font-size:18px;color:#ec4899;">${formattedDate}</p></div><p>Wir melden uns bei dir mit dem Video-Call-Link.</p>` : `<p>Wir melden uns innerhalb von 24 Stunden bei dir, um einen Termin zu vereinbaren.</p>`}<p>Bei Fragen erreichst du uns unter <a href="mailto:info@gianluigi-plantone.de">info@gianluigi-plantone.de</a>.</p><p>Beste Grüße,<br/>Das Zylerio Team</p></body></html>`,
+        subject: scheduledAt ? 'Your demo appointment is confirmed' : 'Deine Demo-Anfrage bei Zylerio',
+        html: `<!DOCTYPE html><html><head><style>body{font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;}h2{color:#ec4899;}.box{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin:20px 0;}</style></head><body><h2>Hello ${name},</h2><p>thank you for your demo request.</p>${scheduledAt ? `<div class="box"><p style="margin:0;font-weight:600;">Your appointment is confirmed:</p><p style="margin:8px 0 0;font-size:18px;color:#ec4899;">${formattedDate}</p></div><p>We will contact you with the video call link.</p>` : `<p>We will contact you within 24 hours to schedule an appointment.</p>`}<p>For questions, contact us at <a href="mailto:info@gianluigi-plantone.de">info@gianluigi-plantone.de</a>.</p><p>Best regards,<br/>The Zylerio Team</p></body></html>`,
       });
     } catch (emailErr) {
       console.error('Demo e-mail failed (non-fatal):', emailErr);

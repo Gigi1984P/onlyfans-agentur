@@ -32,7 +32,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const creatorId = Number(id);
 
     if (Number.isNaN(creatorId)) {
-      return NextResponse.json({ error: 'Ungültige Creator-ID' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid creator ID' }, { status: 400 });
     }
 
     // Prüfe, ob Creator existiert und zum Tenant gehört
@@ -51,8 +51,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     timelineEvents.push({
       id: `creator-${creatorId}`,
       type: 'creator_created',
-      title: 'Creator hinzugefügt',
-      description: `${creator.displayName} wurde der Agentur hinzugefügt.`,
+      title: 'Creator added',
+      description: `${creator.displayName} has been added to the agency.`,
       date: creator.createdAt!.toISOString(),
       color: '#10b981',
       icon: 'user-plus',
@@ -140,7 +140,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         id: `activity-${activity.id}`,
         type: 'activity',
         title: activity.action.replace(/_/g, ' '),
-        description: activity.targetName || 'Aktivität',
+        description: activity.targetName || 'Activity',
         date: activity.createdAt!.toISOString(),
         color: '#8b5cf6',
         icon: 'activity',
@@ -158,7 +158,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const hasPayout = payoutItems.some((p) => p.status === 'paid');
 
     const onboardingFunnel = [
-      { name: 'Hinzugefügt', value: 1, color: '#6b7280' },
+      { name: 'Added', value: 1, color: '#6b7280' },
       { name: 'Vertrag erstellt', value: hasContractCreated ? 1 : 0, color: '#3b82f6' },
       { name: 'Vertrag unterschrieben', value: hasContractSigned ? 1 : 0, color: '#8b5cf6' },
       { name: 'Erster Post', value: hasContentPosted ? 1 : 0, color: '#ec4899' },

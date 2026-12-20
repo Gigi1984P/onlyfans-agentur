@@ -60,7 +60,7 @@ export async function GET(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Tasks erstellen
+// Only agency_admin and agency_manager can create tasks
 export async function POST(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
 
     const validPriorities = ['low', 'medium', 'high'];
     if (body.priority && !validPriorities.includes(body.priority)) {
-      return NextResponse.json({ error: 'Ungültige Priorität. Erlaubt: low, medium, high' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid priority. Allowed: low, medium, high' }, { status: 400 });
     }
 
     const [task] = await db.insert(tasks).values({
@@ -240,6 +240,6 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen des Tasks' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete task' }, { status: 500 });
   }
 }

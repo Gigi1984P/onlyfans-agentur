@@ -162,7 +162,7 @@ export async function PUT(req: Request) {
   }
 }
 
-// DELETE: Chat-Session löschen
+// DELETE: Delete chat session
 export async function DELETE(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -183,6 +183,6 @@ export async function DELETE(req: Request) {
     await db.delete(chatSessions).where(eq(chatSessions.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen der Chat-Session' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete chat session' }, { status: 500 });
   }
 }

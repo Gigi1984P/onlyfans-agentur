@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     if (col.length === 0) {
       await sql`ALTER TABLE tenants ADD COLUMN custom_domain VARCHAR(255) UNIQUE`;
       await sql.end();
-      return NextResponse.json({ success: true, message: 'custom_domain Spalte hinzugefügt' });
+      return NextResponse.json({ success: true, message: 'custom_domain column added' });
     }
 
     await sql.end();

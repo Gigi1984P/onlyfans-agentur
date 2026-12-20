@@ -100,6 +100,6 @@ export async function DELETE(req: Request) {
     await db.delete(apiKeys).where(eq(apiKeys.id, Number(id)));
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete' }, { status: 500 });
   }
 }

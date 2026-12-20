@@ -42,7 +42,7 @@ export async function GET(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Creator erstellen
+// Only agency_admin and agency_manager can create creators
 export async function POST(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -105,8 +105,8 @@ export async function POST(req: Request) {
     });
     await createNotification(tenantId, {
       type: 'creator',
-      title: 'Neuer Creator hinzugefügt',
-      message: `Creator "${creator.displayName}" wurde der Agentur hinzugefügt.`,
+      title: 'New creator added',
+      message: `Creator "${creator.displayName}" has been added to the agency.`,
       link: '/creators',
     });
 
@@ -116,7 +116,7 @@ export async function POST(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Creator aktualisieren
+// Only agency_admin and agency_manager can update creators
 export async function PUT(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -171,7 +171,7 @@ export async function PUT(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Creator löschen
+// Only agency_admin and agency_manager can delete creators
 export async function DELETE(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -207,6 +207,6 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen des Creators' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete creator' }, { status: 500 });
   }
 }

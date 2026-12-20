@@ -19,7 +19,7 @@ export async function POST(req: Request) {
 
   if (!isConfigured()) {
     return NextResponse.json(
-      { error: 'DocuSign ist nicht konfiguriert. Bitte Umgebungsvariablen prüfen.' },
+      { error: 'DocuSign not configured. Please check environment variables.' },
       { status: 503 }
     );
   }

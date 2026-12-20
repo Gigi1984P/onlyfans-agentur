@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
   if (!isConfigured()) {
     return NextResponse.json(
-      { error: 'Lexoffice ist nicht konfiguriert. Bitte LEXOFFICE_API_KEY prüfen.' },
+      { error: 'Lexoffice not configured. Please check LEXOFFICE_API_KEY.' },
       { status: 503 }
     );
   }
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: 'Revenue als Einnahme nach Lexoffice übertragen',
+        message: 'Revenue transferred as income to Lexoffice',
         lexofficeVoucherId: voucher.id,
       });
     }
@@ -119,7 +119,7 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: 'Payout als Ausgabe nach Lexoffice übertragen',
+        message: 'Payout transferred as expense to Lexoffice',
         lexofficeVoucherId: voucher.id,
       });
     }

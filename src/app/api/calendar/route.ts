@@ -35,7 +35,7 @@ export async function GET(req: Request) {
       const startDate = new Date(start);
       const endDate = new Date(end);
       if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
-        return NextResponse.json({ error: 'Ungültiges Datumsformat für start/end' }, { status: 400 });
+        return NextResponse.json({ error: 'Invalid date format for start/end' }, { status: 400 });
       }
       conditions = and(
         conditions,
@@ -73,7 +73,7 @@ export async function GET(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Calendar-Einträge erstellen
+// Only agency_admin and agency_manager can create calendar entries
 export async function POST(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
     }
     const scheduledDate = new Date(body.scheduledFor);
     if (Number.isNaN(scheduledDate.getTime())) {
-      return NextResponse.json({ error: 'Ungültiges Datumsformat für scheduledFor' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid date format for scheduledFor' }, { status: 400 });
     }
 
     if (!body.creatorId || Number.isNaN(Number(body.creatorId))) {
@@ -133,7 +133,7 @@ export async function POST(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Calendar-Einträge aktualisieren
+// Only agency_admin and agency_manager can update calendar entries
 export async function PUT(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -170,7 +170,7 @@ export async function PUT(req: Request) {
     if (updates.scheduledFor !== undefined) {
       const scheduledDate = new Date(updates.scheduledFor);
       if (Number.isNaN(scheduledDate.getTime())) {
-        return NextResponse.json({ error: 'Ungültiges Datumsformat für scheduledFor' }, { status: 400 });
+        return NextResponse.json({ error: 'Invalid date format for scheduledFor' }, { status: 400 });
       }
       cleanUpdates.scheduledFor = scheduledDate;
     }
@@ -203,7 +203,7 @@ export async function PUT(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Calendar-Einträge löschen
+// Only agency_admin and agency_manager can delete calendar entries
 export async function DELETE(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -239,6 +239,6 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen des Kalendereintrags' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete calendar entry' }, { status: 500 });
   }
 }

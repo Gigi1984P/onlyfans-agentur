@@ -43,7 +43,7 @@ export async function GET(req: Request) {
   }
 }
 
-// Nur agency_admin und agency_manager dürfen Templates erstellen
+// Only agency_admin and agency_manager can create templates
 export async function POST(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -140,6 +140,6 @@ export async function DELETE(req: Request) {
     await db.delete(chatTemplates).where(eq(chatTemplates.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen des Templates' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete template' }, { status: 500 });
   }
 }

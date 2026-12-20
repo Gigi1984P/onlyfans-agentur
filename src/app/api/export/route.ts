@@ -37,7 +37,7 @@ export async function GET(req: Request) {
     const end = searchParams.get('end');
 
     if (!type) {
-      return NextResponse.json({ error: 'type ist erforderlich (creators|tasks|calendar|templates|analytics)' }, { status: 400 });
+      return NextResponse.json({ error: 'type is required (creators|tasks|calendar|templates|analytics)' }, { status: 400 });
     }
 
     let data: Record<string, any>[] = [];
@@ -156,7 +156,7 @@ export async function GET(req: Request) {
       }
 
       default:
-        return NextResponse.json({ error: 'Ungültiger Typ' }, { status: 400 });
+        return NextResponse.json({ error: 'Invalid type' }, { status: 400 });
     }
 
     if (format === 'csv') {

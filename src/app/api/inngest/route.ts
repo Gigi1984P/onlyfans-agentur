@@ -179,7 +179,7 @@ const welcomeEmail = inngest.createFunction(
             from: process.env.FROM_EMAIL || 'noreply@zylerio.de',
             to: email,
             subject: 'Willkommen bei Zylerio SaaS!',
-            text: `Hallo!\n\nwillkommen in deiner neuen Zylerio Management Software.\n\nErste Schritte:\n1. Creator hinzufügen\n2. Content planen\n3. Team einladen\n\nViel Erfolg!`,
+            text: `Hello!\n\nwelcome to your new Zylerio Management Software.\n\nFirst steps:\n1. Add creator\n2. Plan content\n3. Invite team\n\nGood luck!`,
           }),
         });
 

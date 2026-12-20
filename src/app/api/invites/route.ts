@@ -58,12 +58,12 @@ export async function POST(req: Request) {
     const { email, role } = body;
 
     if (!email || typeof email !== 'string' || !email.includes('@')) {
-      return NextResponse.json({ error: 'Gültige E-Mail ist erforderlich' }, { status: 400 });
+      return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
     }
 
     const allowedRoles = ['agency_manager', 'agency_operator'];
     if (!allowedRoles.includes(role)) {
-      return NextResponse.json({ error: 'Ungültige Rolle für Einladung' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid role for invite' }, { status: 400 });
     }
 
     // Check user limit
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
 
     if (existingInvite) {
       return NextResponse.json(
-        { error: 'Es existiert bereits eine ausstehende Einladung für diese E-Mail' },
+        { error: 'An invitation for this email already exists' },
         { status: 409 }
       );
     }
@@ -128,12 +128,12 @@ export async function POST(req: Request) {
       subject: 'Einladung zur Influencer-Agentur Plattform',
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2>Du wurdest eingeladen!</h2>
-          <p>Du wurdest zur Influencer-Agentur Plattform eingeladen.</p>
-          <p>Klicke auf den Button, um deinen Account zu erstellen:</p>
-          <a href="${inviteUrl}" style="display: inline-block; padding: 12px 24px; background: #ec4899; color: white; text-decoration: none; border-radius: 6px;">Account erstellen</a>
-          <p style="margin-top: 24px; color: #666; font-size: 14px;">Dieser Link ist 48 Stunden gültig.</p>
-          <p style="color: #666; font-size: 14px;">Falls der Button nicht funktioniert: <a href="${inviteUrl}">${inviteUrl}</a></p>
+          <h2>You have been invited!</h2>
+          <p>You have been invited to the Influencer Agency Platform.</p>
+          <p>Click the button to create your account:</p>
+          <a href="${inviteUrl}" style="display: inline-block; padding: 12px 24px; background: #ec4899; color: white; text-decoration: none; border-radius: 6px;">Create Account</a>
+          <p style="margin-top: 24px; color: #666; font-size: 14px;">This link is valid for 48 hours.</p>
+          <p style="color: #666; font-size: 14px;">If the button does not work: <a href="${inviteUrl}">${inviteUrl}</a></p>
         </div>
       `,
     });
@@ -182,6 +182,6 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen der Einladung' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete invite' }, { status: 500 });
   }
 }

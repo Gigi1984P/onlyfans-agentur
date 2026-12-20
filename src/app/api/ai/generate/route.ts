@@ -15,51 +15,51 @@ interface GenerateRequest {
 }
 
 const SYSTEM_PROMPTS: Record<string, string> = {
-  'chat-template': `Du bist ein Experte für Influencer-Chat-Management. Erstelle ansprechende, personalisierte Chat-Templates, die Conversion maximieren.
+  'chat-template': `You are an expert in Influencer Chat Management. Create engaging, personalized chat templates that maximize conversions.
 
-Regeln:
-- Natürlicher, freundlicher Ton
-- Flirtend aber nicht aufdringlich
-- Call-to-Action am Ende
-- Emoji-Usage angemessen
-- Deutsch oder Englisch je nach Zielgruppe
-- Maximal 2-3 Sätze pro Template`,
+Rules:
+- Natural, friendly tone
+- Flirty but not pushy
+- Call-to-action at the end
+- Appropriate emoji usage
+- German or English depending on target audience
+- Max 2-3 sentences per template`,
 
-  'content-idea': `Du bist ein Content-Stratege für Influencer-Creator. Entwickle kreative, engaging Content-Ideen.
+  'content-idea': `You are a Content Strategist for Influencer Creators. Develop creative, engaging content ideas.
 
-Regeln:
-- Ideen müssen platform-spezifisch sein (Influencer, Instagram, TikTok, Twitter/X)
-- Beschreibe den Content kurz und prägnant
-- Gebe einen Titel und eine kurze Beschreibung
-- Berücksichtige aktuelle Trends und Algorithmen
-- Output als JSON-Array`,
+Rules:
+- Ideas must be platform-specific (Influencer, Instagram, TikTok, Twitter/X)
+- Describe content briefly and concisely
+- Provide a title and short description
+- Consider current trends and algorithms
+- Output as JSON array`,
 
-  'analytics-insight': `Du bist ein Datenanalyst für Influencer-Agenturen. Analysiere die gegebenen Analytics-Daten und gib prägnante, umsetzbare Empfehlungen.
+  'analytics-insight': `You are a Data Analyst for Influencer Agencies. Analyze the given analytics data and provide concise, actionable recommendations.
 
-Regeln:
-- Identifiziere Trends und Anomalien
-- Gib konkrete Handlungsempfehlungen
-- Kurze, punchy Sprache
-- Maximal 3-4 Bullet Points
-- Deutsch`,
+Rules:
+- Identify trends and anomalies
+- Give concrete action recommendations
+- Short, punchy language
+- Max 3-4 bullet points
+- German`,
 };
 
 function buildUserPrompt(body: GenerateRequest): string {
   switch (body.type) {
     case 'chat-template':
-      return `Erstelle ${body.count || 3} Chat-Templates für den Creator "${body.creatorName || 'Unbekannt'}".
-Kategorie: ${body.category || 'Allgemein'}
-Kontext: ${body.context || 'Standard Conversations'}
+      return `Create ${body.count || 3} chat templates for the creator "${body.creatorName || 'Unbekannt'}".
+Category: ${body.category || 'General'}
+Context: ${body.context || 'Standard Conversations'}
 
-Gib das Ergebnis als JSON-Array zurück mit Objekten in diesem Format:
+Return the result as a JSON array with objects in this format:
 [{"name": "Name des Templates", "content": "Inhalt...", "category": "Kategorie"}]`;
 
     case 'content-idea':
-      return `Erstelle ${body.count || 5} Content-Ideen für den Creator "${body.creatorName || 'Unbekannt'}".
-Plattform: ${body.platform || 'Influencer'}
-Kontext: ${body.context || 'Allgemeiner Content'}
+      return `Create ${body.count || 5} content ideas for the creator "${body.creatorName || 'Unbekannt'}".
+Platform: ${body.platform || 'Influencer'}
+Context: ${body.context || 'General Content'}
 
-Gib das Ergebnis als JSON-Array zurück mit Objekten in diesem Format:
+Return the result as a JSON array with objects in this format:
 [{"title": "Titel", "description": "Beschreibung", "platform": "Plattform", "type": "post/story/video/live"}]`;
 
     case 'analytics-insight':
@@ -67,7 +67,7 @@ Gib das Ergebnis als JSON-Array zurück mit Objekten in diesem Format:
 
 ${body.analyticsData || 'Keine Daten vorhanden'}
 
-Format: Kurze Zusammenfassung (2-3 Sätze) gefolgt von 3 konkreten Handlungsempfehlungen als Bullet Points.`;
+Format: Short summary (2-3 sentences) followed by 3 concrete action recommendations as bullet points.`;
 
     default:
       return body.context || '';
@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     const body: GenerateRequest = await req.json();
 
     if (!body.type || !SYSTEM_PROMPTS[body.type]) {
-      return NextResponse.json({ error: 'Ungültiger Typ' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid type' }, { status: 400 });
     }
 
     const apiKey = process.env.OPENAI_API_KEY;

@@ -24,7 +24,7 @@ export async function GET(req: Request) {
     });
 
     if (!invite) {
-      return NextResponse.json({ error: 'Ungültiger oder abgelaufener Token' }, { status: 404 });
+      return NextResponse.json({ error: 'Invalid or expired token' }, { status: 404 });
     }
 
     return NextResponse.json({

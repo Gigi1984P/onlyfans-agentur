@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
 
     const results = await query.orderBy(desc(tenants.createdAt));
 
-    const headers = ['ID', 'Name', 'Slug', 'E-Mail', 'Telefon', 'Adresse', 'Plan', 'CRM Status', 'Subscription', 'MRR (EUR)', 'Lifetime Value (EUR)', 'Tags', 'Notizen', 'Erstellt', 'Letzte Aktivität'];
+    const headers = ['ID', 'Name', 'Slug', 'E-Mail', 'Telefon', 'Adresse', 'Plan', 'CRM Status', 'Subscription', 'MRR (EUR)', 'Lifetime Value (EUR)', 'Tags', 'Notizen', 'Erstellt', 'Last activity'];
 
     const rows = results.map((r: any) => {
       const t = r.tenant;

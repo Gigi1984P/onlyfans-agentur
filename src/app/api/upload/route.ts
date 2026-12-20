@@ -63,11 +63,11 @@ export async function POST(req: Request) {
     for (const file of files) {
       try {
         if (!allowedTypes.includes(file.type)) {
-          errors.push({ fileName: file.name, error: 'Ungültiger Dateityp' });
+          errors.push({ fileName: file.name, error: 'Invalid file type' });
           continue;
         }
         if (file.size > maxSize) {
-          errors.push({ fileName: file.name, error: 'Datei zu groß (max 100 MB)' });
+          errors.push({ fileName: file.name, error: 'File too large (max 100 MB)' });
           continue;
         }
 

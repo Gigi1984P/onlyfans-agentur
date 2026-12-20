@@ -143,7 +143,7 @@ export async function POST(req: Request) {
   }
 }
 
-// DELETE: Eintrag löschen
+// DELETE: Delete entry
 export async function DELETE(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;
@@ -164,6 +164,6 @@ export async function DELETE(req: Request) {
     await db.delete(contentCalendar).where(eq(contentCalendar.id, numericId));
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Fehler beim Löschen' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to delete' }, { status: 500 });
   }
 }

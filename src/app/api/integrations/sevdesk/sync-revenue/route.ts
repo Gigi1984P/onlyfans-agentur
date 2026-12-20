@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
   if (!isConfigured()) {
     return NextResponse.json(
-      { error: 'Sevdesk ist nicht konfiguriert. Bitte SEVDESK_API_KEY prüfen.' },
+      { error: 'Sevdesk not configured. Please check SEVDESK_API_KEY.' },
       { status: 503 }
     );
   }
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: 'Revenue als Einnahme nach Sevdesk übertragen',
+        message: 'Revenue transferred as income to Sevdesk',
         sevdeskVoucherId: voucher.id,
       });
     }
@@ -121,7 +121,7 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: 'Payout als Ausgabe nach Sevdesk übertragen',
+        message: 'Payout transferred as expense to Sevdesk',
         sevdeskVoucherId: voucher.id,
       });
     }

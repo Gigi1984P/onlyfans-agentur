@@ -73,7 +73,7 @@ export async function PUT(req: Request) {
 
     const [affiliate] = await db.select().from(affiliates).where(eq(affiliates.code, code));
     if (!affiliate) {
-      return NextResponse.json({ error: 'Ungültiger Code' }, { status: 404 });
+      return NextResponse.json({ error: 'Invalid code' }, { status: 404 });
     }
 
     await db.update(affiliates).set({ referredTenantId: Number(referredTenantId), status: 'active' }).where(eq(affiliates.id, affiliate.id));

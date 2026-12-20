@@ -28,14 +28,14 @@ function cleanupOldSessions() {
 }
 
 function buildSystemPrompt(creator: any): string {
-  return `Du bist der KI-Assistent für eine OnlyFans-Agency. Du hilfst bei:
-- Content-Strategie und Ideen
-- Chat-Template-Erstellung
-- Analytics-Interpretation
-- Fan-Engagement-Tipps
-- Allgemeiner Creator-Beratung
+  return `You are the AI assistant for an OnlyFans Agency. You help with:
+- Content strategy and ideas
+- Chat template creation
+- Analytics interpretation
+- Fan engagement tips
+- General creator advice
 
-Creator-Kontext:
+Creator Context:
 Name: ${creator?.displayName || 'Unbekannt'}
 OnlyFans: ${creator?.onlyfansUsername || 'Nicht angegeben'}
 Revenue-Share: ${creator?.revenueShare || 50}%
@@ -230,7 +230,7 @@ export async function GET(req: Request) {
   }
 }
 
-// DELETE: Chat-Session löschen
+// DELETE: Delete chat session
 export async function DELETE(req: Request) {
   const rl = await rateLimitMiddleware(req);
   if (!rl.allowed) return rl.response;

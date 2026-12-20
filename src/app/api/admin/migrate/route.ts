@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 
     if (token !== secret) {
       return NextResponse.json(
-        { error: 'Ungültiges Token' },
+        { error: 'Invalid token' },
         { status: 401 }
       );
     }
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     const connectionString = process.env.DATABASE_URL;
     if (!connectionString) {
       return NextResponse.json(
-        { error: 'DATABASE_URL nicht gesetzt' },
+        { error: 'DATABASE_URL not set' },
         { status: 500 }
       );
     }
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
     if (mode === 'reset') {
       // DROP + CREATE (destruktiv)
       await client.unsafe(rawSql);
-      results.push({ step: 'Schema-Migration', status: '✅ Erfolgreich', detail: 'DROP + CREATE ausgeführt' });
+      results.push({ step: 'Schema-Migration', status: '✅ Erfolgreich', detail: 'DROP + CREATE executed' });
     } else {
       // SAFE MODE: Nur fehlende Tabellen/Spalten erstellen
       // Prüfe welche Tabellen fehlen
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
       const missing = expectedTables.filter(t => !existing.has(t));
 
       if (missing.length === 0) {
-        results.push({ step: 'Prüfung', status: '✅ Alle Tabellen vorhanden' });
+        results.push({ step: 'Check', status: '✅ Alle Tabellen vorhanden' });
       } else {
         // Führe vollständige Migration aus, da Tabellen fehlen
         await client.unsafe(rawSql);
@@ -125,7 +125,7 @@ export async function POST(request: Request) {
           ('Growth', 'growth', 4900, 5, 10, 500, '["advanced_analytics","team_management","api_access","priority_support"]', true),
           ('Agency', 'agency', 9900, 50, 50, 5000, '["white_label","custom_integrations","dedicated_support","sla"]', true)
       `;
-      results.push({ step: 'Seed-Daten', status: '✅ 3 Tarife eingefügt' });
+      results.push({ step: 'Seed-Daten', status: '✅ 3 plans inserted' });
     } else {
       results.push({ step: 'Seed-Daten', status: 'ℹ️ Bereits vorhanden', detail: `${count} Tarife in DB` });
     }
@@ -168,7 +168,7 @@ export async function POST(request: Request) {
     console.error('Migration error:', error);
     return NextResponse.json(
       {
-        status: '❌ Fehler',
+        status: '❌ Error',
         error: error.message,
         stack: process.env.NODE_ENV === 'development' ? error.stack : undefined,
       },
@@ -194,7 +194,7 @@ export async function GET(request: Request) {
 
     const connectionString = process.env.DATABASE_URL;
     if (!connectionString) {
-      return NextResponse.json({ error: 'DATABASE_URL nicht gesetzt' }, { status: 500 });
+      return NextResponse.json({ error: 'DATABASE_URL not set' }, { status: 500 });
     }
 
     const client = postgres(connectionString, {
@@ -230,7 +230,7 @@ export async function GET(request: Request) {
     const missing = expectedTables.filter(t => !existing.has(t));
 
     return NextResponse.json({
-      status: missing.length === 0 ? '✅ Schema vollständig' : '⚠️ Schema unvollständig',
+      status: missing.length === 0 ? '✅ Schema complete' : '⚠️ Schema incomplete',
       tables: {
         total: tables.length,
         list: tables.map((r: any) => r.table_name),
@@ -240,13 +240,13 @@ export async function GET(request: Request) {
       plansCount: (plans[0] as any).count,
       canMigrate: missing.length > 0,
       hint: missing.length > 0
-        ? 'Führe POST /api/admin/migrate?token=TOKEN aus (mode: "safe" oder "reset")'
-        : 'Alles bereit. Migration nicht nötig.',
+        ? 'Run POST /api/admin/migrate?token=TOKEN (mode: "safe" or "reset")'
+        : 'Everything ready. Migration not needed.',
     });
 
   } catch (error: any) {
     return NextResponse.json(
-      { status: '❌ Fehler', error: error.message },
+      { status: '❌ Error', error: error.message },
       { status: 500 }
     );
   }

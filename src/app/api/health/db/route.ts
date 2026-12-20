@@ -67,7 +67,7 @@ export async function GET() {
     return NextResponse.json({
       status: '❌ ERROR',
       error: error.message,
-      hint: 'Stelle sicher, dass die Migration SQL in Supabase ausgeführt wurde',
+      hint: 'Make sure the SQL migration has been executed in Supabase',
     }, { status: 500 });
   }
 }

@@ -27,18 +27,18 @@ export async function POST(req: Request) {
     const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
     const baseUrl = process.env.OPENAI_BASE_URL || 'https://api.openai.com';
 
-    const prompt = `Du bist ein Experte für Influencer Chat-Management. Ein Fan hat gerade geschrieben:
+    const prompt = `You are an expert in Influencer Chat Management. A fan just wrote:
 
 "${fanMessage}"
 
-Creator Kontext: ${creatorContext || 'Standard Influencer Creator'}
-Gewünschter Ton: ${tone || 'flirtend, freundlich, professionell'}
+Creator Context: ${creatorContext || 'Standard Influencer Creator'}
+Desired Tone: ${tone || 'flirty, friendly, professional'}
 
-Gib 3 Antwort-Vorschläge zurück. Jeder Vorschlag sollte:
-- Natürlich und authentisch klingen
-- Den Fan zum Kauf/Upgrade animieren
-- 1-2 Sätze lang sein
-- Emoji-Usage angemessen nutzen
+Give 3 reply suggestions. Each suggestion should:
+- Sound natural and authentic
+- Motivate the fan to buy/upgrade
+- Be 1-2 sentences long
+- Use emojis appropriately
 
 Format: JSON Array [{"text": "...", "tone": "...", "conversionProbability": "high|medium|low"}]`;
 

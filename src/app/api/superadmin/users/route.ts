@@ -63,7 +63,7 @@ export async function POST(req: Request) {
 
     const validRoles = ['saas_admin', 'agency_admin', 'agency_manager', 'agency_operator'];
     if (!role || !validRoles.includes(role)) {
-      return NextResponse.json({ error: `Ungültige Rolle. Erlaubt: ${validRoles.join(', ')}` }, { status: 400 });
+      return NextResponse.json({ error: `Invalid role. Allowed: ${validRoles.join(', ')}` }, { status: 400 });
     }
 
     const [updated] = await db.update(users)

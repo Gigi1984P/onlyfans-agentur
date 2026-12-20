@@ -117,13 +117,13 @@ export async function PATCH(req: NextRequest) {
     // Log activities for key changes
     const activities = [];
     if (updates.crmStatus && updates.crmStatus !== current.crmStatus) {
-      activities.push({ tenantId: id, type: 'status_change', description: `Status geändert von "${current.crmStatus}" zu "${updates.crmStatus}"`, metadata: { from: current.crmStatus, to: updates.crmStatus } });
+      activities.push({ tenantId: id, type: 'status_change', description: `Status changed from "${current.crmStatus}" zu "${updates.crmStatus}"`, metadata: { from: current.crmStatus, to: updates.crmStatus } });
     }
     if (updates.mrr != null && updates.mrr !== current.mrr) {
-      activities.push({ tenantId: id, type: 'mrr_updated', description: `MRR geändert von €${((current.mrr || 0)/100).toLocaleString('en-US')} zu €${(updates.mrr/100).toLocaleString('en-US')}`, metadata: { from: current.mrr, to: updates.mrr } });
+      activities.push({ tenantId: id, type: 'mrr_updated', description: `MRR changed from €${((current.mrr || 0)/100).toLocaleString('en-US')} zu €${(updates.mrr/100).toLocaleString('en-US')}`, metadata: { from: current.mrr, to: updates.mrr } });
     }
     if (updates.planId && updates.planId !== current.planId) {
-      activities.push({ tenantId: id, type: 'plan_changed', description: 'Plan geändert', metadata: { from: current.planId, to: updates.planId } });
+      activities.push({ tenantId: id, type: 'plan_changed', description: 'Plan changed', metadata: { from: current.planId, to: updates.planId } });
     }
 
     if (activities.length > 0) {
@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'tenantId and content required' }, { status: 400 });
       }
       const [note] = await db.insert(customerNotes).values({ tenantId, content }).returning();
-      await db.insert(customerActivities).values({ tenantId, type: 'note_added', description: 'Notiz hinzugefügt', metadata: { noteId: note.id } });
+      await db.insert(customerActivities).values({ tenantId, type: 'note_added', description: 'Note added', metadata: { noteId: note.id } });
       return NextResponse.json({ note });
     }
 

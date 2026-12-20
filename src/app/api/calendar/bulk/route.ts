@@ -33,21 +33,21 @@ export async function POST(req: Request) {
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
       if (!e.title || typeof e.title !== 'string' || e.title.trim().length === 0) {
-        errors.push(`Zeile ${i + 1}: title fehlt`);
+        errors.push(`Row ${i + 1}: title missing`);
         continue;
       }
       if (!e.creatorId || Number.isNaN(Number(e.creatorId))) {
-        errors.push(`Zeile ${i + 1}: creatorId fehlt`);
+        errors.push(`Row ${i + 1}: creatorId missing`);
         continue;
       }
       if (!e.scheduledFor) {
-        errors.push(`Zeile ${i + 1}: scheduledFor fehlt`);
+        errors.push(`Row ${i + 1}: scheduledFor missing`);
         continue;
       }
 
       const scheduledDate = new Date(e.scheduledFor);
       if (Number.isNaN(scheduledDate.getTime())) {
-        errors.push(`Zeile ${i + 1}: Ungültiges Datum "${e.scheduledFor}"`);
+        errors.push(`Row ${i + 1}: Invalid date "${e.scheduledFor}"`);
         continue;
       }
 

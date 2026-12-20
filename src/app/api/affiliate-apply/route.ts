@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return NextResponse.json({ error: 'Ungültige E-Mail-Adresse' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
     }
 
     // Speichern via SQL (kein Schema-Export nötig)

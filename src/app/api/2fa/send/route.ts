@@ -70,8 +70,8 @@ export async function POST(req: NextRequest) {
       await transporter.sendMail({
         from: `"${account.fromName || 'Security'}" <${account.fromEmail}>`,
         to: user.email,
-        subject: 'Dein 2FA Code',
-        text: `Dein 2FA Code lautet: ${code}\n\nDer Code ist 10 Minuten gültig.`,
+        subject: 'Your 2FA Code',
+        text: `Your 2FA code is: ${code}\n\nThe code is valid for 10 minutes.`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 400px; margin: 0 auto;">
             <h2>Zwei-Faktor-Authentifizierung</h2>
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
             <div style="font-size: 32px; font-weight: bold; letter-spacing: 4px; padding: 20px; background: #f3f4f6; border-radius: 8px; text-align: center;">
               ${code}
             </div>
-            <p style="color: #6b7280;">Der Code ist 10 Minuten gültig.</p>
+            <p style="color: #6b7280;">The code is valid for 10 minutes.</p>
           </div>
         `,
       });

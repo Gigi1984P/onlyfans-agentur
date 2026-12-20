@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Slug ist erforderlich' }, { status: 400 });
     }
     if (!email || typeof email !== 'string' || !email.includes('@')) {
-      return NextResponse.json({ error: 'Gültige E-Mail ist erforderlich' }, { status: 400 });
+      return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
     }
 
     const cleanSlug = slug.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');

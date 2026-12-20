@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     const { planSlug, billingCycle = 'monthly', email } = await req.json();
 
     if (!planSlug || !['creator', 'growth', 'agency'].includes(planSlug)) {
-      return NextResponse.json({ error: 'Ungültiger Plan' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid plan' }, { status: 400 });
     }
 
     if (!email || !email.includes('@')) {
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
 
     if (!priceId) {
       return NextResponse.json(
-        { error: `Stripe Price ID für ${planSlug}/${billingCycle} nicht konfiguriert` },
+        { error: `Stripe Price ID for ${planSlug}/${billingCycle} not configured` },
         { status: 500 }
       );
     }
