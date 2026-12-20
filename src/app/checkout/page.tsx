@@ -9,8 +9,10 @@ import {
   Lock, Users, Zap, Calendar, Clock, Sparkles, ChevronLeft
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 function CheckoutForm() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const router = useRouter();
   const planSlug = searchParams.get('plan') || 'growth';
@@ -86,11 +88,11 @@ function CheckoutForm() {
     setEmailError('');
 
     if (!email.trim()) {
-      setEmailError('E-Mail-Adresse ist erforderlich');
+      setEmailError(t('errors.emailRequired'));
       return;
     }
     if (!email.includes('@') || !email.includes('.')) {
-      setEmailError('Bitte gib eine gültige E-Mail-Adresse ein');
+      setEmailError(t('errors.invalidEmail'));
       return;
     }
 
@@ -110,11 +112,11 @@ function CheckoutForm() {
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;
       } else {
-        toast.error(data.error || 'Checkout fehlgeschlagen');
+        toast.error(data.error || t('errors.checkoutError'));
         setLoading(false);
       }
     } catch {
-      toast.error('Fehler beim Starten des Checkouts');
+      toast.error(t('errors.checkoutError'));
       setLoading(false);
     }
   };

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { useI18n } from '@/lib/i18n/provider';
 import {
   Mail, Send, Inbox, FileText, LayoutTemplate, GitBranch, Settings, Plus,
   X, ChevronLeft, ChevronRight, Trash2, Edit3, Eye, Paperclip, RefreshCw,
@@ -133,7 +134,8 @@ function formatDate(dateStr: string | null) {
   return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 }
 
-export default function EmailClientPage() {
+export default function EmailPage() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const urlTo = searchParams.get('to') || '';
   const urlSubject = searchParams.get('subject') || '';
@@ -298,17 +300,17 @@ export default function EmailClientPage() {
   }
 
   async function deleteTemplate(id: number) {
-    if (!confirm('Vorlage löschen?')) return;
+    if (!confirm(t('common.deleteTemplateConfirm'))) return;
     try { await fetch(`/api/email/templates?id=${id}`, { method: 'DELETE' }); fetchTemplates(); } catch { }
   }
 
   async function deleteSequence(id: number) {
-    if (!confirm('Sequenz löschen?')) return;
+    if (!confirm(t('common.deleteSequenceConfirm'))) return;
     try { await fetch(`/api/email/sequences?id=${id}`, { method: 'DELETE' }); fetchSequences(); setSelectedSequence(null); } catch { }
   }
 
   async function deleteAccount(id: number) {
-    if (!confirm('Konto löschen?')) return;
+    if (!confirm(t('common.deleteAccountConfirm'))) return;
     try { await fetch(`/api/email/accounts?id=${id}`, { method: 'DELETE' }); fetchAccounts(); } catch { }
   }
 
@@ -446,7 +448,7 @@ export default function EmailClientPage() {
                                 email.status === 'failed' ? 'bg-red-500/10 text-red-400' :
                                 'bg-blue-500/10 text-blue-400'
                               }`}>
-                                {email.status === 'sent' ? 'Gesendet' : email.status === 'draft' ? 'Entwurf' : email.status === 'failed' ? 'Fehler' : 'Empfangen'}
+                                {email.status === 'sent' ? t('common.sent') : email.status === 'draft' ? t('common.draft') : email.status === 'failed' ? t('common.failed') : t('common.received')}
                               </span>
                             </div>
                           </td>
@@ -837,7 +839,7 @@ export default function EmailClientPage() {
                       multiple
                     />
                     <Paperclip className="h-4 w-4" />
-                    {uploading ? 'Uploading...' : 'Dateien hierher ziehen oder klicken'}
+                    {uploading ? t('common.uploading') : t('common.dropFiles')}
                   </label>
                   {composerData.attachments.length > 0 && (
                     <div className="flex flex-wrap gap-2">
