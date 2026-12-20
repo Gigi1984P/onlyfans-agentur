@@ -64,9 +64,9 @@ export default function CreatorLandingPage() {
   const revenueData = [
     { month: 'Jan', ohne: 1200, mit: 1200 },
     { month: 'Feb', ohne: 1400, mit: 2100 },
-    { month: 'Mär', ohne: 1100, mit: 3400 },
+    { month: 'Mar', ohne: 1100, mit: 3400 },
     { month: 'Apr', ohne: 1600, mit: 4800 },
-    { month: 'Mai', ohne: 1500, mit: 6200 },
+    { month: 'May', ohne: 1500, mit: 6200 },
     { month: 'Jun', ohne: 1800, mit: 7800 },
   ];
 
@@ -80,27 +80,27 @@ export default function CreatorLandingPage() {
   ];
 
   const testimonials = [
-    { quote: 'Endlich weiß ich immer, was ich posten soll. Der Kalender hat meinen Stress halbiert.', author: 'Anna L.', role: 'Creator, Köln', metric: '+240%', metricLabel: 'Umsatzsteigerung', initials: 'AL' },
-    { quote: 'Die Chat-Templates sparen mir täglich 2 Stunden. Meine Fans sind begeisterter.', author: 'Jessica M.', role: 'Creator, Berlin', metric: '3x', metricLabel: 'mehr Tipps', initials: 'JM' },
-    { quote: 'Ich verstehe endlich, was meine Fans wollen. Die Analytics sind ein Game-Changer.', author: 'Lea K.', role: 'Creator, Hamburg', metric: '+180%', metricLabel: 'Subscriber-Wachstum', initials: 'LK' },
+    { quote: t('creatorLanding.testimonial1Quote'), author: 'Anna L.', role: t('creatorLanding.testimonial1Role'), metric: '+240%', metricLabel: t('creatorLanding.testimonial1Metric'), initials: 'AL' },
+    { quote: t('creatorLanding.testimonial2Quote'), author: 'Jessica M.', role: t('creatorLanding.testimonial2Role'), metric: '3x', metricLabel: t('creatorLanding.testimonial2Metric'), initials: 'JM' },
+    { quote: t('creatorLanding.testimonial3Quote'), author: 'Lea K.', role: t('creatorLanding.testimonial3Role'), metric: '+180%', metricLabel: t('creatorLanding.testimonial3Metric'), initials: 'LK' },
   ];
 
   const features = [
-    { icon: CalendarDays, title: t('landing.featureCalendar'), desc: 'Plane deine Posts Wochen im Voraus. Optimierte Posting-Zeiten für maximale Reichweite.', stat: '3x', statLabel: 'mehr Engagement', color: 'text-pink-400', bg: 'bg-pink-500/10' },
-    { icon: MessageSquare, title: t('landing.featureTemplates'), desc: 'Wiederverwendbare Nachrichten für schnellere Antworten. Personalisiert mit Variablen.', stat: '2h', statLabel: 'Zeitersparnis/Tag', color: 'text-blue-400', bg: 'bg-blue-500/10' },
-    { icon: BarChart3, title: t('landing.featureAnalytics'), desc: 'Verstehe deine Fans: Peak-Zeiten, Top-Content, Earnings pro Post.', stat: '+180%', statLabel: 'Wachstum', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
-    { icon: Sparkles, title: t('landing.featureAI'), desc: 'Laufend frische Ideen von der KI. Nie wieder "Was soll ich posten?"', stat: '∞', statLabel: 'neue Ideen', color: 'text-amber-400', bg: 'bg-amber-500/10' },
-    { icon: Shield, title: t('landing.featureGDPR'), desc: 'Deine Daten gehören dir. Kein Zugriff durch Dritte.', stat: '100%', statLabel: 'Datensicherheit', color: 'text-violet-400', bg: 'bg-violet-500/10' },
-    { icon: Zap, title: t('landing.featureWorkflow'), desc: 'Von der Idee bis zum Post in 5 Minuten. Alles an einem Ort.', stat: '80%', statLabel: 'weniger Overhead', color: 'text-rose-400', bg: 'bg-rose-500/10' },
+    { icon: CalendarDays, title: t('landing.featureCalendar'), desc: t('creatorLanding.featureCalendarDesc'), stat: '3x', statLabel: t('creatorLanding.featureCalendarStat'), color: 'text-pink-400', bg: 'bg-pink-500/10' },
+    { icon: MessageSquare, title: t('landing.featureTemplates'), desc: t('creatorLanding.featureTemplatesDesc'), stat: '2h', statLabel: t('creatorLanding.featureTemplatesStat'), color: 'text-blue-400', bg: 'bg-blue-500/10' },
+    { icon: BarChart3, title: t('landing.featureAnalytics'), desc: t('creatorLanding.featureAnalyticsDesc'), stat: '+180%', statLabel: t('creatorLanding.featureAnalyticsStat'), color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+    { icon: Sparkles, title: t('landing.featureAI'), desc: t('creatorLanding.featureAIDesc'), stat: '∞', statLabel: t('creatorLanding.featureAIStat'), color: 'text-amber-400', bg: 'bg-amber-500/10' },
+    { icon: Shield, title: t('landing.featureGDPR'), desc: t('creatorLanding.featureGDPRDesc'), stat: '100%', statLabel: t('creatorLanding.featureGDPRStat'), color: 'text-violet-400', bg: 'bg-violet-500/10' },
+    { icon: Zap, title: t('landing.featureWorkflow'), desc: t('creatorLanding.featureWorkflowDesc'), stat: '80%', statLabel: t('creatorLanding.featureWorkflowStat'), color: 'text-rose-400', bg: 'bg-rose-500/10' },
   ];
 
   const faqs = [
-    { q: t('landing.faqTrial'), a: 'Du kannst alle Features 14 Tage lang kostenlos nutzen. Keine Kreditkarte erforderlich. Nach der Testphase entscheidest du, ob du upgraden möchtest.' },
-    { q: t('landing.faqSolo'), a: 'Ja! Der Creator-Tarif ist speziell für Solo-Creator entwickelt. Du bekommst alle Tools, die du brauchst – ohne unnötige Team-Features.' },
-    { q: t('landing.faqUpgrade'), a: 'Natürlich! Wenn du wächst und mehrere Creator verwalten willst, kannst du jederzeit auf den Growth- oder Agency-Tarif upgraden.' },
-    { q: t('landing.faqSecurity'), a: 'Wir nutzen PostgreSQL mit Row Level Security (RLS). Deine Daten sind SSL-verschlüsselt und gehören nur dir.' },
-    { q: t('landing.faqCancel'), a: 'Nein, du kannst monatlich kündigen. Keine Verpflichtungen, keine versteckten Kosten.' },
-    { q: t('landing.faqAfterTrial'), a: 'Du entscheidest: Entweder du wählst den Creator-Tarif für €19/Monat oder du kündigst kostenlos.' },
+    { q: t('landing.faqTrial'), a: t('creatorLanding.faqTrialAnswer') },
+    { q: t('landing.faqSolo'), a: t('creatorLanding.faqSoloAnswer') },
+    { q: t('landing.faqUpgrade'), a: t('creatorLanding.faqUpgradeAnswer') },
+    { q: t('landing.faqSecurity'), a: t('creatorLanding.faqSecurityAnswer') },
+    { q: t('landing.faqCancel'), a: t('creatorLanding.faqCancelAnswer') },
+    { q: t('landing.faqAfterTrial'), a: t('creatorLanding.faqAfterTrialAnswer') },
   ];
 
   return (
@@ -116,29 +116,28 @@ export default function CreatorLandingPage() {
           <div className="mx-auto max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-6">
               <Heart className="h-4 w-4" />
-              Speziell für Solo-Creator entwickelt
+              {t('creatorLanding.heroBadge')}
             </div>
 
             <div className="mb-6">
               <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-pink-400 transition-colors bg-gray-900/60 border border-gray-800 hover:border-pink-500/30 rounded-full px-4 py-1.5">
                 <Users className="h-3.5 w-3.5" />
-                Du leitest eine Agentur? Hier entlang →
+                {t('creatorLanding.heroAgencyLink')}
               </Link>
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-              Wachse als Creator
+              {t('creatorLanding.heroTitle1')}
               <br />
-              <span className="text-pink-500">mit weniger Aufwand</span>
+              <span className="text-pink-500">{t('creatorLanding.heroTitle2')}</span>
             </h1>
 
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Content-Planung, Chat-Management und Analytics – <span className="text-white font-medium">alles für dich allein.</span>
-              Steigere deine Earnings um bis zu 240%.
+              {t('creatorLanding.heroSubtitle')}
             </p>
 
             <div className="flex flex-wrap justify-center gap-3 mb-8">
-              {['✅ Keine Kreditkarte', '✅ 14 Tage gratis', '✅ Setup in 2 Minuten'].map((badge) => (
+              {[t('creatorLanding.heroBadge1'), t('creatorLanding.heroBadge2'), t('creatorLanding.heroBadge3')].map((badge) => (
                 <span key={badge} className="text-sm text-gray-400 bg-gray-900/80 border border-gray-800 rounded-full px-4 py-1.5">{badge}</span>
               ))}
             </div>
@@ -146,11 +145,11 @@ export default function CreatorLandingPage() {
             <div className="flex flex-wrap justify-center gap-4 mb-16">
               <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-lg bg-pink-500 px-8 py-4 text-white font-medium hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/25">
                 <Play className="h-5 w-5" />
-                Jetzt 14 Tage kostenlos testen
+                {t('creatorLanding.heroCTATrial')}
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link href="#features" className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-8 py-4 text-gray-300 hover:bg-gray-800 transition-colors">
-                Features entdecken
+                {t('creatorLanding.heroCTADiscover')}
               </Link>
             </div>
 
@@ -158,10 +157,10 @@ export default function CreatorLandingPage() {
             <div className="relative mx-auto max-w-3xl rounded-xl border border-gray-800 bg-gray-900/50 p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-sm text-gray-400">Deine Earnings</p>
-                  <p className="text-2xl font-bold">€7.800</p>
+                  <p className="text-sm text-gray-400">{t('creatorLanding.chartYourEarnings')}</p>
+                  <p className="text-2xl font-bold">{t('creatorLanding.chartEarningsValue')}</p>
                   <p className="text-xs text-green-400 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3" /> +550% mit Software
+                    <TrendingUp className="h-3 w-3" /> {t('creatorLanding.chartGrowth')}
                   </p>
                 </div>
                 <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Live</span>
@@ -187,11 +186,11 @@ export default function CreatorLandingPage() {
               <div className="flex items-center justify-center gap-6 mt-4 text-xs">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-0.5 bg-gray-600" style={{ borderTop: '1px dashed' }} />
-                  <span className="text-gray-400">Ohne Software</span>
+                  <span className="text-gray-400">{t('creatorLanding.chartWithoutSoftware')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-1 bg-pink-500 rounded" />
-                  <span className="text-gray-400">Mit unserer Software</span>
+                  <span className="text-gray-400">{t('creatorLanding.chartWithSoftware')}</span>
                 </div>
               </div>
             </div>
@@ -205,8 +204,8 @@ export default function CreatorLandingPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { value: 850, suffix: '+', label: t('landing.statCreators') },
-              { value: 240, suffix: '%', label: 'Ø Umsatzsteigerung' },
-              { value: 3.2, suffix: 'x', label: 'mehr Engagement' },
+              { value: 240, suffix: '%', label: t('creatorLanding.statRevenueGrowth') },
+              { value: 3.2, suffix: 'x', label: t('creatorLanding.statMoreEngagement') },
               { value: 2, suffix: 'h/Tag', label: t('landing.statTimeSave') },
             ].map((s) => (
               <div key={s.label}>
@@ -226,11 +225,11 @@ export default function CreatorLandingPage() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
               <Zap className="h-4 w-4" />
-              Alles für dich
+              {t('creatorLanding.featuresBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Dein persönlicher Erfolgs-Toolkit</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('creatorLanding.featuresTitle')}</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              Keine Agentur nötig. Alles was du brauchst, um als Solo-Creator durchzustarten.
+              {t('creatorLanding.featuresSubtitle')}
             </p>
           </div>
 
@@ -259,17 +258,16 @@ export default function CreatorLandingPage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl lg:text-4xl font-bold mb-6">Alles auf einem Blick</h2>
+              <h2 className="text-3xl lg:text-4xl font-bold mb-6">{t('creatorLanding.radarTitle')}</h2>
               <p className="text-gray-400 text-lg mb-8">
-                Unsere Software deckt alle Bereiche ab, die du als Creator brauchst – 
-                von Content über Chat bis zur Analyse. Keine Lücken mehr.
+                {t('creatorLanding.radarSubtitle')}
               </p>
               <div className="space-y-4">
                 {[
-                  { label: 'Content-Planung', val: 90, color: 'bg-pink-500' },
-                  { label: 'Chat-Management', val: 85, color: 'bg-blue-500' },
-                  { label: 'Analytics & Insights', val: 95, color: 'bg-emerald-500' },
-                  { label: 'Zeitersparnis', val: 88, color: 'bg-violet-500' },
+                  { label: t('creatorLanding.radarContentPlanning'), val: 90, color: 'bg-pink-500' },
+                  { label: t('creatorLanding.radarChatManagement'), val: 85, color: 'bg-blue-500' },
+                  { label: t('creatorLanding.radarAnalyticsInsights'), val: 95, color: 'bg-emerald-500' },
+                  { label: t('creatorLanding.radarTimeSave'), val: 88, color: 'bg-violet-500' },
                 ].map((item) => (
                   <div key={item.label}>
                     <div className="flex items-center justify-between mb-1">
@@ -289,8 +287,8 @@ export default function CreatorLandingPage() {
                   <PolarGrid stroke="#374151" />
                   <PolarAngleAxis dataKey="subject" tick={{ fill: '#9ca3af', fontSize: 12 }} />
                   <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#6b7280', fontSize: 10 }} />
-                  <Radar name="Mit Software" dataKey="A" stroke="#ec4899" strokeWidth={2} fill="#ec4899" fillOpacity={0.2} />
-                  <Radar name="Ohne Software" dataKey="B" stroke="#6b7280" strokeWidth={1} fill="#6b7280" fillOpacity={0.1} />
+                  <Radar name={t('creatorLanding.radarWithSoftware')} dataKey="A" stroke="#ec4899" strokeWidth={2} fill="#ec4899" fillOpacity={0.2} />
+                  <Radar name="{t('creatorLanding.chartWithoutSoftware')}" dataKey="B" stroke="#6b7280" strokeWidth={1} fill="#6b7280" fillOpacity={0.1} />
                   <Legend />
                 </RadarChart>
               </ResponsiveContainer>
@@ -305,9 +303,9 @@ export default function CreatorLandingPage() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
               <Heart className="h-4 w-4" />
-              Erfolgsgeschichten
+              {t('creatorLanding.testimonialsBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Was andere Creator sagen</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('creatorLanding.testimonialsTitle')}</h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
@@ -346,27 +344,27 @@ export default function CreatorLandingPage() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
               <Lock className="h-4 w-4" />
-              Transparente Preise
+              {t('creatorLanding.pricingBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Starte für €19/Monat</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('creatorLanding.pricingTitle')}</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              Keine versteckten Kosten. Keine Bindung. Jederzeit kündbar.
+              {t('creatorLanding.pricingSubtitle')}
             </p>
           </div>
 
           <div className="max-w-md mx-auto">
             <div className="rounded-xl border border-pink-500/30 bg-gradient-to-b from-pink-500/5 to-gray-900/50 p-8 text-center shadow-lg shadow-pink-500/10">
               <div className="inline-flex items-center gap-2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white mb-6">
-                Empfohlen
+                {t('creatorLanding.pricingRecommended')}
               </div>
               <h3 className="text-2xl font-semibold mb-2">Creator</h3>
               <div className="mb-4">
                 <span className="text-5xl font-bold">19</span>
                 <span className="text-gray-400">€/Monat</span>
               </div>
-              <p className="text-sm text-gray-400 mb-6">Für Solo-Creator, die professionell starten wollen.</p>
+              <p className="text-sm text-gray-400 mb-6">{t('creatorLanding.pricingDescription')}</p>
               <ul className="text-left space-y-3 mb-8">
-                {['1 Creator', 'Content-Kalender', 'Task-Management', 'Chat Templates', 'Basis Analytics', '5 GB Speicher', 'E-Mail Support'].map((f) => (
+                {[t('creatorLanding.pricingFeature1'), t('creatorLanding.pricingFeatureCalendar'), t('creatorLanding.pricingFeatureTasks'), t('creatorLanding.pricingFeatureTemplates'), t('creatorLanding.pricingFeatureAnalytics'), t('creatorLanding.pricingFeatureStorage'), t('creatorLanding.pricingFeatureEmail')].map((f) => (
                   <li key={f} className="flex items-center gap-2 text-sm">
                     <Check className="h-4 w-4 text-pink-400 flex-shrink-0" />
                     {f}
@@ -374,7 +372,7 @@ export default function CreatorLandingPage() {
                 ))}
               </ul>
               <Link href="/sign-up" className="block w-full rounded-lg bg-pink-500 hover:bg-pink-600 text-white py-3 font-medium transition-colors">
-                Jetzt 14 Tage gratis testen
+                {t('creatorLanding.pricingCTA')}
               </Link>
             </div>
           </div>
@@ -387,10 +385,10 @@ export default function CreatorLandingPage() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 border border-pink-500/20 px-4 py-1.5 text-sm text-pink-400 mb-4">
               <Clock className="h-4 w-4" />
-              Häufig gestellte Fragen
+              {t('creatorLanding.faqSectionBadge')}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Noch Fragen?</h2>
-            <p className="text-gray-400">Alles, was du wissen musst, bevor du loslegst.</p>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">{t('creatorLanding.faqSectionTitle')}</h2>
+            <p className="text-gray-400">{t('creatorLanding.faqSectionSubtitle')}</p>
           </div>
           <div className="space-y-4">
             {faqs.map((faq) => (
