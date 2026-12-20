@@ -6,11 +6,12 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Loader2, Shield, KeyRound } from 'lucide-react';
 import { useI18n } from '@/lib/i18n/provider';
+import { translateApiError } from '@/lib/i18n/api-errors';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
 export default function Verify2FAPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { isLoaded, isSignedIn } = useAuth();
   const router = useRouter();
   const [code, setCode] = useState('');
@@ -77,7 +78,7 @@ export default function Verify2FAPage() {
         router.push('/dashboard');
       } else {
         const data = await res.json();
-        toast.error(data.error || t('auth.invalidCode'));
+        toast.error(translateApiError(data.error, lang) || t('auth.invalidCode'));
       }
     } catch {
       toast.error(t('errors.updateError'));

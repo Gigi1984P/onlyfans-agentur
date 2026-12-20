@@ -153,7 +153,7 @@ export default function AnalyticsPage() {
     link.download = `analytics-${days}d-${new Date().toISOString().split('T')[0]}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-    toast.success('CSV exportiert');
+    toast.success(t('common.csvExported'));
   };
 
   const earningsByCreator = useMemo(() => {

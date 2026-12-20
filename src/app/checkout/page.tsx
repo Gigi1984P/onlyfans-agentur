@@ -10,9 +10,10 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useI18n } from '@/lib/i18n/provider';
+import { translateApiError } from '@/lib/i18n/api-errors';
 
 function CheckoutForm() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const searchParams = useSearchParams();
   const router = useRouter();
   const planSlug = searchParams.get('plan') || 'growth';
@@ -112,7 +113,7 @@ function CheckoutForm() {
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;
       } else {
-        toast.error(data.error || t('errors.checkoutError'));
+        toast.error(translateApiError(data.error, lang) || t('errors.checkoutError'));
         setLoading(false);
       }
     } catch {

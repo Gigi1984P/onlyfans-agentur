@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import { Upload, X, FileSpreadsheet, CheckCircle, AlertCircle, Download, MousePointerClick } from 'lucide-react';
 
 interface ColumnDef {
@@ -28,6 +29,7 @@ export default function BulkImportModal({
   apiEndpoint,
   onSuccess,
 }: BulkImportModalProps) {
+  const { t } = useI18n();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<Record<string, any>[]>([]);
   const [loading, setLoading] = useState(false);
@@ -67,7 +69,7 @@ export default function BulkImportModal({
 
         setPreview(mapped.slice(0, 10));
       } catch (err) {
-        toast.error('Fehler beim Parsen der Datei');
+        toast.error(t('common.parsingError'));
         console.error(err);
         setPreview([]);
       } finally {

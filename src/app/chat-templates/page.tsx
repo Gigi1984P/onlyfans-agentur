@@ -293,7 +293,7 @@ export default function ChatTemplatesPage() {
       modal.close();
       fetchTemplates(page);
     } catch {
-      toast.error('Fehler beim Speichern');
+      toast.error(t('common.saveError'));
     }
   };
 

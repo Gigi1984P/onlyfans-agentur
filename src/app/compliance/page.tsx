@@ -33,7 +33,7 @@ export default function CompliancePage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setChecks(data.checks || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('common.loadError')); }
     finally { setLoading(false); }
   };
 
@@ -52,7 +52,7 @@ export default function CompliancePage() {
       setNewCheck({ contentType: 'post', contentText: '', contentUrl: '' });
       fetchChecks();
       toast.success(`Analyse: ${data.check.status === 'flagged' ? 'Flagged!' : 'Passed'}`);
-    } catch { toast.error('Fehler bei Analyse'); }
+    } catch { toast.error(t('common.analysisError')); }
     finally { setAnalyzing(false); }
   };
 
@@ -65,7 +65,7 @@ export default function CompliancePage() {
       });
       fetchChecks();
       toast.success(decision === 'approved' ? 'Freigegeben' : 'Blockiert');
-    } catch { toast.error('Fehler'); }
+    } catch { toast.error(t('common.genericError')); }
   };
 
   return (

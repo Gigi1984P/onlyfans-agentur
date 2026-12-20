@@ -101,7 +101,7 @@ export default function SuperAdminPage() {
       toast.success(t('superadmin.userPromoted'));
       fetchData();
     } catch (error) {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('common.updateError'));
     }
   };
 

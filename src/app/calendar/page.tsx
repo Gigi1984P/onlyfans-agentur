@@ -171,7 +171,7 @@ export default function CalendarPage() {
       toast.success(t('calendar.eventCreated'));
       fetchEvents();
     } catch {
-      toast.error('Fehler beim Erstellen');
+      toast.error(t('common.createError'));
     }
   };
 
@@ -191,7 +191,7 @@ export default function CalendarPage() {
       toast.success(t('calendar.eventUpdated'));
       fetchEvents();
     } catch {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('common.updateError'));
     }
   };
 

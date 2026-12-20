@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Globe, Palette, Image, Save, X, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { useI18n } from '@/lib/i18n/provider';
+import { translateApiError } from '@/lib/i18n/api-errors';
 
 interface Tenant {
   id: number;
@@ -18,7 +19,7 @@ interface Tenant {
 }
 
 export default function WhiteLabelPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -87,7 +88,7 @@ export default function WhiteLabelPage() {
         fetchTenants();
       } else {
         const data = await res.json();
-        toast.error(data.error || t('errors.saveError'));
+        toast.error(translateApiError(data.error, lang) || t('errors.saveError'));
       }
     } catch {
       toast.error(t('errors.saveError'));

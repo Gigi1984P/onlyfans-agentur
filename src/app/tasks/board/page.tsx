@@ -55,7 +55,7 @@ export default function TasksBoardPage() {
       const data = await res.json();
       setItems(data.data || []);
     } catch {
-      toast.error('Fehler beim Laden der Pipeline');
+      toast.error(t('common.pipelineLoadError'));
     } finally {
       setLoading(false);
     }
@@ -74,12 +74,12 @@ export default function TasksBoardPage() {
           body: JSON.stringify({ id, status: newStatus }),
         });
         if (!res.ok) throw new Error('Failed');
-        toast.success('Status aktualisiert');
+        toast.success(t('common.statusUpdated'));
         setItems((prev) =>
           prev.map((item) => (item.id === id ? { ...item, status: newStatus } : item)),
         );
       } catch {
-        toast.error('Fehler beim Verschieben');
+        toast.error(t('common.moveError'));
       }
     },
     [],

@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { Gift, Check, TrendingUp, Users, DollarSign, ArrowRight, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useI18n } from '@/lib/i18n/provider';
+import { translateApiError } from '@/lib/i18n/api-errors';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
 export default function PartnerPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [form, setForm] = useState({ name: '', email: '', website: '', audience: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -30,7 +31,7 @@ export default function PartnerPage() {
         toast.success(t('partner.applicationReceived'));
       } else {
         const data = await res.json();
-        toast.error(data.error || t('errors.genericError'));
+        toast.error(translateApiError(data.error, lang) || t('errors.genericError'));
       }
     } catch {
       toast.error(t('errors.partnerApply'));

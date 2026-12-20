@@ -77,12 +77,12 @@ export default function DemoPage() {
       });
       if (res.ok) {
         setStep('confirm');
-        toast.success('Demo-Termin gebucht!');
+        toast.success(t('common.demoBooked'));
       } else {
-        toast.error('Fehler beim Buchen. Bitte versuche es erneut.');
+        toast.error(t('common.bookingError'));
       }
     } catch {
-      toast.error('Fehler beim Buchen. Bitte versuche es erneut.');
+      toast.error(t('common.bookingError'));
     } finally {
       setLoading(false);
     }

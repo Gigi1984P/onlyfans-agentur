@@ -105,7 +105,7 @@ export default function ReviewsPage() {
         fetchReviews();
       }
     } catch {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('common.updateError'));
     }
   };
 

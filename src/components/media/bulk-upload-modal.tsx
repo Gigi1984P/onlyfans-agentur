@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { Upload, X, Image, Video, FileText, Check, AlertCircle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface BulkUploadFile {
   id: string;
@@ -24,6 +25,7 @@ interface BulkUploadModalProps {
 }
 
 export default function BulkUploadModal({ open, onClose, onSuccess, creators }: BulkUploadModalProps) {
+  const { t } = useI18n();
   const [files, setFiles] = useState<BulkUploadFile[]>([]);
   const [creatorId, setCreatorId] = useState('');
   const [tags, setTags] = useState('');
@@ -86,7 +88,7 @@ export default function BulkUploadModal({ open, onClose, onSuccess, creators }: 
     const pendingFiles = files.filter((f) => f.status === 'pending');
 
     if (pendingFiles.length === 0) {
-      toast.info('Alle Dateien sind bereits hochgeladen');
+      toast.error(t('common.allFilesUploaded'));
       setUploading(false);
       return;
     }
