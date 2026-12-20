@@ -153,13 +153,13 @@ export default function AffiliateApplicationsPage() {
           <table className="w-full text-sm">
             <thead className="bg-gray-800/50">
               <tr>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Name</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.name')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Kontakt</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Website</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Audience</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Datum</th>
-                <th className="text-right px-4 py-3 text-gray-400 font-medium">Aktion</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.status')}</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.date')}</th>
+                <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('common.action')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-800">

@@ -68,12 +68,12 @@ export default function SentimentPage() {
         <table className="w-full text-sm">
           <thead className="bg-gray-800/50">
             <tr>
-              <th className="text-left px-4 py-3 text-gray-400">Fan</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.fan')}</th>
               <th className="text-right px-4 py-3 text-gray-400">Spend</th>
               <th className="text-right px-4 py-3 text-gray-400">Engagement</th>
               <th className="text-right px-4 py-3 text-gray-400">Sentiment</th>
               <th className="text-left px-4 py-3 text-gray-400">Risk</th>
-              <th className="text-left px-4 py-3 text-gray-400">Tags</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.tags')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800">

@@ -201,8 +201,8 @@ export default function DMSequencesPage() {
               <button type="button" onClick={addStep} className="text-sm text-pink-400 hover:text-pink-300">{t('common.addStep')}</button>
 
               <div className="flex gap-2 pt-2">
-                <button type="submit" className="flex-1 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Erstellen</button>
-                <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">Abbrechen</button>
+                <button type="submit" className="flex-1 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">{t('common.create')}</button>
+                <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">{t('common.cancel')}</button>
               </div>
             </form>
           </div>

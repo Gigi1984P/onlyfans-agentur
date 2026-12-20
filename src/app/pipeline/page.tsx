@@ -163,7 +163,7 @@ export default function PipelinePage() {
     <div>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold">Content Pipeline</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('common.contentPipeline')}</h1>
           <p className="text-sm text-gray-400 mt-1">
             Content-Workflow: Idee → Genehmigt → Aufgenommen → Scheduled → Gepostet → Archiv
           </p>
@@ -222,7 +222,7 @@ export default function PipelinePage() {
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Creator *</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('common.creatorRequired')}</label>
                 <select
                   value={formData.creatorId}
                   onChange={(e) => setFormData({ ...formData, creatorId: e.target.value })}
@@ -264,14 +264,14 @@ export default function PipelinePage() {
                     onChange={(e) => setFormData({ ...formData, platform: e.target.value })}
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
                   >
-                    <option value="onlyfans">Influencer</option>
+                    <option value="onlyfans">{t('common.influencer')}</option>
                     <option value="instagram">Instagram</option>
                     <option value="twitter">Twitter/X</option>
                     <option value="tiktok">TikTok</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Status</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.status')}</label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}

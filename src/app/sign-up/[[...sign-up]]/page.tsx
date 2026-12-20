@@ -73,7 +73,7 @@ export default function SignUpPage() {
             </div>
           )}
 
-          <Suspense fallback={<div className="text-center text-gray-400">Laden...</div>}>
+          <Suspense fallback={<div className="text-center text-gray-400">{t('common.loading')}</div>}>
             <SignUp
               path="/sign-up"
               fallbackRedirectUrl="/dashboard"

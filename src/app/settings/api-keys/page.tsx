@@ -218,8 +218,8 @@ console.log(data.data);`}</pre>
                 <option value="calendar:read">Calendar lesen</option>
                 <option value="full:read">Alles lesen</option>
               </select>
-              <button type="submit" className="w-full py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Erstellen</button>
-              <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">Abbrechen</button>
+              <button type="submit" className="w-full py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">{t('common.create')}</button>
+              <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">{t('common.cancel')}</button>
             </form>
           </div>
         </div>

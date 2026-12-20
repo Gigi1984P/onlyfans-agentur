@@ -171,11 +171,11 @@ export default function RevenuePage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-800">
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Creator</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.creator')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('revenue.amount')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('revenue.source')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('revenue.period')}</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Datum</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.date')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Sevdesk</th>
               </tr>
             </thead>
@@ -225,10 +225,10 @@ export default function RevenuePage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-800">
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Creator</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.creator')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Betrag</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Split</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.status')}</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Zahlungsmethode</th>
                 <th className="text-left px-4 py-3 text-gray-400 font-medium">Sevdesk</th>
               </tr>

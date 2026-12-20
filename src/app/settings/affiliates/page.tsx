@@ -58,10 +58,10 @@ export default function AffiliatesPage() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Gift className="w-6 h-6 text-pink-500" /> Affiliate-System
+          <Gift className="w-6 h-6 text-pink-500" /> {t('settings.affiliatesTitle')}
         </h1>
         <button onClick={() => setShowModal(true)} className="flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm">
-          <Plus className="w-4 h-4" /> Code erstellen
+          <Plus className="w-4 h-4" /> {t('affiliates.createCode')}
         </button>
       </div>
 
@@ -77,7 +77,7 @@ export default function AffiliatesPage() {
             <tr>
               <th className="text-left px-4 py-3 text-gray-400">Code</th>
               <th className="text-left px-4 py-3 text-gray-400">Provision</th>
-              <th className="text-left px-4 py-3 text-gray-400">Status</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.status')}</th>
               <th className="text-right px-4 py-3 text-gray-400">Link</th>
             </tr>
           </thead>
@@ -105,7 +105,7 @@ export default function AffiliatesPage() {
       {showModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-md">
-            <h2 className="text-lg font-semibold mb-4">Affiliate-Code erstellen</h2>
+            <h2 className="text-lg font-semibold mb-4">{t('affiliates.createCode')}</h2>
             <form onSubmit={createAffiliate} className="space-y-4">
               <input
                 type="text"
@@ -123,8 +123,8 @@ export default function AffiliatesPage() {
                 max="50"
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
               />
-              <button type="submit" className="w-full py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Erstellen</button>
-              <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">Abbrechen</button>
+              <button type="submit" className="w-full py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">{t('common.create')}</button>
+              <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">{t('common.cancel')}</button>
             </form>
           </div>
         </div>

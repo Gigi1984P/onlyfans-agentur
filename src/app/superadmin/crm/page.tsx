@@ -486,9 +486,9 @@ export default function CRMPage() {
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
             className="rounded-lg border border-gray-800 bg-gray-900/50 px-4 py-2.5 text-sm text-white focus:border-pink-500 focus:outline-none"
           >
-            <option value="all">Alle Status</option>
+            <option value="all">{t('common.allStatus')}</option>
             <option value="prospect">Prospect</option>
-            <option value="active">Aktiv</option>
+            <option value="active">{t('common.active')}</option>
             <option value="paused">Pausiert</option>
             <option value="churned">Churned</option>
           </select>
@@ -880,7 +880,7 @@ export default function CRMPage() {
                       <span>{selectedCustomer.plan?.name || 'Kein Plan'}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-500">Status</span>
+                      <span className="text-gray-500">{t('common.status')}</span>
                       <span className={subscriptionConfig[selectedCustomer.subscriptionStatus]?.color || 'text-gray-400'}>
                         {subscriptionConfig[selectedCustomer.subscriptionStatus]?.label || selectedCustomer.subscriptionStatus}
                       </span>
@@ -944,8 +944,8 @@ export default function CRMPage() {
                         </select>
                       </div>
                       <div className="flex justify-end gap-2">
-                        <button onClick={() => setAddingTask(false)} className="text-xs text-gray-400 px-3 py-1.5">Abbrechen</button>
-                        <button onClick={addTask} className="text-xs bg-pink-500 text-white rounded-lg px-3 py-1.5">Speichern</button>
+                        <button onClick={() => setAddingTask(false)} className="text-xs text-gray-400 px-3 py-1.5">{t('common.cancel')}</button>
+                        <button onClick={addTask} className="text-xs bg-pink-500 text-white rounded-lg px-3 py-1.5">{t('common.save')}</button>
                       </div>
                     </div>
                   )}
@@ -1049,8 +1049,8 @@ export default function CRMPage() {
                         className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-pink-500 focus:outline-none min-h-[80px]"
                       />
                       <div className="flex justify-end gap-2">
-                        <button onClick={() => setAddingNote(false)} className="text-xs text-gray-400 px-3 py-1.5">Abbrechen</button>
-                        <button onClick={addNote} className="text-xs bg-pink-500 text-white rounded-lg px-3 py-1.5">Speichern</button>
+                        <button onClick={() => setAddingNote(false)} className="text-xs text-gray-400 px-3 py-1.5">{t('common.cancel')}</button>
+                        <button onClick={addNote} className="text-xs bg-pink-500 text-white rounded-lg px-3 py-1.5">{t('common.save')}</button>
                       </div>
                     </div>
                   )}

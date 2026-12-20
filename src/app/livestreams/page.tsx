@@ -142,7 +142,7 @@ export default function LivestreamsPage() {
                 onChange={(e) => setFormData({ ...formData, platform: e.target.value })}
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
               >
-                <option value="onlyfans">Influencer</option>
+                <option value="onlyfans">{t('common.influencer')}</option>
                 <option value="instagram">Instagram Live</option>
                 <option value="tiktok">TikTok Live</option>
                 <option value="youtube">YouTube Live</option>
@@ -164,7 +164,7 @@ export default function LivestreamsPage() {
               />
               <div className="flex gap-2 pt-2">
                 <button type="submit" className="flex-1 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Planen</button>
-                <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">Abbrechen</button>
+                <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">{t('common.cancel')}</button>
               </div>
             </form>
           </div>

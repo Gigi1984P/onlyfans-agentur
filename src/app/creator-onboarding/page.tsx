@@ -135,11 +135,11 @@ export default function CreatorOnboardingPage() {
           <table className="w-full text-sm">
             <thead className="bg-gray-800/50">
               <tr>
-                <th className="text-left px-4 py-3 text-gray-400">Creator</th>
-                <th className="text-left px-4 py-3 text-gray-400">Status</th>
+                <th className="text-left px-4 py-3 text-gray-400">{t('common.creator')}</th>
+                <th className="text-left px-4 py-3 text-gray-400">{t('common.status')}</th>
                 <th className="text-right px-4 py-3 text-gray-400">Fortschritt</th>
-                <th className="text-left px-4 py-3 text-gray-400">Gestartet</th>
-                <th className="text-right px-4 py-3 text-gray-400">Aktion</th>
+                <th className="text-left px-4 py-3 text-gray-400">{t('common.started')}</th>
+                <th className="text-right px-4 py-3 text-gray-400">{t('common.action')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-800">
@@ -179,7 +179,7 @@ export default function CreatorOnboardingPage() {
       {showNewModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-md">
-            <h2 className="text-lg font-semibold mb-4">Onboarding starten</h2>
+            <h2 className="text-lg font-semibold mb-4">{t('common.onboardingStart')}</h2>
             <form onSubmit={createOnboarding} className="space-y-4">
               <input
                 type="number"
@@ -189,8 +189,8 @@ export default function CreatorOnboardingPage() {
                 required
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
               />
-              <button type="submit" className="w-full py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Onboarding starten</button>
-              <button type="button" onClick={() => setShowNewModal(false)} className="w-full py-2 text-gray-400 text-sm">Abbrechen</button>
+              <button type="submit" className="w-full py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">{t('common.onboardingStart')}</button>
+              <button type="button" onClick={() => setShowNewModal(false)} className="w-full py-2 text-gray-400 text-sm">{t('common.cancel')}</button>
             </form>
           </div>
         </div>

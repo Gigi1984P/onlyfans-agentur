@@ -163,7 +163,7 @@ export default function CreatorLandingPage() {
                     <TrendingUp className="h-3 w-3" /> {t('creatorLanding.chartGrowth')}
                   </p>
                 </div>
-                <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Live</span>
+                <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">{t('common.live')}</span>
               </div>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
@@ -357,7 +357,7 @@ export default function CreatorLandingPage() {
               <div className="inline-flex items-center gap-2 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white mb-6">
                 {t('creatorLanding.pricingRecommended')}
               </div>
-              <h3 className="text-2xl font-semibold mb-2">Creator</h3>
+              <h3 className="text-2xl font-semibold mb-2">{t('common.creator')}</h3>
               <div className="mb-4">
                 <span className="text-5xl font-bold">19</span>
                 <span className="text-gray-400">€/Monat</span>

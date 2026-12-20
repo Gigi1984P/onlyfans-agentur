@@ -873,7 +873,7 @@ function StickyCtaBar() {
             href="/sign-up"
             className="flex-shrink-0 inline-flex items-center gap-2 rounded-lg bg-pink-500 px-6 py-2.5 text-white text-sm font-medium hover:bg-pink-600 transition-colors"
           >
-            Kostenlos testen
+            {t('common.freeTrial')}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

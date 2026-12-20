@@ -343,7 +343,7 @@ export default function TasksPage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1">Status</label>
+              <label className="block text-sm font-medium text-gray-400 mb-1">{t('common.status')}</label>
               <select
                 name="status"
                 defaultValue={editingTask?.status || 'todo'}
@@ -376,7 +376,7 @@ export default function TasksPage() {
               onClick={modal.close}
               className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
             >
-              Abbrechen
+              {t('common.cancel')}
             </button>
             <button
               type="submit"

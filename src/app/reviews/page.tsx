@@ -232,7 +232,7 @@ export default function ReviewsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Creator</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('common.creator')}</label>
                 <select
                   value={form.creatorId}
                   onChange={(e) => setForm({ ...form, creatorId: e.target.value })}
@@ -258,7 +258,7 @@ export default function ReviewsPage() {
                   onClick={() => setShowModal(false)}
                   className="px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
                 >
-                  Abbrechen
+                  {t('common.cancel')}
                 </button>
                 <button
                   type="submit"

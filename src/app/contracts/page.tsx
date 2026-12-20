@@ -211,8 +211,8 @@ export default function ContractsPage() {
               </div>
               <input type="number" placeholder={t('common.terminationNotice')} value={formData.terminationNoticeDays} onChange={(e) => setFormData({ ...formData, terminationNoticeDays: e.target.value })} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm" />
               <div className="flex gap-2 pt-2">
-                <button type="submit" className="flex-1 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">Erstellen</button>
-                <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">Abbrechen</button>
+                <button type="submit" className="flex-1 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium">{t('common.create')}</button>
+                <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">{t('common.cancel')}</button>
               </div>
             </form>
           </div>

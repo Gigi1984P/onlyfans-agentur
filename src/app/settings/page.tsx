@@ -360,8 +360,8 @@ export default function SettingsPage() {
                 onChange={(e) => setInviteRole(e.target.value)}
                 className="bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none"
               >
-                <option value="agency_manager">Manager</option>
-                <option value="agency_operator">Operator</option>
+                <option value="agency_manager">{t('common.manager')}</option>
+                <option value="agency_operator">{t('common.operator')}</option>
               </select>
               <button
                 type="submit"

@@ -291,10 +291,10 @@ export default function ChatSessionsPage() {
             onChange={(e) => { setFilterStatus(e.target.value); setPagination(p => ({ ...p, page: 1 })); }}
             className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
           >
-            <option value="">Alle Status</option>
-            <option value="active">Aktiv</option>
-            <option value="converted">Converted</option>
-            <option value="closed">Geschlossen</option>
+            <option value="">{t('common.allStatus')}</option>
+            <option value="active">{t('common.active')}</option>
+            <option value="converted">{t('common.converted')}</option>
+            <option value="closed">{t('common.closed')}</option>
           </select>
           <select
             value={filterDays}
@@ -315,20 +315,20 @@ export default function ChatSessionsPage() {
           <table className="w-full text-sm">
             <thead className="bg-gray-800/50">
               <tr>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Fan</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Creator</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Operator</th>
-                <th className="text-center px-4 py-3 text-gray-400 font-medium">Status</th>
-                <th className="text-right px-4 py-3 text-gray-400 font-medium">Messages</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.fan')}</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.creator')}</th>
+                <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('common.operator')}</th>
+                <th className="text-center px-4 py-3 text-gray-400 font-medium">{t('common.status')}</th>
+                <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('common.messages')}</th>
                 <th className="text-right px-4 py-3 text-gray-400 font-medium">Revenue</th>
                 <th className="text-right px-4 py-3 text-gray-400 font-medium">Response</th>
-                <th className="text-right px-4 py-3 text-gray-400 font-medium">Aktionen</th>
+                <th className="text-right px-4 py-3 text-gray-400 font-medium">{t('common.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-800">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-8 text-center text-gray-400">Laden...</td>
+                  <td colSpan={8} className="px-4 py-8 text-center text-gray-400">{t('common.loading')}</td>
                 </tr>
               ) : sessions.length === 0 ? (
                 <tr>
@@ -405,7 +405,7 @@ export default function ChatSessionsPage() {
                 disabled={pagination.page >= pagination.totalPages}
                 className="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm disabled:opacity-50 transition-colors"
               >
-                Weiter
+                {t('common.next')}
               </button>
             </div>
           </div>
@@ -430,7 +430,7 @@ export default function ChatSessionsPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Creator *</label>
+                <label className="block text-sm text-gray-400 mb-1">{t('common.creatorRequired')}</label>
                 <select
                   value={formData.creatorId}
                   onChange={(e) => setFormData({ ...formData, creatorId: e.target.value })}
@@ -458,19 +458,19 @@ export default function ChatSessionsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Status</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.status')}</label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
                   >
-                    <option value="active">Aktiv</option>
-                    <option value="converted">Converted</option>
-                    <option value="closed">Geschlossen</option>
+                    <option value="active">{t('common.active')}</option>
+                    <option value="converted">{t('common.converted')}</option>
+                    <option value="closed">{t('common.closed')}</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Messages</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.messages')}</label>
                   <input
                     type="number"
                     value={formData.messagesCount}
@@ -505,7 +505,7 @@ export default function ChatSessionsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Gestartet</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.started')}</label>
                   <input
                     type="datetime-local"
                     value={formData.startedAt}

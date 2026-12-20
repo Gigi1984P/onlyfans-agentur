@@ -106,7 +106,7 @@ export default function Verify2FAPage() {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-pink-500/10">
               <Shield className="h-6 w-6 text-pink-500" />
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">Zwei-Faktor-Authentifizierung</h1>
+            <h1 className="text-2xl font-bold text-white mb-2">{t('common.twoFactorAuth')}</h1>
             <p className="text-gray-400 mb-6">
               Gib den 6-stelligen Code ein, der an deine E-Mail gesendet wurde.
             </p>

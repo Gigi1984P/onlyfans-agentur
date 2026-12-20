@@ -154,7 +154,7 @@ export default function CompliancePage() {
                 {analyzing && <Loader2 className="w-4 h-4 animate-spin" />}
                 {analyzing ? t('common.analyzingDots') : t('common.checking')}
               </button>
-              <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">Abbrechen</button>
+              <button type="button" onClick={() => setShowModal(false)} className="w-full py-2 text-gray-400 text-sm">{t('common.cancel')}</button>
             </form>
           </div>
         </div>

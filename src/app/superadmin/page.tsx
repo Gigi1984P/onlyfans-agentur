@@ -108,7 +108,7 @@ export default function SuperAdminPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-gray-400">Laden...</div>
+        <div className="text-gray-400">{t('common.loading')}</div>
       </div>
     );
   }
@@ -168,11 +168,11 @@ export default function SuperAdminPage() {
             <table className="w-full min-w-[600px]">
             <thead className="bg-gray-800">
               <tr>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
+                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('common.name')}</th>
                 <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Email</th>
                 <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Rolle</th>
                 <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Tenant</th>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Aktionen</th>
+                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('common.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-800">
@@ -215,9 +215,9 @@ export default function SuperAdminPage() {
             <table className="w-full min-w-[500px]">
             <thead className="bg-gray-800">
               <tr>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Name</th>
+                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('common.name')}</th>
                 <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Slug</th>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Status</th>
+                <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">{t('common.status')}</th>
                 <th className="text-left px-6 py-3 text-sm font-medium text-gray-400">Trial Endet</th>
               </tr>
             </thead>

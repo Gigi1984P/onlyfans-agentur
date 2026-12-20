@@ -123,7 +123,7 @@ export default function PartnerPage() {
               </div>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Name *</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.nameRequired')}</label>
                   <input
                     type="text"
                     required
@@ -134,7 +134,7 @@ export default function PartnerPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">E-Mail *</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.emailRequired')}</label>
                   <input
                     type="email"
                     required

@@ -160,7 +160,7 @@ export default function WhiteLabelPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Brand Name</label>
+                      <label className="block text-sm text-gray-400 mb-1">{t('common.brandName')}</label>
                       <input
                         type="text"
                         value={form.brandName}
@@ -173,7 +173,7 @@ export default function WhiteLabelPage() {
 
                   <div className="grid grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Brand Color</label>
+                      <label className="block text-sm text-gray-400 mb-1">{t('common.brandColor')}</label>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
@@ -226,14 +226,14 @@ export default function WhiteLabelPage() {
                       className="inline-flex items-center gap-2 px-4 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg text-sm transition-colors"
                     >
                       <X className="h-4 w-4" />
-                      Abbrechen
+                      {t('common.cancel')}
                     </button>
                   </div>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                   <div className="p-3 rounded-lg bg-gray-800/50">
-                    <p className="text-gray-500 text-xs mb-1">Brand Color</p>
+                    <p className="text-gray-500 text-xs mb-1">{t('common.brandColor')}</p>
                     <div className="flex items-center gap-2">
                       <div
                         className="w-4 h-4 rounded border border-gray-600"
@@ -243,7 +243,7 @@ export default function WhiteLabelPage() {
                     </div>
                   </div>
                   <div className="p-3 rounded-lg bg-gray-800/50">
-                    <p className="text-gray-500 text-xs mb-1">Brand Name</p>
+                    <p className="text-gray-500 text-xs mb-1">{t('common.brandName')}</p>
                     <p className="text-white truncate">{tenant.brandName || '—'}</p>
                   </div>
                   <div className="p-3 rounded-lg bg-gray-800/50">

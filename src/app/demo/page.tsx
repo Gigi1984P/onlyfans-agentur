@@ -132,7 +132,7 @@ export default function DemoPage() {
             {step === 'contact' && (
               <form className="space-y-4">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Name *</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.nameRequired')}</label>
                   <div className="relative">
                     <User className="absolute left-3 top-2.5 w-4 h-4 text-gray-500" />
                     <input
@@ -146,7 +146,7 @@ export default function DemoPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">E-Mail *</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('common.emailRequired')}</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-2.5 w-4 h-4 text-gray-500" />
                     <input
@@ -306,7 +306,7 @@ export default function DemoPage() {
                     <h3 className="text-sm font-medium text-gray-400 mb-3">Dein Termin</h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Datum</span>
+                        <span className="text-gray-500">{t('common.date')}</span>
                         <span>{selectedSlot.weekday}, {selectedSlot.label}</span>
                       </div>
                       <div className="flex justify-between">
@@ -318,7 +318,7 @@ export default function DemoPage() {
                         <span>30 Minuten</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Name</span>
+                        <span className="text-gray-500">{t('common.name')}</span>
                         <span>{form.name}</span>
                       </div>
                     </div>
@@ -335,7 +335,7 @@ export default function DemoPage() {
                     href="/sign-up"
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white font-medium transition-colors"
                   >
-                    Kostenlos testen
+                    {t('common.freeTrial')}
                   </Link>
                 </div>
               </div>

@@ -318,7 +318,7 @@ export default function CreatorsPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Notizen</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">{t('common.notes')}</label>
             <textarea
               name="notes"
               rows={3}
@@ -334,7 +334,7 @@ export default function CreatorsPage() {
               defaultChecked={editingCreator?.isActive ?? true}
               className="w-4 h-4 rounded border-gray-700 bg-gray-950 text-pink-500"
             />
-            <label htmlFor="isActive" className="text-sm text-gray-300">Aktiv</label>
+            <label htmlFor="isActive" className="text-sm text-gray-300">{t('common.active')}</label>
           </div>
           <div className="flex gap-3 pt-2">
             <button
@@ -342,7 +342,7 @@ export default function CreatorsPage() {
               onClick={modal.close}
               className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
             >
-              Abbrechen
+              {t('common.cancel')}
             </button>
             <button
               type="submit"

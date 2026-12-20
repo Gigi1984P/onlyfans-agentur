@@ -526,7 +526,7 @@ export default function ChatTemplatesPage() {
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Name *</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">{t('common.nameRequired')}</label>
             <input
               name="name"
               defaultValue={editingTemplate?.name || ''}
@@ -568,7 +568,7 @@ export default function ChatTemplatesPage() {
               defaultChecked={editingTemplate?.isActive ?? true}
               className="w-4 h-4 rounded border-gray-700 bg-gray-950 text-pink-500"
             />
-            <label htmlFor="isActive" className="text-sm text-gray-300">Aktiv</label>
+            <label htmlFor="isActive" className="text-sm text-gray-300">{t('common.active')}</label>
           </div>
           <div className="flex gap-3 pt-2">
             <button
@@ -576,7 +576,7 @@ export default function ChatTemplatesPage() {
               onClick={modal.close}
               className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
             >
-              Abbrechen
+              {t('common.cancel')}
             </button>
             <button
               type="submit"

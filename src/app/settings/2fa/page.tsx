@@ -173,7 +173,7 @@ export default function TwoFactorSettingsPage() {
               <div className="flex items-center gap-3 mb-4">
                 <KeyRound className="h-5 w-5 text-pink-500" />
                 <div>
-                  <p className="font-medium text-white">Backup-Codes</p>
+                  <p className="font-medium text-white">{t('common.backupCodes')}</p>
                   <p className="text-sm text-gray-400">
                     {hasCodes
                       ? t('common.saved')
@@ -221,7 +221,7 @@ export default function TwoFactorSettingsPage() {
                       onClick={downloadCodes}
                       className="flex-1 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors text-sm"
                     >
-                      Als Datei herunterladen
+                      {t('common.downloadAsFile')}
                     </button>
                     <button
                       onClick={() => {

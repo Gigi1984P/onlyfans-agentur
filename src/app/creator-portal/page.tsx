@@ -147,7 +147,7 @@ function CreatorPortalContent() {
           <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-4">
             <div className="flex items-center gap-2 mb-2">
               <TrendingUp className="h-5 w-5 text-yellow-400" />
-              <span className="text-sm text-gray-400">Ausstehend</span>
+              <span className="text-sm text-gray-400">{t('common.pending')}</span>
             </div>
             <p className="text-xl font-bold">{formatMoney(stats.pendingPayouts)}</p>
           </div>
@@ -188,7 +188,7 @@ function CreatorPortalContent() {
             <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
               <h3 className="text-lg font-semibold mb-4">{t('common.lastRevenues')}</h3>
               {revenue.length === 0 ? (
-                <p className="text-gray-500">Keine Umsatzdaten vorhanden.</p>
+                <p className="text-gray-500">{t('common.noRevenueData')}</p>
               ) : (
                 <div className="space-y-2">
                   {revenue.slice(0, 5).map((r) => (
@@ -213,7 +213,7 @@ function CreatorPortalContent() {
           <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
             <h3 className="text-lg font-semibold mb-4">Umsatz-Historie</h3>
             {revenue.length === 0 ? (
-              <p className="text-gray-500">Keine Umsatzdaten vorhanden.</p>
+              <p className="text-gray-500">{t('common.noRevenueData')}</p>
             ) : (
               <div className="space-y-2">
                 {revenue.map((r) => (

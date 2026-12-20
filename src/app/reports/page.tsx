@@ -82,7 +82,7 @@ export default function ReportsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-gray-400">Laden...</div>
+        <div className="text-gray-400">{t('common.loading')}</div>
       </div>
     );
   }
@@ -182,7 +182,7 @@ export default function ReportsPage() {
           <thead className="bg-gray-800/50">
             <tr>
               <th className="text-left px-4 py-3 text-gray-400">Typ</th>
-              <th className="text-left px-4 py-3 text-gray-400">Status</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.status')}</th>
               <th className="text-right px-4 py-3 text-gray-400">Zeitraum</th>
               <th className="text-right px-4 py-3 text-gray-400">Erstellt</th>
             </tr>

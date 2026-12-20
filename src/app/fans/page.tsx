@@ -95,7 +95,7 @@ export default function FanCrmPage() {
         </select>
         <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm">
           <option value="lifetime_value">LTV</option>
-          <option value="messages_count">Messages</option>
+          <option value="messages_count">{t('common.messages')}</option>
           <option value="last_message_at">Letzte Nachricht</option>
         </select>
       </div>
@@ -104,13 +104,13 @@ export default function FanCrmPage() {
         <table className="w-full text-sm">
           <thead className="bg-gray-800/50">
             <tr>
-              <th className="text-left px-4 py-3 text-gray-400">Fan</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.fan')}</th>
               <th className="text-right px-4 py-3 text-gray-400">LTV</th>
               <th className="text-right px-4 py-3 text-gray-400">Tips</th>
-              <th className="text-right px-4 py-3 text-gray-400">Messages</th>
-              <th className="text-left px-4 py-3 text-gray-400">Tags</th>
-              <th className="text-left px-4 py-3 text-gray-400">Notizen</th>
-              <th className="text-right px-4 py-3 text-gray-400">Aktion</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.messages')}</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.tags')}</th>
+              <th className="text-left px-4 py-3 text-gray-400">{t('common.notes')}</th>
+              <th className="text-right px-4 py-3 text-gray-400">{t('common.action')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800">

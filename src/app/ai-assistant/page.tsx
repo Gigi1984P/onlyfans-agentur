@@ -637,7 +637,7 @@ export default function AiAssistantPage() {
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium flex items-center gap-2">
                     <FileText className="w-4 h-4 text-pink-500" />
-                    Templates
+                    {t('common.templates')}
                   </span>
                   <button
                     onClick={() => setShowTemplates(false)}
@@ -657,7 +657,7 @@ export default function AiAssistantPage() {
               <div className="p-2">
                 {Object.entries(templatesByCategory).length === 0 ? (
                   <div className="text-center text-sm text-gray-500 py-4">
-                    Keine Templates gefunden
+                    {t('common.noTemplatesFound')}
                   </div>
                 ) : (
                   Object.entries(templatesByCategory).map(([category, items]) => (
