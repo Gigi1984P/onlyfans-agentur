@@ -43,26 +43,25 @@ interface Sequence {
 
 // ── Default Email Templates (hardcoded, shown immediately) ──
 
-const tabs = [
-  { key: 'inbox', label: 'Posteingang', icon: Inbox },
-  { key: 'sent', label: 'Gesendet', icon: Send },
-  { key: 'drafts', label: 'Drafts', icon: FileText },
-  { key: 'templates', label: 'Vorlagen', icon: LayoutTemplate },
-  { key: 'sequences', label: 'Follow-ups', icon: GitBranch },
-  { key: 'accounts', label: 'Konten', icon: Settings },
-];
-
 function formatDate(dateStr: string | null) {
   if (!dateStr) return '-';
   const d = new Date(dateStr);
   const now = new Date();
   const isToday = d.toDateString() === now.toDateString();
-  if (isToday) return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  if (isToday) return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit' });
 }
 
 export default function EmailPage() {
   const { t } = useI18n();
+  const tabs = [
+    { key: 'inbox', label: t('email.inbox'), icon: Inbox },
+    { key: 'sent', label: t('email.sent'), icon: Send },
+    { key: 'drafts', label: t('email.drafts'), icon: FileText },
+    { key: 'templates', label: t('email.templates'), icon: LayoutTemplate },
+    { key: 'sequences', label: t('email.followUps'), icon: GitBranch },
+    { key: 'accounts', label: t('email.accounts'), icon: Settings },
+  ];
   const DEFAULT_EMAIL_TEMPLATES: Template[] = [
     {
       id: -1,
@@ -329,7 +328,7 @@ export default function EmailPage() {
             onClick={() => setShowComposer(true)}
             className="w-full flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg px-4 py-2.5 text-sm font-medium transition-colors"
           >
-            <Plus className="h-4 w-4" /> Neue E-Mail
+            <Plus className="h-4 w-4" /> {t('email.newEmail')}
           </button>
         </div>
         <nav className="flex-1 p-2 space-y-1">
@@ -362,7 +361,7 @@ export default function EmailPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
                 <input
                   type="text"
-                  placeholder="Suchen..."
+                  placeholder={t("email.searchPlaceholder")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="rounded-lg border border-gray-700 bg-gray-900 pl-10 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:border-pink-500 focus:outline-none"
@@ -375,17 +374,17 @@ export default function EmailPage() {
           )}
           {activeTab === 'accounts' && (
             <button onClick={() => setShowAccountForm(true)} className="text-sm text-pink-400 hover:text-pink-300 flex items-center gap-1">
-              <Plus className="h-4 w-4" /> Add account
+              <Plus className="h-4 w-4" /> {t('email.addAccount')}
             </button>
           )}
           {activeTab === 'templates' && (
             <button onClick={() => setShowTemplateForm(true)} className="text-sm text-pink-400 hover:text-pink-300 flex items-center gap-1">
-              <Plus className="h-4 w-4" /> Vorlage erstellen
+              <Plus className="h-4 w-4" /> {t('email.createTemplate')}
             </button>
           )}
           {activeTab === 'sequences' && (
             <button onClick={() => setShowSequenceForm(true)} className="text-sm text-pink-400 hover:text-pink-300 flex items-center gap-1">
-              <Plus className="h-4 w-4" /> Sequenz erstellen
+              <Plus className="h-4 w-4" /> {t('email.createSequence')}
             </button>
           )}
         </div>
@@ -399,10 +398,10 @@ export default function EmailPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-gray-800 bg-gray-900/80">
-                      <th className="text-left px-4 py-3 text-gray-400 font-medium">Von/An</th>
-                      <th className="text-left px-4 py-3 text-gray-400 font-medium">Betreff</th>
-                      <th className="text-left px-4 py-3 text-gray-400 font-medium">Datum</th>
-                      <th className="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
+                      <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('email.fromTo')}</th>
+                      <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('email.subject')}</th>
+                      <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('email.date')}</th>
+                      <th className="text-left px-4 py-3 text-gray-400 font-medium">{t('email.status')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -416,7 +415,7 @@ export default function EmailPage() {
                         </tr>
                       ))
                     ) : filteredEmails.length === 0 ? (
-                      <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-500">Keine E-Mails.</td></tr>
+                      <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-500">{t('email.noEmails')}</td></tr>
                     ) : (
                       filteredEmails.map((email) => (
                         <tr
@@ -431,7 +430,7 @@ export default function EmailPage() {
                             <div className="text-xs text-gray-500">{email.toAddresses?.join(', ')}</div>
                           </td>
                           <td className="px-4 py-3">
-                            <div className={`${email.direction === 'inbound' && !email.readAt ? 'font-semibold' : ''}`}>{email.subject || '(Kein Betreff)'}</div>
+                            <div className={`${email.direction === 'inbound' && !email.readAt ? 'font-semibold' : ''}`}>{email.subject || t('email.noSubject')}</div>
                             <div className="text-xs text-gray-500 truncate max-w-[300px]">{email.bodyText?.slice(0, 80) || ''}...</div>
                           </td>
                           <td className="px-4 py-3 text-gray-500">{formatDate(email.sentAt || email.receivedAt)}</td>
@@ -461,7 +460,7 @@ export default function EmailPage() {
               </div>
               {/* Pagination */}
               <div className="flex items-center justify-between px-4 py-3 border-t border-gray-800">
-                <div className="text-sm text-gray-500">Seite {page} von {totalPages}</div>
+                <div className="text-sm text-gray-500">{t('email.pageOf', { page, total: totalPages })}</div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="p-2 rounded-lg border border-gray-700 text-gray-400 hover:bg-gray-800 disabled:opacity-30">
                     <ChevronLeft className="h-4 w-4" />
@@ -481,12 +480,12 @@ export default function EmailPage() {
                 <button onClick={() => setSelectedEmail(null)} className="p-2 rounded-lg hover:bg-gray-800 text-gray-400">
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <h2 className="text-lg font-bold">{selectedEmail.subject || '(Kein Betreff)'}</h2>
+                <h2 className="text-lg font-bold">{selectedEmail.subject || t('email.noSubject')}</h2>
               </div>
               <div className="flex flex-wrap gap-4 text-sm text-gray-400 border-b border-gray-800 pb-4">
-                <div><span className="text-gray-600">Von:</span> {selectedEmail.fromName || selectedEmail.fromAddress}</div>
-                <div><span className="text-gray-600">An:</span> {selectedEmail.toAddresses?.join(', ')}</div>
-                <div><span className="text-gray-600">Datum:</span> {new Date(selectedEmail.sentAt || selectedEmail.createdAt).toLocaleString('de-DE')}</div>
+                <div><span className="text-gray-600">{t('email.from')}</span> {selectedEmail.fromName || selectedEmail.fromAddress}</div>
+                <div><span className="text-gray-600">{t('email.to')}</span> {selectedEmail.toAddresses?.join(', ')}</div>
+                <div><span className="text-gray-600">{t('email.dateLabel')}</span> {new Date(selectedEmail.sentAt || selectedEmail.createdAt).toLocaleString()}</div>
               </div>
               {selectedEmail.direction === 'outbound' && (
                 <div className="flex flex-wrap items-center gap-4 text-sm border-b border-gray-800 pb-4">
@@ -496,7 +495,7 @@ export default function EmailPage() {
                   </div>
                   <div className="flex items-center gap-2 text-gray-300">
                     <ExternalLink className="h-4 w-4 text-gray-400" />
-                    <span>{selectedEmail.clickCount || 0} Klicks</span>
+                    <span>{selectedEmail.clickCount || 0} {t('email.clicks')}</span>
                   </div>
                   {(selectedEmail.openCount || 0) > 0 && (
                     <span className="flex items-center gap-1 text-xs text-green-400">
@@ -507,7 +506,7 @@ export default function EmailPage() {
               )}
               {selectedEmail.attachments && selectedEmail.attachments.length > 0 && (
                 <div className="border-b border-gray-800 pb-4">
-                  <div className="text-sm text-gray-400 mb-2">Attachments:</div>
+                  <div className="text-sm text-gray-400 mb-2">{t('email.attachments')}</div>
                   <div className="flex flex-wrap gap-2">
                     {selectedEmail.attachments.map((att, idx) => (
                       <a
@@ -525,7 +524,7 @@ export default function EmailPage() {
                 </div>
               )}
               <div className="prose prose-invert max-w-none text-sm leading-relaxed whitespace-pre-wrap">
-                {selectedEmail.bodyText || selectedEmail.bodyHtml || 'Kein Inhalt.'}
+                {selectedEmail.bodyText || selectedEmail.bodyHtml || t('email.noContent')}
               </div>
               <div className="pt-4 flex gap-2">
                 <button
@@ -542,7 +541,7 @@ export default function EmailPage() {
                   }}
                   className="flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-300 hover:bg-gray-800"
                 >
-                  <Mail className="h-4 w-4" /> Antworten
+                  <Mail className="h-4 w-4" /> {t('email.reply')}
                 </button>
               </div>
             </div>
@@ -551,7 +550,7 @@ export default function EmailPage() {
           {/* Accounts */}
           {activeTab === 'accounts' && (
             <div className="space-y-4">
-              {accounts.length === 0 && <p className="text-gray-500">Keine E-Mail-Konten eingerichtet.</p>}
+              {accounts.length === 0 && <p className="text-gray-500">{t('email.noAccounts')}</p>}
               {accounts.map((acc) => (
                 <div key={acc.id} className="rounded-xl border border-gray-800 bg-gray-900/30 p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -560,7 +559,7 @@ export default function EmailPage() {
                     </div>
                     <div>
                       <div className="font-medium">{acc.name}</div>
-                      <div className="text-sm text-gray-500">{acc.fromEmail} {acc.isDefault && <span className="text-pink-400 ml-2">Standard</span>}</div>
+                      <div className="text-sm text-gray-500">{acc.fromEmail} {acc.isDefault && <span className="text-pink-400 ml-2">{t('email.defaultLabel')}</span>}</div>
                       <div className="text-xs text-gray-600">{acc.smtpHost}:{acc.smtpPort}</div>
                     </div>
                   </div>
@@ -578,7 +577,7 @@ export default function EmailPage() {
           {activeTab === 'templates' && (
             <div className="space-y-6">
               {combineTemplates(templates).length === 0 && (
-                <p className="text-gray-500">Keine Vorlagen.</p>
+                <p className="text-gray-500">{t('email.noTemplates')}</p>
               )}
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {combineTemplates(templates).map((tmpl) => (
@@ -587,7 +586,7 @@ export default function EmailPage() {
                       <div className="flex items-center gap-2">
                         <span className="font-medium">{tmpl.name}</span>
                         {tmpl.id < 0 && (
-                          <span className="text-[10px] bg-pink-500/10 text-pink-400 px-1.5 py-0.5 rounded-full">Standard</span>
+                          <span className="text-[10px] bg-pink-500/10 text-pink-400 px-1.5 py-0.5 rounded-full">{t('email.defaultLabel')}</span>
                         )}
                       </div>
                       {tmpl.id > 0 && (
@@ -597,7 +596,7 @@ export default function EmailPage() {
                       )}
                     </div>
                     <div className="text-sm text-gray-500">{tmpl.subject}</div>
-                    <div className="text-xs text-gray-600 line-clamp-3">{tmpl.bodyText || tmpl.bodyHtml || 'Kein Inhalt'}</div>
+                    <div className="text-xs text-gray-600 line-clamp-3">{tmpl.bodyText || tmpl.bodyHtml || t('email.noContent')}</div>
                     {tmpl.variables && tmpl.variables.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {tmpl.variables.map((v) => (
@@ -624,7 +623,7 @@ export default function EmailPage() {
                       }}
                       className="text-xs text-pink-400 hover:text-pink-300 flex items-center gap-1"
                     >
-                      <Send className="h-3 w-3" /> Mit Vorlage senden
+                      <Send className="h-3 w-3" /> {t('email.sendWithTemplate')}
                     </button>
                   </div>
                 ))}
@@ -635,7 +634,7 @@ export default function EmailPage() {
           {/* Sequences */}
           {activeTab === 'sequences' && !selectedSequence && (
             <div className="space-y-4">
-              {sequences.length === 0 && <p className="text-gray-500">Keine Follow-up-Sequenzen.</p>}
+              {sequences.length === 0 && <p className="text-gray-500">{t('email.noSequences')}</p>}
               {sequences.map((seq) => (
                 <div key={seq.id} className="rounded-xl border border-gray-800 bg-gray-900/30 p-4 flex items-center justify-between cursor-pointer hover:border-gray-700"
                   onClick={() => setSelectedSequence(seq)}
@@ -646,7 +645,7 @@ export default function EmailPage() {
                     </div>
                     <div>
                       <div className="font-medium">{seq.name}</div>
-                      <div className="text-sm text-gray-500">{seq.description || 'Keine Beschreibung'} · {seq.steps?.length || 0} Steps · {seq.status}</div>
+                      <div className="text-sm text-gray-500">{seq.description || t('email.noDescription')} · {seq.steps?.length || 0} Steps · {seq.status}</div>
                       <div className="text-xs text-gray-600">Trigger: {seq.trigger}</div>
                     </div>
                   </div>
@@ -675,7 +674,7 @@ export default function EmailPage() {
               </div>
 
               <div className="space-y-3">
-                <h3 className="text-sm font-semibold text-gray-300">Steps</h3>
+                <h3 className="text-sm font-semibold text-gray-300">{t('email.steps')}</h3>
                 {selectedSequence.steps?.map((step) => (
                   <div key={step.id} className="rounded-lg border border-gray-800 bg-gray-900/30 p-4">
                     <div className="flex items-center justify-between mb-2">
@@ -685,24 +684,24 @@ export default function EmailPage() {
                       </span>
                     </div>
                     <div className="text-sm text-gray-300 mb-1">{step.subject}</div>
-                    <div className="text-xs text-gray-500 line-clamp-2">{step.bodyText || 'Kein Text'}</div>
+                    <div className="text-xs text-gray-500 line-clamp-2">{step.bodyText || t('email.noText')}</div>
                   </div>
                 ))}
               </div>
 
               <div className="rounded-lg border border-gray-700 bg-gray-900/30 p-4 space-y-3">
-                <h4 className="text-sm font-medium">{t('common.addStep')}</h4>
+                <h4 className="text-sm font-medium">{t('email.addStep')}</h4>
                 <div className="grid grid-cols-3 gap-3">
                   <input
                     type="number"
-                    placeholder="Step #"
+                    placeholder={t("email.stepNumber")}
                     value={stepForm.stepNumber}
                     onChange={(e) => setStepForm({ ...stepForm, stepNumber: parseInt(e.target.value) || 1 })}
                     className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white"
                   />
                   <input
                     type="number"
-                    placeholder="Delay (h)"
+                    placeholder={t("email.delayHours")}
                     value={stepForm.delayHours}
                     onChange={(e) => setStepForm({ ...stepForm, delayHours: parseInt(e.target.value) || 24 })}
                     className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white"
@@ -712,26 +711,26 @@ export default function EmailPage() {
                     onChange={(e) => setStepForm({ ...stepForm, condition: e.target.value })}
                     className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white"
                   >
-                    <option value="always">Immer</option>
-                    <option value="if_no_reply">Wenn keine Antwort</option>
+                    <option value="always">{t('email.always')}</option>
+                    <option value="if_no_reply">{t('email.ifNoReply')}</option>
                     <option value="if_not_opened">{t('common.notOpened')}</option>
                   </select>
                 </div>
                 <input
                   type="text"
-                  placeholder="Betreff"
+                  placeholder={t("email.subjectPlaceholder")}
                   value={stepForm.subject}
                   onChange={(e) => setStepForm({ ...stepForm, subject: e.target.value })}
                   className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white"
                 />
                 <textarea
-                  placeholder="Text..."
+                  placeholder={t("email.textPlaceholder")}
                   value={stepForm.bodyText}
                   onChange={(e) => setStepForm({ ...stepForm, bodyText: e.target.value })}
                   className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white min-h-[80px]"
                 />
                 <button onClick={addStep} className="bg-pink-500 hover:bg-pink-600 text-white rounded-lg px-4 py-2 text-sm">
-                  Step speichern
+                  {t('email.saveStep')}
                 </button>
               </div>
             </div>
@@ -744,7 +743,7 @@ export default function EmailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="w-full max-w-2xl bg-gray-950 border border-gray-700 rounded-xl overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800">
-              <h3 className="text-lg font-bold">Neue E-Mail</h3>
+              <h3 className="text-lg font-bold">{t('email.newEmail')}</h3>
               <button onClick={() => setShowComposer(false)} className="p-2 rounded-lg hover:bg-gray-800 text-gray-400">
                 <X className="h-5 w-5" />
               </button>
@@ -757,7 +756,7 @@ export default function EmailPage() {
                     onChange={(e) => setComposerData({ ...composerData, accountId: e.target.value })}
                     className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white"
                   >
-                    <option value="">Standard-Konto</option>
+                    <option value="">{t("email.standardAccount")}</option>
                     {accounts.map((acc) => (
                       <option key={acc.id} value={acc.id}>{acc.name} ({acc.fromEmail})</option>
                     ))}
@@ -793,7 +792,7 @@ export default function EmailPage() {
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500 w-8">An:</span>
+                  <span className="text-sm text-gray-500 w-8">{t('email.to')}</span>
                   <input
                     type="text"
                     value={composerData.to}
@@ -803,7 +802,7 @@ export default function EmailPage() {
                   />
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500 w-8">Cc:</span>
+                  <span className="text-sm text-gray-500 w-8">{t('email.cc')}</span>
                   <input
                     type="text"
                     value={composerData.cc}
@@ -812,7 +811,7 @@ export default function EmailPage() {
                   />
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500 w-8">Betreff:</span>
+                  <span className="text-sm text-gray-500 w-8">{t('email.subjectLabel')}</span>
                   <input
                     type="text"
                     value={composerData.subject}
@@ -823,7 +822,7 @@ export default function EmailPage() {
                 <textarea
                   value={composerData.body}
                   onChange={(e) => setComposerData({ ...composerData, body: e.target.value })}
-                  placeholder="Nachricht..."
+                  placeholder={t("email.messagePlaceholder")}
                   className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-3 text-sm text-white placeholder-gray-500 min-h-[200px]"
                 />
                 {/* File Upload Area */}
@@ -851,7 +850,7 @@ export default function EmailPage() {
                           <button
                             onClick={() => removeAttachment(idx)}
                             className="ml-1 p-0.5 rounded hover:bg-red-500/10 text-gray-500 hover:text-red-400"
-                            title="Entfernen"
+                            title={t("email.remove")}
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
@@ -863,7 +862,7 @@ export default function EmailPage() {
               </div>
               <div className="flex justify-end gap-2">
                 <button onClick={() => setShowComposer(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">
-                  Abbrechen
+                  {t('email.cancel')}
                 </button>
                 <button
                   onClick={sendEmail}
@@ -871,7 +870,7 @@ export default function EmailPage() {
                   className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600 disabled:opacity-50 flex items-center gap-2"
                 >
                   {sending && <Loader2 className="h-4 w-4 animate-spin" />}
-                  <Send className="h-4 w-4" /> Senden
+                  <Send className="h-4 w-4" /> {t('email.send')}
                 </button>
               </div>
             </div>
@@ -884,30 +883,30 @@ export default function EmailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="w-full max-w-lg bg-gray-950 border border-gray-700 rounded-xl overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800">
-              <h3 className="text-lg font-bold">E-Mail-Add account</h3>
+              <h3 className="text-lg font-bold">E-Mail-{t('email.addAccount')}</h3>
               <button onClick={() => setShowAccountForm(false)} className="p-2 rounded-lg hover:bg-gray-800 text-gray-400">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
-                <input placeholder="Name (z.B. Support)" value={accountForm.name} onChange={(e) => setAccountForm({ ...accountForm, name: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
-                <input placeholder="Absender-Name" value={accountForm.fromName} onChange={(e) => setAccountForm({ ...accountForm, fromName: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+                <input placeholder={t("email.nameExample")} value={accountForm.name} onChange={(e) => setAccountForm({ ...accountForm, name: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+                <input placeholder={t("email.senderName")} value={accountForm.fromName} onChange={(e) => setAccountForm({ ...accountForm, fromName: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
               </div>
-              <input placeholder="E-Mail-Adresse" value={accountForm.fromEmail} onChange={(e) => setAccountForm({ ...accountForm, fromEmail: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+              <input placeholder={t("email.emailAddress")} value={accountForm.fromEmail} onChange={(e) => setAccountForm({ ...accountForm, fromEmail: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
               <div className="grid grid-cols-2 gap-4">
-                <input placeholder="SMTP-Host" value={accountForm.smtpHost} onChange={(e) => setAccountForm({ ...accountForm, smtpHost: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
-                <input placeholder="Port" value={accountForm.smtpPort} onChange={(e) => setAccountForm({ ...accountForm, smtpPort: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+                <input placeholder={t("email.smtpHost")} value={accountForm.smtpHost} onChange={(e) => setAccountForm({ ...accountForm, smtpHost: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+                <input placeholder={t("email.smtpPort")} value={accountForm.smtpPort} onChange={(e) => setAccountForm({ ...accountForm, smtpPort: e.target.value })} className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
               </div>
-              <input placeholder="SMTP-Benutzer" value={accountForm.smtpUser} onChange={(e) => setAccountForm({ ...accountForm, smtpUser: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
-              <input type="password" placeholder="SMTP-Passwort" value={accountForm.smtpPassword} onChange={(e) => setAccountForm({ ...accountForm, smtpPassword: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+              <input placeholder={t("email.smtpUser")} value={accountForm.smtpUser} onChange={(e) => setAccountForm({ ...accountForm, smtpUser: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+              <input type="password" placeholder={t("email.smtpPassword")} value={accountForm.smtpPassword} onChange={(e) => setAccountForm({ ...accountForm, smtpPassword: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
               <label className="flex items-center gap-2 text-sm text-gray-400">
                 <input type="checkbox" checked={accountForm.smtpSecure} onChange={(e) => setAccountForm({ ...accountForm, smtpSecure: e.target.checked })} className="rounded border-gray-700" />
-                SSL/TLS (Port 465)
+                {t('email.sslTls')}
               </label>
               <div className="flex justify-end gap-2">
-                <button onClick={() => setShowAccountForm(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">Abbrechen</button>
-                <button onClick={saveAccount} className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600">Speichern</button>
+                <button onClick={() => setShowAccountForm(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">{t('email.cancel')}</button>
+                <button onClick={saveAccount} className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600">{t('email.save')}</button>
               </div>
             </div>
           </div>
@@ -919,18 +918,18 @@ export default function EmailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="w-full max-w-lg bg-gray-950 border border-gray-700 rounded-xl overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800">
-              <h3 className="text-lg font-bold">Vorlage erstellen</h3>
+              <h3 className="text-lg font-bold">{t('email.createTemplate')}</h3>
               <button onClick={() => setShowTemplateForm(false)} className="p-2 rounded-lg hover:bg-gray-800 text-gray-400">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="p-6 space-y-4">
-              <input placeholder="Name" value={templateForm.name} onChange={(e) => setTemplateForm({ ...templateForm, name: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
-              <input placeholder="Betreff" value={templateForm.subject} onChange={(e) => setTemplateForm({ ...templateForm, subject: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
-              <textarea placeholder="Text..." value={templateForm.bodyText} onChange={(e) => setTemplateForm({ ...templateForm, bodyText: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white min-h-[150px]" />
+              <input placeholder={t("email.namePlaceholder")} value={templateForm.name} onChange={(e) => setTemplateForm({ ...templateForm, name: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+              <input placeholder={t("email.subjectPlaceholder")} value={templateForm.subject} onChange={(e) => setTemplateForm({ ...templateForm, subject: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+              <textarea placeholder={t("email.textPlaceholder")} value={templateForm.bodyText} onChange={(e) => setTemplateForm({ ...templateForm, bodyText: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white min-h-[150px]" />
               <div className="flex justify-end gap-2">
-                <button onClick={() => setShowTemplateForm(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">Abbrechen</button>
-                <button onClick={saveTemplate} className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600">Speichern</button>
+                <button onClick={() => setShowTemplateForm(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">{t('email.cancel')}</button>
+                <button onClick={saveTemplate} className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600">{t('email.save')}</button>
               </div>
             </div>
           </div>
@@ -942,23 +941,23 @@ export default function EmailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="w-full max-w-lg bg-gray-950 border border-gray-700 rounded-xl overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800">
-              <h3 className="text-lg font-bold">Sequenz erstellen</h3>
+              <h3 className="text-lg font-bold">{t('email.createSequence')}</h3>
               <button onClick={() => setShowSequenceForm(false)} className="p-2 rounded-lg hover:bg-gray-800 text-gray-400">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="p-6 space-y-4">
-              <input placeholder="Name" value={sequenceForm.name} onChange={(e) => setSequenceForm({ ...sequenceForm, name: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
-              <textarea placeholder="Beschreibung" value={sequenceForm.description} onChange={(e) => setSequenceForm({ ...sequenceForm, description: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+              <input placeholder={t("email.namePlaceholder")} value={sequenceForm.name} onChange={(e) => setSequenceForm({ ...sequenceForm, name: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
+              <textarea placeholder={t("email.descriptionPlaceholder")} value={sequenceForm.description} onChange={(e) => setSequenceForm({ ...sequenceForm, description: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white" />
               <select value={sequenceForm.trigger} onChange={(e) => setSequenceForm({ ...sequenceForm, trigger: e.target.value })} className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white">
-                <option value="manual">Manuell</option>
-                <option value="onboarding">Onboarding</option>
-                <option value="trial_ending">Testphase endet</option>
-                <option value="no_reply">Keine Antwort</option>
+                <option value="manual">{t('email.triggerManual')}</option>
+                <option value="onboarding">{t('email.triggerOnboarding')}</option>
+                <option value="trial_ending">{t('email.triggerTrialEnding')}</option>
+                <option value="no_reply">{t('email.triggerNoReply')}</option>
               </select>
               <div className="flex justify-end gap-2">
-                <button onClick={() => setShowSequenceForm(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">Abbrechen</button>
-                <button onClick={saveSequence} className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600">Speichern</button>
+                <button onClick={() => setShowSequenceForm(false)} className="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm hover:bg-gray-800">{t('email.cancel')}</button>
+                <button onClick={saveSequence} className="px-4 py-2 rounded-lg bg-pink-500 text-white text-sm hover:bg-pink-600">{t('email.save')}</button>
               </div>
             </div>
           </div>
