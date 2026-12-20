@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Bell, Check, Filter, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Notification {
   id: number;
@@ -15,6 +16,7 @@ interface Notification {
 }
 
 export default function NotificationsPage() {
+  const { t } = useI18n();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [filter, setFilter] = useState<'all' | 'unread'>('all');
   const [loading, setLoading] = useState(true);
@@ -28,7 +30,7 @@ export default function NotificationsPage() {
         setNotifications(data.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -51,7 +53,7 @@ export default function NotificationsPage() {
         );
       }
     } catch {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('errors.updateError'));
     }
   };
 
@@ -76,10 +78,8 @@ export default function NotificationsPage() {
             <Bell className="w-6 h-6 text-pink-500" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">Benachrichtigungen</h1>
-            <p className="text-sm text-gray-400">
-              {unreadCount} ungelesene
-            </p>
+            <h1 className="text-2xl md:text-3xl font-bold">{t('notifications.title')}</h1>
+            <p className="text-sm text-gray-400">{t('notifications.subtitle')} · {unreadCount} {t('common.unread')}</p>
           </div>
         </div>
 
@@ -92,7 +92,7 @@ export default function NotificationsPage() {
                 : 'text-gray-400 hover:text-white'
             }`}
           >
-            Alle
+            {t('common.all')}
           </button>
           <button
             onClick={() => setFilter('unread')}
@@ -102,16 +102,16 @@ export default function NotificationsPage() {
                 : 'text-gray-400 hover:text-white'
             }`}
           >
-            Ungelesen
+            {t('common.unread')}
           </button>
         </div>
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loading')}</div>
       ) : notifications.length === 0 ? (
         <div className="text-center py-12 text-gray-500">
-          Keine Benachrichtigungen vorhanden.
+          {t('notifications.noNotifications')}
         </div>
       ) : (
         <div className="space-y-3">

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Image, Video, FileText, Filter, Plus } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 import BulkUploadModal from '@/components/media/bulk-upload-modal';
 
 interface MediaFile {
@@ -24,6 +25,7 @@ interface Creator {
 }
 
 export default function MediaVaultPage() {
+  const { t } = useI18n();
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [creators, setCreators] = useState<Creator[]>([]);
   const [filter, setFilter] = useState<'' | 'image' | 'video' | 'document'>('');
@@ -44,7 +46,7 @@ export default function MediaVaultPage() {
         setFiles(data.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -85,8 +87,8 @@ export default function MediaVaultPage() {
             <Image className="w-6 h-6 text-purple-500" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">Media Vault</h1>
-            <p className="text-sm text-gray-400">Alle Medien an einem Ort · {files.length} Dateien</p>
+            <h1 className="text-2xl md:text-3xl font-bold">{t('media.title')}</h1>
+            <p className="text-sm text-gray-400">{t('media.subtitle')} · {files.length} {t('media.files')}</p>
           </div>
         </div>
         <button
@@ -94,16 +96,16 @@ export default function MediaVaultPage() {
           className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
         >
           <Plus className="h-4 w-4" />
-          Massen-Upload
+          {t('media.bulkUpload')}
         </button>
       </div>
 
       <div className="flex gap-2 mb-6">
         {[
-          { key: '' as const, label: 'Alle' },
-          { key: 'image' as const, label: 'Bilder' },
-          { key: 'video' as const, label: 'Videos' },
-          { key: 'document' as const, label: 'Dokumente' },
+          { key: '' as const, label: t('common.all') },
+          { key: 'image' as const, label: t('media.images') },
+          { key: 'video' as const, label: t('media.videos') },
+          { key: 'document' as const, label: t('media.documents') },
         ].map((f) => (
           <button
             key={f.key}
@@ -118,19 +120,19 @@ export default function MediaVaultPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Lädt...</div>
+        <div className="text-center py-12 text-gray-500">{t('common.loading')}</div>
       ) : files.length === 0 ? (
         <div className="text-center py-16">
           <div className="p-4 bg-gray-800/50 rounded-full inline-block mb-4">
             <Image className="h-10 w-10 text-gray-500" />
           </div>
-          <p className="text-gray-400 mb-2">Noch keine Medien vorhanden</p>
+          <p className="text-gray-400 mb-2">{t('media.noMedia')}</p>
           <button
             onClick={() => setShowUploadModal(true)}
             className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors"
           >
             <Plus className="h-4 w-4" />
-            Erste Dateien hochladen
+            {t('media.upload')}
           </button>
         </div>
       ) : (

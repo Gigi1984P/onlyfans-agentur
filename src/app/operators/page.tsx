@@ -64,7 +64,7 @@ export default function OperatorStatsPage() {
       setOperators(data.operators || []);
       setDailyTrend(data.dailyTrend || []);
     } catch {
-      toast.error('Fehler beim Laden der Operator-Stats');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }

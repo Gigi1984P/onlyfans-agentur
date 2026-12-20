@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { FileText, Plus, Download, CheckCircle, AlertCircle, Clock } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Contract {
   id: number;
@@ -22,6 +23,7 @@ interface Contract {
 }
 
 export default function ContractsPage() {
+  const { t } = useI18n();
   const [contracts, setContracts] = useState<Contract[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -45,7 +47,7 @@ export default function ContractsPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setContracts(data.contracts || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.loadError')); }
     finally { setLoading(false); }
   };
 
@@ -66,7 +68,7 @@ export default function ContractsPage() {
       setShowModal(false);
       setFormData({ creatorId: '', title: '', type: 'creator_agency', fileUrl: '', startDate: '', endDate: '', revenueSharePercent: '20', monthlyGuarantee: '', terminationNoticeDays: '30' });
       fetchContracts();
-    } catch { toast.error('Fehler beim Erstellen'); }
+    } catch { toast.error(t('errors.saveError')); }
   };
 
   const sendForSignature = async (id: number) => {
@@ -78,13 +80,13 @@ export default function ContractsPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Fehler');
-      toast.success(data.message || 'Zur digitalen Unterschrift gesendet');
+      toast.success(data.message || t('contracts.sentForSignature'));
       if (data.signingUrl) {
         window.open(data.signingUrl, '_blank');
       }
       fetchContracts();
     } catch (e: any) {
-      toast.error(e.message || 'DocuSign-Fehler');
+      toast.error(e.message || t('errors.genericError'));
     }
   };
 
@@ -97,8 +99,8 @@ export default function ContractsPage() {
         body: JSON.stringify(body),
       });
       fetchContracts();
-      toast.success(`${who === 'creator' ? 'Creator' : 'Agentur'} hat unterschrieben`);
-    } catch { toast.error('Fehler'); }
+      toast.success(t('contracts.signed', { who: who === 'creator' ? 'Creator' : 'Agentur' }));
+    } catch { toast.error(t('errors.updateError')); }
   };
 
   const daysUntilExpiry = (endDate: string | null) => {
@@ -111,10 +113,10 @@ export default function ContractsPage() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <FileText className="w-6 h-6 text-pink-500" /> Verträge
+          <FileText className="w-6 h-6 text-pink-500" /> {t('contracts.title')}
         </h1>
         <button onClick={() => setShowModal(true)} className="flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm">
-          <Plus className="w-4 h-4" /> Vertrag erstellen
+          <Plus className="w-4 h-4" /> {t('contracts.add')}
         </button>
       </div>
 
@@ -155,7 +157,7 @@ export default function ContractsPage() {
                   <div className="flex gap-2">
                     {!c.signedByCreator && <button onClick={() => signContract(c.id, 'creator')} className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded">Creator sign</button>}
                     {!c.signedByAgency && <button onClick={() => signContract(c.id, 'agency')} className="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 rounded">Agency sign</button>}
-                    {c.signedByCreator && c.signedByAgency && <span className="text-xs flex items-center gap-1 text-green-400"><CheckCircle className="w-3 h-3" /> Aktiv</span>}
+                    {c.signedByCreator && c.signedByAgency && <span className="text-xs flex items-center gap-1 text-green-400"><CheckCircle className="w-3 h-3" /> {t('common.active')}</span>}
                   </div>
                 </div>
               </div>
@@ -167,7 +169,7 @@ export default function ContractsPage() {
       {showModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 w-full max-w-md">
-            <h2 className="text-lg font-semibold mb-4">Neuer Vertrag</h2>
+            <h2 className="text-lg font-semibold mb-4">{t('contracts.add')}</h2>
             <form onSubmit={createContract} className="space-y-3">
               <input
                 type="number"
