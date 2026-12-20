@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Gift, Plus, Copy, Check, Users, Euro } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Affiliate {
   id: number;
@@ -15,6 +16,7 @@ interface Affiliate {
 }
 
 export default function AffiliatesPage() {
+  const { t } = useI18n();
   const [affiliates, setAffiliates] = useState<Affiliate[]>([]);
   const [totalEarnings, setTotalEarnings] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -30,7 +32,7 @@ export default function AffiliatesPage() {
       const data = await res.json();
       setAffiliates(data.affiliates || []);
       setTotalEarnings(data.totalEarnings || 0);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.loadError')); }
     finally { setLoading(false); }
   };
 
@@ -44,7 +46,7 @@ export default function AffiliatesPage() {
       });
       setShowModal(false);
       fetchAffiliates();
-    } catch { toast.error('Fehler beim Erstellen'); }
+    } catch { toast.error(t('errors.saveError')); }
   };
 
   const copyLink = (code: string) => {

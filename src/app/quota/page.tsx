@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Gauge, Users, HardDrive, Zap } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Plan {
   maxCreators: number;
@@ -17,6 +18,7 @@ interface Usage {
 }
 
 export default function QuotaPage() {
+  const { t } = useI18n();
   const [plan, setPlan] = useState<Plan | null>(null);
   const [usage, setUsage] = useState<Usage | null>(null);
   const [loading, setLoading] = useState(true);
@@ -31,7 +33,7 @@ export default function QuotaPage() {
         setUsage(data.data?.usage || null);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }

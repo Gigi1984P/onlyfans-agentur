@@ -7,6 +7,7 @@ import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Report {
   id: number;
@@ -26,6 +27,7 @@ interface ChartPoint {
 }
 
 export default function ReportsPage() {
+  const { t } = useI18n();
   const [reports, setReports] = useState<Report[]>([]);
   const [chartData, setChartData] = useState<ChartPoint[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,7 +41,7 @@ export default function ReportsPage() {
       const data = await res.json();
       setReports(data.reports || []);
       setChartData(data.chartData || []);
-    } catch { toast.error('Fehler beim Laden'); }
+    } catch { toast.error(t('errors.loadError')); }
     finally { setLoading(false); }
   };
 
@@ -53,7 +55,7 @@ export default function ReportsPage() {
       if (!res.ok) throw new Error('Failed');
       toast.success(`${type === 'weekly' ? 'Wöchentlicher' : 'Monatlicher'} Report generiert`);
       fetchData();
-    } catch { toast.error('Fehler beim Generieren'); }
+    } catch { toast.error(t('errors.generateError')); }
   };
 
   const formatCurrency = (val: number) =>

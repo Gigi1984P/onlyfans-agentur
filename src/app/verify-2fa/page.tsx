@@ -5,10 +5,12 @@ import { useAuth } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Loader2, Shield, KeyRound } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 import { PublicHeader } from '@/components/landing/public-header';
 import { PublicFooter } from '@/components/landing/public-footer';
 
 export default function Verify2FAPage() {
+  const { t } = useI18n();
   const { isLoaded, isSignedIn } = useAuth();
   const router = useRouter();
   const [code, setCode] = useState('');
@@ -34,7 +36,7 @@ export default function Verify2FAPage() {
         }
       })
       .catch(() => {
-        toast.error('Fehler beim Prüfen des 2FA-Status');
+        toast.error(t('errors.loadError'));
       });
   }, [isLoaded, isSignedIn, router]);
 
@@ -43,12 +45,12 @@ export default function Verify2FAPage() {
     try {
       const res = await fetch('/api/2fa/send', { method: 'POST' });
       if (res.ok) {
-        toast.success('Code wurde per E-Mail gesendet');
+        toast.success(t('auth.codeSent'));
       } else {
-        toast.error('Fehler beim Senden des Codes');
+        toast.error(t('auth.codeSendError'));
       }
     } catch {
-      toast.error('Fehler beim Senden des Codes');
+      toast.error(t('auth.codeSendError'));
     } finally {
       setSending(false);
     }
@@ -57,7 +59,7 @@ export default function Verify2FAPage() {
   const verifyCode = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (code.length !== 6) {
-      toast.error('Bitte 6-stelligen Code eingeben');
+      toast.error(t('auth.enterCode'));
       return;
     }
 
@@ -75,10 +77,10 @@ export default function Verify2FAPage() {
         router.push('/dashboard');
       } else {
         const data = await res.json();
-        toast.error(data.error || 'Ungültiger Code');
+        toast.error(data.error || t('auth.invalidCode'));
       }
     } catch {
-      toast.error('Fehler bei der Verifizierung');
+      toast.error(t('errors.updateError'));
     } finally {
       setLoading(false);
     }
@@ -130,7 +132,7 @@ export default function Verify2FAPage() {
               disabled={loading}
               className="w-full rounded-lg bg-pink-600 px-4 py-3 font-medium text-white hover:bg-pink-500 disabled:opacity-50 transition-colors"
             >
-              {loading ? 'Wird geprüft...' : 'Verifizieren'}
+              {loading ? t('auth.checking') : t('auth.verify')}
             </button>
           </form>
 
@@ -140,7 +142,7 @@ export default function Verify2FAPage() {
               disabled={sending}
               className="text-sm text-gray-400 hover:text-white transition-colors"
             >
-              {sending ? 'Wird gesendet...' : 'Code erneut senden'}
+              {sending ? t('common.sending') : t('auth.resendCode')}
             </button>
           </div>
         </div>
