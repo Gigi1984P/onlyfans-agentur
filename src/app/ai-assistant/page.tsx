@@ -417,7 +417,7 @@ export default function AiAssistantPage() {
         <div className="p-4 border-b border-gray-800">
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="w-5 h-5 text-pink-500" />
-            <h2 className="font-semibold">KI-Assistent</h2>
+            <h2 className="font-semibold">{t('aiAssistant.title')}</h2>
           </div>
           <button
             onClick={createNewSession}
@@ -468,9 +468,9 @@ export default function AiAssistantPage() {
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              <Bot className="w-5 h-5 text-pink-500" />
-              <span className="font-medium">Zylerio AI</span>
+            <div className="flex items-center gap-2 mb-1">
+              <Bot className="w-5 h-5 text-pink-400" />
+              <span className="font-semibold text-white">{t('aiAssistant.aiName')}</span>
             </div>
             {selectedCreatorName && (
               <div className="flex items-center gap-1 text-xs text-pink-400 bg-pink-500/10 px-2 py-1 rounded-full">
@@ -498,7 +498,7 @@ export default function AiAssistantPage() {
           {messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-gray-500">
               <Bot className="w-12 h-12 mb-4 opacity-30" />
-              <p className="text-lg font-medium mb-2">Willkommen beim KI-Assistenten</p>
+              <p className="text-lg font-medium mb-2">{t('aiAssistant.welcome')}</p>
               <p className="text-sm text-center max-w-md">
                 {t('common.askQuestions')}
               </p>
