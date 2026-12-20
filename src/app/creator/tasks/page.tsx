@@ -85,7 +85,7 @@ export default function CreatorTasksPage() {
                   )}
                   <div className="flex items-center gap-3 mt-2 text-xs text-gray-500">
                     {task.creatorName && <span>📷 {task.creatorName}</span>}
-                    {task.dueDate && <span className="flex items-center gap-1"><CalendarDays className="w-3 h-3" />{new Date(task.dueDate).toLocaleDateString('de-DE')}</span>}
+                    {task.dueDate && <span className="flex items-center gap-1"><CalendarDays className="w-3 h-3" />{new Date(task.dueDate).toLocaleDateString('en-US')}</span>}
                   </div>
                 </div>
               </div>

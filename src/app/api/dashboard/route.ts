@@ -77,7 +77,7 @@ export async function GET(req: NextRequest) {
           lte(revenueEntries.createdAt, end)
         ));
       revenueData.push({
-        month: start.toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+        month: start.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
         revenue: Number(res[0]?.total) || 0,
       });
     }
@@ -109,7 +109,7 @@ export async function GET(req: NextRequest) {
           lte(creators.createdAt, end)
         ));
       creatorGrowthData.push({
-        month: start.toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+        month: start.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
         newCreators: res[0]?.value || 0,
       });
     }
@@ -126,7 +126,7 @@ export async function GET(req: NextRequest) {
           lte(contentCalendar.scheduledFor, end)
         ));
       contentData.push({
-        month: start.toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+        month: start.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
         posts: res[0]?.value || 0,
       });
     }

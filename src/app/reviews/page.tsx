@@ -170,7 +170,7 @@ export default function ReviewsPage() {
                   {getStatusIcon(r.status)}
                   <div>
                     <p className="font-medium text-white">{r.title}</p>
-                    <p className="text-sm text-gray-400">{r.creator?.displayName || 'Unbekannt'} · {new Date(r.createdAt).toLocaleDateString('de-DE')}</p>
+                    <p className="text-sm text-gray-400">{r.creator?.displayName || 'Unbekannt'} · {new Date(r.createdAt).toLocaleDateString('en-US')}</p>
                   </div>
                 </div>
                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${

@@ -235,7 +235,7 @@ export default function SuperAdminPage() {
                       {tenant.subscriptionStatus}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-gray-400">{tenant.trialEndsAt ? new Date(tenant.trialEndsAt).toLocaleDateString('de-DE') : '-'}</td>
+                  <td className="px-6 py-4 text-gray-400">{tenant.trialEndsAt ? new Date(tenant.trialEndsAt).toLocaleDateString('en-US') : '-'}</td>
                 </tr>
               ))}
             </tbody>

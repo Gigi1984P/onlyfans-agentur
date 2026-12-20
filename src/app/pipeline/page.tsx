@@ -357,7 +357,7 @@ function PipelineCard({
       {item.scheduledFor && (
         <div className="flex items-center gap-2 text-xs text-gray-500 mb-2">
           <CalendarDays className="w-3 h-3" />
-          <span>{new Date(item.scheduledFor).toLocaleDateString('de-DE')}</span>
+          <span>{new Date(item.scheduledFor).toLocaleDateString('en-US')}</span>
         </div>
       )}
 

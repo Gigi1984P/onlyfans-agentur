@@ -82,7 +82,7 @@ export default function ActivityPage() {
                     )}
                   </p>
                   <p className="text-xs text-gray-500 mt-1">
-                    {new Date(item.createdAt).toLocaleString('de-DE')}
+                    {new Date(item.createdAt).toLocaleString('en-US')}
                   </p>
                 </div>
               </div>

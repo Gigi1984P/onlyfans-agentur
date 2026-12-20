@@ -48,8 +48,8 @@ function formatDate(dateStr: string | null) {
   const d = new Date(dateStr);
   const now = new Date();
   const isToday = d.toDateString() === now.toDateString();
-  if (isToday) return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-  return d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit' });
+  if (isToday) return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleDateString('en-US', { day: '2-digit', month: '2-digit' });
 }
 
 export default function EmailPage() {
@@ -485,7 +485,7 @@ export default function EmailPage() {
               <div className="flex flex-wrap gap-4 text-sm text-gray-400 border-b border-gray-800 pb-4">
                 <div><span className="text-gray-600">{t('email.from')}</span> {selectedEmail.fromName || selectedEmail.fromAddress}</div>
                 <div><span className="text-gray-600">{t('email.to')}</span> {selectedEmail.toAddresses?.join(', ')}</div>
-                <div><span className="text-gray-600">{t('email.dateLabel')}</span> {new Date(selectedEmail.sentAt || selectedEmail.createdAt).toLocaleString()}</div>
+                <div><span className="text-gray-600">{t('email.dateLabel')}</span> {new Date(selectedEmail.sentAt || selectedEmail.createdAt).toLocaleString('en-US')}</div>
               </div>
               {selectedEmail.direction === 'outbound' && (
                 <div className="flex flex-wrap items-center gap-4 text-sm border-b border-gray-800 pb-4">

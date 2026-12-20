@@ -103,7 +103,7 @@ export default function AnalyticsPage() {
 
   const chartData = useMemo(() => {
     return data.map((item) => ({
-      date: new Date(item.date).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }),
+      date: new Date(item.date).toLocaleDateString('en-US', { day: '2-digit', month: '2-digit' }),
       subscribers: item.subscribers || 0,
       earnings: (item.earnings || 0) / 100,
       messagesSent: item.messagesSent || 0,
@@ -384,7 +384,7 @@ function CustomTooltip({ active, payload, label }: any) {
       <p className="text-sm font-medium mb-1">{label}</p>
       {payload.map((p: any, i: number) => (
         <p key={i} className="text-xs" style={{ color: p.color }}>
-          {p.name}: {typeof p.value === 'number' ? p.value.toLocaleString('de-DE') : p.value}
+          {p.name}: {typeof p.value === 'number' ? p.value.toLocaleString('en-US') : p.value}
         </p>
       ))}
     </div>

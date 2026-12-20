@@ -294,7 +294,7 @@ export default function DashboardPage() {
                     {post.creator && <p className="text-xs text-gray-400">{post.creator.displayName}</p>}
                   </div>
                   <span className="text-xs text-gray-400 flex-shrink-0 ml-2">
-                    {new Date(post.scheduledFor).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })}
+                    {new Date(post.scheduledFor).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' })}
                   </span>
                 </div>
               ))}
@@ -323,7 +323,7 @@ export default function DashboardPage() {
                       ? 'bg-red-500/10 text-red-400'
                       : 'bg-gray-700 text-gray-400'
                   }`}>
-                    {task.dueDate ? new Date(task.dueDate).toLocaleDateString('de-DE') : t('dashboard.due')}
+                    {task.dueDate ? new Date(task.dueDate).toLocaleDateString('en-US') : t('dashboard.due')}
                   </span>
                 </div>
               ))}
@@ -354,7 +354,7 @@ export default function DashboardPage() {
                       )}
                     </p>
                     <p className="text-xs text-gray-500 mt-0.5">
-                      {new Date(item.createdAt).toLocaleString('de-DE', {
+                      {new Date(item.createdAt).toLocaleString('en-US', {
                         day: 'numeric',
                         month: 'short',
                         hour: '2-digit',

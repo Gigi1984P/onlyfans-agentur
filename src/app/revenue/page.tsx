@@ -185,8 +185,8 @@ export default function RevenuePage() {
                   <td className="px-4 py-3">{r.creator?.displayName || '-'}</td>
                   <td className="px-4 py-3 text-green-400 font-medium">€{(r.amount / 100).toFixed(2)}</td>
                   <td className="px-4 py-3">{r.source}</td>
-                  <td className="px-4 py-3 text-gray-500">{r.periodStart && r.periodEnd ? `${new Date(r.periodStart).toLocaleDateString('de-DE')} - ${new Date(r.periodEnd).toLocaleDateString('de-DE')}` : '-'}</td>
-                  <td className="px-4 py-3 text-gray-500">{new Date(r.createdAt).toLocaleDateString('de-DE')}</td>
+                  <td className="px-4 py-3 text-gray-500">{r.periodStart && r.periodEnd ? `${new Date(r.periodStart).toLocaleDateString('en-US')} - ${new Date(r.periodEnd).toLocaleDateString('en-US')}` : '-'}</td>
+                  <td className="px-4 py-3 text-gray-500">{new Date(r.createdAt).toLocaleDateString('en-US')}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-col gap-1">
                       {r.sevdeskSyncedAt ? (

@@ -244,7 +244,7 @@ export default function TasksPage() {
                     {task.creator && <span>Creator: {task.creator.displayName}</span>}
                     {task.dueDate && (
                       <span className={new Date(task.dueDate) < new Date() && task.status !== 'done' ? 'text-red-400' : ''}>
-                        Due: {new Date(task.dueDate).toLocaleDateString('de-DE')}
+                        Due: {new Date(task.dueDate).toLocaleDateString('en-US')}
                       </span>
                     )}
                     {task.assignedUser?.name && <span>Zugewiesen: {task.assignedUser.name}</span>}

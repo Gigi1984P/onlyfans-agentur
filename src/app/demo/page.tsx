@@ -27,7 +27,7 @@ function generateSlots(): TimeSlot[] {
     d.setDate(d.getDate() + i);
     if (d.getDay() === 0) continue;
 
-    const dayLabel = d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+    const dayLabel = d.toLocaleDateString('en-US', { day: '2-digit', month: '2-digit' });
     const weekday = weekdays[d.getDay()];
 
     for (const time of times) {

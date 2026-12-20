@@ -168,7 +168,7 @@ export default function AuditPage() {
                     </td>
                     <td className="px-4 py-3 text-gray-400">{log.userEmail || log.userId.slice(0, 8)}</td>
                     <td className="px-4 py-3 text-gray-500 font-mono text-xs">{log.ipAddress || '–'}</td>
-                    <td className="px-4 py-3 text-gray-500 whitespace-nowrap">{new Date(log.createdAt).toLocaleString('de-DE')}</td>
+                    <td className="px-4 py-3 text-gray-500 whitespace-nowrap">{new Date(log.createdAt).toLocaleString('en-US')}</td>
                     <td className="px-4 py-3 text-right">
                       <button
                         onClick={() => setSelectedLog(log)}
@@ -224,7 +224,7 @@ export default function AuditPage() {
               <div className="flex justify-between"><span className="text-gray-400">{t('audit.entity')}</span><span>{selectedLog.entityType} {selectedLog.entityId ? `#${selectedLog.entityId}` : ''}</span></div>
               <div className="flex justify-between"><span className="text-gray-400">{t('audit.user')}</span><span>{selectedLog.userEmail || selectedLog.userId}</span></div>
               <div className="flex justify-between"><span className="text-gray-400">{t('audit.ipAddress')}</span><span className="font-mono">{selectedLog.ipAddress || '–'}</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">{t('audit.timestamp')}</span><span>{new Date(selectedLog.createdAt).toLocaleString('de-DE')}</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">{t('audit.timestamp')}</span><span>{new Date(selectedLog.createdAt).toLocaleString('en-US')}</span></div>
               {selectedLog.details !== null && selectedLog.details !== undefined && (
                 <div>
                   <span className="text-gray-400 block mb-1">{t('audit.details')} (JSON)</span>

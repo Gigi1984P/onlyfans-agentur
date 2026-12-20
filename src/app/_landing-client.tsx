@@ -49,7 +49,7 @@ function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: num
 
   return (
     <span ref={ref} className="tabular-nums">
-      {count.toLocaleString('de-DE')}{suffix}
+      {count.toLocaleString('en-US')}{suffix}
     </span>
   );
 }
@@ -426,7 +426,7 @@ export default function LandingClient() {
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <p className="text-sm text-gray-400">{t('landing.chartYearlyRevenue')}</p>
-                  <p className="text-2xl font-bold">€{revenueData[revenueData.length - 1].revenue.toLocaleString('de-DE')}</p>
+                  <p className="text-2xl font-bold">€{revenueData[revenueData.length - 1].revenue.toLocaleString('en-US')}</p>
                   <p className="text-xs text-green-400 flex items-center gap-1">
                     <TrendingUp className="h-3 w-3" /> {t('landing.chartGrowth')}
                   </p>
@@ -447,7 +447,7 @@ export default function LandingClient() {
                     <YAxis stroke="#6b7280" fontSize={12} tickFormatter={(v) => `€${v / 1000}k`} />
                     <Tooltip
                       contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px' }}
-                      formatter={(value: any) => [`€${Number(value).toLocaleString('de-DE')}`, 'Revenue']}
+                      formatter={(value: any) => [`€${Number(value).toLocaleString('en-US')}`, 'Revenue']}
                     />
                     <Area type="monotone" dataKey="revenue" stroke="#ec4899" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
                   </AreaChart>

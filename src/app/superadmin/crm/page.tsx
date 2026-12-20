@@ -388,7 +388,7 @@ export default function CRMPage() {
       .filter(a => a.type === 'mrr_updated')
       .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
       .map(a => ({
-        date: new Date(a.createdAt).toLocaleDateString('de-DE', { month: 'short', day: 'numeric' }),
+        date: new Date(a.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
         mrr: (a.metadata?.to || selectedCustomer.mrr) / 100,
       }));
     if (updates.length === 0) {
@@ -420,7 +420,7 @@ export default function CRMPage() {
             { label: 'Gesamt', value: total, icon: Users, color: 'text-blue-400' },
             { label: 'Aktiv', value: activeCount, icon: CheckCircle, color: 'text-green-400' },
             { label: 'Prospects', value: prospectCount, icon: Clock, color: 'text-gray-400' },
-            { label: 'MRR', value: `€${(totalMrr / 100).toLocaleString('de-DE')}`, icon: DollarSign, color: 'text-pink-400' },
+            { label: 'MRR', value: `€${(totalMrr / 100).toLocaleString('en-US')}`, icon: DollarSign, color: 'text-pink-400' },
           ].map((s) => (
             <div key={s.label} className="rounded-xl border border-gray-800 bg-gray-900/50 p-4">
               <div className="flex items-center gap-2 mb-2">
@@ -589,13 +589,13 @@ export default function CRMPage() {
                           </div>
                         </td>
                         <td className="px-4 py-3 font-medium">
-                          €{(c.mrr / 100).toLocaleString('de-DE')}
+                          €{(c.mrr / 100).toLocaleString('en-US')}
                         </td>
                         <td className="px-4 py-3">
                           <ChurnRiskBadge score={risk} />
                         </td>
                         <td className="px-4 py-3 text-gray-500">
-                          {new Date(c.updatedAt).toLocaleDateString('de-DE')}
+                          {new Date(c.updatedAt).toLocaleDateString('en-US')}
                         </td>
                         <td className="px-4 py-3">
                           <ChevronRight className="h-4 w-4 text-gray-600" />
@@ -815,7 +815,7 @@ export default function CRMPage() {
                           {formErrors.mrr && <span className="text-xs text-red-400">{formErrors.mrr}</span>}
                         </>
                       ) : (
-                        <div className="text-lg font-medium">€{(selectedCustomer.mrr / 100).toLocaleString('de-DE')}</div>
+                        <div className="text-lg font-medium">€{(selectedCustomer.mrr / 100).toLocaleString('en-US')}</div>
                       )}
                     </div>
                     <div>
@@ -837,7 +837,7 @@ export default function CRMPage() {
                           {formErrors.lifetimeValue && <span className="text-xs text-red-400">{formErrors.lifetimeValue}</span>}
                         </>
                       ) : (
-                        <div className="text-lg font-medium">€{(selectedCustomer.lifetimeValue / 100).toLocaleString('de-DE')}</div>
+                        <div className="text-lg font-medium">€{(selectedCustomer.lifetimeValue / 100).toLocaleString('en-US')}</div>
                       )}
                     </div>
                   </div>
@@ -888,13 +888,13 @@ export default function CRMPage() {
                     {selectedCustomer.trialEndsAt && (
                       <div className="flex justify-between">
                         <span className="text-gray-500">Testphase endet</span>
-                        <span>{new Date(selectedCustomer.trialEndsAt).toLocaleDateString('de-DE')}</span>
+                        <span>{new Date(selectedCustomer.trialEndsAt).toLocaleDateString('en-US')}</span>
                       </div>
                     )}
                     {selectedCustomer.nextBillingAt && (
                       <div className="flex justify-between">
                         <span className="text-gray-500">{t('common.nextBilling')}</span>
-                        <span>{new Date(selectedCustomer.nextBillingAt).toLocaleDateString('de-DE')}</span>
+                        <span>{new Date(selectedCustomer.nextBillingAt).toLocaleDateString('en-US')}</span>
                       </div>
                     )}
                   </div>
@@ -975,7 +975,7 @@ export default function CRMPage() {
                               {task.dueDate && (
                                 <span className={`text-xs flex items-center gap-1 ${new Date(task.dueDate) < new Date() && task.status !== 'completed' ? 'text-red-400' : 'text-gray-500'}`}>
                                   <Calendar className="h-3 w-3" />
-                                  {new Date(task.dueDate).toLocaleDateString('de-DE')}
+                                  {new Date(task.dueDate).toLocaleDateString('en-US')}
                                 </span>
                               )}
                               <span className={`text-xs rounded px-1.5 py-0.5 ${
@@ -1019,7 +1019,7 @@ export default function CRMPage() {
                             <div className="pb-4">
                               <p className="text-sm text-gray-300">{act.description}</p>
                               <span className="text-xs text-gray-500">
-                                {new Date(act.createdAt).toLocaleDateString('de-DE')} {new Date(act.createdAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
+                                {new Date(act.createdAt).toLocaleDateString('en-US')} {new Date(act.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                               </span>
                             </div>
                           </div>
@@ -1062,7 +1062,7 @@ export default function CRMPage() {
                     {selectedCustomer.customerNotes?.map((note) => (
                       <div key={note.id} className="rounded-lg border border-gray-800 bg-gray-900/30 p-3">
                         <p className="text-sm text-gray-300 mb-2">{note.content}</p>
-                        <div className="text-xs text-gray-500">{new Date(note.createdAt).toLocaleDateString('de-DE')}</div>
+                        <div className="text-xs text-gray-500">{new Date(note.createdAt).toLocaleDateString('en-US')}</div>
                       </div>
                     ))}
                   </div>

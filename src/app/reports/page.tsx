@@ -197,7 +197,7 @@ export default function ReportsPage() {
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right text-gray-400">{r.data?.period || '-'}</td>
-                <td className="px-4 py-3 text-right text-gray-400">{new Date(r.createdAt).toLocaleDateString('de-DE')}</td>
+                <td className="px-4 py-3 text-right text-gray-400">{new Date(r.createdAt).toLocaleDateString('en-US')}</td>
               </tr>
             ))}
             {reports.length === 0 && (

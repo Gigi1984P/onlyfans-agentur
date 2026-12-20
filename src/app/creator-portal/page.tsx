@@ -87,7 +87,7 @@ function CreatorPortalContent() {
   };
 
   const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('de-DE');
+    return new Date(date).toLocaleDateString('en-US');
   };
 
   if (loading) {

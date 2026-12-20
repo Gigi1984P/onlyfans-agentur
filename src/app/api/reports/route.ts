@@ -39,7 +39,7 @@ export async function GET(req: Request) {
     });
 
     const chartData = Object.entries(monthlyData).map(([month, vals]) => ({
-      month: new Date(month + '-01').toLocaleDateString('de-DE', { month: 'short', year: '2-digit' }),
+      month: new Date(month + '-01').toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
       earnings: vals.earnings,
       subscribers: vals.subscribers,
       messages: vals.messages,

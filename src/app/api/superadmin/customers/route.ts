@@ -120,7 +120,7 @@ export async function PATCH(req: NextRequest) {
       activities.push({ tenantId: id, type: 'status_change', description: `Status geändert von "${current.crmStatus}" zu "${updates.crmStatus}"`, metadata: { from: current.crmStatus, to: updates.crmStatus } });
     }
     if (updates.mrr != null && updates.mrr !== current.mrr) {
-      activities.push({ tenantId: id, type: 'mrr_updated', description: `MRR geändert von €${((current.mrr || 0)/100).toLocaleString('de-DE')} zu €${(updates.mrr/100).toLocaleString('de-DE')}`, metadata: { from: current.mrr, to: updates.mrr } });
+      activities.push({ tenantId: id, type: 'mrr_updated', description: `MRR geändert von €${((current.mrr || 0)/100).toLocaleString('en-US')} zu €${(updates.mrr/100).toLocaleString('en-US')}`, metadata: { from: current.mrr, to: updates.mrr } });
     }
     if (updates.planId && updates.planId !== current.planId) {
       activities.push({ tenantId: id, type: 'plan_changed', description: 'Plan geändert', metadata: { from: current.planId, to: updates.planId } });

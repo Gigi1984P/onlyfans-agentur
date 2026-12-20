@@ -43,7 +43,7 @@ function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: num
     return () => clearInterval(timer);
   }, [visible, target, duration]);
 
-  return <span ref={ref} className="tabular-nums">{count.toLocaleString('de-DE')}{suffix}</span>;
+  return <span ref={ref} className="tabular-nums">{count.toLocaleString('en-US')}{suffix}</span>;
 }
 
 function FAQItem({ q, a }: { q: string; a: string }) {

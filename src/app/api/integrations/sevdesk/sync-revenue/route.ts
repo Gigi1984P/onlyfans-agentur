@@ -60,7 +60,7 @@ export async function POST(req: Request) {
         creatorName: creator.displayName,
         creatorEmail: creator.email || 'kein-email@placeholder.de',
         amount: entry.amount,
-        description: `Revenue ${entry.source || 'Influencer'} – ${entry.periodStart?.toLocaleDateString('de-DE')}`,
+        description: `Revenue ${entry.source || 'Influencer'} – ${entry.periodStart?.toLocaleDateString('en-US')}`,
         date: entry.periodStart ? entry.periodStart.toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
         type: 'income',
       });
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
         creatorName: creator.displayName,
         creatorEmail: creator.email || 'kein-email@placeholder.de',
         amount: payout.amount,
-        description: `Creator Payout – ${payout.paidAt?.toLocaleDateString('de-DE') || 'Auszahlung'}`,
+        description: `Creator Payout – ${payout.paidAt?.toLocaleDateString('en-US') || 'Auszahlung'}`,
         date: payout.paidAt ? payout.paidAt.toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
         type: 'expense',
       });

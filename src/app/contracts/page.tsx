@@ -141,8 +141,8 @@ export default function ContractsPage() {
                   </div>
                   <p className="text-sm text-gray-400 mb-2">Creator #{c.creatorId} · {c.revenueSharePercent}% Revenue Share · {c.monthlyGuarantee > 0 ? `€${(c.monthlyGuarantee / 100).toFixed(2)}/Monat` : 'Kein Mindestgarantie'}</p>
                   <div className="flex items-center gap-3 text-xs text-gray-500">
-                    {c.startDate && <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{new Date(c.startDate).toLocaleDateString('de-DE')}</span>}
-                    {c.endDate && <span className="flex items-center gap-1"><Clock className="w-3 h-3" />Bis {new Date(c.endDate).toLocaleDateString('de-DE')}</span>}
+                    {c.startDate && <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{new Date(c.startDate).toLocaleDateString('en-US')}</span>}
+                    {c.endDate && <span className="flex items-center gap-1"><Clock className="w-3 h-3" />Bis {new Date(c.endDate).toLocaleDateString('en-US')}</span>}
                     {daysLeft !== null && daysLeft < 30 && daysLeft > 0 && <span className="text-yellow-400 flex items-center gap-1"><AlertCircle className="w-3 h-3" />Noch {daysLeft} Tage</span>}
                     {daysLeft !== null && daysLeft <= 0 && <span className="text-red-400 flex items-center gap-1"><AlertCircle className="w-3 h-3" />Abgelaufen</span>}
                   </div>

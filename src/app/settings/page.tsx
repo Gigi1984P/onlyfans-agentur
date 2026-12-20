@@ -289,7 +289,7 @@ export default function SettingsPage() {
               <p className="font-medium">{currentPlan?.name || t('common.trial')}</p>
               {tenant?.trialEndsAt && tenant.subscriptionStatus === 'trial' && (
                 <p className="text-sm text-gray-400">
-                  {t('settings.trialEnds')}: {new Date(tenant.trialEndsAt).toLocaleDateString()}
+                  {t('settings.trialEnds')}: {new Date(tenant.trialEndsAt).toLocaleDateString('en-US')}
                 </p>
               )}
             </div>
@@ -385,7 +385,7 @@ export default function SettingsPage() {
                     <div>
                       <p className="text-sm font-medium">{invite.email}</p>
                       <p className="text-xs text-gray-400">
-                        {getRoleLabel(invite.role)} – valid until {new Date(invite.expiresAt).toLocaleDateString()}
+                        {getRoleLabel(invite.role)} – valid until {new Date(invite.expiresAt).toLocaleDateString('en-US')}
                       </p>
                     </div>
                   </div>

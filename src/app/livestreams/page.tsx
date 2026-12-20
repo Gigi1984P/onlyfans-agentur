@@ -96,7 +96,7 @@ export default function LivestreamsPage() {
                 <p className="font-medium">{s.title}</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className={`text-[10px] px-2 py-0.5 rounded-full ${platformColors[s.platform] || 'bg-gray-700'}`}>{s.platform}</span>
-                  <span className="text-xs text-gray-400">{new Date(s.scheduledAt).toLocaleString('de-DE')}</span>
+                  <span className="text-xs text-gray-400">{new Date(s.scheduledAt).toLocaleString('en-US')}</span>
                   {s.durationMinutes && <span className="text-xs text-gray-500">· {s.durationMinutes}min</span>}
                 </div>
               </div>

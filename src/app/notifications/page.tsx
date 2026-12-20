@@ -132,7 +132,7 @@ export default function NotificationsPage() {
                 <p className="font-medium text-white">{n.title}</p>
                 <p className="text-sm text-gray-400 mt-1">{n.message}</p>
                 <p className="text-xs text-gray-600 mt-2">
-                  {new Date(n.createdAt).toLocaleString('de-DE')}
+                  {new Date(n.createdAt).toLocaleString('en-US')}
                 </p>
               </div>
 

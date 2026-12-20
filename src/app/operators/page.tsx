@@ -171,8 +171,8 @@ export default function OperatorStatsPage() {
                           <div className="font-medium">{op.operatorName || op.operatorEmail}</div>
                           <div className="text-xs text-gray-500">{op.operatorEmail}</div>
                         </td>
-                        <td className="px-4 py-3 text-right">{op.totalSessions.toLocaleString()}</td>
-                        <td className="px-4 py-3 text-right">{op.totalMessages.toLocaleString()}</td>
+                        <td className="px-4 py-3 text-right">{op.totalSessions.toLocaleString('en-US')}</td>
+                        <td className="px-4 py-3 text-right">{op.totalMessages.toLocaleString('en-US')}</td>
                         <td className="px-4 py-3 text-right">€{(op.totalRevenue / 100).toFixed(2)}</td>
                         <td className="px-4 py-3 text-right">{op.avgResponseTime}s</td>
                         <td className="px-4 py-3 text-right">
@@ -268,7 +268,7 @@ function CustomTooltip({ active, payload, label }: any) {
       <p className="text-sm font-medium mb-1">{label}</p>
       {payload.map((p: any, i: number) => (
         <p key={i} className="text-xs" style={{ color: p.color }}>
-          {p.name}: {typeof p.value === 'number' ? p.value.toLocaleString() : p.value}
+          {p.name}: {typeof p.value === 'number' ? p.value.toLocaleString('en-US') : p.value}
         </p>
       ))}
     </div>

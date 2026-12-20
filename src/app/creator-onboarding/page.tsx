@@ -162,7 +162,7 @@ export default function CreatorOnboardingPage() {
                         <span className="text-xs text-gray-400 w-10 text-right">{pct}%</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-gray-400">{new Date(o.startedAt).toLocaleDateString('de-DE')}</td>
+                    <td className="px-4 py-3 text-gray-400">{new Date(o.startedAt).toLocaleDateString('en-US')}</td>
                     <td className="px-4 py-3 text-right">
                       <button onClick={() => setSelectedOnboarding(o)} className="text-pink-400 hover:text-pink-300 text-sm flex items-center gap-1 ml-auto">
                         Details <ChevronRight className="w-4 h-4" />

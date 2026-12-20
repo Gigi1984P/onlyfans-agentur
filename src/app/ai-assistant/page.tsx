@@ -448,7 +448,7 @@ export default function AiAssistantPage() {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm truncate">{session.title}</p>
                   <p className="text-xs text-gray-500">
-                    {new Date(session.updatedAt).toLocaleDateString('de-DE')}
+                    {new Date(session.updatedAt).toLocaleDateString('en-US')}
                   </p>
                 </div>
                 <button
@@ -542,7 +542,7 @@ export default function AiAssistantPage() {
                   </div>
                   <div className={`flex items-center gap-1 mt-1 ${msg.role === 'user' ? 'justify-end' : ''}`}>
                     <span className="text-[10px] text-gray-500">
-                      {new Date(msg.timestamp).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
+                      {new Date(msg.timestamp).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                     </span>
                     {msg.role === 'assistant' && (
                       <>
