@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Users, Check, X, Clock, Filter, Mail, Globe, FileText } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface AffiliateApplication {
   id: number;
@@ -15,6 +16,7 @@ interface AffiliateApplication {
 }
 
 export default function AffiliateApplicationsPage() {
+  const { t } = useI18n();
   const [applications, setApplications] = useState<AffiliateApplication[]>([]);
   const [filter, setFilter] = useState<'' | 'pending' | 'approved' | 'rejected'>('');
   const [loading, setLoading] = useState(true);
@@ -34,7 +36,7 @@ export default function AffiliateApplicationsPage() {
         setApplications(data.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -53,10 +55,10 @@ export default function AffiliateApplicationsPage() {
         toast.success(`Bewerbung ${status === 'approved' ? 'genehmigt' : 'abgelehnt'}`);
         fetchApplications();
       } else {
-        toast.error('Fehler beim Aktualisieren');
+        toast.error(t('errors.updateError'));
       }
     } catch {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('errors.updateError'));
     } finally {
       setUpdating(null);
     }
@@ -105,10 +107,10 @@ export default function AffiliateApplicationsPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         {[
-          { label: 'Gesamt', value: counts.total, color: 'text-white' },
-          { label: 'Ausstehend', value: counts.pending, color: 'text-yellow-400' },
-          { label: 'Genehmigt', value: counts.approved, color: 'text-green-400' },
-          { label: 'Abgelehnt', value: counts.rejected, color: 'text-red-400' },
+          { label: t('common.total'), value: counts.total, color: 'text-white' },
+          { label: t('common.pending'), value: counts.pending, color: 'text-yellow-400' },
+          { label: t('common.approved'), value: counts.approved, color: 'text-green-400' },
+          { label: t('common.rejected'), value: counts.rejected, color: 'text-red-400' },
         ].map((s) => (
           <div key={s.label} className="rounded-xl border border-gray-800 bg-gray-900/50 p-4">
             <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
@@ -120,10 +122,10 @@ export default function AffiliateApplicationsPage() {
       {/* Filter */}
       <div className="flex gap-2 mb-6">
         {[
-          { key: '' as const, label: 'Alle' },
-          { key: 'pending' as const, label: 'Ausstehend' },
-          { key: 'approved' as const, label: 'Genehmigt' },
-          { key: 'rejected' as const, label: 'Abgelehnt' },
+          { key: '' as const, label: t('common.all') },
+          { key: 'pending' as const, label: t('common.pending') },
+          { key: 'approved' as const, label: t('common.approved') },
+          { key: 'rejected' as const, label: t('common.rejected') },
         ].map((f) => (
           <button
             key={f.key}

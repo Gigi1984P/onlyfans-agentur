@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Shield, Users, Building2, Crown, Settings, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface User {
   id: number;
@@ -26,6 +27,7 @@ interface Tenant {
 }
 
 export default function SuperAdminPage() {
+  const { t } = useI18n();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<'users' | 'tenants' | 'stats' | 'system'>('users');
   const [users, setUsers] = useState<User[]>([]);
@@ -48,7 +50,7 @@ export default function SuperAdminPage() {
 
       const res = await fetch(`/api/superadmin/users?scope=${activeTab}`);
       if (res.status === 403) {
-        toast.error('Zugriff verweigert. Nur für Superadmins.');
+        toast.error(t('errors.forbidden'));
         router.push('/dashboard');
         return;
       }
@@ -59,7 +61,7 @@ export default function SuperAdminPage() {
       if (activeTab === 'tenants') setTenants(data.tenants || []);
       if (activeTab === 'stats') setStats(data);
     } catch (error) {
-      toast.error('Fehler beim Laden der Daten');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -80,9 +82,9 @@ export default function SuperAdminPage() {
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setMaintenanceMode(data.maintenanceMode);
-      toast.success(data.maintenanceMode ? 'Wartungsmodus aktiviert' : 'Wartungsmodus deaktiviert');
+      toast.success(data.maintenanceMode ? t('superadmin.maintenanceOn') : t('superadmin.maintenanceOff'));
     } catch (error) {
-      toast.error('Fehler beim Aktualisieren');
+      toast.error(t('errors.updateError'));
     } finally {
       setMaintenanceLoading(false);
     }
@@ -96,7 +98,7 @@ export default function SuperAdminPage() {
         body: JSON.stringify({ clerkId, role: 'saas_admin' }),
       });
       if (!res.ok) throw new Error('Failed');
-      toast.success('User ist jetzt Superadmin');
+      toast.success(t('superadmin.userPromoted'));
       fetchData();
     } catch (error) {
       toast.error('Fehler beim Aktualisieren');
@@ -277,8 +279,8 @@ export default function SuperAdminPage() {
                   <h3 className="text-lg font-semibold">Wartungsmodus</h3>
                   <p className="text-sm text-gray-400">
                     {maintenanceMode
-                      ? 'Die Landingpage zeigt aktuell die Wartungsseite an. Nur Superadmins können die normale Seite sehen.'
-                      : 'Die Plattform ist öffentlich erreichbar. Alle Besucher sehen die normale Landingpage.'}
+                      ? t('superadmin.maintenanceActiveDesc')
+                      : t('superadmin.maintenanceInactiveDesc')}
                   </p>
                 </div>
               </div>
@@ -295,10 +297,10 @@ export default function SuperAdminPage() {
                 } disabled:opacity-50 disabled:cursor-not-allowed`}
               >
                 {maintenanceLoading
-                  ? 'Wird aktualisiert...'
+                  ? t('common.saving')
                   : maintenanceMode
-                  ? 'Wartungsmodus deaktivieren'
-                  : 'Wartungsmodus aktivieren'}
+                  ? t('superadmin.maintenanceOff')
+                  : t('superadmin.maintenanceOn')}
               </button>
 
               <span
@@ -308,7 +310,7 @@ export default function SuperAdminPage() {
                     : 'bg-green-500/10 text-green-500'
                 }`}
               >
-                {maintenanceMode ? 'AKTIV' : 'INAKTIV'}
+                {maintenanceMode ? t('common.active') : t('common.inactive')}
               </span>
             </div>
           </div>

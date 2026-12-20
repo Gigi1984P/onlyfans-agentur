@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Globe, Palette, Image, Save, X, Check } from 'lucide-react';
 import { toast } from 'sonner';
+import { useI18n } from '@/lib/i18n/provider';
 
 interface Tenant {
   id: number;
@@ -17,6 +18,7 @@ interface Tenant {
 }
 
 export default function WhiteLabelPage() {
+  const { t } = useI18n();
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -42,7 +44,7 @@ export default function WhiteLabelPage() {
         setTenants(data.data || []);
       }
     } catch {
-      toast.error('Fehler beim Laden');
+      toast.error(t('errors.loadError'));
     } finally {
       setLoading(false);
     }
@@ -80,15 +82,15 @@ export default function WhiteLabelPage() {
       });
 
       if (res.ok) {
-        toast.success('Branding aktualisiert');
+        toast.success(t('common.saved'));
         setEditingId(null);
         fetchTenants();
       } else {
         const data = await res.json();
-        toast.error(data.error || 'Fehler beim Speichern');
+        toast.error(data.error || t('errors.saveError'));
       }
     } catch {
-      toast.error('Fehler beim Speichern');
+      toast.error(t('errors.saveError'));
     } finally {
       setSaving(false);
     }
@@ -216,7 +218,7 @@ export default function WhiteLabelPage() {
                       className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
                     >
                       <Save className="h-4 w-4" />
-                      {saving ? 'Speichert...' : 'Speichern'}
+                      {saving ? t('common.saving') : t('common.save')}
                     </button>
                     <button
                       onClick={cancelEdit}

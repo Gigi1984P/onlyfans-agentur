@@ -9,6 +9,7 @@ import {
   XCircle, ArrowUpDown, Download, ExternalLink, Send, Activity,
   Trash2, ChevronLeft, BarChart3, Hash, Flag, Loader2,
 } from 'lucide-react';
+import { useI18n } from '@/lib/i18n/provider';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell,
@@ -126,6 +127,7 @@ function ToastContainer({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id
 
 // ── Main Page ──
 export default function CRMPage() {
+  const { t } = useI18n();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -208,13 +210,13 @@ export default function CRMPage() {
   function validateForm(): boolean {
     const errors: Record<string, string> = {};
     if (editForm.contactEmail && !validateEmail(editForm.contactEmail)) {
-      errors.contactEmail = 'Ungültige E-Mail-Adresse';
+      errors.contactEmail = t('errors.invalidEmail');
     }
     if (editForm.mrr != null && editForm.mrr < 0) {
-      errors.mrr = 'MRR darf nicht negativ sein';
+      errors.mrr = t('errors.negativeValue');
     }
     if (editForm.lifetimeValue != null && editForm.lifetimeValue < 0) {
-      errors.lifetimeValue = 'Lifetime Value darf nicht negativ sein';
+      errors.lifetimeValue = t('errors.negativeValue');
     }
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
@@ -243,12 +245,12 @@ export default function CRMPage() {
         if (selectedCustomer.activities) updated.activities = selectedCustomer.activities;
         if (selectedCustomer.tasks) updated.tasks = selectedCustomer.tasks;
         setSelectedCustomer(updated);
-        addToast('Kunde gespeichert', 'success');
+        addToast(t('common.saved'), 'success');
       } else {
-        addToast('Speichern fehlgeschlagen', 'error');
+        addToast(t('errors.saveError'), 'error');
       }
     } catch {
-      addToast('Speichern fehlgeschlagen', 'error');
+      addToast(t('errors.saveError'), 'error');
     }
   }
 
@@ -270,10 +272,10 @@ export default function CRMPage() {
           ],
         });
         setNewNote(''); setAddingNote(false);
-        addToast('Notiz gespeichert', 'success');
+        addToast(t('common.saved'), 'success');
       }
     } catch {
-      addToast('Notiz konnte nicht erstellt werden', 'error');
+      addToast(t('errors.saveError'), 'error');
     }
   }
 
@@ -292,10 +294,10 @@ export default function CRMPage() {
         });
         setNewTask({ title: '', description: '', dueDate: '', priority: 'medium' });
         setAddingTask(false);
-        addToast('Aufgabe erstellt', 'success');
+        addToast(t('common.saved'), 'success');
       }
     } catch {
-      addToast('Aufgabe konnte nicht erstellt werden', 'error');
+      addToast(t('errors.saveError'), 'error');
     }
   }
 
@@ -317,10 +319,10 @@ export default function CRMPage() {
             ],
           };
         });
-        addToast('Aufgabe erledigt', 'success');
+        addToast(t('common.saved'), 'success');
       }
     } catch {
-      addToast('Aufgabe konnte nicht abgeschlossen werden', 'error');
+      addToast(t('errors.updateError'), 'error');
     }
   }
 
@@ -332,10 +334,10 @@ export default function CRMPage() {
           if (!prev) return prev;
           return { ...prev, tasks: prev.tasks?.filter(t => t.id !== taskId) || [] };
         });
-        addToast('Aufgabe gelöscht', 'success');
+        addToast(t('common.deleted'), 'success');
       }
     } catch {
-      addToast('Löschen fehlgeschlagen', 'error');
+      addToast(t('errors.deleteError'), 'error');
     }
   }
 

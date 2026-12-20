@@ -150,7 +150,7 @@ export default function AiAssistantPage() {
   const createNewSession = () => {
     const newSession: ChatSession = {
       id: `chat_${Date.now()}`,
-      title: 'Neues Gespräch',
+      title: t('aiAssistant.newConversation'),
       messages: [],
       updatedAt: Date.now(),
     };
@@ -193,7 +193,7 @@ export default function AiAssistantPage() {
     const firstUserMsg = messages.find((m) => m.role === 'user');
     const title = firstUserMsg
       ? firstUserMsg.content.slice(0, 40) + (firstUserMsg.content.length > 40 ? '...' : '')
-      : 'Neues Gespräch';
+      : t('aiAssistant.newConversation');
 
     const updated = sessions.map((s) =>
       s.id === sessionId
@@ -293,7 +293,7 @@ export default function AiAssistantPage() {
         setLoading(false);
       }
     } catch {
-      toast.error('Fehler bei der KI-Antwort');
+      toast.error(t('errors.aiResponseError'));
       setLoading(false);
       setStreaming(false);
     }
@@ -402,7 +402,7 @@ export default function AiAssistantPage() {
         setLoading(false);
       }
     } catch {
-      toast.error('Fehler beim Neu-Generieren');
+      toast.error(t('errors.regenerateError'));
       setLoading(false);
       setStreaming(false);
     }
@@ -504,10 +504,10 @@ export default function AiAssistantPage() {
               </p>
               <div className="flex flex-wrap gap-2 mt-6 justify-center">
                 {[
-                  'Generiere 5 Content-Ideen',
-                  'Schreibe ein Upsell-Template',
-                  'Analysiere meine Zahlen',
-                  'Tipps für Fan-Engagement',
+                  t('aiAssistant.contentIdeas'),
+                  t('aiAssistant.upsellTemplate'),
+                  t('aiAssistant.analyzeNumbers'),
+                  t('aiAssistant.fanEngagement'),
                 ].map((suggestion) => (
                   <button
                     key={suggestion}
